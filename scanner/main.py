@@ -96,11 +96,11 @@ async def run_scan():
         "midas_universe_count":len(midas_symbols),"midas_market_data_count":len(midas_assets),
         "midas_uncovered_count":len(midas_uncovered),"midas_uncovered_symbols":sorted(midas_uncovered)[:100],
         "errors":errors[:30],"signals":signal_dicts,
+        "paper_trading":update_paper_portfolio(all_signal_dicts),
         "top_by_hunter":{h.value:[s.model_dump(mode="json") for s in sorted([x for x in signals if x.hunter==h],key=lambda x:(not x.vetoed,x.opportunity_score,x.confidence_score),reverse=True)[:5]] for h in Hunter}}
 
 if __name__=="__main__":
     result=asyncio.run(run_scan()); os.makedirs("web",exist_ok=True)
     result["performance"]=update_performance(result["signals"])
-    result["paper_trading"]=update_paper_portfolio(all_signal_dicts)
     with open("web/latest.json","w",encoding="utf-8") as f: json.dump(result,f,indent=2,ensure_ascii=False)
     print(json.dumps({k:result[k] for k in ("status","asset_count","signal_count","source_status","security_coverage","performance","errors")},indent=2,ensure_ascii=False))
