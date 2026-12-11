@@ -14,7 +14,7 @@ def test_forward_returns_are_recorded_only_after_horizon(tmp_path):
     moved={**signal,"asset":{**signal["asset"],"price_usd":11}}
     summary=update_performance([moved],str(path),start+timedelta(hours=1,minutes=1))
     saved=json.loads(path.read_text())
-    assert saved["completed"][0]["results"]["1h"]==10.0
+    assert saved["active"][0]["results"]["1h"]==10.0
     assert summary["by_hunter"]["TREND"]["1h"]["samples"]==1
     assert summary["by_hunter"]["TREND"]["1h"]["win_rate_pct"]==100.0
 
