@@ -61,7 +61,7 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark
         asset_return=(closes[-1]/closes[-21]-1)*100
         benchmark_return=(benchmark_closes[-1]/benchmark_closes[-21]-1)*100
         relative_strength=asset_return-benchmark_return
-    reasons=[]; warnings=[]; opportunity=0
+    reasons=[]; warnings=['On-chain security is not assessed: Midas symbol has no verified network/contract mapping.']; opportunity=0
     if hunter==Hunter.BREAKOUT:
         resistance=max(float(c["high"]) for c in candles[-21:-1])
         breakout=last>resistance
