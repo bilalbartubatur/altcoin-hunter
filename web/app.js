@@ -1,21 +1,26 @@
-const API_URL = './latest.json';
-let allSignals = [];
-const $ = (id) => document.getElementById(id);
-function render(filter='ALL') {
-  const rows = allSignals.filter(s => filter === 'ALL' || s.hunter === filter);
-  $('signals').innerHTML = rows.length ? rows.map(s => `<article class="signal"><div class="top"><div><div class="symbol">${escapeHtml(s.asset?.symbol || 'UNKNOWN')} <span class="tag">${escapeHtml(s.hunter)}</span></div><div class="muted">${escapeHtml(s.asset?.market || '')} · ${escapeHtml(s.asset?.source || '')}</div></div><div class="score">${Number(s.opportunity_score)||0}<small>/100</small></div></div><div class="bars"><div class="bar">RISK<b>${Number(s.risk_score)||0}/100</b></div><div class="bar">SECURITY<b>${s.security_score == null ? 'UNKNOWN' : `${s.security_score}/100`}</b></div><div class="bar">CONFIDENCE<b>${Number(s.confidence_score)||0}/100</b></div></div>${s.reasons?.length ? `<div class="reason">${s.reasons.map(escapeHtml).join(' · ')}</div>` : ''}${s.warnings?.length ? `<div class="warning">${s.warnings.map(escapeHtml).join(' · ')}</div>` : ''}${s.vetoed ? '<div class="warning">VETOED — DO NOT TREAT AS AN OPPORTUNITY</div>' : ''}</article>`).join('') : '<div class="empty">No matching signals in the latest scan.</div>';
+const API_URL='./latest.json';let allSignals=[];let scanData=null;const $=id=>document.getElementById(id);
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(filter='ALL'){
+ const rows=allSignals.filter(s=>filter==='ALL'||s.hunter===filter);
+ $('signals').innerHTML=rows.length?rows.map(s=>`<article class="signal"><div class="top"><div><div class="symbol">${escapeHtml(s.asset?.symbol||'UNKNOWN')} <span class="tag">${escapeHtml(s.hunter)}</span></div><div class="muted">${escapeHtml(s.asset?.market||'')} · ${escapeHtml(s.asset?.source||'')} · ${escapeHtml(s.asset?.asset_id||'')}</div></div><div class="score">${Number(s.opportunity_score)||0}<small>/100</small></div></div><div class="bars"><div class="bar">RISK<b>${Number(s.risk_score)||0}/100</b></div><div class="bar">SECURITY<b>${s.security_score==null?'UNKNOWN':s.security_score+'/100'}</b></div><div class="bar">CONFIDENCE<b>${Number(s.confidence_score)||0}/100</b></div></div>${s.reasons?.length?`<div class="reason">${s.reasons.map(escapeHtml).join(' · ')}</div>`:''}${s.warnings?.length?`<div class="warning">${s.warnings.map(escapeHtml).join(' · ')}</div>`:''}${s.vetoed?'<div class="warning">VETOED — DO NOT TREAT AS AN OPPORTUNITY</div>':''}</article>`).join(''):'<div class="empty">No matching signals in the latest scan.</div>';
 }
-function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-async function load() {
-  try {
-    const res = await fetch(API_URL, {cache:'no-store'}); if (!res.ok) throw new Error('No scan artifact yet');
-    const data = await res.json(); allSignals = data.signals || [];
-    $('count').textContent = data.asset_count ?? allSignals.length;
-    $('updated').textContent = data.generated_at ? new Date(data.generated_at).toLocaleString() : 'Not supplied';
-    $('status').textContent = data.status === 'ok' ? 'LIVE DATA FILE' : 'PARTIAL DATA';
-    render(document.querySelector('nav button.active')?.dataset.filter || 'ALL');
-  } catch (_) { $('status').textContent='NO SCAN DATA'; $('signals').innerHTML='<div class="empty">No scan result is published yet. Run the scanner and publish a latest.json artifact to populate this dashboard.</div>'; }
+function diagnostics(){
+ if(!scanData)return;
+ let el=$('diagnostics');if(!el)return;
+ const sources=scanData.source_status||{};
+ const errors=scanData.errors||[];
+ el.innerHTML='<div class="diag-title">DATA SOURCES</div>'+Object.entries(sources).map(([k,v])=>`<div class="diag-row"><span>${escapeHtml(k)}</span><b>${escapeHtml(v)}</b></div>`).join('')+(errors.length?'<div class="warning">'+errors.map(escapeHtml).join('<br>')+'</div>':'<div class="reason">No source errors reported.</div>');
 }
-document.querySelectorAll('nav button').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); button.classList.add('active'); render(button.dataset.filter); }));
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+async function load(){
+ try{
+  const res=await fetch(API_URL,{cache:'no-store'});if(!res.ok)throw new Error('No scan artifact yet');
+  scanData=await res.json();allSignals=scanData.signals||[];
+  $('count').textContent=scanData.asset_count??0;
+  $('updated').textContent=scanData.generated_at?new Date(scanData.generated_at).toLocaleString():'Not supplied';
+  $('status').textContent=scanData.status==='ok'?'LIVE DATA':'PARTIAL DATA';
+  render(document.querySelector('nav button.active')?.dataset.filter||'ALL');diagnostics();
+ }catch(e){$('status').textContent='NO SCAN DATA';$('signals').innerHTML='<div class="empty">No scan result is published yet. The scheduled scan may not have completed.</div>';}
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.filter);}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 load();
