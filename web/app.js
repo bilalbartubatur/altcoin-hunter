@@ -9,7 +9,7 @@ function diagnostics(){
  let el=$('diagnostics');if(!el)return;
  const sources=scanData.source_status||{};
  const errors=scanData.errors||[];
- el.innerHTML='<div class="diag-title">DATA SOURCES</div>'+Object.entries(sources).map(([k,v])=>`<div class="diag-row"><span>${escapeHtml(k)}</span><b>${escapeHtml(v)}</b></div>`).join('')+(errors.length?'<div class="warning">'+errors.map(escapeHtml).join('<br>')+'</div>':'<div class="reason">No source errors reported.</div>');
+ el.innerHTML='<div class="diag-title">DATA SOURCES</div><div class="diag-row"><span>Midas directory assets</span><b>'+Number(scanData.midas_universe_count||0)+'</b></div><div class="diag-row"><span>Midas assets with Binance proxy candles</span><b>'+Number(scanData.midas_market_data_count||0)+'</b></div>'+Object.entries(sources).map(([k,v])=>`<div class="diag-row"><span>${escapeHtml(k)}</span><b>${escapeHtml(v)}</b></div>`).join('')+(Number(scanData.midas_uncovered_symbols?.length||0)?'<div class="warning">Some Midas-listed symbols are not covered by the Binance USDT candle proxy or fall below the liquidity threshold.</div>':'')+(errors.length?'<div class="warning">'+errors.map(escapeHtml).join('<br>')+'</div>':'<div class="reason">No source errors reported.</div>');
 }
 async function load(){
  try{
