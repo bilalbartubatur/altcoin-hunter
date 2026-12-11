@@ -51,12 +51,12 @@ async def run_scan():
     for item in technical:
         if isinstance(item,dict): errors.append(item["error"])
         else: signals.extend(item)
-    signals.sort(key=lambda s:(s.vetoed,s.opportunity_score,s.confidence_score),reverse=True)
+    signals.sort(key=lambda s:(not s.vetoed,s.opportunity_score,s.confidence_score),reverse=True)
     status="ok" if source_status and all(v=="ok" for v in source_status.values()) and assets else "partial"
     return {"schema_version":2,"status":status,"generated_at":datetime.now(timezone.utc).isoformat(),
         "asset_count":len(assets),"signal_count":len(signals),"source_status":source_status,
         "errors":errors[:30],"signals":[s.model_dump(mode="json") for s in signals[:250]],
-        "top_by_hunter":{h.value:[s.model_dump(mode="json") for s in sorted([x for x in signals if x.hunter==h],key=lambda x:(x.vetoed,x.opportunity_score,x.confidence_score),reverse=True)[:5]] for h in Hunter}}
+        "top_by_hunter":{h.value:[s.model_dump(mode="json") for s in sorted([x for x in signals if x.hunter==h],key=lambda x:(not x.vetoed,x.opportunity_score,x.confidence_score),reverse=True)[:5]] for h in Hunter}}
 
 if __name__=="__main__":
     result=asyncio.run(run_scan()); os.makedirs("web",exist_ok=True)
