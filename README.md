@@ -1,6 +1,6 @@
 # ALTCOIN HUNTER
 
-Crypto research scanner with a strictly simulated paper portfolio. No live exchange credentials, wallet access, trade execution, or swap functionality.
+Centralized-exchange crypto research scanner with a strictly simulated paper portfolio. Solana DEX tokens and on-chain swaps are out of scope. No live exchange credentials, wallet access, trade execution, or swap functionality.
 
 ## Current implementation
 
@@ -13,14 +13,7 @@ Crypto research scanner with a strictly simulated paper portfolio. No live excha
 - Security is displayed as CHECKED only when a valid provider score exists; otherwise NOT ASSESSED / CHECK INCOMPLETE. Missing data is not scored as safe.
 - RugCheck is used for Solana NEW candidate security checks. Midas assets currently lack a verified chain/contract mapping, so contract-level security cannot honestly be claimed for them.
 - GitHub Actions attempts scans and Pages publication every 15 minutes; GitHub may delay scheduled jobs.
-- Mobile-first dashboard with source diagnostics and paper portfolio monitoring.\n- Paper engine: long-only, max two positions, 0.5% equity risk per trade, 3% daily loss lock, ATR-based stop (3%-8%), 2R target, 0.1% fee and 0.1% slippage per side.\n- Paper entries require opportunity >=75, confidence >=65, risk <=35, a technical hunter signal, and a valid ATR estimate. NEW DEX pools are excluded.\n- Paper positions use Binance reference prices for Midas-listed symbols. These are not Midas quotes, executable fills, or evidence that Midas Kripto exposes a trading API.
-
-## Historical Solana DEX backtest
-
-- `scanner.backtest` downloads hourly OHLCV candles from GeckoTerminal for the current top Solana pools (liquidity >= $100k and 24h volume >= $50k), up to 1,000 candles per pool.
-- A closed-candle breakout baseline requires close above the previous 20-hour high, close > EMA20 > EMA50, and volume >= 1.5x the prior 20-hour average.
-- The simulation includes 0.1% fee and 0.1% slippage per side, 0.5% equity risk, ATR stop, 2R target and a 168-hour time exit.
-- Results are published to `web/backtest.json`. This is a current-pool sample, not a point-in-time historical universe; it has survivorship/selection bias. Each pool is simulated with its own $1,000 account, so aggregate PnL is not a shared-portfolio return.
+- Mobile-first dashboard with source diagnostics and paper portfolio monitoring.\n- Paper engine: long-only, max two positions, 0.5% equity risk per trade, 3% daily loss lock, ATR-based stop (3%-8%), 2R target, 0.1% fee and 0.1% slippage per side.\n- Paper entries require opportunity >=75, confidence >=65, risk <=35, a technical hunter signal, and a valid ATR estimate.\n- Paper positions use Binance reference prices for Midas-listed symbols. These are not Midas quotes, executable fills, or evidence that Midas Kripto exposes a trading API.
 
 ## Known limitations
 
