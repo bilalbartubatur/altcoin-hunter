@@ -3,6 +3,30 @@ from scanner.indicators import ema,rsi,atr,relative_volume,adx
 from scanner.models import Asset,Hunter
 from scanner.scoring import build_signal
 
+def parse_rugcheck_report(report: dict | None):
+    """Return provider-derived security score (higher is better), veto and evidence."""
+    if not isinstance(report,dict):
+        return None,False,["RugCheck report unavailable; security is UNKNOWN."]
+    raw=report.get("score_normalised")
+    if not isinstance(raw,(int,float)) or isinstance(raw,bool) or not 0<=raw<=100:
+        return None,False,["RugCheck response has no valid normalized score; security is UNKNOWN."]
+    risk=float(raw)
+    warnings=[]
+    risks=report.get("risks") or []
+    if not isinstance(risks,list):
+        risks=[]
+        warnings.append("RugCheck risk details were malformed.")
+    for item in risks[:8]:
+        if not isinstance(item,dict): continue
+        label=item.get("name") or item.get("description")
+        level=str(item.get("level") or "").lower()
+        if label: warnings.append(f"RugCheck ({level or 'finding'}): {label}")
+    # RugCheck normalized risk is lower-is-better; danger is above ~40.
+    critical=risk>=60 or any(str(x.get("level","")).lower() in ("danger","critical") for x in risks if isinstance(x,dict))
+    if risk>=40: warnings.append(f"RugCheck normalized risk is high ({risk:.0f}/100).")
+    elif risk>=21: warnings.append(f"RugCheck normalized risk is elevated ({risk:.0f}/100).")
+    return round(100-risk),critical,warnings
+
 def evaluate_new(asset: Asset,now=None,security_report: dict | None = None):
     age_hours=None
     if asset.pair_created_at:
@@ -16,21 +40,8 @@ def evaluate_new(asset: Asset,now=None,security_report: dict | None = None):
     if liq<20_000: warnings.append("Low pool liquidity; slippage and exit risk may be high.")
     if liq<=0: warnings.append("Liquidity is missing or zero.")
     if not asset.address: warnings.append("Token contract/mint address is missing.")
-    security_score=None; critical=False
-    if security_report:
-        try:
-            reported_risk=max(0,min(100,float(security_report.get("score_normalised"))))
-            security_score=round(100-reported_risk)
-            critical=reported_risk>=90
-            for item in (security_report.get("risks") or [])[:5]:
-                label=item.get("name") or item.get("description")
-                if label: warnings.append(f"RugCheck: {label}")
-            if critical: warnings.append("RugCheck reports a critical risk level.")
-        except (TypeError,ValueError):
-            warnings.append("RugCheck returned an unrecognized score; security remains unknown.")
-            security_score=None
-    else:
-        warnings.append("Token security report unavailable; no safety approval.")
+    security_score,critical,security_warnings=parse_rugcheck_report(security_report)
+    warnings.extend(security_warnings)
     confidence=65 if asset.pair_created_at and asset.address and liq>0 else 25
     return build_signal(asset,Hunter.NEW,opportunity=opportunity,risk=100-min(100,liq/2000),security=security_score,
         data_confidence=confidence,reasons=reasons,warnings=warnings,critical_security_failure=critical)
