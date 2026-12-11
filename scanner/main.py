@@ -3,6 +3,7 @@ import asyncio,json,os
 from datetime import datetime,timezone
 from scanner.providers.binance import BinanceProvider
 from scanner.providers.gecko_terminal import GeckoTerminalProvider
+from scanner.providers.rugcheck import RugCheckProvider
 from scanner.hunters.evaluators import evaluate_new,evaluate_technical
 from scanner.models import Hunter
 from config.settings import settings
@@ -14,6 +15,14 @@ async def _technical(provider,asset,semaphore):
             return [evaluate_technical(asset,candles,h) for h in (Hunter.BREAKOUT,Hunter.TREND,Hunter.RECOVERY)]
         except Exception as exc:
             return {"error":f"{asset.symbol}: {type(exc).__name__}: {exc}"}
+
+async def _new_signal(provider,asset,semaphore):
+    async with semaphore:
+        try:
+            report=await provider.fetch_summary(asset.address)
+            return evaluate_new(asset,security_report=report)
+        except Exception as exc:
+            return evaluate_new(asset),f"{asset.symbol}: RugCheck {type(exc).__name__}: {exc}"
 
 async def run_scan():
     binance=BinanceProvider(base_url=settings.binance_base_url,timeout=settings.request_timeout_seconds)
@@ -28,7 +37,15 @@ async def run_scan():
         else:
             source_status[name]="ok"; (binance_assets if name=="binance" else dex_assets).extend(result)
     assets=binance_assets+dex_assets
-    signals=[evaluate_new(a) for a in dex_assets]
+    rugcheck=RugCheckProvider(base_url=settings.rugcheck_base_url,timeout=settings.request_timeout_seconds)
+    security_semaphore=asyncio.Semaphore(2)
+    new_results=await asyncio.gather(*[_new_signal(rugcheck,a,security_semaphore) for a in dex_assets])
+    signals=[]; security_errors=0
+    for item in new_results:
+        if isinstance(item,tuple):
+            signals.append(item[0]); errors.append(item[1]); security_errors+=1
+        else: signals.append(item)
+    source_status["rugcheck"]="partial" if security_errors else ("ok" if dex_assets else "not_needed")
     semaphore=asyncio.Semaphore(8)
     technical=await asyncio.gather(*[_technical(binance,a,semaphore) for a in binance_assets])
     for item in technical:
