@@ -13,7 +13,7 @@ class BinanceProvider:
             response.raise_for_status()
             return response.json()
 
-    async def fetch_usdt_tickers(self, limit: int = 100, min_quote_volume: float = 100_000) -> list[Asset]:
+    async def fetch_usdt_tickers(self, limit: int = 100, min_quote_volume: float = 100_000, allowed_symbols: set[str] | None = None, market: Market = Market.BINANCE_SPOT) -> list[Asset]:
         rows = await self._get("/api/v3/ticker/24hr")
         assets=[]
         for row in rows:
@@ -26,8 +26,11 @@ class BinanceProvider:
                 continue
             if quote_volume < min_quote_volume or price <= 0: continue
             base=symbol[:-4]
-            assets.append(Asset(asset_id=f"binance:{symbol}",symbol=base,market=Market.BINANCE_SPOT,quote="USDT",
-                price_usd=price,volume_24h_usd=quote_volume,price_change_24h_pct=change,source="binance"))
+            if allowed_symbols is not None and base not in allowed_symbols: continue
+            prefix="midas" if market==Market.MIDAS_KRIPTO else "binance"
+            source="binance_proxy" if market==Market.MIDAS_KRIPTO else "binance"
+            assets.append(Asset(asset_id=f"{prefix}:{base}",symbol=base,market=market,quote="USDT",
+                price_usd=price,volume_24h_usd=quote_volume,price_change_24h_pct=change,source=source))
         return sorted(assets,key=lambda a:a.volume_24h_usd or 0,reverse=True)[:limit]
 
     async def fetch_klines(self, symbol: str, interval: str = "1h", limit: int = 220) -> list[dict]:
