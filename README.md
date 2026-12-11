@@ -18,7 +18,7 @@ Scanner-only crypto market research dashboard. No exchange credentials, wallet a
 ## Known limitations
 
 - GoPlus Solana security endpoint exists but requires authorization; no credentials are configured in this repository, so it is not falsely presented as an active source.
-- RugCheck is one third-party signal, not an audit or safety guarantee. Cached-report misses fall back to the normal summary endpoint; missing/invalid reports remain unassessed.
+- RugCheck is one third-party signal, not an audit or safety guarantee. Cached-report misses fall back to the normal summary endpoint. If RugCheck still has no report, Solana finalized RPC checks mint/freeze authority and labels the result `BASIC_CHECKED`; this is not a full audit and does not inspect holder concentration, liquidity locks, honeypot behavior or all Token-2022 extensions. If both sources fail, the result remains unassessed.
 - Forward signal observations are persisted in `web/history.json` and summarized at 1h/4h/24h/72h by Hunter. This is live paper observation, not a historical backtest; returns exclude fees, spread, slippage and execution constraints.
 - Midas assets without matching Binance USDT candles or above-threshold volume are not technically evaluated.
 - Midas's public directory does not establish order availability or execution price; confirm those in the Midas app.
