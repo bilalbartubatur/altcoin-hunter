@@ -1,0 +1,17 @@
+from scanner.hunters.evaluators import parse_rugcheck_report
+
+def test_rugcheck_normalized_score_is_inverted_to_higher_is_better():
+    score,critical,warnings=parse_rugcheck_report({"score_normalised":24,"risks":[{"name":"Low Liquidity","level":"warn"}]})
+    assert score==76
+    assert critical is False
+    assert any("Low Liquidity" in x for x in warnings)
+
+def test_rugcheck_danger_level_triggers_veto():
+    score,critical,warnings=parse_rugcheck_report({"score_normalised":45,"risks":[{"name":"Mint authority","level":"danger"}]})
+    assert score==55
+    assert critical is True
+
+def test_rugcheck_missing_score_stays_unknown():
+    score,critical,warnings=parse_rugcheck_report({"risks":[]})
+    assert score is None and critical is False
+    assert any("UNKNOWN" in x for x in warnings)
