@@ -1,0 +1,10 @@
+{
+  "name": "Altcoin Hunter",
+  "short_name": "Hunter",
+  "description": "Scanner-only crypto market research dashboard",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#0b1020",
+  "icons": []
+}
