@@ -14,7 +14,7 @@
 
 - NEW: recent Solana DEX pools, with liquidity/volume context and RugCheck report.
 - BREAKOUT: prior 20-candle resistance, relative volume, RSI, ADX and taker-buy share.
-- TREND: EMA20/50/100 alignment, ADX and actual candle swing higher-high/higher-low structure.
+- TREND: EMA20/50/100 alignment, ADX, actual candle swing higher-high/higher-low structure and 20-candle BTC-relative performance.
 - RECOVERY: EMA20 reclaim, RSI/momentum recovery and proximity to recent swing lows.
 
 ## Data integrity and safety
@@ -38,5 +38,5 @@
 - Durable historical scan storage and forward outcome tracking at 1h/4h/24h/72h.
 - More extensive recorded-fixture, rate-limit, timeout, malformed-payload and regression tests.
 - Solana DEX candle-based technical evaluation and verified cross-market token identity.
-- Broader market-relative strength and false-breakout validation.
+- More extensive false-breakout validation and cross-market relative-strength research.
 - Long-running reliability observation. A successful individual run is not proof of continuous production reliability.
