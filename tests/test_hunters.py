@@ -36,3 +36,8 @@ def test_all_technical_hunters_return_typed_signals():
         signal=evaluate_technical(binance_asset(),candles(),hunter)
         assert signal.hunter==hunter
         assert 0<=signal.opportunity_score<=100
+
+def test_technical_hunter_uses_btc_relative_strength():
+    benchmark=[{"high":10.1,"low":9.9,"close":10,"volume":100,"taker_buy_base":50} for _ in range(220)]
+    signal=evaluate_technical(binance_asset(),candles(),Hunter.TREND,benchmark_candles=benchmark)
+    assert any("Outperformed BTC" in reason for reason in signal.reasons)
