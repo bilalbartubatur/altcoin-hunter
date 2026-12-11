@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-11T22:09:57.271762+00:00",
+  "mode": "HISTORICAL_DEX_BACKTEST",
+  "data_source": "GeckoTerminal Solana pool OHLCV",
+  "timeframe": "1h",
+  "pool_limit": 20,
+  "pools_requested": 7,
+  "pools_backtested": 2,
+  "pools_failed_or_insufficient": 5,
+  "strategy": {
+    "name": "closed_candle_breakout",
+    "entry": "close above prior 20h high, close > EMA20 > EMA50, volume >= 1.5x prior 20h average",
+    "stop": "2x ATR% capped 3%-12%",
+    "target": "2R",
+    "max_hold_hours": 168,
+    "risk_per_trade_pct": 0.5,
+    "fee_per_side_pct": 0.1,
+    "slippage_per_side_pct": 0.1,
+    "max_concurrent_positions_per_pool": 1
+  },
+  "aggregate": {
+    "completed_trades": 6,
+    "wins": 0,
+    "losses": 6,
+    "net_pnl_usd_sum_of_independent_pool_accounts": -32.4068,
+    "win_rate_pct": 0.0
+  },
+  "limitations": [
+    "Universe is today's top Solana pools, not a point-in-time historical universe; survivorship and selection bias are present.",
+    "Each pool is simulated with its own $1,000 account; aggregate PnL is not one shared portfolio return.",
+    "Public OHLCV may omit inactive pools and cannot model MEV, failed swaps, route execution, or exact on-chain price impact.",
+    "No DEX token security or rug-pull outcome filter is included in this historical price-only test.",
+    "This is a first baseline test, not proof of future profitability."
+  ],
+  "results": [
+    {
+      "pool": {
+        "pool_address": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+        "pool_name": "WBTC / SOL",
+        "symbol": "WBTC",
+        "token_address": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "liquidity_usd": 1411942.8861,
+        "volume_24h_usd": 7882205.75647864,
+        "pool_created_at": "2026-05-01T00:00:02Z"
+      },
+      "status": "ok",
+      "candles": 1000,
+      "start": "2026-10-31T07:00:00+00:00",
+      "end": "2026-12-11T22:00:00+00:00",
+      "initial_equity_usd": 1000.0,
+      "final_equity_usd": 989.26,
+      "return_pct": -1.074,
+      "max_drawdown_pct": 1.074,
+      "trade_count": 2,
+      "win_rate_pct": 0.0,
+      "profit_factor": 0.0,
+      "net_pnl_usd": -10.7391,
+      "trades": [
+        {
+          "entry_time": "2026-11-23T13:00:00+00:00",
+          "exit_time": "2026-11-23T16:00:00+00:00",
+          "entry_price": 63841.78955852813,
+          "exit_price": 61858.21322811094,
+          "pnl_usd": -5.4882,
+          "return_pct": -3.301,
+          "exit_reason": "STOP_LOSS"
+        },
+        {
+          "entry_time": "2026-12-09T14:00:00+00:00",
+          "exit_time": "2026-12-10T08:00:00+00:00",
+          "entry_price": 50666.45666433828,
+          "exit_price": 47997.285293189794,
+          "pnl_usd": -5.2509,
+          "return_pct": -5.457,
+          "exit_reason": "STOP_LOSS"
+        }
+      ]
+    },
+    {
+      "pool": {
+        "pool_address": "4v8ufj8Hj7UvFgtofQJAtzUud5xomwZfEqfCTHZ4wM72",
+        "pool_name": "cbBTC / WBTC",
+        "symbol": "cbBTC",
+        "token_address": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+        "liquidity_usd": 1382801.431,
+        "volume_24h_usd": 12700142.8448522,
+        "pool_created_at": "2024-11-08T00:15:01Z"
+      },
+      "status": "ok",
+      "candles": 1000,
+      "start": "2026-10-31T07:00:00+00:00",
+      "end": "2026-12-11T22:00:00+00:00",
+      "initial_equity_usd": 1000.0,
+      "final_equity_usd": 978.33,
+      "return_pct": -2.167,
+      "max_drawdown_pct": 2.33,
+      "trade_count": 4,
+      "win_rate_pct": 0.0,
+      "profit_factor": 0.0,
+      "net_pnl_usd": -21.6677,
+      "trades": [
+        {
+          "entry_time": "2026-11-04T15:00:00+00:00",
+          "exit_time": "2026-11-05T15:00:00+00:00",
+          "entry_price": 80014.3984742913,
+          "exit_price": 77305.7948570745,
+          "pnl_usd": -5.446,
+          "return_pct": -3.578,
+          "exit_reason": "STOP_LOSS"
+        },
+        {
+          "entry_time": "2026-11-23T10:00:00+00:00",
+          "exit_time": "2026-11-24T02:00:00+00:00",
+          "entry_price": 62064.0607592067,
+          "exit_price": 60141.93679749407,
+          "pnl_usd": -5.4599,
+          "return_pct": -3.291,
+          "exit_reason": "STOP_LOSS"
+        },
+        {
+          "entry_time": "2026-11-27T02:00:00+00:00",
+          "exit_time": "2026-11-27T14:00:00+00:00",
+          "entry_price": 61419.44914589235,
+          "exit_price": 59517.288805844066,
+          "pnl_usd": -5.43,
+          "return_pct": -3.291,
+          "exit_reason": "STOP_LOSS"
+        },
+        {
+          "entry_time": "2026-12-09T14:00:00+00:00",
+          "exit_time": "2026-12-10T01:00:00+00:00",
+          "entry_price": 50708.029990497715,
+          "exit_price": 48892.26930841299,
+          "pnl_usd": -5.3318,
+          "return_pct": -3.773,
+          "exit_reason": "STOP_LOSS"
+        }
+      ]
+    },
+    {
+      "pool": {
+        "pool_address": "BRYMedvYCpZtps3xdzrU3dWsi37eTZeqw6bZkAWvGNWU",
+        "pool_name": "NBR / SOL",
+        "symbol": "NBR",
+        "token_address": "rqgDwbp1yoipKSekUqxYupe7XFLTZkRwRUXwJoSpump",
+        "liquidity_usd": 630467.9185,
+        "volume_24h_usd": 322519.675253928,
+        "pool_created_at": "2026-12-11T05:36:30Z"
+      },
+      "status": "insufficient_history",
+      "candles": 15,
+      "trades": []
+    },
+    {
+      "pool": {
+        "pool_address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+        "pool_name": "SOL / USDC",
+        "symbol": "SOL",
+        "token_address": "So11111111111111111111111111111111111111112",
+        "liquidity_usd": 537958.6786,
+        "volume_24h_usd": 2761400.12297677,
+        "pool_created_at": "2026-05-01T00:00:00Z"
+      },
+      "status": "data_error",
+      "error": "HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.geckoterminal.com/api/v2/networks/solana/pools/DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ/ohlcv/hour?aggregate=1&limit=1",
+      "trades": []
+    },
+    {
+      "pool": {
+        "pool_address": "A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+        "pool_name": "Punch / SOL",
+        "symbol": "Punch",
+        "token_address": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+        "liquidity_usd": 359280.8869,
+        "volume_24h_usd": 14035140.6995713,
+        "pool_created_at": "2026-02-05T09:01:05Z"
+      },
+      "status": "data_error",
+      "error": "HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.geckoterminal.com/api/v2/networks/solana/pools/A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq/ohlcv/hour?aggregate=1&limit=1",
+      "trades": []
+    },
+    {
+      "pool": {
+        "pool_address": "4kdxjt8pKEW4qV4ji4HANixwswDJw3Egn8L4x2BEWQqT",
+        "pool_name": "WBTC / SOL",
+        "symbol": "WBTC",
+        "token_address": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "liquidity_usd": 220703.4882,
+        "volume_24h_usd": 6381341.37575343,
+        "pool_created_at": "2026-05-01T00:02:37Z"
+      },
+      "status": "data_error",
+      "error": "HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.geckoterminal.com/api/v2/networks/solana/pools/4kdxjt8pKEW4qV4ji4HANixwswDJw3Egn8L4x2BEWQqT/ohlcv/hour?aggregate=1&limit=1",
+      "trades": []
+    },
+    {
+      "pool": {
+        "pool_address": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+        "pool_name": "SOL / USDC",
+        "symbol": "SOL",
+        "token_address": "So11111111111111111111111111111111111111112",
+        "liquidity_usd": 158632.6088,
+        "volume_24h_usd": 3648907.67549779,
+        "pool_created_at": "2026-05-01T00:00:00Z"
+      },
+      "status": "data_error",
+      "error": "HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.geckoterminal.com/api/v2/networks/solana/pools/HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR/ohlcv/hour?aggregate=1&limit=1",
+      "trades": []
+    }
+  ]
+}
