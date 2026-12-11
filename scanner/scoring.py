@@ -12,8 +12,6 @@ def freshness_confidence(timestamp: datetime, max_age_minutes: int = 30) -> int:
 def score_signal(*, opportunity: float, risk: float, security: int | None,
                  data_confidence: int, reasons: list[str] | None = None,
                  warnings: list[str] | None = None, critical_security_failure: bool = False):
-    from scanner.models import Signal
-    from scanner.models import Asset, Hunter
     raise TypeError("Use build_signal(asset, hunter, ...) to create a typed signal")
 
 def build_signal(asset, hunter, *, opportunity: float, risk: float,
@@ -23,12 +21,13 @@ def build_signal(asset, hunter, *, opportunity: float, risk: float,
     notes = list(reasons or [])
     alerts = list(warnings or [])
     confidence = clamp(data_confidence)
+    security_status = "CHECKED" if security is not None else "NOT_ASSESSED"
     if security is None:
         confidence = min(confidence, 35)
-        alerts.append("Security data unavailable; confidence capped.")
+        alerts.append("Security checks did not return a verifiable score; confidence is capped.")
     if critical_security_failure:
         alerts.append("Critical security failure: signal vetoed.")
     return Signal(asset=asset, hunter=hunter, opportunity_score=clamp(opportunity),
                   risk_score=clamp(risk), security_score=security,
-                  confidence_score=confidence, reasons=notes, warnings=alerts,
-                  vetoed=critical_security_failure)
+                  security_status=security_status, confidence_score=confidence,
+                  reasons=notes, warnings=alerts, vetoed=critical_security_failure)
