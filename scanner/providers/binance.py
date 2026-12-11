@@ -3,29 +3,42 @@ import httpx
 from scanner.models import Asset, Market
 
 class BinanceProvider:
-    def __init__(self, base_url: str = "https://api.binance.com", timeout: float = 15):
+    """Unauthenticated Binance public market-data client."""
+    def __init__(self, base_url: str = "https://data-api.binance.vision", timeout: float = 15):
         self.base_url, self.timeout = base_url.rstrip("/"), timeout
 
-    async def fetch_usdt_tickers(self, limit: int = 100, min_quote_volume: float = 100_000) -> list[Asset]:
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
-            response = await client.get(f"{self.base_url}/api/v3/ticker/24hr")
+    async def _get(self, path: str, params: dict | None = None):
+        async with httpx.AsyncClient(timeout=self.timeout, headers={"User-Agent":"altcoin-hunter/0.2"}) as client:
+            response = await client.get(f"{self.base_url}{path}", params=params)
             response.raise_for_status()
-            rows = response.json()
-        assets = []
+            return response.json()
+
+    async def fetch_usdt_tickers(self, limit: int = 100, min_quote_volume: float = 100_000) -> list[Asset]:
+        rows = await self._get("/api/v3/ticker/24hr")
+        assets=[]
         for row in rows:
-            symbol = str(row.get("symbol", ""))
-            if not symbol.endswith("USDT") or symbol.endswith(("UPUSDT", "DOWNUSDT", "BULLUSDT", "BEARUSDT")):
+            symbol=str(row.get("symbol",""))
+            if not symbol.endswith("USDT") or any(x in symbol for x in ("UPUSDT","DOWNUSDT","BULLUSDT","BEARUSDT")):
                 continue
             try:
-                quote_volume = float(row.get("quoteVolume", 0))
-                price = float(row.get("lastPrice", 0))
-                change = float(row.get("priceChangePercent", 0))
-            except (TypeError, ValueError):
+                quote_volume=float(row.get("quoteVolume",0)); price=float(row.get("lastPrice",0)); change=float(row.get("priceChangePercent",0))
+            except (TypeError,ValueError):
                 continue
-            if quote_volume < min_quote_volume or price <= 0:
+            if quote_volume < min_quote_volume or price <= 0: continue
+            base=symbol[:-4]
+            assets.append(Asset(asset_id=f"binance:{symbol}",symbol=base,market=Market.BINANCE_SPOT,quote="USDT",
+                price_usd=price,volume_24h_usd=quote_volume,price_change_24h_pct=change,source="binance"))
+        return sorted(assets,key=lambda a:a.volume_24h_usd or 0,reverse=True)[:limit]
+
+    async def fetch_klines(self, symbol: str, interval: str = "1h", limit: int = 220) -> list[dict]:
+        rows=await self._get("/api/v3/klines",{"symbol":symbol,"interval":interval,"limit":limit})
+        candles=[]
+        for row in rows:
+            try:
+                candles.append({"open_time":int(row[0]),"open":float(row[1]),"high":float(row[2]),
+                    "low":float(row[3]),"close":float(row[4]),"volume":float(row[5]),
+                    "quote_volume":float(row[7]),"trades":int(row[8]),
+                    "taker_buy_base":float(row[9]),"taker_buy_quote":float(row[10])})
+            except (TypeError,ValueError,IndexError):
                 continue
-            base = symbol[:-4]
-            assets.append(Asset(asset_id=f"binance:{symbol}", symbol=base, market=Market.BINANCE_SPOT,
-                                quote="USDT", price_usd=price, volume_24h_usd=quote_volume,
-                                price_change_24h_pct=change, source="binance"))
-        return sorted(assets, key=lambda a: a.volume_24h_usd or 0, reverse=True)[:limit]
+        return candles
