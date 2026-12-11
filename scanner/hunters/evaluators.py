@@ -143,5 +143,7 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark
                           and not w.startswith("BTC-relative strength")]
     confidence -= min(12.0, len(technical_warnings) * 2.0)
     confidence = max(25, min(90, round(confidence)))
-    return build_signal(asset,hunter,opportunity=opportunity,risk=risk,security=None,
+    signal=build_signal(asset,hunter,opportunity=opportunity,risk=risk,security=None,
         data_confidence=confidence,reasons=reasons,warnings=warnings,security_required=False)
+    signal.atr_pct=round(volatility/last*100,4) if volatility>0 and last>0 else None
+    return signal

@@ -9,6 +9,7 @@ from scanner.providers.midas import MidasUniverseProvider
 from scanner.hunters.evaluators import evaluate_new,evaluate_technical
 from scanner.models import Hunter,Market
 from scanner.performance import update_performance
+from scanner.paper import update_paper_portfolio
 from config.settings import settings
 
 async def _technical(provider,asset,semaphore,benchmark_candles=None):
@@ -82,7 +83,8 @@ async def run_scan():
         else: signals.extend(item)
     signals.sort(key=lambda s:(not s.vetoed,s.opportunity_score,s.confidence_score),reverse=True)
     midas_uncovered=midas_symbols-{a.symbol for a in midas_assets}
-    signal_dicts=[s.model_dump(mode="json") for s in signals[:250]]
+    all_signal_dicts=[s.model_dump(mode="json") for s in signals]
+    signal_dicts=all_signal_dicts[:250]
     security_checked=sum(s.security_score is not None for s in signals)
     security_unassessed=len(signals)-security_checked
     basic_security_count=sum(s.security_source=="SOLANA_MINT_CHECK" for s in signals)
@@ -99,5 +101,6 @@ async def run_scan():
 if __name__=="__main__":
     result=asyncio.run(run_scan()); os.makedirs("web",exist_ok=True)
     result["performance"]=update_performance(result["signals"])
+    result["paper_trading"]=update_paper_portfolio(all_signal_dicts)
     with open("web/latest.json","w",encoding="utf-8") as f: json.dump(result,f,indent=2,ensure_ascii=False)
     print(json.dumps({k:result[k] for k in ("status","asset_count","signal_count","source_status","security_coverage","performance","errors")},indent=2,ensure_ascii=False))

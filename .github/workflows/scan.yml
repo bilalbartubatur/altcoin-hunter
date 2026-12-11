@@ -43,13 +43,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p /tmp/altcoin-hunter-output
-          cp web/latest.json web/history.json /tmp/altcoin-hunter-output/
+          cp web/latest.json web/history.json web/paper.json /tmp/altcoin-hunter-output/
           # Scheduled/manual runs can queue on an older event SHA. Rebase generated
           # data onto the latest main without overwriting newer scanner source files.
           git fetch origin main
           git reset --hard origin/main
-          cp /tmp/altcoin-hunter-output/latest.json /tmp/altcoin-hunter-output/history.json web/
-          git add web/latest.json web/history.json
+          cp /tmp/altcoin-hunter-output/latest.json /tmp/altcoin-hunter-output/history.json /tmp/altcoin-hunter-output/paper.json web/
+          git add web/latest.json web/history.json web/paper.json
           if ! git diff --cached --quiet; then
             git commit -m "[skip ci] Update scanner data and performance history"
             git push
