@@ -6,6 +6,4 @@ class Settings(BaseModel):
     min_quote_volume_usdt:float=Field(default=100_000,ge=0)
     max_data_age_minutes:int=Field(default=30,ge=1)
     binance_base_url:str="https://data-api.binance.vision"
-    gecko_terminal_base_url:str="https://api.geckoterminal.com/api/v2"
-    rugcheck_base_url:str="https://api.rugcheck.xyz/v1"
 settings=Settings()
