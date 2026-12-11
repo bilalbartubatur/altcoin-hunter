@@ -54,12 +54,17 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark
     if not last or e20 is None or e50 is None:
         return build_signal(asset,hunter,opportunity=0,risk=100,security=None,data_confidence=0,warnings=["Indicator calculation unavailable."])
     vol_score=min(100,(rv or 0)*30); risk=min(100,volatility/last*800 if last else 100)
-    relative_strength=None
-    if benchmark_candles and len(benchmark_candles)>=21 and len(candles)>=21:
+    relative_strength=None; btc_regime="unknown"
+    if benchmark_candles and len(benchmark_candles)>=201 and len(candles)>=21:
         benchmark_closes=[float(x["close"]) for x in benchmark_candles]
         asset_return=(closes[-1]/closes[-21]-1)*100
         benchmark_return=(benchmark_closes[-1]/benchmark_closes[-21]-1)*100
         relative_strength=asset_return-benchmark_return
+        btc_e50=ema(benchmark_closes,50); btc_e200=ema(benchmark_closes,200)
+        if btc_e50 is not None and btc_e200 is not None:
+            if benchmark_closes[-1]<btc_e50<btc_e200: btc_regime="bearish"
+            elif benchmark_closes[-1]>btc_e50>btc_e200: btc_regime="bullish"
+            else: btc_regime="mixed"
     reasons=[]; warnings=["On-chain token security is not assessed: no verified chain/contract mapping exists for this Midas asset."]; opportunity=0
     if hunter==Hunter.BREAKOUT:
         resistance=max(float(c["high"]) for c in candles[-21:-1])
@@ -95,6 +100,14 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark
         if strength<35: warnings.append("RSI remains deeply oversold.")
     else:
         return build_signal(asset,hunter,opportunity=0,risk=100,security=None,data_confidence=0,warnings=["Unsupported technical hunter."])
+    if btc_regime=="bearish":
+        opportunity -= 10
+        warnings.append("BTC regime is bearish (price below EMA50 below EMA200); altcoin setups face elevated market-wide risk.")
+    elif btc_regime=="bullish":
+        opportunity += 3
+        reasons.append("BTC regime is bullish (price above EMA50 above EMA200).")
+    elif benchmark_candles:
+        warnings.append("BTC regime is mixed; broad-market trend confirmation is absent.")
     if relative_strength is not None:
         opportunity += max(-8,min(8,relative_strength*.8))
         if relative_strength>=2: reasons.append(f"Outperformed BTC by {relative_strength:.1f}% over 20 candles.")
