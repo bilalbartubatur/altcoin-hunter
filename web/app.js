@@ -10,7 +10,14 @@ function diagnostics(){
  let el=$('diagnostics');if(!el)return;
  const sources=scanData.source_status||{};
  const errors=scanData.errors||[];
- el.innerHTML='<div class="diag-title">DATA SOURCES</div><div class="diag-row"><span>Midas directory assets</span><b>'+Number(scanData.midas_universe_count||0)+'</b></div><div class="diag-row"><span>Midas assets with Binance proxy candles</span><b>'+Number(scanData.midas_market_data_count||0)+'</b></div>'+Object.entries(sources).map(([k,v])=>`<div class="diag-row"><span>${escapeHtml(k)}</span><b>${escapeHtml(v)}</b></div>`).join('')+(Number(scanData.midas_uncovered_count||0)?'<div class="warning">'+Number(scanData.midas_uncovered_count||0)+' Midas-listed symbols are not covered by the Binance USDT candle proxy or fall below the liquidity threshold.</div>':'')+(errors.length?'<div class="warning">'+errors.map(escapeHtml).join('<br>')+'</div>':'<div class="reason">No source errors reported.</div>');
+ el.innerHTML='<div class="diag-title">DATA SOURCES & SECURITY COVERAGE</div><div class="diag-row"><span>Midas directory assets</span><b>'+Number(scanData.midas_universe_count||0)+'</b></div><div class="diag-row"><span>Midas assets with Binance proxy candles</span><b>'+Number(scanData.midas_market_data_count||0)+'</b></div><div class="diag-row"><span>Security checks with valid score</span><b>'+Number(coverage.checked||0)+'</b></div><div class="diag-row"><span>Signals without on-chain assessment</span><b>'+Number(coverage.not_assessed||0)+'</b></div>'+Object.entries(sources).map(([k,v])=>`<div class="diag-row"><span>${escapeHtml(k)}</span><b>${escapeHtml(v)}</b></div>`).join('')+(Number(scanData.midas_uncovered_count||0)?'<div class="warning">'+Number(scanData.midas_uncovered_count||0)+' Midas-listed symbols are not covered by the Binance USDT candle proxy or fall below the liquidity threshold.</div>':'')+(errors.length?'<div class="warning">'+errors.map(escapeHtml).join('<br>')+'</div>':'<div class="reason">No source errors reported.</div>');
+}
+
+function performance(){
+ const el=$('performance');if(!el)return;
+ const data=scanData?.performance?.by_hunter||{};
+ const horizons=['1h','4h','24h','72h'];
+ el.innerHTML='<div class="diag-title">FORWARD PERFORMANCE · PAPER OBSERVATIONS</div><div class="muted">Observed price change after each signal appeared. Not a backtest and not net of fees or slippage.</div>'+['NEW','BREAKOUT','TREND','RECOVERY'].map(h=>'<div class="perf-hunter"><b>'+h+'</b><div class="perf-grid">'+horizons.map(t=>{const x=data[h]?.[t]||{};return '<div class="perf-cell"><small>'+t+'</small><strong>'+(x.samples?Number(x.avg_return_pct).toFixed(2)+'%':'—')+'</strong><span>'+(x.samples?x.win_rate_pct+'% wins · n='+x.samples:'No samples')+'</span></div>';}).join('')+'</div></div>').join('');
 }
 async function load(){
  try{
@@ -19,7 +26,7 @@ async function load(){
   $('count').textContent=scanData.asset_count??0;
   $('updated').textContent=scanData.generated_at?new Date(scanData.generated_at).toLocaleString():'Not supplied';
   $('status').textContent=scanData.status==='ok'?'LIVE DATA':'PARTIAL DATA';
-  render(document.querySelector('nav button.active')?.dataset.filter||'ALL');diagnostics();
+  render(document.querySelector('nav button.active')?.dataset.filter||'ALL');diagnostics();performance();
  }catch(e){$('status').textContent='NO SCAN DATA';$('signals').innerHTML='<div class="empty">No scan result is published yet. The scheduled scan may not have completed.</div>';}
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.filter);}));
