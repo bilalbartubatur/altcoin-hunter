@@ -52,7 +52,7 @@ class MidasUniverseProvider:
     async def fetch_symbols(self)->set[str]:
         async with httpx.AsyncClient(timeout=self.timeout,follow_redirects=True) as client:
             first=await self._get(client,"/kripto-paralar/")
-            page_nums=[int(n) for n in re.findall(r'[?&]page=(\\d+)',first)]
+            page_nums=[int(n) for n in re.findall(r'[?&]page=(\d+)',first)]
             max_page=max([1,*page_nums])
             pages=[first]
             sem=asyncio.Semaphore(5)
