@@ -65,7 +65,7 @@ async def run_scan():
         except Exception as exc:
             errors.append(f"BTC benchmark: {type(exc).__name__}: {exc}")
     semaphore=asyncio.Semaphore(8)
-    technical=await asyncio.gather(*[_technical(binance,a,semaphore,benchmark_candles) for a in binance_assets])
+    technical=await asyncio.gather(*[_technical(binance,a,semaphore,benchmark_candles) for a in midas_assets])
     for item in technical:
         if isinstance(item,dict): errors.append(item["error"])
         else: signals.extend(item)
