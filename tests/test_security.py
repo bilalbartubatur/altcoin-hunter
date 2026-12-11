@@ -15,3 +15,15 @@ def test_missing_security_report_is_explicit_not_assessed():
     score,critical,warnings=parse_rugcheck_report({"risks":[]})
     assert score is None and critical is False
     assert any("not completed" in x for x in warnings)
+
+from scanner.hunters.evaluators import evaluate_new
+from scanner.models import Asset, Market
+
+def test_sol_rpc_fallback_is_labeled_as_basic_not_full_rugcheck():
+    asset=Asset(asset_id="solana:mint",symbol="TEST",market=Market.SOLANA_DEX,address="A"*32,
+                price_usd=0.01,liquidity_usd=50000,volume_24h_usd=10000,source="test")
+    signal=evaluate_new(asset,fallback_security=(80,False,["Mint authority is revoked."]))
+    assert signal.security_score==80
+    assert signal.security_source=="SOLANA_MINT_CHECK"
+    assert signal.security_status=="BASIC_CHECKED"
+    assert any("not fully assessed" in x for x in signal.warnings)
