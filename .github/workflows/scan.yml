@@ -7,6 +7,9 @@ on:
       - 'config/**'
       - 'requirements.txt'
       - 'tests/**'
+      - 'web/**'
+      - 'docs/**'
+      - 'README.md'
       - '.github/workflows/scan.yml'
   workflow_dispatch:
   schedule:
