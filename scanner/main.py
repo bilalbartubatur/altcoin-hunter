@@ -8,11 +8,11 @@ from scanner.hunters.evaluators import evaluate_new,evaluate_technical
 from scanner.models import Hunter
 from config.settings import settings
 
-async def _technical(provider,asset,semaphore):
+async def _technical(provider,asset,semaphore,benchmark_candles=None):
     async with semaphore:
         try:
             candles=await provider.fetch_klines(asset.symbol+"USDT",interval="1h",limit=220)
-            return [evaluate_technical(asset,candles,h) for h in (Hunter.BREAKOUT,Hunter.TREND,Hunter.RECOVERY)]
+            return [evaluate_technical(asset,candles,h,benchmark_candles=benchmark_candles) for h in (Hunter.BREAKOUT,Hunter.TREND,Hunter.RECOVERY)]
         except Exception as exc:
             return {"error":f"{asset.symbol}: {type(exc).__name__}: {exc}"}
 
@@ -46,8 +46,14 @@ async def run_scan():
             signals.append(item[0]); errors.append(item[1]); security_errors+=1
         else: signals.append(item)
     source_status["rugcheck"]="partial" if security_errors else ("ok" if dex_assets else "not_needed")
+    benchmark_candles=None
+    if binance_assets:
+        try:
+            benchmark_candles=await binance.fetch_klines("BTCUSDT",interval="1h",limit=220)
+        except Exception as exc:
+            errors.append(f"BTC benchmark: {type(exc).__name__}: {exc}")
     semaphore=asyncio.Semaphore(8)
-    technical=await asyncio.gather(*[_technical(binance,a,semaphore) for a in binance_assets])
+    technical=await asyncio.gather(*[_technical(binance,a,semaphore,benchmark_candles) for a in binance_assets])
     for item in technical:
         if isinstance(item,dict): errors.append(item["error"])
         else: signals.extend(item)
