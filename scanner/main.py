@@ -4,8 +4,9 @@ from datetime import datetime,timezone
 from scanner.providers.binance import BinanceProvider
 from scanner.providers.gecko_terminal import GeckoTerminalProvider
 from scanner.providers.rugcheck import RugCheckProvider
+from scanner.providers.midas import MidasUniverseProvider
 from scanner.hunters.evaluators import evaluate_new,evaluate_technical
-from scanner.models import Hunter
+from scanner.models import Hunter,Market
 from config.settings import settings
 
 async def _technical(provider,asset,semaphore,benchmark_candles=None):
@@ -27,16 +28,27 @@ async def _new_signal(provider,asset,semaphore):
 async def run_scan():
     binance=BinanceProvider(base_url=settings.binance_base_url,timeout=settings.request_timeout_seconds)
     gecko=GeckoTerminalProvider(base_url=settings.gecko_terminal_base_url,timeout=settings.request_timeout_seconds)
-    results=await asyncio.gather(
-        binance.fetch_usdt_tickers(settings.scan_limit_per_market,settings.min_quote_volume_usdt),
-        gecko.fetch_solana_new_pools(settings.scan_limit_per_market),return_exceptions=True)
-    binance_assets=[]; dex_assets=[]; errors=[]; source_status={}
-    for name,result in zip(("binance","geckoterminal"),results):
-        if isinstance(result,Exception):
-            errors.append(f"{name}: {type(result).__name__}: {result}"); source_status[name]="error"
-        else:
-            source_status[name]="ok"; (binance_assets if name=="binance" else dex_assets).extend(result)
-    assets=binance_assets+dex_assets
+    midas=MidasUniverseProvider(timeout=settings.request_timeout_seconds)
+    universe_result,dex_result=await asyncio.gather(
+        midas.fetch_symbols(),gecko.fetch_solana_new_pools(settings.scan_limit_per_market),return_exceptions=True)
+    errors=[]; source_status={}; midas_symbols=set(); midas_assets=[]; dex_assets=[]
+    if isinstance(universe_result,Exception):
+        errors.append(f"midas_universe: {type(universe_result).__name__}: {universe_result}")
+        source_status["midas_universe"]="error"
+    else:
+        midas_symbols=universe_result; source_status["midas_universe"]="ok"
+        try:
+            midas_assets=await binance.fetch_usdt_tickers(settings.midas_scan_limit,settings.min_quote_volume_usdt,allowed_symbols=midas_symbols,market=Market.MIDAS_KRIPTO)
+            source_status["midas_market_data"]="ok" if midas_assets else "partial"
+            if not midas_assets: errors.append("No Midas-universe assets matched Binance USDT market-data coverage and volume filter.")
+        except Exception as exc:
+            errors.append(f"midas_market_data: {type(exc).__name__}: {exc}")
+            source_status["midas_market_data"]="error"
+    if isinstance(dex_result,Exception):
+        errors.append(f"geckoterminal: {type(dex_result).__name__}: {dex_result}"); source_status["geckoterminal"]="error"
+    else:
+        source_status["geckoterminal"]="ok"; dex_assets.extend(dex_result)
+    assets=midas_assets+dex_assets
     rugcheck=RugCheckProvider(base_url=settings.rugcheck_base_url,timeout=settings.request_timeout_seconds)
     security_semaphore=asyncio.Semaphore(2)
     new_results=await asyncio.gather(*[_new_signal(rugcheck,a,security_semaphore) for a in dex_assets])
@@ -47,7 +59,7 @@ async def run_scan():
         else: signals.append(item)
     source_status["rugcheck"]="partial" if security_errors else ("ok" if dex_assets else "not_needed")
     benchmark_candles=None
-    if binance_assets:
+    if midas_assets:
         try:
             benchmark_candles=await binance.fetch_klines("BTCUSDT",interval="1h",limit=220)
         except Exception as exc:
@@ -61,6 +73,8 @@ async def run_scan():
     status="ok" if source_status and all(v in ("ok","not_needed") for v in source_status.values()) and assets and not errors else "partial"
     return {"schema_version":2,"status":status,"generated_at":datetime.now(timezone.utc).isoformat(),
         "asset_count":len(assets),"signal_count":len(signals),"source_status":source_status,
+        "midas_universe_count":len(midas_symbols),"midas_market_data_count":len(midas_assets),
+        "midas_uncovered_symbols":sorted(midas_symbols-{a.symbol for a in midas_assets})[:100],
         "errors":errors[:30],"signals":[s.model_dump(mode="json") for s in signals[:250]],
         "top_by_hunter":{h.value:[s.model_dump(mode="json") for s in sorted([x for x in signals if x.hunter==h],key=lambda x:(not x.vetoed,x.opportunity_score,x.confidence_score),reverse=True)[:5]] for h in Hunter}}
 
