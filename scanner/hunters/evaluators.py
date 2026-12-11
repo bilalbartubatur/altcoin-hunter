@@ -35,7 +35,7 @@ def evaluate_new(asset: Asset,now=None,security_report: dict | None = None):
     return build_signal(asset,Hunter.NEW,opportunity=opportunity,risk=100-min(100,liq/2000),security=security_score,
         data_confidence=confidence,reasons=reasons,warnings=warnings,critical_security_failure=critical)
 
-def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter):
+def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark_candles: list[dict] | None = None):
     if len(candles)<60:
         return build_signal(asset,hunter,opportunity=0,risk=80,security=None,data_confidence=0,warnings=["At least 60 valid candles are required."])
     closes=[float(c["close"]) for c in candles]; last=closes[-1]
@@ -44,6 +44,12 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter):
     if not last or e20 is None or e50 is None: 
         return build_signal(asset,hunter,opportunity=0,risk=100,security=None,data_confidence=0,warnings=["Indicator calculation unavailable."])
     vol_score=min(100,(rv or 0)*30); risk=min(100,volatility/last*800 if last else 100)
+    relative_strength=None
+    if benchmark_candles and len(benchmark_candles)>=21 and len(candles)>=21:
+        benchmark_closes=[float(x["close"]) for x in benchmark_candles]
+        asset_return=(closes[-1]/closes[-21]-1)*100
+        benchmark_return=(benchmark_closes[-1]/benchmark_closes[-21]-1)*100
+        relative_strength=asset_return-benchmark_return
     reasons=[]; warnings=[]; opportunity=0
     if hunter==Hunter.BREAKOUT:
         resistance=max(float(c["high"]) for c in candles[-21:-1])
@@ -78,5 +84,11 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter):
         if strength<35: warnings.append("RSI remains deeply oversold.")
     else:
         return build_signal(asset,hunter,opportunity=0,risk=100,security=None,data_confidence=0,warnings=["Unsupported technical hunter."])
+    if relative_strength is not None:
+        opportunity += max(-8,min(8,relative_strength*.8))
+        if relative_strength>=2: reasons.append(f"Outperformed BTC by {relative_strength:.1f}% over 20 candles.")
+        elif relative_strength<=-2: warnings.append(f"Underperformed BTC by {abs(relative_strength):.1f}% over 20 candles.")
+    else:
+        warnings.append("BTC-relative strength unavailable.")
     if (rv or 0)<1: warnings.append("Volume is below its recent average.")
     return build_signal(asset,hunter,opportunity=opportunity,risk=risk,security=None,data_confidence=58,reasons=reasons,warnings=warnings)
