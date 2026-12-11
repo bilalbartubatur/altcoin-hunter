@@ -1,5 +1,12 @@
 name: Altcoin Hunter Scan
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scanner/**'
+      - 'config/**'
+      - 'requirements.txt'
+      - '.github/workflows/scan.yml'
   workflow_dispatch:
   schedule:
     - cron: '*/15 * * * *'
