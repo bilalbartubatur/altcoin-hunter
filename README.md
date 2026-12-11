@@ -1,19 +1,32 @@
 # ALTCOIN HUNTER
 
-A public-data cryptocurrency discovery and market-scanning project.
+Scanner-only crypto market research dashboard. No exchange credentials, wallet access, trade execution, or swap functionality.
 
-## Scope
+## Current implementation
 
-- Binance Spot USDT markets and Solana DEX market discovery.
-- Separate NEW, BREAKOUT, TREND, and RECOVERY scanners.
-- Explainable opportunity, risk, security, and confidence scores.
-- Historical scan records and forward paper-performance tracking.
-- Mobile-first progressive web app.
+- Binance Spot USDT market discovery through the public market-data-only REST host.
+- Solana new-pool discovery through GeckoTerminal.
+- NEW evaluation for newly discovered DEX assets.
+- BREAKOUT, TREND, and RECOVERY technical evaluations for Binance Spot assets using 1-hour candles.
+- Opportunity, risk, security, and confidence fields with explicit warnings when security checks are unavailable.
+- GitHub Actions scan and GitHub Pages publication every 15 minutes (schedule timing is controlled by GitHub).
+- Mobile-first dashboard with data-source diagnostics.
 
-## Safety
+## Important limitations
 
-This project is scanner-only. It does not place trades, connect wallets, request private keys, or execute swaps. Scores are research signals, not guarantees of safety or profitability. Unknown or stale data must reduce confidence.
+- Security scores are UNKNOWN until an independently verified security provider is integrated. Unknown is not safe; confidence is capped.
+- No persistent database or forward-return measurement is implemented yet.
+- Solana DEX assets are not currently evaluated by the technical candle hunters.
+- Signals are research candidates, not buy/sell instructions or guarantees.
+- A successful workflow deployment does not prove the upstream data is complete. Check the dashboard's source status and scan count.
 
-## Status
+## Run locally
 
-Initial repository setup. Live data integrations, validation, persistence, and deployment must be tested before the scanner is considered operational.
+Python 3.11+
+```bash
+pip install -r requirements.txt
+pytest -q
+python -m scanner.main
+```
+
+The scanner writes `web/latest.json`. Never add API secrets or wallet private keys to the repository.
