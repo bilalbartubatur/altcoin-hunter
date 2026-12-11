@@ -11,7 +11,7 @@ def test_rugcheck_danger_level_triggers_veto():
     assert score==55
     assert critical is True
 
-def test_rugcheck_missing_score_stays_unknown():
+def test_missing_security_report_is_explicit_not_assessed():
     score,critical,warnings=parse_rugcheck_report({"risks":[]})
     assert score is None and critical is False
-    assert any("UNKNOWN" in x for x in warnings)
+    assert any("not completed" in x for x in warnings)
