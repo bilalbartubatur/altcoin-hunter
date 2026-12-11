@@ -5,10 +5,17 @@ on:
     - cron: '*/15 * * * *'
 permissions:
   contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: scan-and-publish
+  cancel-in-progress: false
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    environment:
+      name: github-pages
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,3 +23,9 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python -m scanner.main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4
