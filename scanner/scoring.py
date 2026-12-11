@@ -16,12 +16,12 @@ def score_signal(*, opportunity: float, risk: float, security: int | None,
 
 def build_signal(asset, hunter, *, opportunity: float, risk: float,
                  security: int | None, data_confidence: int,
-                 reasons=None, warnings=None, critical_security_failure=False):
+                 reasons=None, warnings=None, critical_security_failure=False, security_source=None):
     from scanner.models import Signal
     notes = list(reasons or [])
     alerts = list(warnings or [])
     confidence = clamp(data_confidence)
-    security_status = "CHECKED" if security is not None else "NOT_ASSESSED"
+    security_status = ("CHECKED" if security_source == "RUGCHECK" else "BASIC_CHECKED") if security is not None else "NOT_ASSESSED"
     if security is None:
         confidence = min(confidence, 35)
         alerts.append("Security checks did not return a verifiable score; confidence is capped.")
@@ -29,5 +29,5 @@ def build_signal(asset, hunter, *, opportunity: float, risk: float,
         alerts.append("Critical security failure: signal vetoed.")
     return Signal(asset=asset, hunter=hunter, opportunity_score=clamp(opportunity),
                   risk_score=clamp(risk), security_score=security,
-                  security_status=security_status, confidence_score=confidence,
+                  security_status=security_status, security_source=security_source, confidence_score=confidence,
                   reasons=notes, warnings=alerts, vetoed=critical_security_failure)
