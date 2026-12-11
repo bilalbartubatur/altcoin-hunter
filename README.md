@@ -14,7 +14,7 @@ Scanner-only crypto market research dashboard. No exchange credentials, wallet a
 
 ## Important limitations
 
-- Security scores are UNKNOWN until an independently verified security provider is integrated. Unknown is not safe; confidence is capped.
+- RugCheck is queried for Solana NEW candidates. A missing, malformed, or unavailable report remains UNKNOWN; confidence is capped. A third-party risk score is not a guarantee that a token is safe.
 - No persistent database or forward-return measurement is implemented yet.
 - Solana DEX assets are not currently evaluated by the technical candle hunters.
 - Signals are research candidates, not buy/sell instructions or guarantees.
