@@ -123,4 +123,4 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark
     else:
         warnings.append("BTC-relative strength unavailable.")
     if (rv or 0)<1: warnings.append("Volume is below its recent average.")
-    return build_signal(asset,hunter,opportunity=opportunity,risk=risk,security=None,data_confidence=58,reasons=reasons,warnings=warnings)
+    return build_signal(asset,hunter,opportunity=opportunity,risk=risk,security=None,data_confidence=58,reasons=reasons,warnings=warnings,security_required=False)
