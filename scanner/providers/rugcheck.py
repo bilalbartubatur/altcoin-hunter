@@ -17,6 +17,10 @@ class RugCheckProvider:
             try:
                 async with httpx.AsyncClient(timeout=self.timeout,headers=headers,follow_redirects=True) as client:
                     response=await client.get(f"{self.base_url}/tokens/{mint}/report/summary",params={"cacheOnly":"true"})
+                    # A cache miss is not a security failure. Retry once without cacheOnly
+                    # so RugCheck can return/regenerate a normal report when available.
+                    if response.status_code == 404:
+                        response=await client.get(f"{self.base_url}/tokens/{mint}/report/summary")
                 if response.status_code in (429,500,502,503,504) and attempt<2:
                     await asyncio.sleep(1.5*(attempt+1)); continue
                 response.raise_for_status()
