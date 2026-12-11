@@ -15,7 +15,7 @@ on:
   schedule:
     - cron: '*/15 * * * *'
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -38,6 +38,15 @@ jobs:
         run: pytest -q
       - name: Run market scanner
         run: python -m scanner.main
+      - name: Persist scan and forward-performance history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/latest.json web/history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "[skip ci] Update scanner data and performance history"
+            git push
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
