@@ -123,4 +123,25 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark
     else:
         warnings.append("BTC-relative strength unavailable.")
     if (rv or 0)<1: warnings.append("Volume is below its recent average.")
-    return build_signal(asset,hunter,opportunity=opportunity,risk=risk,security=None,data_confidence=58,reasons=reasons,warnings=warnings,security_required=False)
+
+    # Confidence measures evidence quality and confirmation, not token security.
+    confidence = 42.0
+    confidence += min(10.0, len(candles) / 240 * 10)
+    confidence += min(10.0, max(0.0, trend - 15) * 0.5)
+    confidence += min(10.0, max(0.0, (rv or 0) - 0.8) * 5)
+    if relative_strength is not None:
+        confidence += max(-5.0, min(5.0, relative_strength * 0.25))
+    if btc_regime == "bullish":
+        confidence += 4
+    elif btc_regime == "bearish":
+        confidence -= 4
+    elif btc_regime == "mixed":
+        confidence -= 1
+    confidence += min(10.0, len(reasons) * 2.5)
+    technical_warnings = [w for w in warnings if not w.startswith("On-chain token security")
+                          and not w.startswith("BTC regime is")
+                          and not w.startswith("BTC-relative strength")]
+    confidence -= min(12.0, len(technical_warnings) * 2.0)
+    confidence = max(25, min(90, round(confidence)))
+    return build_signal(asset,hunter,opportunity=opportunity,risk=risk,security=None,
+        data_confidence=confidence,reasons=reasons,warnings=warnings,security_required=False)
