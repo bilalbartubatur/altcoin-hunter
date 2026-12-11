@@ -1,29 +1,47 @@
 from __future__ import annotations
-import asyncio, json
-from datetime import datetime, timezone
+import asyncio,json,os
+from datetime import datetime,timezone
 from scanner.providers.binance import BinanceProvider
 from scanner.providers.gecko_terminal import GeckoTerminalProvider
-from scanner.hunters.evaluators import evaluate_new
+from scanner.hunters.evaluators import evaluate_new,evaluate_technical
+from scanner.models import Hunter
 from config.settings import settings
 
-async def run_scan():
-    binance, gecko = BinanceProvider(timeout=settings.request_timeout_seconds), GeckoTerminalProvider(timeout=settings.request_timeout_seconds)
-    results = await asyncio.gather(
-        binance.fetch_usdt_tickers(settings.scan_limit_per_market, settings.min_quote_volume_usdt),
-        gecko.fetch_solana_new_pools(settings.scan_limit_per_market),
-        return_exceptions=True)
-    assets=[]; errors=[]
-    for result in results:
-        if isinstance(result, Exception): errors.append(f'{type(result).__name__}: {result}')
-        else: assets.extend(result)
-    signals=[evaluate_new(a) for a in assets]
-    signals.sort(key=lambda s:(s.vetoed, s.opportunity_score, s.confidence_score), reverse=True)
-    return {'status':'partial' if errors else 'ok','generated_at':datetime.now(timezone.utc).isoformat(),'asset_count':len(assets),'signals':[s.model_dump(mode='json') for s in signals[:50]],'errors':errors}
+async def _technical(provider,asset,semaphore):
+    async with semaphore:
+        try:
+            candles=await provider.fetch_klines(asset.symbol+"USDT",interval="1h",limit=220)
+            return [evaluate_technical(asset,candles,h) for h in (Hunter.BREAKOUT,Hunter.TREND,Hunter.RECOVERY)]
+        except Exception as exc:
+            return {"error":f"{asset.symbol}: {type(exc).__name__}: {exc}"}
 
-if __name__ == '__main__':
-    result=asyncio.run(run_scan())
-    import os
-    os.makedirs('web',exist_ok=True)
-    with open('web/latest.json','w',encoding='utf-8') as output:
-        json.dump(result,output,indent=2,ensure_ascii=False)
-    print(json.dumps({'status':result['status'],'asset_count':result['asset_count'],'errors':result['errors']},indent=2,ensure_ascii=False))
+async def run_scan():
+    binance=BinanceProvider(base_url=settings.binance_base_url,timeout=settings.request_timeout_seconds)
+    gecko=GeckoTerminalProvider(base_url=settings.gecko_terminal_base_url,timeout=settings.request_timeout_seconds)
+    results=await asyncio.gather(
+        binance.fetch_usdt_tickers(settings.scan_limit_per_market,settings.min_quote_volume_usdt),
+        gecko.fetch_solana_new_pools(settings.scan_limit_per_market),return_exceptions=True)
+    binance_assets=[]; dex_assets=[]; errors=[]; source_status={}
+    for name,result in zip(("binance","geckoterminal"),results):
+        if isinstance(result,Exception):
+            errors.append(f"{name}: {type(result).__name__}: {result}"); source_status[name]="error"
+        else:
+            source_status[name]="ok"; (binance_assets if name=="binance" else dex_assets).extend(result)
+    assets=binance_assets+dex_assets
+    signals=[evaluate_new(a) for a in dex_assets]
+    semaphore=asyncio.Semaphore(8)
+    technical=await asyncio.gather(*[_technical(binance,a,semaphore) for a in binance_assets])
+    for item in technical:
+        if isinstance(item,dict): errors.append(item["error"])
+        else: signals.extend(item)
+    signals.sort(key=lambda s:(s.vetoed,s.opportunity_score,s.confidence_score),reverse=True)
+    status="ok" if source_status and all(v=="ok" for v in source_status.values()) and assets else "partial"
+    return {"schema_version":2,"status":status,"generated_at":datetime.now(timezone.utc).isoformat(),
+        "asset_count":len(assets),"signal_count":len(signals),"source_status":source_status,
+        "errors":errors[:30],"signals":[s.model_dump(mode="json") for s in signals[:250]],
+        "top_by_hunter":{h.value:[s.model_dump(mode="json") for s in sorted([x for x in signals if x.hunter==h],key=lambda x:(x.vetoed,x.opportunity_score,x.confidence_score),reverse=True)[:5]] for h in Hunter}}
+
+if __name__=="__main__":
+    result=asyncio.run(run_scan()); os.makedirs("web",exist_ok=True)
+    with open("web/latest.json","w",encoding="utf-8") as f: json.dump(result,f,indent=2,ensure_ascii=False)
+    print(json.dumps({k:result[k] for k in ("status","asset_count","signal_count","source_status","errors")},indent=2,ensure_ascii=False))
