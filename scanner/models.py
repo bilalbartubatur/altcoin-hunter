@@ -12,7 +12,6 @@ class Hunter(StrEnum):
 class Market(StrEnum):
     BINANCE_SPOT = "BINANCE_SPOT"
     MIDAS_KRIPTO = "MIDAS_KRIPTO"
-    SOLANA_DEX = "SOLANA_DEX"
 
 class Asset(BaseModel):
     asset_id: str
