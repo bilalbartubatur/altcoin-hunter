@@ -53,7 +53,7 @@ class MidasUniverseProvider:
         async with httpx.AsyncClient(timeout=self.timeout,follow_redirects=True) as client:
             first=await self._get(client,"/kripto-paralar/")
             page_nums=[int(n) for n in re.findall(r'[?&]page=(\d+)',first)]
-            max_page=max([1,*page_nums])
+            max_page=min(30,max([1,*page_nums]))
             pages=[first]
             sem=asyncio.Semaphore(5)
             async def get_page(n):
@@ -65,12 +65,10 @@ class MidasUniverseProvider:
                 pages.extend(results)
             symbols=set().union(*(self.parse_symbols(page) for page in pages))
             if not symbols: raise ValueError("No symbols parsed from Midas public asset directory")
-            try:
-                notices=await self._get(client,"/listelenen-listeden-cikarilan-varlik-duyurulari/")
-                for symbol,is_listed in self.parse_statuses(notices).items():
-                    if is_listed: symbols.add(symbol)
-                    else: symbols.discard(symbol)
-            except Exception:
-                # Directory still works; status of older notices remains unverified.
-                pass
+            notices=await self._get(client,"/listelenen-listeden-cikarilan-varlik-duyurulari/")
+            statuses=self.parse_statuses(notices)
+            if not statuses: raise ValueError("No listing/delisting notices parsed from Midas official page")
+            for symbol,is_listed in statuses.items():
+                if is_listed: symbols.add(symbol)
+                else: symbols.discard(symbol)
             return symbols
