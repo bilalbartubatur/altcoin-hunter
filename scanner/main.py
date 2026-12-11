@@ -70,11 +70,12 @@ async def run_scan():
         if isinstance(item,dict): errors.append(item["error"])
         else: signals.extend(item)
     signals.sort(key=lambda s:(not s.vetoed,s.opportunity_score,s.confidence_score),reverse=True)
-    status="ok" if source_status and all(v in ("ok","not_needed") for v in source_status.values()) and assets and not errors else "partial"
+    midas_uncovered=midas_symbols-{a.symbol for a in midas_assets}
+    status="ok" if source_status and all(v in ("ok","not_needed") for v in source_status.values()) and assets and not errors and not midas_uncovered else "partial"
     return {"schema_version":2,"status":status,"generated_at":datetime.now(timezone.utc).isoformat(),
         "asset_count":len(assets),"signal_count":len(signals),"source_status":source_status,
         "midas_universe_count":len(midas_symbols),"midas_market_data_count":len(midas_assets),
-        "midas_uncovered_symbols":sorted(midas_symbols-{a.symbol for a in midas_assets})[:100],
+        "midas_uncovered_count":len(midas_uncovered),"midas_uncovered_symbols":sorted(midas_uncovered)[:100],
         "errors":errors[:30],"signals":[s.model_dump(mode="json") for s in signals[:250]],
         "top_by_hunter":{h.value:[s.model_dump(mode="json") for s in sorted([x for x in signals if x.hunter==h],key=lambda x:(not x.vetoed,x.opportunity_score,x.confidence_score),reverse=True)[:5]] for h in Hunter}}
 
