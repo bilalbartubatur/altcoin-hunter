@@ -3,23 +3,25 @@
 ## Runtime flow
 
 1. GitHub Actions installs Python dependencies and runs the unit test suite.
-2. Binance public market-data endpoints provide liquid USDT Spot tickers and 1-hour candles.
-3. GeckoTerminal provides newly created Solana pools and included base-token metadata.
-4. RugCheck summary reports are requested for Solana NEW candidates. Missing or failed reports remain UNKNOWN.
-5. NEW evaluates DEX pool age, liquidity, turnover, and available security findings.
-6. BREAKOUT, TREND, and RECOVERY evaluate Binance 1-hour candles.
-7. The scan serializes a timestamped `web/latest.json` and deploys the dashboard to GitHub Pages.
+2. Midas Kripto's public asset directory and listing/delisting notices define the primary eligible symbol universe.
+3. Binance public USDT market-data endpoints provide a candle/volume proxy for the Midas-listed symbols that have a matching Binance pair and pass the liquidity threshold. These are not Midas execution prices.
+4. GeckoTerminal provides newly created Solana pools and included base-token metadata; these remain a separate DEX discovery universe.
+5. RugCheck summary reports are requested for Solana NEW candidates. Missing or failed reports remain UNKNOWN.
+6. NEW evaluates DEX pool age, liquidity, turnover, and available security findings.
+7. BREAKOUT, TREND, and RECOVERY evaluate Binance 1-hour proxy candles for the Midas universe.
+8. The scan serializes a timestamped `web/latest.json` and deploys the dashboard to GitHub Pages.
 
 ## Hunter definitions
 
-- NEW: recent Solana DEX pools, with liquidity/volume context and RugCheck report.
+- NEW: recent Solana DEX pools, with liquidity/volume context and RugCheck report; not necessarily purchasable on Midas.
+- Midas tradable universe: sourced from Midas's official public asset directory and listing/delisting notices; technical data coverage is limited to matching Binance USDT pairs above the volume threshold.
 - BREAKOUT: prior 20-candle resistance, relative volume, RSI, ADX and taker-buy share.
 - TREND: EMA20/50/100 alignment, ADX, actual candle swing higher-high/higher-low structure and 20-candle BTC-relative performance.
 - RECOVERY: EMA20 reclaim, RSI/momentum recovery and proximity to recent swing lows.
 
 ## Data integrity and safety
 
-1. Solana assets are keyed by mint address; Binance assets by exchange symbol.
+1. Solana assets are keyed by mint address; Midas-listed assets by symbol with Binance proxy candles.
 2. Missing security data is UNKNOWN, never a clean security approval.
 3. RugCheck normalized risk is inverted only for the displayed security score; a reported normalized risk of 90 or above vetoes the signal.
 4. Vetoed signals rank below non-vetoed candidates.
