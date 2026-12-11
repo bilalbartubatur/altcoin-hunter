@@ -60,7 +60,9 @@ class MidasUniverseProvider:
                 async with sem: return await self._get(client,f"/kripto-paralar/?page={n}")
             if max_page>1:
                 results=await asyncio.gather(*[get_page(n) for n in range(2,max_page+1)],return_exceptions=True)
-                pages.extend(x for x in results if isinstance(x,str))
+                failed=[n for n,result in zip(range(2,max_page+1),results) if isinstance(result,Exception)]
+                if failed: raise RuntimeError(f'Midas directory pages failed: {failed}')
+                pages.extend(results)
             symbols=set().union(*(self.parse_symbols(page) for page in pages))
             if not symbols: raise ValueError("No symbols parsed from Midas public asset directory")
             try:
