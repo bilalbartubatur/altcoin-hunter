@@ -4,23 +4,24 @@ Scanner-only crypto market research dashboard. No exchange credentials, wallet a
 
 ## Current implementation
 
-- Midas Kripto's public asset directory is the primary eligibility universe; recently delisted assets are removed using official notices.
-- Technical candles and 24h liquidity are currently sourced from Binance public USDT market data as a proxy, not from Midas execution prices. Only Midas symbols with a matching Binance USDT pair and the configured volume threshold receive technical signals.
-- Solana new-pool discovery through GeckoTerminal, kept separate from Midas-tradable candidates.
-- NEW evaluation for newly discovered DEX assets.
-- BREAKOUT, TREND, and RECOVERY technical evaluations for Midas-listed assets covered by Binance USDT 1-hour candles.
-- Opportunity, risk, security, and confidence fields with explicit warnings when security checks are unavailable.
-- GitHub Actions scan and GitHub Pages publication every 15 minutes (schedule timing is controlled by GitHub).
-- Mobile-first dashboard with data-source diagnostics.
+- Midas Kripto public asset directory is the eligibility universe; official listing/delisting notices adjust it.
+- Technical candles and 24h turnover are Binance public USDT market-data proxies, not Midas execution prices. Only matching, sufficiently liquid Midas symbols are evaluated.
+- Solana new-pool discovery through GeckoTerminal is kept separate from Midas-tradable candidates.
+- NEW, BREAKOUT, TREND and RECOVERY hunter evaluations.
+- Opportunity, market risk, provider-derived security score, confidence, reasons and warnings are separate fields.
+- Security is displayed as CHECKED only when a valid provider score exists; otherwise NOT ASSESSED / CHECK INCOMPLETE. Missing data is not scored as safe.
+- RugCheck is used for Solana NEW candidate security checks. Midas assets currently lack a verified chain/contract mapping, so contract-level security cannot honestly be claimed for them.
+- GitHub Actions attempts scans and Pages publication every 15 minutes; GitHub may delay scheduled jobs.
+- Mobile-first dashboard with source diagnostics.
 
-## Important limitations
+## Known limitations
 
-- RugCheck is queried for Solana NEW candidates. A missing, malformed, or unavailable report remains UNKNOWN; confidence is capped. A third-party risk score is not a guarantee that a token is safe.
-- No persistent database or forward-return measurement is implemented yet.
-- Midas-listed assets without a matching Binance USDT pair or above-threshold volume are not yet technically evaluated; the dashboard reports coverage counts.
-- Midas's public directory is used for eligibility discovery, but actual order availability and execution prices must always be checked in the Midas app.
-- Signals are research candidates, not buy/sell instructions or guarantees.
-- A successful workflow deployment does not prove the upstream data is complete. Check the dashboard's source status and scan count.
+- GoPlus Solana security endpoint exists but requires authorization; no credentials are configured in this repository, so it is not falsely presented as an active source.
+- RugCheck is one third-party signal, not an audit or safety guarantee.
+- No persistent database or forward-return measurement is currently implemented.
+- Midas assets without matching Binance USDT candles or above-threshold volume are not technically evaluated.
+- Midas's public directory does not establish order availability or execution price; confirm those in the Midas app.
+- Signals are research candidates, not buy/sell instructions.
 
 ## Run locally
 
