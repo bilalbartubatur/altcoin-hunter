@@ -36,6 +36,7 @@ class Signal(BaseModel):
     risk_score: int = Field(ge=0, le=100)
     security_score: int | None = Field(default=None, ge=0, le=100)
     security_status: str = "NOT_ASSESSED"
+    security_source: str | None = None
     confidence_score: int = Field(ge=0, le=100)
     reasons: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
