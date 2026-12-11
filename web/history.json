@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T20:33:22.997922+00:00",
+  "updated_at": "2026-12-11T22:08:49.297497+00:00",
   "active": [
     {
       "key": "solana:J1Ugqsh3XCN7i2b6Gq8kVAWnitq5VuzREESQG2cyHSSS:NEW",
@@ -77,8 +77,12 @@
       "entry_price": 0.256,
       "entry_opportunity": 97,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -3.5156
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:ATM:BREAKOUT",
@@ -90,8 +94,12 @@
       "entry_price": 0.713,
       "entry_opportunity": 94,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.3843
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SANTOS:BREAKOUT",
@@ -103,8 +111,12 @@
       "entry_price": 0.285,
       "entry_opportunity": 94,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.0526
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:PSG:BREAKOUT",
@@ -116,8 +128,12 @@
       "entry_price": 0.272,
       "entry_opportunity": 93,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -8.4559
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:BAR:BREAKOUT",
@@ -129,8 +145,12 @@
       "entry_price": 0.167,
       "entry_opportunity": 93,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.994
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CFG:TREND",
@@ -142,8 +162,12 @@
       "entry_price": 0.0468,
       "entry_opportunity": 100,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.2137
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LTC:TREND",
@@ -155,8 +179,12 @@
       "entry_price": 39.15,
       "entry_opportunity": 91,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.613
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SENT:TREND",
@@ -168,8 +196,12 @@
       "entry_price": 0.02543,
       "entry_opportunity": 90,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 1.337
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:NOT:TREND",
@@ -181,8 +213,12 @@
       "entry_price": 0.000245,
       "entry_opportunity": 87,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.6327
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JST:TREND",
@@ -194,8 +230,12 @@
       "entry_price": 0.14765,
       "entry_opportunity": 86,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.1693
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JUV:RECOVERY",
@@ -207,8 +247,12 @@
       "entry_price": 0.197,
       "entry_opportunity": 86,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -4.5685
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SXT:RECOVERY",
@@ -220,8 +264,12 @@
       "entry_price": 0.00716,
       "entry_opportunity": 85,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.2793
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CITY:RECOVERY",
@@ -233,8 +281,12 @@
       "entry_price": 0.181,
       "entry_opportunity": 83,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.105
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LIT:RECOVERY",
@@ -246,8 +298,12 @@
       "entry_price": 0.743,
       "entry_opportunity": 80,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LAZIO:RECOVERY",
@@ -259,8 +315,12 @@
       "entry_price": 0.256,
       "entry_opportunity": 79,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -3.5156
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "solana:83qZLTTfg9A2EFG3X8PrgbHpHWvUvHc96BqUkziypump:NEW",
@@ -337,8 +397,12 @@
       "entry_price": 0.257,
       "entry_opportunity": 97,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -3.8911
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:ATM:BREAKOUT",
@@ -350,8 +414,12 @@
       "entry_price": 0.732,
       "entry_opportunity": 94,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -4.918
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SANTOS:BREAKOUT",
@@ -363,8 +431,12 @@
       "entry_price": 0.284,
       "entry_opportunity": 94,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.7042
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:PSG:BREAKOUT",
@@ -376,8 +448,12 @@
       "entry_price": 0.275,
       "entry_opportunity": 93,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -9.4545
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:BAR:BREAKOUT",
@@ -389,8 +465,12 @@
       "entry_price": 0.168,
       "entry_opportunity": 93,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -3.5714
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CFG:TREND",
@@ -402,8 +482,12 @@
       "entry_price": 0.0468,
       "entry_opportunity": 100,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.2137
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LTC:TREND",
@@ -415,8 +499,12 @@
       "entry_price": 39.1,
       "entry_opportunity": 91,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.4859
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SENT:TREND",
@@ -428,8 +516,12 @@
       "entry_price": 0.02536,
       "entry_opportunity": 90,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 1.6167
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:NOT:TREND",
@@ -441,8 +533,12 @@
       "entry_price": 0.000244,
       "entry_opportunity": 87,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.2295
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JST:TREND",
@@ -454,8 +550,12 @@
       "entry_price": 0.1477,
       "entry_opportunity": 86,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.1354
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JUV:RECOVERY",
@@ -467,8 +567,12 @@
       "entry_price": 0.198,
       "entry_opportunity": 86,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -5.0505
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SXT:RECOVERY",
@@ -480,8 +584,12 @@
       "entry_price": 0.00715,
       "entry_opportunity": 85,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.1399
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CITY:RECOVERY",
@@ -493,8 +601,12 @@
       "entry_price": 0.183,
       "entry_opportunity": 83,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.1858
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LIT:RECOVERY",
@@ -506,8 +618,12 @@
       "entry_price": 0.743,
       "entry_opportunity": 80,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LAZIO:RECOVERY",
@@ -519,8 +635,12 @@
       "entry_price": 0.257,
       "entry_opportunity": 79,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -3.8911
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "solana:AgDz4AHZLYYg9EE5SUAWVYiL66C1uLqN8rA1a9m3pump:NEW",
@@ -597,8 +717,12 @@
       "entry_price": 0.254,
       "entry_opportunity": 97,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.7559
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:ATM:BREAKOUT",
@@ -610,8 +734,12 @@
       "entry_price": 0.734,
       "entry_opportunity": 94,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -5.1771
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SANTOS:BREAKOUT",
@@ -623,8 +751,12 @@
       "entry_price": 0.287,
       "entry_opportunity": 94,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.7422
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:PSG:BREAKOUT",
@@ -636,8 +768,12 @@
       "entry_price": 0.274,
       "entry_opportunity": 93,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -9.1241
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:BAR:BREAKOUT",
@@ -649,8 +785,12 @@
       "entry_price": 0.167,
       "entry_opportunity": 93,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.994
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CFG:TREND",
@@ -662,8 +802,12 @@
       "entry_price": 0.0468,
       "entry_opportunity": 100,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.2137
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LTC:TREND",
@@ -675,8 +819,12 @@
       "entry_price": 39.12,
       "entry_opportunity": 91,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.5368
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SENT:TREND",
@@ -688,8 +836,12 @@
       "entry_price": 0.02536,
       "entry_opportunity": 90,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 1.6167
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:NOT:TREND",
@@ -701,8 +853,12 @@
       "entry_price": 0.000245,
       "entry_opportunity": 87,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.6327
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JST:TREND",
@@ -714,8 +870,12 @@
       "entry_price": 0.14773,
       "entry_opportunity": 86,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.1151
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JUV:RECOVERY",
@@ -727,8 +887,12 @@
       "entry_price": 0.203,
       "entry_opportunity": 86,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -7.3892
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SXT:RECOVERY",
@@ -740,8 +904,12 @@
       "entry_price": 0.00716,
       "entry_opportunity": 85,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.2793
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CITY:RECOVERY",
@@ -753,8 +921,12 @@
       "entry_price": 0.183,
       "entry_opportunity": 83,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.1858
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LIT:RECOVERY",
@@ -766,8 +938,12 @@
       "entry_price": 0.743,
       "entry_opportunity": 80,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LAZIO:RECOVERY",
@@ -779,8 +955,12 @@
       "entry_price": 0.254,
       "entry_opportunity": 79,
       "entry_confidence": 35,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.7559
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "solana:2enanS4thZH5N4R93gfQdHGjp2Jkikte3JG9Zj4NbETH:NEW",
@@ -857,8 +1037,12 @@
       "entry_price": 0.247,
       "entry_opportunity": 97,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:ATM:BREAKOUT",
@@ -870,8 +1054,12 @@
       "entry_price": 0.71,
       "entry_opportunity": 94,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.9718
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SANTOS:BREAKOUT",
@@ -883,8 +1071,12 @@
       "entry_price": 0.285,
       "entry_opportunity": 94,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.0526
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:PSG:BREAKOUT",
@@ -896,8 +1088,12 @@
       "entry_price": 0.256,
       "entry_opportunity": 93,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.7344
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:BAR:BREAKOUT",
@@ -909,8 +1105,12 @@
       "entry_price": 0.166,
       "entry_opportunity": 93,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.4096
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CFG:TREND",
@@ -922,8 +1122,12 @@
       "entry_price": 0.047,
       "entry_opportunity": 100,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.2128
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LTC:TREND",
@@ -935,8 +1139,12 @@
       "entry_price": 38.46,
       "entry_opportunity": 91,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 1.17
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SENT:TREND",
@@ -948,8 +1156,12 @@
       "entry_price": 0.02542,
       "entry_opportunity": 90,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 1.3769
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:NOT:TREND",
@@ -961,8 +1173,12 @@
       "entry_price": 0.000245,
       "entry_opportunity": 87,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.6327
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JST:TREND",
@@ -974,8 +1190,12 @@
       "entry_price": 0.14813,
       "entry_opportunity": 86,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.1553
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JUV:RECOVERY",
@@ -987,8 +1207,12 @@
       "entry_price": 0.195,
       "entry_opportunity": 86,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -3.5897
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SXT:RECOVERY",
@@ -1000,8 +1224,12 @@
       "entry_price": 0.00714,
       "entry_opportunity": 85,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CITY:RECOVERY",
@@ -1013,8 +1241,12 @@
       "entry_price": 0.181,
       "entry_opportunity": 83,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.105
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LIT:RECOVERY",
@@ -1026,8 +1258,12 @@
       "entry_price": 0.743,
       "entry_opportunity": 80,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LAZIO:RECOVERY",
@@ -1039,8 +1275,12 @@
       "entry_price": 0.247,
       "entry_opportunity": 79,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "solana:EYPKVHUWzprAY52egJB5H5Wpcix7t9vFxw3UgGYupump:NEW",
@@ -1104,8 +1344,12 @@
       "entry_price": 0.247,
       "entry_opportunity": 97,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:ATM:BREAKOUT",
@@ -1117,8 +1361,12 @@
       "entry_price": 0.704,
       "entry_opportunity": 94,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.1364
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SANTOS:BREAKOUT",
@@ -1130,8 +1378,12 @@
       "entry_price": 0.284,
       "entry_opportunity": 94,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.7042
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:PSG:BREAKOUT",
@@ -1143,8 +1395,12 @@
       "entry_price": 0.256,
       "entry_opportunity": 93,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.7344
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:BAR:BREAKOUT",
@@ -1156,8 +1412,12 @@
       "entry_price": 0.165,
       "entry_opportunity": 93,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.8182
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CFG:TREND",
@@ -1169,8 +1429,12 @@
       "entry_price": 0.0467,
       "entry_opportunity": 100,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.4283
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LTC:TREND",
@@ -1182,8 +1446,12 @@
       "entry_price": 38.23,
       "entry_opportunity": 91,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 1.7787
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SENT:TREND",
@@ -1195,8 +1463,12 @@
       "entry_price": 0.02542,
       "entry_opportunity": 90,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 1.3769
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:NOT:TREND",
@@ -1208,8 +1480,12 @@
       "entry_price": 0.000245,
       "entry_opportunity": 87,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.6327
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JST:TREND",
@@ -1221,8 +1497,12 @@
       "entry_price": 0.14813,
       "entry_opportunity": 86,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.1553
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JUV:RECOVERY",
@@ -1234,8 +1514,12 @@
       "entry_price": 0.192,
       "entry_opportunity": 86,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.0833
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SXT:RECOVERY",
@@ -1247,8 +1531,12 @@
       "entry_price": 0.00714,
       "entry_opportunity": 85,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CITY:RECOVERY",
@@ -1260,8 +1548,12 @@
       "entry_price": 0.18,
       "entry_opportunity": 83,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.5556
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LIT:RECOVERY",
@@ -1273,8 +1565,12 @@
       "entry_price": 0.743,
       "entry_opportunity": 80,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LAZIO:RECOVERY",
@@ -1286,8 +1582,12 @@
       "entry_price": 0.247,
       "entry_opportunity": 79,
       "entry_confidence": 58,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "solana:9dFbnQnbFms2575LZd185XPWfGoeS4dUJeKLmVNNEXZx:NEW",
@@ -1364,8 +1664,12 @@
       "entry_price": 0.247,
       "entry_opportunity": 97,
       "entry_confidence": 74,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:ATM:BREAKOUT",
@@ -1377,8 +1681,12 @@
       "entry_price": 0.706,
       "entry_opportunity": 94,
       "entry_confidence": 73,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.4164
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SANTOS:BREAKOUT",
@@ -1390,8 +1698,12 @@
       "entry_price": 0.284,
       "entry_opportunity": 94,
       "entry_confidence": 73,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.7042
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:PSG:BREAKOUT",
@@ -1403,8 +1715,12 @@
       "entry_price": 0.257,
       "entry_opportunity": 93,
       "entry_confidence": 72,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -3.1128
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:ACM:BREAKOUT",
@@ -1429,8 +1745,12 @@
       "entry_price": 0.0467,
       "entry_opportunity": 100,
       "entry_confidence": 76,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.4283
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LTC:TREND",
@@ -1442,8 +1762,12 @@
       "entry_price": 38.1,
       "entry_opportunity": 91,
       "entry_confidence": 73,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 2.126
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SENT:TREND",
@@ -1455,8 +1779,12 @@
       "entry_price": 0.02552,
       "entry_opportunity": 90,
       "entry_confidence": 65,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.9796
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:NOT:TREND",
@@ -1468,8 +1796,12 @@
       "entry_price": 0.000245,
       "entry_opportunity": 87,
       "entry_confidence": 71,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.6327
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JST:TREND",
@@ -1481,8 +1813,12 @@
       "entry_price": 0.14813,
       "entry_opportunity": 86,
       "entry_confidence": 64,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.1553
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JUV:RECOVERY",
@@ -1494,8 +1830,12 @@
       "entry_price": 0.194,
       "entry_opportunity": 86,
       "entry_confidence": 73,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -3.0928
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SXT:RECOVERY",
@@ -1507,8 +1847,12 @@
       "entry_price": 0.00712,
       "entry_opportunity": 85,
       "entry_confidence": 76,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.2809
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CITY:RECOVERY",
@@ -1520,8 +1864,12 @@
       "entry_price": 0.18,
       "entry_opportunity": 83,
       "entry_confidence": 65,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.5556
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LIT:RECOVERY",
@@ -1533,8 +1881,12 @@
       "entry_price": 0.743,
       "entry_opportunity": 80,
       "entry_confidence": 68,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LAZIO:RECOVERY",
@@ -1546,8 +1898,12 @@
       "entry_price": 0.247,
       "entry_opportunity": 79,
       "entry_confidence": 77,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "solana:8R8YDsuNAR3Ra5MaGKgkyd4bhapuy1ztehLrqpVJpump:NEW",
@@ -1624,8 +1980,12 @@
       "entry_price": 0.247,
       "entry_opportunity": 97,
       "entry_confidence": 74,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:ATM:BREAKOUT",
@@ -1637,8 +1997,12 @@
       "entry_price": 0.698,
       "entry_opportunity": 94,
       "entry_confidence": 73,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.2865
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SANTOS:BREAKOUT",
@@ -1650,8 +2014,12 @@
       "entry_price": 0.285,
       "entry_opportunity": 94,
       "entry_confidence": 73,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.0526
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:PSG:BREAKOUT",
@@ -1663,8 +2031,12 @@
       "entry_price": 0.256,
       "entry_opportunity": 93,
       "entry_confidence": 72,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.7344
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:ACM:BREAKOUT",
@@ -1689,8 +2061,12 @@
       "entry_price": 0.0469,
       "entry_opportunity": 100,
       "entry_confidence": 76,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LTC:TREND",
@@ -1702,8 +2078,12 @@
       "entry_price": 38.24,
       "entry_opportunity": 91,
       "entry_confidence": 73,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 1.7521
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SENT:TREND",
@@ -1715,8 +2095,12 @@
       "entry_price": 0.02545,
       "entry_opportunity": 90,
       "entry_confidence": 65,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 1.2574
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:NOT:TREND",
@@ -1728,8 +2112,12 @@
       "entry_price": 0.000245,
       "entry_opportunity": 87,
       "entry_confidence": 71,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -1.6327
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JST:TREND",
@@ -1741,8 +2129,12 @@
       "entry_price": 0.14813,
       "entry_opportunity": 86,
       "entry_confidence": 64,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.1553
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:JUV:RECOVERY",
@@ -1754,8 +2146,12 @@
       "entry_price": 0.192,
       "entry_opportunity": 86,
       "entry_confidence": 73,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -2.0833
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:SXT:RECOVERY",
@@ -1767,8 +2163,12 @@
       "entry_price": 0.00714,
       "entry_opportunity": 85,
       "entry_confidence": 76,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:CITY:RECOVERY",
@@ -1780,8 +2180,12 @@
       "entry_price": 0.18,
       "entry_opportunity": 83,
       "entry_confidence": 65,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.5556
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LIT:RECOVERY",
@@ -1793,8 +2197,12 @@
       "entry_price": 0.743,
       "entry_opportunity": 80,
       "entry_confidence": 68,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
     },
     {
       "key": "midas:LAZIO:RECOVERY",
@@ -1806,6 +2214,270 @@
       "entry_price": 0.247,
       "entry_opportunity": 79,
       "entry_confidence": 77,
+      "results": {
+        "1h": 0.0
+      },
+      "observed_at": {
+        "1h": "2026-12-11T22:08:49.297497+00:00"
+      }
+    },
+    {
+      "key": "solana:V2gz7UDkvJW6E4mJK1tAdsKi9yB3Nb7aW4UaVHGpump:NEW",
+      "asset_id": "solana:V2gz7UDkvJW6E4mJK1tAdsKi9yB3Nb7aW4UaVHGpump",
+      "symbol": "ALIEN",
+      "market": "SOLANA_DEX",
+      "hunter": "NEW",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 6.1024581716871415e-06,
+      "entry_opportunity": 70,
+      "entry_confidence": 25,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "solana:7P6Ar7jcJPbJfb3rnStRjUgE7jvcRvnMe5ifr8sWpump:NEW",
+      "asset_id": "solana:7P6Ar7jcJPbJfb3rnStRjUgE7jvcRvnMe5ifr8sWpump",
+      "symbol": "Chiqy",
+      "market": "SOLANA_DEX",
+      "hunter": "NEW",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 2.2017901997815822e-06,
+      "entry_opportunity": 52,
+      "entry_confidence": 65,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "solana:9DwryWoWgPzRR9RWitdbSgbqy1uiP3sQ7wRVDXempump:NEW",
+      "asset_id": "solana:9DwryWoWgPzRR9RWitdbSgbqy1uiP3sQ7wRVDXempump",
+      "symbol": "dih",
+      "market": "SOLANA_DEX",
+      "hunter": "NEW",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 1.8101048214049434e-06,
+      "entry_opportunity": 52,
+      "entry_confidence": 65,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "solana:8vvXUVeQePK4JuA9sooij8hdJnmvib5yMeSwFnt5pump:NEW",
+      "asset_id": "solana:8vvXUVeQePK4JuA9sooij8hdJnmvib5yMeSwFnt5pump",
+      "symbol": "ALIEN",
+      "market": "SOLANA_DEX",
+      "hunter": "NEW",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 1.6548593595786797e-06,
+      "entry_opportunity": 49,
+      "entry_confidence": 65,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "solana:486Zn6DNqZnHzjS77wPR9AhTLSreyn14Mthy1Yyopump:NEW",
+      "asset_id": "solana:486Zn6DNqZnHzjS77wPR9AhTLSreyn14Mthy1Yyopump",
+      "symbol": "Jackson",
+      "market": "SOLANA_DEX",
+      "hunter": "NEW",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 2.0792766124677447e-06,
+      "entry_opportunity": 48,
+      "entry_confidence": 65,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:COMP:BREAKOUT",
+      "asset_id": "midas:COMP",
+      "symbol": "COMP",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 11.91,
+      "entry_opportunity": 91,
+      "entry_confidence": 75,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:BOME:BREAKOUT",
+      "asset_id": "midas:BOME",
+      "symbol": "BOME",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.0004076,
+      "entry_opportunity": 76,
+      "entry_confidence": 56,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:SPK:BREAKOUT",
+      "asset_id": "midas:SPK",
+      "symbol": "SPK",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.012308,
+      "entry_opportunity": 42,
+      "entry_confidence": 57,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:RONIN:BREAKOUT",
+      "asset_id": "midas:RONIN",
+      "symbol": "RONIN",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.0307,
+      "entry_opportunity": 41,
+      "entry_confidence": 54,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:PORTO:BREAKOUT",
+      "asset_id": "midas:PORTO",
+      "symbol": "PORTO",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.254,
+      "entry_opportunity": 39,
+      "entry_confidence": 67,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:SENT:TREND",
+      "asset_id": "midas:SENT",
+      "symbol": "SENT",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "TREND",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.02577,
+      "entry_opportunity": 88,
+      "entry_confidence": 66,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:KERNEL:TREND",
+      "asset_id": "midas:KERNEL",
+      "symbol": "KERNEL",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "TREND",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.0391,
+      "entry_opportunity": 88,
+      "entry_confidence": 65,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:CFG:TREND",
+      "asset_id": "midas:CFG",
+      "symbol": "CFG",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "TREND",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.0469,
+      "entry_opportunity": 86,
+      "entry_confidence": 64,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:BEL:TREND",
+      "asset_id": "midas:BEL",
+      "symbol": "BEL",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "TREND",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.0786,
+      "entry_opportunity": 86,
+      "entry_confidence": 64,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:FORM:TREND",
+      "asset_id": "midas:FORM",
+      "symbol": "FORM",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "TREND",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.1353,
+      "entry_opportunity": 85,
+      "entry_confidence": 64,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:2Z:RECOVERY",
+      "asset_id": "midas:2Z",
+      "symbol": "2Z",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.01376,
+      "entry_opportunity": 83,
+      "entry_confidence": 67,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:THETA:RECOVERY",
+      "asset_id": "midas:THETA",
+      "symbol": "THETA",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.1192,
+      "entry_opportunity": 82,
+      "entry_confidence": 62,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:LIT:RECOVERY",
+      "asset_id": "midas:LIT",
+      "symbol": "LIT",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.743,
+      "entry_opportunity": 80,
+      "entry_confidence": 68,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:RARE:RECOVERY",
+      "asset_id": "midas:RARE",
+      "symbol": "RARE",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.00972,
+      "entry_opportunity": 78,
+      "entry_confidence": 65,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "midas:COW:RECOVERY",
+      "asset_id": "midas:COW",
+      "symbol": "COW",
+      "market": "MIDAS_KRIPTO",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-11T22:08:49.297497+00:00",
+      "entry_price": 0.0813,
+      "entry_opportunity": 77,
+      "entry_confidence": 57,
       "results": {},
       "observed_at": {}
     }

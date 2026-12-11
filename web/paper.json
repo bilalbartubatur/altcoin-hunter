@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mode": "PAPER_ONLY",
   "created_at": "2026-12-11T20:33:22.994913+00:00",
-  "updated_at": "2026-12-11T20:33:22.994913+00:00",
+  "updated_at": "2026-12-11T22:08:49.292636+00:00",
   "initial_cash_usd": 1000.0,
   "cash_usd": 713.0957789495395,
   "daily_date": "2026-12-11",
@@ -28,7 +28,8 @@
       "risk_score": 13,
       "security_status": "NOT_ASSESSED",
       "security_score": null,
-      "live_eligible": false
+      "live_eligible": false,
+      "high_watermark": 0.0469
     },
     {
       "asset_id": "midas:LAZIO",
@@ -50,7 +51,8 @@
       "risk_score": 16,
       "security_status": "NOT_ASSESSED",
       "security_score": null,
-      "live_eligible": false
+      "live_eligible": false,
+      "high_watermark": 0.247
     }
   ],
   "closed_trades": [],
