@@ -6,10 +6,10 @@ from scanner.scoring import build_signal
 def parse_rugcheck_report(report: dict | None):
     """Return provider-derived security score (higher is better), veto and evidence."""
     if not isinstance(report,dict):
-        return None,False,["RugCheck report unavailable; security is UNKNOWN."]
+        return None,False,["RugCheck report unavailable; security checks not completed."]
     raw=report.get("score_normalised")
     if not isinstance(raw,(int,float)) or isinstance(raw,bool) or not 0<=raw<=100:
-        return None,False,["RugCheck response has no valid normalized score; security is UNKNOWN."]
+        return None,False,["RugCheck response has no valid normalized score; security checks not completed."]
     risk=float(raw)
     warnings=[]
     risks=report.get("risks") or []
@@ -21,7 +21,6 @@ def parse_rugcheck_report(report: dict | None):
         label=item.get("name") or item.get("description")
         level=str(item.get("level") or "").lower()
         if label: warnings.append(f"RugCheck ({level or 'finding'}): {label}")
-    # RugCheck normalized risk is lower-is-better; danger is above ~40.
     critical=risk>=60 or any(str(x.get("level","")).lower() in ("danger","critical") for x in risks if isinstance(x,dict))
     if risk>=40: warnings.append(f"RugCheck normalized risk is high ({risk:.0f}/100).")
     elif risk>=21: warnings.append(f"RugCheck normalized risk is elevated ({risk:.0f}/100).")
@@ -52,7 +51,7 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark
     closes=[float(c["close"]) for c in candles]; last=closes[-1]
     e20=ema(closes,20); e50=ema(closes,50); e100=ema(closes,100)
     rv=relative_volume(candles); strength=rsi(closes) or 50; volatility=atr(candles) or 0; trend=adx(candles) or 0
-    if not last or e20 is None or e50 is None: 
+    if not last or e20 is None or e50 is None:
         return build_signal(asset,hunter,opportunity=0,risk=100,security=None,data_confidence=0,warnings=["Indicator calculation unavailable."])
     vol_score=min(100,(rv or 0)*30); risk=min(100,volatility/last*800 if last else 100)
     relative_strength=None
@@ -61,11 +60,11 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark
         asset_return=(closes[-1]/closes[-21]-1)*100
         benchmark_return=(benchmark_closes[-1]/benchmark_closes[-21]-1)*100
         relative_strength=asset_return-benchmark_return
-    reasons=[]; warnings=['On-chain security is not assessed: Midas symbol has no verified network/contract mapping.']; opportunity=0
+    reasons=[]; warnings=["On-chain token security is not assessed: no verified chain/contract mapping exists for this Midas asset."]; opportunity=0
     if hunter==Hunter.BREAKOUT:
         resistance=max(float(c["high"]) for c in candles[-21:-1])
         breakout=last>resistance
-        pressure=(candles[-1].get("taker_buy_base",0)/max(candles[-1].get("volume",0),1e-12))
+        pressure=candles[-1].get("taker_buy_base",0)/max(candles[-1].get("volume",0),1e-12)
         opportunity=(38 if breakout else 0)+vol_score*.25+max(0,min(20,(strength-50)*1.2))+(10 if trend>=20 else 0)+(7 if pressure>=.55 else 0)
         if breakout: reasons.append("Close broke above the previous 20-candle high.")
         else: warnings.append("No confirmed 20-candle breakout.")
@@ -85,7 +84,8 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark
         else: warnings.append("Higher-high / higher-low structure is not confirmed.")
         if trend<18: warnings.append("Trend strength (ADX) is weak.")
     elif hunter==Hunter.RECOVERY:
-        prior_low=min(float(c['low']) for c in candles[-15:-3]); reclaimed=last>e20 and closes[-2]<=e20 and last>closes[-2]
+        prior_low=min(float(c['low']) for c in candles[-15:-3])
+        reclaimed=last>e20 and closes[-2]<=e20 and last>closes[-2]
         momentum=closes[-1]>closes[-3] and strength>42
         opportunity=(38 if reclaimed else 0)+(22 if momentum else 0)+vol_score*.18+max(0,20-abs(strength-52)*.7)
         if reclaimed: reasons.append("Price reclaimed EMA20 after trading below it.")
