@@ -6,6 +6,7 @@ on:
       - 'scanner/**'
       - 'config/**'
       - 'requirements.txt'
+      - 'tests/**'
       - '.github/workflows/scan.yml'
   workflow_dispatch:
   schedule:
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment:
       name: github-pages
     steps:
@@ -28,8 +29,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m scanner.main
+      - name: Run automated tests
+        run: pytest -q
+      - name: Run market scanner
+        run: python -m scanner.main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
