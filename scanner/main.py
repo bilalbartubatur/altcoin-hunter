@@ -52,7 +52,7 @@ async def run_scan():
         if isinstance(item,dict): errors.append(item["error"])
         else: signals.extend(item)
     signals.sort(key=lambda s:(not s.vetoed,s.opportunity_score,s.confidence_score),reverse=True)
-    status="ok" if source_status and all(v=="ok" for v in source_status.values()) and assets else "partial"
+    status="ok" if source_status and all(v in ("ok","not_needed") for v in source_status.values()) and assets and not errors else "partial"
     return {"schema_version":2,"status":status,"generated_at":datetime.now(timezone.utc).isoformat(),
         "asset_count":len(assets),"signal_count":len(signals),"source_status":source_status,
         "errors":errors[:30],"signals":[s.model_dump(mode="json") for s in signals[:250]],
