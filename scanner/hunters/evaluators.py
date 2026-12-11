@@ -57,14 +57,18 @@ def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter):
         if pressure<.45: warnings.append("Taker-buy pressure is weak.")
     elif hunter==Hunter.TREND:
         aligned=last>e20>e50 and (e100 is None or e50>e100)
-        higher_lows=closes[-1]>closes[-5] and closes[-5]>closes[-10]
-        opportunity=(42 if aligned else 0)+(12 if higher_lows else 0)+vol_score*.18+min(20,max(0,(trend-15)*.7))+max(0,min(14,(strength-48)*.7))
+        lows=[float(c["low"]) for c in candles]; highs=[float(c["high"]) for c in candles]
+        higher_lows=min(lows[-5:])>min(lows[-10:-5])
+        higher_highs=max(highs[-5:])>max(highs[-10:-5])
+        structure=higher_lows and higher_highs
+        opportunity=(42 if aligned else 0)+(12 if structure else 0)+vol_score*.18+min(20,max(0,(trend-15)*.7))+max(0,min(14,(strength-48)*.7))
         if aligned: reasons.append("Bullish EMA20/50/100 alignment.")
         else: warnings.append("Bullish EMA alignment is incomplete.")
-        if higher_lows: reasons.append("Recent closes show higher-low structure.")
+        if structure: reasons.append("Recent swing structure confirms higher highs and higher lows.")
+        else: warnings.append("Higher-high / higher-low structure is not confirmed.")
         if trend<18: warnings.append("Trend strength (ADX) is weak.")
     elif hunter==Hunter.RECOVERY:
-        prior_low=min(closes[-15:-3]); reclaimed=last>e20 and closes[-2]<=e20 and last>closes[-2]
+        prior_low=min(float(c['low']) for c in candles[-15:-3]); reclaimed=last>e20 and closes[-2]<=e20 and last>closes[-2]
         momentum=closes[-1]>closes[-3] and strength>42
         opportunity=(38 if reclaimed else 0)+(22 if momentum else 0)+vol_score*.18+max(0,20-abs(strength-52)*.7)
         if reclaimed: reasons.append("Price reclaimed EMA20 after trading below it.")
