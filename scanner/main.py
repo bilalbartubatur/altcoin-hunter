@@ -4,6 +4,7 @@ from datetime import datetime,timezone
 from scanner.providers.binance import BinanceProvider
 from scanner.providers.gecko_terminal import GeckoTerminalProvider
 from scanner.providers.rugcheck import RugCheckProvider
+from scanner.providers.solana_rpc import SolanaRpcProvider
 from scanner.providers.midas import MidasUniverseProvider
 from scanner.hunters.evaluators import evaluate_new,evaluate_technical
 from scanner.models import Hunter,Market
@@ -18,16 +19,17 @@ async def _technical(provider,asset,semaphore,benchmark_candles=None):
         except Exception as exc:
             return {"error":f"{asset.symbol}: {type(exc).__name__}: {exc}"}
 
-async def _new_signal(provider,asset,semaphore):
+async def _new_signal(provider,solana_provider,asset,semaphore):
     async with semaphore:
         try:
             report=await provider.fetch_summary(asset.address)
-            signal=evaluate_new(asset,security_report=report)
-            if signal.security_score is None:
-                return signal,f"{asset.symbol}: RugCheck returned no verifiable normalized security score."
-            return signal
-        except Exception as exc:
-            return evaluate_new(asset),f"{asset.symbol}: RugCheck {type(exc).__name__}: {exc}"
+            return evaluate_new(asset,security_report=report)
+        except Exception as rug_error:
+            try:
+                fallback=await solana_provider.fetch_mint_security(asset.address)
+                return evaluate_new(asset,fallback_security=fallback,security_note=str(rug_error)[:160])
+            except Exception as rpc_error:
+                return evaluate_new(asset),f"{asset.symbol}: RugCheck and Solana RPC checks failed ({type(rug_error).__name__}; {type(rpc_error).__name__})."
 
 async def run_scan():
     binance=BinanceProvider(base_url=settings.binance_base_url,timeout=settings.request_timeout_seconds)
@@ -54,14 +56,18 @@ async def run_scan():
         source_status["geckoterminal"]="ok"; dex_assets.extend(dex_result)
     assets=midas_assets+dex_assets
     rugcheck=RugCheckProvider(base_url=settings.rugcheck_base_url,timeout=settings.request_timeout_seconds)
+    solana_rpc=SolanaRpcProvider(timeout=settings.request_timeout_seconds)
     security_semaphore=asyncio.Semaphore(2)
-    new_results=await asyncio.gather(*[_new_signal(rugcheck,a,security_semaphore) for a in dex_assets])
+    new_results=await asyncio.gather(*[_new_signal(rugcheck,solana_rpc,a,security_semaphore) for a in dex_assets])
     signals=[]; security_errors=0
     for item in new_results:
         if isinstance(item,tuple):
             signals.append(item[0]); errors.append(item[1]); security_errors+=1
         else: signals.append(item)
-    source_status["rugcheck"]="partial" if security_errors else ("ok" if dex_assets else "not_needed")
+    rugcheck_count=sum(s.security_source=="RUGCHECK" for s in signals if s.hunter==Hunter.NEW)
+    mint_check_count=sum(s.security_source=="SOLANA_MINT_CHECK" for s in signals if s.hunter==Hunter.NEW)
+    source_status["rugcheck"]="partial" if mint_check_count or security_errors else ("ok" if dex_assets else "not_needed")
+    source_status["solana_rpc"]="partial" if security_errors else ("ok" if mint_check_count else "not_needed")
     benchmark_candles=None
     if midas_assets:
         try:
@@ -79,10 +85,12 @@ async def run_scan():
     signal_dicts=[s.model_dump(mode="json") for s in signals[:250]]
     security_checked=sum(s.security_score is not None for s in signals)
     security_unassessed=len(signals)-security_checked
+    basic_security_count=sum(s.security_source=="SOLANA_MINT_CHECK" for s in signals)
+    rugcheck_security_count=sum(s.security_source=="RUGCHECK" for s in signals)
     status="ok" if source_status and all(v in ("ok","not_needed") for v in source_status.values()) and assets and not errors and not midas_uncovered else "partial"
     return {"schema_version":3,"status":status,"generated_at":datetime.now(timezone.utc).isoformat(),
         "asset_count":len(assets),"signal_count":len(signals),"source_status":source_status,
-        "security_coverage":{"checked":security_checked,"not_assessed":security_unassessed},
+        "security_coverage":{"checked":security_checked,"rugcheck":rugcheck_security_count,"basic_mint_check":basic_security_count,"not_assessed":security_unassessed},
         "midas_universe_count":len(midas_symbols),"midas_market_data_count":len(midas_assets),
         "midas_uncovered_count":len(midas_uncovered),"midas_uncovered_symbols":sorted(midas_uncovered)[:100],
         "errors":errors[:30],"signals":signal_dicts,
