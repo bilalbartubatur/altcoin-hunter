@@ -38,7 +38,7 @@ jobs:
         run: pytest -q
       - name: Run market scanner
         run: python -m scanner.main
-      - name: Persist scan, paper and backtest data
+      - name: Persist scan and paper data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -51,7 +51,7 @@ jobs:
           cp /tmp/altcoin-hunter-output/latest.json /tmp/altcoin-hunter-output/history.json /tmp/altcoin-hunter-output/paper.json web/
           git add web/latest.json web/history.json web/paper.json
           if ! git diff --cached --quiet; then
-            git commit -m "[skip ci] Update scanner, paper and DEX backtest data"
+            git commit -m "[skip ci] Update scanner and paper data"
             git push
           fi
       - uses: actions/configure-pages@v5
