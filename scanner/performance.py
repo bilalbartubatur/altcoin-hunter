@@ -85,10 +85,11 @@ def update_performance(signals: list[dict], history_path: str = "web/history.jso
     path.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
 
     summary = {}
+    observed = completed + remaining + chosen
     for hunter in ("NEW", "BREAKOUT", "TREND", "RECOVERY"):
         summary[hunter] = {}
         for horizon in HORIZONS:
-            values = [float(x["results"][horizon]) for x in completed
+            values = [float(x["results"][horizon]) for x in observed
                       if x.get("hunter") == hunter and horizon in x.get("results", {})]
             summary[hunter][horizon] = {
                 "samples": len(values),
