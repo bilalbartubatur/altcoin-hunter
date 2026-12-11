@@ -1,27 +1,42 @@
 # Architecture
 
-## Current repository structure
+## Runtime flow
 
-- `scanner/providers/`: public market-data adapters.
-- `scanner/hunters/`: signal evaluation logic.
-- `scanner/indicators.py`: basic technical indicators.
-- `scanner/scoring.py`: bounded scores and confidence safeguards.
-- `web/`: installable PWA shell.
-- `.github/workflows/scan.yml`: scheduled scanner invocation.
+1. GitHub Actions installs Python dependencies and runs the unit test suite.
+2. Binance public market-data endpoints provide liquid USDT Spot tickers and 1-hour candles.
+3. GeckoTerminal provides newly created Solana pools and included base-token metadata.
+4. RugCheck summary reports are requested for Solana NEW candidates. Missing or failed reports remain UNKNOWN.
+5. NEW evaluates DEX pool age, liquidity, turnover, and available security findings.
+6. BREAKOUT, TREND, and RECOVERY evaluate Binance 1-hour candles.
+7. The scan serializes a timestamped `web/latest.json` and deploys the dashboard to GitHub Pages.
 
-## Data integrity rules
+## Hunter definitions
 
-1. Solana assets are keyed by mint address, not ticker symbol.
-2. Binance assets are keyed by exchange symbol.
-3. Missing security data is represented as unknown and caps confidence.
-4. Critical security failures must veto a signal.
-5. Scanner outputs are research observations; they never trigger trades.
+- NEW: recent Solana DEX pools, with liquidity/volume context and RugCheck report.
+- BREAKOUT: prior 20-candle resistance, relative volume, RSI, ADX and taker-buy share.
+- TREND: EMA20/50/100 alignment, ADX and actual candle swing higher-high/higher-low structure.
+- RECOVERY: EMA20 reclaim, RSI/momentum recovery and proximity to recent swing lows.
 
-## Known gaps before production
+## Data integrity and safety
 
-- Add durable scan history and forward-return tracking (1h/4h/24h/72h).
-- Add token security checks with robust provider error handling.
-- Add candle retrieval and market-relative strength calculations for each market.
-- Add API/service layer and publish a generated `web/latest.json` artifact.
-- Add end-to-end tests against recorded fixtures and rate-limit/backoff tests.
-- Validate external APIs and GitHub Actions execution; scheduled runs may be delayed.
+1. Solana assets are keyed by mint address; Binance assets by exchange symbol.
+2. Missing security data is UNKNOWN, never a clean security approval.
+3. RugCheck normalized risk is inverted only for the displayed security score; a reported normalized risk of 90 or above vetoes the signal.
+4. Vetoed signals rank below non-vetoed candidates.
+5. Any source or candle-fetch errors make the scan status PARTIAL.
+6. No exchange credentials, wallet connection, order placement or swap execution exists.
+
+## Confirmed validation
+
+- A GitHub Actions run successfully fetched 100 assets from Binance and GeckoTerminal and produced 260 signals.
+- Binance public market data and GeckoTerminal returned successfully in that run.
+- RugCheck returned successfully for the DEX candidates in a subsequent scanner run.
+- Unit tests are executed before each scheduled/manual scan; see the latest Actions run for the exact count and result.
+
+## Remaining work
+
+- Durable historical scan storage and forward outcome tracking at 1h/4h/24h/72h.
+- More extensive recorded-fixture, rate-limit, timeout, malformed-payload and regression tests.
+- Solana DEX candle-based technical evaluation and verified cross-market token identity.
+- Broader market-relative strength and false-breakout validation.
+- Long-running reliability observation. A successful individual run is not proof of continuous production reliability.
