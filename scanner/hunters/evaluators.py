@@ -26,7 +26,7 @@ def parse_rugcheck_report(report: dict | None):
     elif risk>=21: warnings.append(f"RugCheck normalized risk is elevated ({risk:.0f}/100).")
     return round(100-risk),critical,warnings
 
-def evaluate_new(asset: Asset,now=None,security_report: dict | None = None):
+def evaluate_new(asset: Asset,now=None,security_report: dict | None = None, fallback_security=None, security_note: str | None = None):
     age_hours=None
     if asset.pair_created_at:
         from datetime import datetime,timezone
@@ -40,10 +40,18 @@ def evaluate_new(asset: Asset,now=None,security_report: dict | None = None):
     if liq<=0: warnings.append("Liquidity is missing or zero.")
     if not asset.address: warnings.append("Token contract/mint address is missing.")
     security_score,critical,security_warnings=parse_rugcheck_report(security_report)
+    security_source="RUGCHECK" if security_score is not None else None
     warnings.extend(security_warnings)
+    if security_score is None and fallback_security is not None:
+        security_score,critical,fallback_warnings=fallback_security
+        security_source="SOLANA_MINT_CHECK"
+        warnings.append("Basic on-chain mint-authority check only; holder concentration, liquidity locks, honeypot and token extensions are not fully assessed.")
+        if security_note: warnings.append("RugCheck unavailable; used Solana RPC fallback.")
+        warnings.extend(fallback_warnings)
     confidence=65 if asset.pair_created_at and asset.address and liq>0 else 25
+    if security_source=="SOLANA_MINT_CHECK": confidence=min(confidence,55)
     return build_signal(asset,Hunter.NEW,opportunity=opportunity,risk=100-min(100,liq/2000),security=security_score,
-        data_confidence=confidence,reasons=reasons,warnings=warnings,critical_security_failure=critical)
+        data_confidence=confidence,reasons=reasons,warnings=warnings,critical_security_failure=critical,security_source=security_source)
 
 def evaluate_technical(asset: Asset,candles: list[dict],hunter: Hunter,benchmark_candles: list[dict] | None = None):
     if len(candles)<60:
