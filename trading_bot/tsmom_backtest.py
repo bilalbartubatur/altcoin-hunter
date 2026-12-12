@@ -93,8 +93,25 @@ def main():
     turnover=dict(universe)
     if len(data)<15:
         raise SystemExit(f"Only {len(data)} symbols have sufficient history; need >=15. Skipped={skipped}")
-    report=portfolio_backtest(data,start_equity=10000,fee=0.0005,slippage=0.0005,
-                              risk_fraction=0.003,max_positions=8,max_gross_fraction=1.0)
+    params={"start_equity":10000,"fee":0.0005,"slippage":0.0005,
+            "risk_fraction":0.003,"max_positions":8,"max_gross_fraction":1.0}
+    report=portfolio_backtest(data,**params)
+    all_dates=sorted({bar.timestamp for rows in data.values() for bar in rows})
+    cutoff=all_dates[int(len(all_dates)*0.75)]
+    warmup_ms=120*86400_000
+    ins_data={sym:[bar for bar in rows if bar.timestamp<cutoff] for sym,rows in data.items()}
+    oos_data={sym:[bar for bar in rows if bar.timestamp>=cutoff-warmup_ms] for sym,rows in data.items()}
+    ins_data={sym:rows for sym,rows in ins_data.items() if len(rows)>=180}
+    oos_data={sym:rows for sym,rows in oos_data.items() if len(rows)>=180}
+    ins=portfolio_backtest(ins_data,**params)
+    oos=portfolio_backtest(oos_data,**params)
+    report["validation_periods"]={
+      "in_sample":{"cutoff_exclusive":datetime.fromtimestamp(cutoff/1000,timezone.utc).isoformat(),
+                   **{k:v for k,v in ins.items() if k!="trade_log"}},
+      "out_of_sample":{"start_including_warmup":datetime.fromtimestamp(cutoff/1000,timezone.utc).isoformat(),
+                       "trades_after_120_day_warmup":oos["trades"],
+                       **{k:v for k,v in oos.items() if k!="trade_log"}}
+    }
     report.update({
       "exchange":"Binance USD-M perpetuals","timeframe":"1d",
       "window_start":start.isoformat(),"window_end":end.isoformat(),
