@@ -52,3 +52,17 @@ def test_insufficient_candles_produce_no_signal():
 
 def test_backtest_trade_net_pnl_deducts_both_entry_and_exit_fees():
     assert trade_net_pnl(100, 2, 3, 1) == 94
+
+
+
+def test_trade_summary_groups_by_side_and_symbol():
+    from trading_bot.backtest import summarize_trades
+    trades = [
+        {"symbol": "BTC/USDT", "side": "LONG", "net_pnl": 10.0},
+        {"symbol": "BTC/USDT", "side": "LONG", "net_pnl": -5.0},
+        {"symbol": "ETH/USDT", "side": "SHORT", "net_pnl": 4.0},
+    ]
+    result = summarize_trades(trades)
+    assert result["by_side"]["LONG"]["net_pnl"] == 5.0
+    assert result["by_side"]["SHORT"]["trades"] == 1
+    assert result["by_symbol"]["BTC/USDT"]["trades"] == 2
