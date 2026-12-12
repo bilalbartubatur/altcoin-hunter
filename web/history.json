@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T15:43:01.227855+00:00",
+  "updated_at": "2026-12-12T16:27:16.326568+00:00",
   "active": [
     {
       "key": "solana:J1Ugqsh3XCN7i2b6Gq8kVAWnitq5VuzREESQG2cyHSSS:NEW",
@@ -3022,10 +3022,12 @@
       "entry_opportunity": 81,
       "entry_confidence": 60,
       "results": {
-        "1h": 0.3448
+        "1h": 0.3448,
+        "4h": -0.3448
       },
       "observed_at": {
-        "1h": "2026-12-12T11:07:58.782853+00:00"
+        "1h": "2026-12-12T11:07:58.782853+00:00",
+        "4h": "2026-12-12T16:27:16.326568+00:00"
       }
     },
     {
@@ -3302,8 +3304,14 @@
       "entry_price": 0.00029,
       "entry_opportunity": 81,
       "entry_confidence": 60,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.3448,
+        "4h": -0.3448
+      },
+      "observed_at": {
+        "1h": "2026-12-12T16:27:16.326568+00:00",
+        "4h": "2026-12-12T16:27:16.326568+00:00"
+      }
     },
     {
       "key": "binance:COW:RECOVERY",
@@ -3575,8 +3583,14 @@
       "entry_price": 0.00029,
       "entry_opportunity": 81,
       "entry_confidence": 60,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.3448,
+        "4h": -0.3448
+      },
+      "observed_at": {
+        "1h": "2026-12-12T16:27:16.326568+00:00",
+        "4h": "2026-12-12T16:27:16.326568+00:00"
+      }
     },
     {
       "key": "binance:COW:RECOVERY",
@@ -3830,10 +3844,12 @@
       "entry_opportunity": 81,
       "entry_confidence": 62,
       "results": {
-        "1h": -0.7004
+        "1h": -0.7004,
+        "4h": 0.3017
       },
       "observed_at": {
-        "1h": "2026-12-12T14:41:48.855287+00:00"
+        "1h": "2026-12-12T14:41:48.855287+00:00",
+        "4h": "2026-12-12T16:27:16.326568+00:00"
       }
     },
     {
@@ -3846,8 +3862,14 @@
       "entry_price": 0.00029,
       "entry_opportunity": 81,
       "entry_confidence": 60,
-      "results": {},
-      "observed_at": {}
+      "results": {
+        "1h": -0.3448,
+        "4h": -0.3448
+      },
+      "observed_at": {
+        "1h": "2026-12-12T16:27:16.326568+00:00",
+        "4h": "2026-12-12T16:27:16.326568+00:00"
+      }
     },
     {
       "key": "binance:COW:RECOVERY",
@@ -3873,10 +3895,12 @@
       "entry_opportunity": 89,
       "entry_confidence": 62,
       "results": {
-        "1h": -1.5584
+        "1h": -1.5584,
+        "4h": -1.039
       },
       "observed_at": {
-        "1h": "2026-12-12T14:41:48.855287+00:00"
+        "1h": "2026-12-12T14:41:48.855287+00:00",
+        "4h": "2026-12-12T16:27:16.326568+00:00"
       }
     },
     {
@@ -4156,10 +4180,12 @@
       "entry_opportunity": 89,
       "entry_confidence": 62,
       "results": {
-        "1h": -1.5584
+        "1h": -1.5584,
+        "4h": -1.039
       },
       "observed_at": {
-        "1h": "2026-12-12T14:41:48.855287+00:00"
+        "1h": "2026-12-12T14:41:48.855287+00:00",
+        "4h": "2026-12-12T16:27:16.326568+00:00"
       }
     },
     {
@@ -4439,10 +4465,12 @@
       "entry_opportunity": 89,
       "entry_confidence": 62,
       "results": {
-        "1h": -2.0672
+        "1h": -2.0672,
+        "4h": -1.5504
       },
       "observed_at": {
-        "1h": "2026-12-12T14:41:48.855287+00:00"
+        "1h": "2026-12-12T14:41:48.855287+00:00",
+        "4h": "2026-12-12T16:27:16.326568+00:00"
       }
     },
     {
@@ -5158,6 +5186,201 @@
       "entry_price": 2.76,
       "entry_opportunity": 88,
       "entry_confidence": 67,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:SUSHI:BREAKOUT",
+      "asset_id": "binance:SUSHI",
+      "symbol": "SUSHI",
+      "market": "BINANCE_SPOT",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.1314,
+      "entry_opportunity": 100,
+      "entry_confidence": 73,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:VANA:BREAKOUT",
+      "asset_id": "binance:VANA",
+      "symbol": "VANA",
+      "market": "BINANCE_SPOT",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.625,
+      "entry_opportunity": 89,
+      "entry_confidence": 62,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:CITY:BREAKOUT",
+      "asset_id": "binance:CITY",
+      "symbol": "CITY",
+      "market": "BINANCE_SPOT",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.229,
+      "entry_opportunity": 62,
+      "entry_confidence": 73,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:ROSE:BREAKOUT",
+      "asset_id": "binance:ROSE",
+      "symbol": "ROSE",
+      "market": "BINANCE_SPOT",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.00356,
+      "entry_opportunity": 62,
+      "entry_confidence": 62,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:PARTI:BREAKOUT",
+      "asset_id": "binance:PARTI",
+      "symbol": "PARTI",
+      "market": "BINANCE_SPOT",
+      "hunter": "BREAKOUT",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.0302,
+      "entry_opportunity": 61,
+      "entry_confidence": 68,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:PORTO:TREND",
+      "asset_id": "binance:PORTO",
+      "symbol": "PORTO",
+      "market": "BINANCE_SPOT",
+      "hunter": "TREND",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.429,
+      "entry_opportunity": 100,
+      "entry_confidence": 80,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:CITY:TREND",
+      "asset_id": "binance:CITY",
+      "symbol": "CITY",
+      "market": "BINANCE_SPOT",
+      "hunter": "TREND",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.229,
+      "entry_opportunity": 100,
+      "entry_confidence": 80,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:ACT:TREND",
+      "asset_id": "binance:ACT",
+      "symbol": "ACT",
+      "market": "BINANCE_SPOT",
+      "hunter": "TREND",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.01264,
+      "entry_opportunity": 96,
+      "entry_confidence": 74,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:SUSHI:TREND",
+      "asset_id": "binance:SUSHI",
+      "symbol": "SUSHI",
+      "market": "BINANCE_SPOT",
+      "hunter": "TREND",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.1314,
+      "entry_opportunity": 95,
+      "entry_confidence": 71,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:SHELL:TREND",
+      "asset_id": "binance:SHELL",
+      "symbol": "SHELL",
+      "market": "BINANCE_SPOT",
+      "hunter": "TREND",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.03337,
+      "entry_opportunity": 95,
+      "entry_confidence": 68,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:BARD:RECOVERY",
+      "asset_id": "binance:BARD",
+      "symbol": "BARD",
+      "market": "BINANCE_SPOT",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.0806,
+      "entry_opportunity": 94,
+      "entry_confidence": 79,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:RAD:RECOVERY",
+      "asset_id": "binance:RAD",
+      "symbol": "RAD",
+      "market": "BINANCE_SPOT",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.146,
+      "entry_opportunity": 93,
+      "entry_confidence": 75,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:STX:RECOVERY",
+      "asset_id": "binance:STX",
+      "symbol": "STX",
+      "market": "BINANCE_SPOT",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.2006,
+      "entry_opportunity": 89,
+      "entry_confidence": 67,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:FIL:RECOVERY",
+      "asset_id": "binance:FIL",
+      "symbol": "FIL",
+      "market": "BINANCE_SPOT",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.3938,
+      "entry_opportunity": 89,
+      "entry_confidence": 63,
+      "results": {},
+      "observed_at": {}
+    },
+    {
+      "key": "binance:DYDX:RECOVERY",
+      "asset_id": "binance:DYDX",
+      "symbol": "DYDX",
+      "market": "BINANCE_SPOT",
+      "hunter": "RECOVERY",
+      "opened_at": "2026-12-12T16:27:16.326568+00:00",
+      "entry_price": 0.05381,
+      "entry_opportunity": 89,
+      "entry_confidence": 62,
       "results": {},
       "observed_at": {}
     }
