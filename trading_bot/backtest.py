@@ -1,0 +1,190 @@
+from __future__ import annotations
+
+import csv, json, os, time
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+import ccxt
+from trading_bot.core import Candle, evaluate, position_size
+
+# Fixed, disclosed universe; this is not survivorship-bias-free.
+SYMBOLS = [
+    "BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "XRP/USDT:USDT",
+    "BNB/USDT:USDT", "DOGE/USDT:USDT", "ADA/USDT:USDT", "LINK/USDT:USDT",
+    "LTC/USDT:USDT", "AVAX/USDT:USDT", "DOT/USDT:USDT", "TRX/USDT:USDT",
+    "BCH/USDT:USDT", "SUI/USDT:USDT", "APT/USDT:USDT", "NEAR/USDT:USDT",
+]
+DAYS = int(os.getenv("BACKTEST_DAYS", "730"))
+START_EQUITY = float(os.getenv("BACKTEST_EQUITY", "10000"))
+RISK = float(os.getenv("RISK_PER_TRADE", "0.005"))
+MAX_POSITIONS = int(os.getenv("MAX_POSITIONS", "3"))
+FEE = float(os.getenv("BACKTEST_FEE", "0.0005"))       # 5 bps per side
+SLIPPAGE = float(os.getenv("BACKTEST_SLIPPAGE", "0.0005")) # 5 bps per side
+FUNDING_8H = float(os.getenv("BACKTEST_FUNDING_8H", "0.0001")) # conservative 1 bp/8h proxy
+
+
+def fetch_history(exchange, symbol, timeframe, since):
+    rows, cursor = [], since
+    while True:
+        batch = exchange.fetch_ohlcv(symbol, timeframe, since=cursor, limit=300)
+        if not batch:
+            break
+        fresh = [r for r in batch if not rows or r[0] > rows[-1][0]]
+        if fresh:
+            rows.extend(fresh)
+            cursor = fresh[-1][0] + 1
+        if len(batch) < 300 or cursor >= exchange.milliseconds() - 60_000:
+            break
+        time.sleep(exchange.rateLimit / 1000)
+    return rows
+
+
+def candles(rows):
+    return [Candle(int(r[0]), *map(float, r[1:6])) for r in rows]
+
+
+def main():
+    exchange = ccxt.okx({"enableRateLimit": True, "options": {"defaultType": "swap"}})
+    exchange.load_markets()
+    since = exchange.milliseconds() - DAYS * 86400_000
+    data, skipped = {}, {}
+    for symbol in SYMBOLS:
+        try:
+            if symbol not in exchange.markets:
+                skipped[symbol] = "market unavailable"
+                continue
+            raw1 = fetch_history(exchange, symbol, "1h", since)
+            raw4 = fetch_history(exchange, symbol, "4h", since)
+            c1, c4 = candles(raw1), candles(raw4)
+            if len(c1) < 24 * 90 or len(c4) < 6 * 90:
+                skipped[symbol] = f"insufficient history ({len(c1)} 1h, {len(c4)} 4h)"
+                continue
+            data[symbol] = (c1, c4)
+            print(f"DATA {symbol}: {len(c1)} 1h / {len(c4)} 4h")
+        except Exception as exc:
+            skipped[symbol] = f"{type(exc).__name__}: {exc}"
+            print(f"SKIP {symbol}: {skipped[symbol]}")
+
+    # Build timestamp-indexed closed candles. Signals use only bars available before
+    # the next bar; entries occur at the following bar open.
+    events = []
+    for symbol, (one, four) in data.items():
+        four_by_ts = {c.timestamp: c for c in four}
+        four_list = []
+        j = 0
+        for i in range(60, len(one)-1):
+            bar = one[i]
+            # Include only 4h candles that have fully closed by this 1h bar's close.
+            while j < len(four) and four[j].timestamp + 4*3600_000 <= bar.timestamp + 3600_000:
+                four_list.append(four[j]); j += 1
+            if len(four_list) < 60:
+                continue
+            signal = evaluate(symbol, one[:i+1], four_list)
+            if signal:
+                events.append((one[i+1].timestamp, symbol, signal, one[i+1]))
+
+    events.sort(key=lambda x: x[0])
+    equity = START_EQUITY
+    peak = equity
+    max_dd = 0.0
+    positions, trades = {}, []
+    last_day, day_start = None, equity
+    daily_locked = False
+
+    def close_position(symbol, exit_price, timestamp, reason):
+        nonlocal equity
+        p = positions.pop(symbol)
+        direction = 1 if p["side"] == "LONG" else -1
+        fill = exit_price * (1 - SLIPPAGE if direction == 1 else 1 + SLIPPAGE)
+        gross = (fill - p["entry"]) * p["qty"] * direction
+        held_hours = max(1, (timestamp-p["entry_ts"]) / 3600_000)
+        funding = p["entry"] * p["qty"] * FUNDING_8H * (held_hours / 8) * (1 if direction == 1 else -1)
+        exit_fee = fill * p["qty"] * FEE
+        net = gross - exit_fee - funding
+        equity += net
+        trades.append({"symbol":symbol,"side":p["side"],"entry_time":datetime.fromtimestamp(p["entry_ts"]/1000,timezone.utc).isoformat(),
+                       "exit_time":datetime.fromtimestamp(timestamp/1000,timezone.utc).isoformat(),
+                       "entry":p["entry"],"exit":fill,"qty":p["qty"],"gross_pnl":gross,
+                       "fees":p["entry_fee"]+exit_fee,"funding_estimate":funding,"net_pnl":net,
+                       "return_pct":net/(p["entry"]*p["qty"])*100,"reason":reason})
+
+    for ts, symbol, signal, nextbar in events:
+        day = datetime.fromtimestamp(ts/1000,timezone.utc).date().isoformat()
+        if day != last_day:
+            last_day, day_start, daily_locked = day, equity, False
+
+        # First manage any open position for this symbol using OHLC; if stop and target
+        # both touch in the same bar, assume stop was hit first (conservative).
+        if symbol in positions:
+            p = positions[symbol]
+            bar = nextbar
+            if p["side"] == "LONG":
+                stop_hit, target_hit = bar.low <= p["stop"], bar.high >= p["target"]
+            else:
+                stop_hit, target_hit = bar.high >= p["stop"], bar.low <= p["target"]
+            if stop_hit or target_hit:
+                close_position(symbol, p["stop"] if stop_hit else p["target"], ts, "STOP" if stop_hit else "TARGET")
+        if equity <= day_start * (1 - 0.02):
+            daily_locked = True
+        if daily_locked or symbol in positions or len(positions) >= MAX_POSITIONS:
+            continue
+        # Only take next-open entries, not signal-close fills.
+        entry = nextbar.open * (1 + SLIPPAGE if signal.side == "LONG" else 1 - SLIPPAGE)
+        shift = entry - signal.entry
+        stop = signal.stop + shift
+        target = signal.target + shift
+        qty = position_size(equity, RISK, entry, stop)
+        if qty <= 0:
+            continue
+        entry_fee = entry * qty * FEE
+        equity -= entry_fee
+        positions[symbol] = {"side":signal.side,"entry":entry,"entry_ts":ts,"qty":qty,
+                             "stop":stop,"target":target,"entry_fee":entry_fee}
+        peak = max(peak, equity)
+        max_dd = max(max_dd, (peak-equity)/peak)
+
+    # Close remaining positions at each symbol's last available close.
+    for symbol in list(positions):
+        last = data[symbol][0][-1]
+        close_position(symbol, last.close, last.timestamp, "END_OF_TEST")
+    peak = max(peak, equity)
+    max_dd = max(max_dd, (peak-equity)/peak if peak else 0)
+
+    wins = [t for t in trades if t["net_pnl"] > 0]
+    losses = [t for t in trades if t["net_pnl"] <= 0]
+    gross_profit = sum(t["net_pnl"] for t in wins)
+    gross_loss = abs(sum(t["net_pnl"] for t in losses))
+    report = {
+        "status":"completed" if data else "no_data",
+        "exchange":"OKX public USDT perpetual OHLCV",
+        "period_days_requested":DAYS,
+        "symbols_requested":SYMBOLS,
+        "symbols_tested":list(data),
+        "symbols_skipped":skipped,
+        "candles_1h":sum(len(v[0]) for v in data.values()),
+        "candles_4h":sum(len(v[1]) for v in data.values()),
+        "start_equity":START_EQUITY,"end_equity":equity,
+        "net_return_pct":(equity/START_EQUITY-1)*100,
+        "max_drawdown_pct":max_dd*100,
+        "trades":len(trades),"win_rate_pct":(len(wins)/len(trades)*100 if trades else 0),
+        "profit_factor":gross_profit/gross_loss if gross_loss else None,
+        "average_trade_net":sum(t["net_pnl"] for t in trades)/len(trades) if trades else 0,
+        "assumptions":{"risk_per_trade":RISK,"max_positions":MAX_POSITIONS,"daily_loss_lock_pct":2,
+                       "fee_per_side":FEE,"slippage_per_side":SLIPPAGE,
+                       "funding_estimate_per_8h":FUNDING_8H,
+                       "entry":"next 1h open","intrabar_collision":"stop-first",
+                       "funding":"flat adverse proxy, not historical funding data"},
+        "warning":"Fixed current-symbol universe; survivorship bias remains. Funding is a proxy, not historical exchange funding. Results are not a live-performance guarantee.",
+        "generated_at":datetime.now(timezone.utc).isoformat()
+    }
+    Path("backtest-results").mkdir(exist_ok=True)
+    Path("backtest-results/report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    with open("backtest-results/trades.csv","w",newline="",encoding="utf-8") as f:
+        fields=list(trades[0]) if trades else ["symbol","side","entry_time","exit_time","net_pnl"]
+        w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(trades)
+    print(json.dumps(report,indent=2))
+
+
+if __name__ == "__main__":
+    main()
