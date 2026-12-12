@@ -1,28 +1,34 @@
 # ALTCOIN HUNTER — Two independent research engines
 
-This change adds two separate research tracks. They are not blended into one strategy.
+This revision adds two distinct research tracks. Their positions and returns are never blended.
 
-## A. Daily multi-lookback TSMOM (Binance USD-M target)
+## A. Daily multi-lookback TSMOM — Binance USD-M
 
-- Daily completed-candle signals; no 1h EMA pullback or 20-bar range engine.
-- Entry requires simultaneous 20-day and 55-day Donchian breakout.
-- Exit uses 10-day / 20-day Donchian channel logic and a 3 ATR trailing stop.
-- ATR risk sizing: 0.30% equity risk per position, 15% per-symbol notional cap, 8 positions, 100% gross-notional cap.
-- Intended universe: top 20 active USDT perpetual contracts by 24h quote volume, refreshed before each research run.
-- Signals are filled at the next daily open; fee and slippage charged on both sides.
-- Survivorship bias is present if today's top-20 list is applied to the entire historical period. The run must disclose symbol start dates and missing history.
+- Replaces the previous 1h EMA-pullback + 20-bar range strategy as the new directional research engine.
+- Daily completed-candle signals; no 1h EMA pullback or range-reversion entry.
+- Entry requires simultaneous 20-day and 55-day Donchian breakouts.
+- Exit uses the 10-day/20-day Donchian exit channel and a 3 ATR trailing stop.
+- ATR sizing risks 0.30% of equity per position, capped at 15% notional per symbol.
+- Maximum 8 concurrent positions and 100% gross notional.
+- Selects 20 contracts from a fixed USDT-perpetual candidate set, ranked by trailing 30-day quote turnover.
+- Official Binance Vision daily klines and historical funding settlement archives are used. Positive funding costs longs and credits shorts; funding notional is approximated at entry price.
+- Signals use completed daily candles and fill at the next daily open. Fees and slippage are each modeled at 5 bps per side.
+- Historical funding coverage is reported per symbol. A report with fewer than 15 covered symbols fails CI validation.
+- Fixed candidate list and current liquidity ranking create survivorship/selection bias. This is not a point-in-time historical universe.
 
-## B. Cointegration / relative-value research (OKX maker-only execution design)
+## B. Cointegration pairs — signal research + OKX maker-only guard
 
-- Rolling OLS hedge ratio and residual z-score are implemented as a signal primitive.
-- Entry threshold |z| >= 2.0; intended exit when |z| <= 0.5; stop threshold must be added by the portfolio simulator before any paper deployment.
-- This module is not a proof of cointegration by itself. Pair selection must add an Engle-Granger test and correct for multiple comparisons before a pair is approved.
-- OKX CCXT order params enforce postOnly=True. Maker orders can remain unfilled or be cancelled; the eventual simulator must model queue position, partial fills, and adverse selection.
-- No authenticated order placement is implemented.
+- Rolling OLS hedge ratio, Engle-Granger cointegration test, and residual z-score are implemented.
+- Entry requires cointegration p-value <= 0.05 and absolute residual z-score >= 2.0.
+- Intended mean-reversion exit is |z| <= 0.5.
+- The screen_pairs function ranks candidate pairs by Engle-Granger p-value.
+- OKX CCXT order params enforce postOnly=True and tdMode=cross. The caller must handle unfilled orders, cancellations, repricing, partial fills and queue position.
+- No authenticated OKX order placement or historical pairs portfolio backtest is enabled yet. The module is research-only; it does not send orders.
 
-## Safety and validation status
+## Validation and safety
 
-- Research-only. No live orders or API secrets.
-- The TSMOM backtest module is a pure simulator; an exchange-data runner/workflow is required before any performance claim.
-- The pairs module currently supplies signal math and a post-only parameter guard, not a complete backtest or execution engine.
-- Do not combine TSMOM and pairs results into one equity curve.
+- GitHub Actions runs the full pytest suite and the 730-day Binance daily TSMOM backtest.
+- Research outputs include chronological in-sample and final 25% out-of-sample metrics.
+- The OOS split uses a 120-day indicator warmup before the OOS entry window.
+- Backtest costs include commissions, slippage and historical funding where archives are available; no liquidation or order-book queue model exists.
+- No live orders, API keys, or real-money execution are enabled. A positive historical result is not proof of a durable edge.
