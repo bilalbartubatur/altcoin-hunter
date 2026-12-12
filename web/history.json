@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T17:52:07.161004+00:00",
+  "updated_at": "2026-12-12T17:53:07.461898+00:00",
   "active": [
     {
       "key": "solana:J1Ugqsh3XCN7i2b6Gq8kVAWnitq5VuzREESQG2cyHSSS:NEW",
@@ -5259,7 +5259,7 @@
         "1h": 0.1522
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5273,10 +5273,10 @@
       "entry_opportunity": 89,
       "entry_confidence": 62,
       "results": {
-        "1h": 1.28
+        "1h": 1.44
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5290,10 +5290,10 @@
       "entry_opportunity": 62,
       "entry_confidence": 73,
       "results": {
-        "1h": -3.0568
+        "1h": -3.9301
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5310,7 +5310,7 @@
         "1h": 0.5618
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5327,7 +5327,7 @@
         "1h": -0.6623
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5341,10 +5341,10 @@
       "entry_opportunity": 100,
       "entry_confidence": 80,
       "results": {
-        "1h": 0.2331
+        "1h": -0.4662
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5358,10 +5358,10 @@
       "entry_opportunity": 100,
       "entry_confidence": 80,
       "results": {
-        "1h": -3.0568
+        "1h": -3.9301
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5375,10 +5375,10 @@
       "entry_opportunity": 96,
       "entry_confidence": 74,
       "results": {
-        "1h": 1.1076
+        "1h": 1.0285
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5395,7 +5395,7 @@
         "1h": 0.1522
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5412,7 +5412,7 @@
         "1h": -3.8358
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5426,10 +5426,10 @@
       "entry_opportunity": 94,
       "entry_confidence": 79,
       "results": {
-        "1h": -0.1241
+        "1h": -0.2481
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5443,10 +5443,10 @@
       "entry_opportunity": 93,
       "entry_confidence": 75,
       "results": {
-        "1h": -2.7397
+        "1h": -2.0548
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5463,7 +5463,7 @@
         "1h": 0.5982
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5480,7 +5480,7 @@
         "1h": -0.0762
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5494,10 +5494,10 @@
       "entry_opportunity": 89,
       "entry_confidence": 62,
       "results": {
-        "1h": 0.5203
+        "1h": 0.4646
       },
       "observed_at": {
-        "1h": "2026-12-12T17:50:19.753296+00:00"
+        "1h": "2026-12-12T17:51:09.363907+00:00"
       }
     },
     {
@@ -5701,8 +5701,8 @@
       "symbol": "JUV",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
-      "entry_price": 0.212,
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
+      "entry_price": 0.211,
       "entry_opportunity": 100,
       "entry_confidence": 80,
       "results": {},
@@ -5714,7 +5714,7 @@
       "symbol": "ENJ",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
       "entry_price": 0.01616,
       "entry_opportunity": 87,
       "entry_confidence": 62,
@@ -5727,7 +5727,7 @@
       "symbol": "AUCTION",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
       "entry_price": 2.042,
       "entry_opportunity": 68,
       "entry_confidence": 52,
@@ -5740,7 +5740,7 @@
       "symbol": "PARTI",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
       "entry_price": 0.03,
       "entry_opportunity": 64,
       "entry_confidence": 71,
@@ -5753,8 +5753,8 @@
       "symbol": "CHIP",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
-      "entry_price": 0.01981,
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
+      "entry_price": 0.01976,
       "entry_opportunity": 64,
       "entry_confidence": 57,
       "results": {},
@@ -5766,8 +5766,8 @@
       "symbol": "JUV",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
-      "entry_price": 0.212,
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
+      "entry_price": 0.211,
       "entry_opportunity": 100,
       "entry_confidence": 83,
       "results": {},
@@ -5779,8 +5779,8 @@
       "symbol": "CITY",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
-      "entry_price": 0.222,
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
+      "entry_price": 0.22,
       "entry_opportunity": 100,
       "entry_confidence": 76,
       "results": {},
@@ -5792,7 +5792,7 @@
       "symbol": "BAR",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
       "entry_price": 0.173,
       "entry_opportunity": 100,
       "entry_confidence": 75,
@@ -5805,8 +5805,8 @@
       "symbol": "PORTO",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
-      "entry_price": 0.43,
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
+      "entry_price": 0.427,
       "entry_opportunity": 100,
       "entry_confidence": 71,
       "results": {},
@@ -5818,8 +5818,8 @@
       "symbol": "DYM",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
-      "entry_price": 0.01034,
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
+      "entry_price": 0.01028,
       "entry_opportunity": 97,
       "entry_confidence": 77,
       "results": {},
@@ -5831,7 +5831,7 @@
       "symbol": "LIT",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
       "entry_price": 0.743,
       "entry_opportunity": 87,
       "entry_confidence": 68,
@@ -5844,7 +5844,7 @@
       "symbol": "FORM",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
       "entry_price": 0.1376,
       "entry_opportunity": 87,
       "entry_confidence": 66,
@@ -5857,7 +5857,7 @@
       "symbol": "KAT",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
       "entry_price": 0.00233,
       "entry_opportunity": 86,
       "entry_confidence": 66,
@@ -5870,7 +5870,7 @@
       "symbol": "INJ",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
       "entry_price": 4.868,
       "entry_opportunity": 86,
       "entry_confidence": 57,
@@ -5883,7 +5883,7 @@
       "symbol": "EUL",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:50:19.753296+00:00",
+      "opened_at": "2026-12-12T17:51:09.363907+00:00",
       "entry_price": 0.702,
       "entry_opportunity": 86,
       "entry_confidence": 56,
@@ -5896,8 +5896,8 @@
       "symbol": "JUV",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
-      "entry_price": 0.209,
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
+      "entry_price": 0.208,
       "entry_opportunity": 100,
       "entry_confidence": 80,
       "results": {},
@@ -5909,8 +5909,8 @@
       "symbol": "ENJ",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
-      "entry_price": 0.01616,
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
+      "entry_price": 0.01617,
       "entry_opportunity": 87,
       "entry_confidence": 62,
       "results": {},
@@ -5922,7 +5922,7 @@
       "symbol": "AUCTION",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
       "entry_price": 2.042,
       "entry_opportunity": 68,
       "entry_confidence": 52,
@@ -5935,8 +5935,8 @@
       "symbol": "PARTI",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
-      "entry_price": 0.03,
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
+      "entry_price": 0.0302,
       "entry_opportunity": 64,
       "entry_confidence": 71,
       "results": {},
@@ -5948,8 +5948,8 @@
       "symbol": "CHIP",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
-      "entry_price": 0.01974,
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
+      "entry_price": 0.01973,
       "entry_opportunity": 64,
       "entry_confidence": 57,
       "results": {},
@@ -5961,8 +5961,8 @@
       "symbol": "JUV",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
-      "entry_price": 0.209,
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
+      "entry_price": 0.208,
       "entry_opportunity": 100,
       "entry_confidence": 83,
       "results": {},
@@ -5974,8 +5974,8 @@
       "symbol": "CITY",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
-      "entry_price": 0.221,
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
+      "entry_price": 0.22,
       "entry_opportunity": 100,
       "entry_confidence": 76,
       "results": {},
@@ -5987,7 +5987,7 @@
       "symbol": "BAR",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
       "entry_price": 0.172,
       "entry_opportunity": 100,
       "entry_confidence": 75,
@@ -6000,8 +6000,8 @@
       "symbol": "PORTO",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
-      "entry_price": 0.436,
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
+      "entry_price": 0.443,
       "entry_opportunity": 100,
       "entry_confidence": 71,
       "results": {},
@@ -6013,8 +6013,8 @@
       "symbol": "DYM",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
-      "entry_price": 0.0103,
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
+      "entry_price": 0.01034,
       "entry_opportunity": 97,
       "entry_confidence": 77,
       "results": {},
@@ -6026,7 +6026,7 @@
       "symbol": "LIT",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
       "entry_price": 0.743,
       "entry_opportunity": 87,
       "entry_confidence": 68,
@@ -6039,7 +6039,7 @@
       "symbol": "FORM",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
       "entry_price": 0.1372,
       "entry_opportunity": 87,
       "entry_confidence": 66,
@@ -6052,7 +6052,7 @@
       "symbol": "KAT",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
       "entry_price": 0.00234,
       "entry_opportunity": 86,
       "entry_confidence": 66,
@@ -6065,8 +6065,8 @@
       "symbol": "INJ",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
-      "entry_price": 4.868,
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
+      "entry_price": 4.865,
       "entry_opportunity": 86,
       "entry_confidence": 57,
       "results": {},
@@ -6078,7 +6078,7 @@
       "symbol": "EUL",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T17:52:07.161004+00:00",
+      "opened_at": "2026-12-12T17:53:07.461898+00:00",
       "entry_price": 0.701,
       "entry_opportunity": 86,
       "entry_confidence": 56,
