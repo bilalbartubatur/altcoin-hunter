@@ -85,3 +85,23 @@ def test_trade_summary_groups_by_side_and_symbol():
     assert result["by_side"]["LONG"]["net_pnl"] == 5.0
     assert result["by_side"]["SHORT"]["trades"] == 1
     assert result["by_symbol"]["BTC/USDT"]["trades"] == 2
+
+def test_risk_guard_daily_lock_and_triple_barrier():
+    from trading_bot.controls import RiskGuard, TripleBarrierConfig
+    guard = RiskGuard(1000, daily_loss_limit=0.02)
+    now = 1700000000000
+    assert guard.can_open("LONG", "BTC", now, 1000, {})
+    guard.observe_equity(979, now + 1)
+    assert not guard.can_open("SHORT", "ETH", now + 2, 979, {})
+    config = TripleBarrierConfig(take_profit_r=2, stop_loss_atr=1.5, max_holding_hours=24)
+    assert config.max_holding_hours == 24
+
+
+def test_risk_guard_locks_only_repeatedly_stopped_side():
+    from trading_bot.controls import RiskGuard
+    guard = RiskGuard(1000, stop_limit=3, cooldown_hours=2)
+    now = 1700000000000
+    for i in range(3):
+        guard.record_close("SHORT", f"S{i}", now + i, "STOP", -5)
+    assert not guard.can_open("SHORT", "NEW", now + 4, 985, {})
+    assert guard.can_open("LONG", "NEW", now + 4, 985, {})
