@@ -142,7 +142,7 @@ def main():
     report=portfolio_backtest(data,**params)
     all_dates=sorted({bar.timestamp for rows in data.values() for bar in rows})
     cutoff=all_dates[int(len(all_dates)*0.75)]
-    warmup_ms=120*86400_000
+    warmup_ms=365*86400_000
     ins_data={sym:[bar for bar in rows if bar.timestamp<cutoff] for sym,rows in data.items()}
     oos_data={sym:[bar for bar in rows if bar.timestamp>=cutoff-warmup_ms] for sym,rows in data.items()}
     ins_data={sym:rows for sym,rows in ins_data.items() if len(rows)>=180}
@@ -154,9 +154,21 @@ def main():
                    **{k:v for k,v in ins.items() if k!="trade_log"}},
       "out_of_sample":{"entry_window_start":datetime.fromtimestamp(cutoff/1000,timezone.utc).isoformat(),
                        "warmup_start":datetime.fromtimestamp((cutoff-warmup_ms)/1000,timezone.utc).isoformat(),
-                       "warmup_days":120,
+                       "warmup_days":365,
                        "trades_after_warmup":oos["trades"],
                        **{k:v for k,v in oos.items() if k!="trade_log"}}
+    }
+    # Cost stress: double both commission and slippage relative to the base case.
+    stress_params={**params,"fee":0.0010,"slippage":0.0010}
+    stress_full=portfolio_backtest(data,**stress_params)
+    stress_ins=portfolio_backtest(ins_data,**stress_params)
+    stress_oos=portfolio_backtest(oos_data,**stress_params)
+    report["cost_stress_2x"]={
+      "fee_per_side":stress_params["fee"],
+      "slippage_per_side":stress_params["slippage"],
+      "full_window":{k:v for k,v in stress_full.items() if k!="trade_log"},
+      "in_sample":{k:v for k,v in stress_ins.items() if k!="trade_log"},
+      "out_of_sample":{k:v for k,v in stress_oos.items() if k!="trade_log"}
     }
     report.update({
       "exchange":"Binance USD-M perpetuals","timeframe":"1d",
@@ -164,6 +176,8 @@ def main():
       "requested_universe":CANDIDATES,"tested_symbols":sorted(data),
       "trailing_30d_quote_turnover_usdt":turnover,"skipped_symbols":skipped,
       "universe_selection":"top 20 available symbols from fixed USDT perpetual candidate set, ranked by trailing 30-day quote turnover",
+      "strategy":"multi-horizon Donchian ensemble (20/55/100/180/360), minimum 3 directional breakout votes",
+      "warmup_days":365,
       "data_source":"official Binance Vision monthly daily kline archives",
       "funding_included":funding_coverage>0,
       "funding_events":sum(len(v) for v in funding_events.values()),
