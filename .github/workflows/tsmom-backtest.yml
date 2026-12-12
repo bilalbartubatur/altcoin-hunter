@@ -41,7 +41,8 @@ jobs:
           assert r["symbols"] >= 15, r["symbols"]
           assert len(r["tested_symbols"]) >= 15
           assert r["trades"] == len(list(csv.DictReader(Path("tsmom-results/trades.csv").open())))
-          assert r["timeframe"] == "1d" and r["funding_included"] is False
+          assert r["timeframe"] == "1d" and r["funding_included"] is True
+          assert r["funding_symbol_coverage"] >= 15
           print("TSMOM_VALIDATED", {k:r[k] for k in ("symbols","trades","win_rate_pct","profit_factor","net_return_pct","max_drawdown_pct")})
           PY
       - name: Upload TSMOM report
