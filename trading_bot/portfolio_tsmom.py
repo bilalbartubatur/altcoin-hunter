@@ -212,6 +212,18 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
     wins=[t["net_pnl"] for t in trades if t["net_pnl"]>0]
     losses=[t["net_pnl"] for t in trades if t["net_pnl"]<=0]
     loss_sum=abs(sum(losses))
+    def side_summary(side_name: str) -> dict:
+        subset=[trade for trade in trades if trade["side"]==side_name]
+        side_wins=[trade["net_pnl"] for trade in subset if trade["net_pnl"]>0]
+        side_losses=[trade["net_pnl"] for trade in subset if trade["net_pnl"]<=0]
+        denominator=abs(sum(side_losses))
+        return {
+            "trades":len(subset),
+            "net_pnl":round(sum(t["net_pnl"] for t in subset),2),
+            "win_rate_pct":round(len(side_wins)/len(subset)*100,2) if subset else 0.0,
+            "profit_factor":round(sum(side_wins)/denominator,4) if denominator else None
+        }
+    side_breakdown={"LONG":side_summary("LONG"),"SHORT":side_summary("SHORT")}
     return {"start_equity":start_equity,"end_equity":round(equity,2),
             "net_return_pct":round((equity/start_equity-1)*100,3),
             "max_drawdown_pct":round(max_dd*100,3),"trades":len(trades),
@@ -221,4 +233,4 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
             "symbols":len(data),"entry_lookbacks":[20,55,100,180,360],"entry_min_votes":3,"exit_lookbacks":[10,20],
             "risk_fraction_per_position":risk_fraction,"atr_stop_multiple":3.0,
             "fee_per_side":fee,"slippage_per_side":slippage,
-            "funding_included":any(funding_events.values())}
+            "funding_included":any(funding_events.values()),"side_breakdown":side_breakdown}
