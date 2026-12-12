@@ -95,7 +95,7 @@ def main():
         fill = exit_price * (1 - SLIPPAGE if direction == 1 else 1 + SLIPPAGE)
         gross = (fill - p["entry"]) * p["qty"] * direction
         held_hours = max(1, (timestamp-p["entry_ts"]) / 3600_000)
-        funding = p["entry"] * p["qty"] * FUNDING_8H * (held_hours / 8) * (1 if direction == 1 else -1)
+        funding = abs(p["entry"] * p["qty"]) * FUNDING_8H * (held_hours / 8)
         exit_fee = fill * p["qty"] * FEE
         net = gross - exit_fee - funding
         equity += net
