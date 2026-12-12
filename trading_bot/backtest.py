@@ -22,23 +22,30 @@ MAX_POSITIONS = int(os.getenv("MAX_POSITIONS", "3"))
 FEE = float(os.getenv("BACKTEST_FEE", "0.0005"))       # 5 bps per side
 SLIPPAGE = float(os.getenv("BACKTEST_SLIPPAGE", "0.0005")) # 5 bps per side
 FUNDING_8H = float(os.getenv("BACKTEST_FUNDING_8H", "0.0001")) # conservative 1 bp/8h proxy
+MAX_PAGES = int(os.getenv("BACKTEST_MAX_PAGES", "100"))
 
 
 def fetch_history(exchange, symbol, timeframe, since):
+    """Fetch bounded OHLCV history; fail fast on a stalled pagination cursor."""
     rows, cursor = [], since
-    while True:
+    for page in range(1, MAX_PAGES + 1):
         batch = exchange.fetch_ohlcv(symbol, timeframe, since=cursor, limit=300)
         if not batch:
             break
         fresh = [r for r in batch if not rows or r[0] > rows[-1][0]]
-        if fresh:
-            rows.extend(fresh)
-            cursor = fresh[-1][0] + 1
+        if not fresh:
+            print(f"STOP {symbol} {timeframe}: pagination made no progress at page {page}", flush=True)
+            break
+        rows.extend(fresh)
+        cursor = fresh[-1][0] + 1
+        if page % 10 == 0:
+            print(f"FETCH {symbol} {timeframe}: page {page}, {len(rows)} candles", flush=True)
         if len(batch) < 300 or cursor >= exchange.milliseconds() - 60_000:
             break
         time.sleep(exchange.rateLimit / 1000)
+    else:
+        print(f"PAGE LIMIT {symbol} {timeframe}: {MAX_PAGES}", flush=True)
     return rows
-
 
 def candles(rows):
     return [Candle(int(r[0]), *map(float, r[1:6])) for r in rows]
@@ -76,11 +83,12 @@ def summarize_trades(trades):
 
 
 def main():
-    exchange = ccxt.okx({"enableRateLimit": True, "options": {"defaultType": "swap"}})
+    exchange = ccxt.okx({"enableRateLimit": True, "timeout": int(os.getenv("CCXT_TIMEOUT_MS", "20000")), "options": {"defaultType": "swap"}})
     exchange.load_markets()
     since = exchange.milliseconds() - DAYS * 86400_000
     data, skipped = {}, {}
-    for symbol in SYMBOLS:
+    for symbol_index, symbol in enumerate(SYMBOLS, start=1):
+        print(f"START DATA {symbol_index}/{len(SYMBOLS)} {symbol}", flush=True)
         try:
             if symbol not in exchange.markets:
                 skipped[symbol] = "market unavailable"
@@ -92,10 +100,10 @@ def main():
                 skipped[symbol] = f"insufficient history ({len(c1)} 1h, {len(c4)} 4h)"
                 continue
             data[symbol] = (c1, c4)
-            print(f"DATA {symbol}: {len(c1)} 1h / {len(c4)} 4h")
+            print(f"DATA {symbol}: {len(c1)} 1h / {len(c4)} 4h", flush=True)
         except Exception as exc:
             skipped[symbol] = f"{type(exc).__name__}: {exc}"
-            print(f"SKIP {symbol}: {skipped[symbol]}")
+            print(f"SKIP {symbol}: {skipped[symbol]}", flush=True)
 
     # Build timestamp-indexed closed candles. Signals use only bars available before
     # the next bar; entries occur at the following bar open.
@@ -107,11 +115,14 @@ def main():
             closed_bar = one[i]
             while j < len(four) and four[j].timestamp + 4*3600_000 <= closed_bar.timestamp + 3600_000:
                 four_list.append(four[j]); j += 1
-            signal = evaluate(symbol, one[:i+1], four_list) if len(four_list) >= 60 else None
+            one_window = one[max(0, i - 100):i + 1]
+            four_window = four_list[-60:]
+            signal = evaluate(symbol, one_window, four_window) if len(four_window) >= 60 else None
             # Keep every hourly bar so positions are checked even without a fresh signal.
             events.append((one[i+1].timestamp, symbol, signal, one[i+1]))
 
     events.sort(key=lambda x: (x[0], x[1]))
+    print(f"SIMULATION START: {len(events)} hourly events across {len(data)} symbols", flush=True)
     equity = START_EQUITY
     peak = equity
     max_dd = 0.0
@@ -140,7 +151,9 @@ def main():
                        "fees":p["entry_fee"]+exit_fee,"funding_estimate":funding,"net_pnl":net,
                        "return_pct":net/(p["entry"]*p["qty"])*100,"reason":reason})
 
-    for ts, symbol, signal, nextbar in events:
+    for event_index, (ts, symbol, signal, nextbar) in enumerate(events, start=1):
+        if event_index % 50000 == 0:
+            print(f"SIMULATION PROGRESS: {event_index}/{len(events)} events", flush=True)
         day = datetime.fromtimestamp(ts/1000,timezone.utc).date().isoformat()
         if day != last_day:
             last_day, day_start, daily_locked = day, equity, False
@@ -217,7 +230,7 @@ def main():
     with open("backtest-results/trades.csv","w",newline="",encoding="utf-8") as f:
         fields=list(trades[0]) if trades else ["symbol","side","entry_time","exit_time","net_pnl"]
         w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(trades)
-    print(json.dumps(report,indent=2))
+    print(json.dumps(report,indent=2), flush=True)
 
 
 if __name__ == "__main__":
