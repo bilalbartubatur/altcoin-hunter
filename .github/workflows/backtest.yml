@@ -16,6 +16,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   backtest:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [research, risk_capped]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -25,7 +29,7 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Run and validate OKX historical backtest
+      - name: Run and validate Binance USD-M historical backtest (${{ matrix.mode }})
         env:
           BACKTEST_DAYS: '730'
           BACKTEST_EQUITY: '10000'
@@ -33,6 +37,10 @@ jobs:
           MAX_POSITIONS: '2'
           CCXT_TIMEOUT_MS: '20000'
           BACKTEST_MAX_PAGES: '100'
+          BACKTEST_MODE: ${{ matrix.mode }}
+          BACKTEST_FEE: '0.0005'
+          BACKTEST_SLIPPAGE: '0.0005'
+          MAX_DRAWDOWN_LOCK: '0.12'
         run: |
           set -Eeuo pipefail
           mkdir -p backtest-results
@@ -89,7 +97,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hybrid-bot-backtest
+          name: binance-usdm-backtest-${{ matrix.mode }}
           path: |
             backtest-results/
             backtest-results-console.txt
