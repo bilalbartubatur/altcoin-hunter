@@ -47,6 +47,15 @@ def test_paper_ohlc_stop_first_when_both_levels_touched():
     assert broker.mark(long.symbol, bar) == "STOP"
 
 
+def test_paper_gap_through_stop_fills_at_open_before_slippage():
+    broker = PaperBroker(slippage_rate=0.0)
+    long = Signal("BTC/USDT:USDT", "LONG", 80, 100, 98, 106, 1, ())
+    assert broker.open(long)
+    gap_bar = Candle(1, 95, 97, 94, 96, 1000)
+    assert broker.mark(long.symbol, gap_bar) == "STOP"
+    assert broker.equity < 10_000
+
+
 def test_position_limit_and_duplicate_protection():
     broker = PaperBroker(max_positions=1)
     a = Signal("A/USDT:USDT", "LONG", 80, 100, 98, 106, 1, ())
