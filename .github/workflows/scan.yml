@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scanner/**'
+      - 'trading_bot/**'
       - 'config/**'
       - 'requirements.txt'
       - 'tests/**'
