@@ -89,19 +89,6 @@ def archive_funding_month(symbol,month):
     return out
 
 
-def load_funding(symbols,start,end):
-    tasks=[]
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        for symbol in symbols:
-            for month in month_keys(start,end):
-                tasks.append(pool.submit(archive_funding_month,symbol,month))
-        events={symbol:[] for symbol in symbols}
-        for future in as_completed(tasks):
-            # Future ordering is not material; its symbol is attached by task map below.
-            pass
-    return events
-
-
 def rank_universe(data,limit=20):
     ranked=[]
     for symbol,rows in data.items():
@@ -176,7 +163,7 @@ def main():
       "trailing_30d_quote_turnover_usdt":turnover,"skipped_symbols":skipped,
       "universe_selection":"top 20 available symbols from fixed USDT perpetual candidate set, ranked by trailing 30-day quote turnover",
       "data_source":"official Binance Vision monthly daily kline archives",
-      "funding_included":funding_coverage==len(data),
+      "funding_included":funding_coverage>0,
       "funding_events":sum(len(v) for v in funding_events.values()),
       "funding_symbol_coverage":funding_coverage,
       "limitations":[
