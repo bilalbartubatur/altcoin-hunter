@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T16:53:00.729155+00:00",
+  "updated_at": "2026-12-12T16:53:57.487931+00:00",
   "active": [
     {
       "key": "solana:J1Ugqsh3XCN7i2b6Gq8kVAWnitq5VuzREESQG2cyHSSS:NEW",
@@ -5008,7 +5008,7 @@
         "1h": 0.4208
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5025,7 +5025,7 @@
         "1h": -3.0793
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5042,7 +5042,7 @@
         "1h": -0.2786
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5059,7 +5059,7 @@
         "1h": 0.4184
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5076,7 +5076,7 @@
         "1h": 0.0367
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5090,10 +5090,10 @@
       "entry_opportunity": 100,
       "entry_confidence": 81,
       "results": {
-        "1h": 1.7937
+        "1h": 2.6906
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5107,10 +5107,10 @@
       "entry_opportunity": 100,
       "entry_confidence": 75,
       "results": {
-        "1h": -1.245
+        "1h": -1.1885
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5127,7 +5127,7 @@
         "1h": -0.5848
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5144,7 +5144,7 @@
         "1h": -3.0793
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5161,7 +5161,7 @@
         "1h": 0.2924
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5191,7 +5191,7 @@
         "1h": 0.8547
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5208,7 +5208,7 @@
         "1h": 0.0
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5222,10 +5222,10 @@
       "entry_opportunity": 91,
       "entry_confidence": 64,
       "results": {
-        "1h": 0.2405
+        "1h": 0.2886
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5242,7 +5242,7 @@
         "1h": 0.7246
       },
       "observed_at": {
-        "1h": "2026-12-12T16:53:00.729155+00:00"
+        "1h": "2026-12-12T16:53:57.487931+00:00"
       }
     },
     {
@@ -5446,7 +5446,7 @@
       "symbol": "SUSHI",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
       "entry_price": 0.132,
       "entry_opportunity": 100,
       "entry_confidence": 73,
@@ -5459,8 +5459,8 @@
       "symbol": "VANA",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.627,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.626,
       "entry_opportunity": 89,
       "entry_confidence": 62,
       "results": {},
@@ -5472,8 +5472,8 @@
       "symbol": "CITY",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.227,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.229,
       "entry_opportunity": 62,
       "entry_confidence": 73,
       "results": {},
@@ -5485,7 +5485,7 @@
       "symbol": "ROSE",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
       "entry_price": 0.00358,
       "entry_opportunity": 62,
       "entry_confidence": 62,
@@ -5498,8 +5498,8 @@
       "symbol": "PARTI",
       "market": "BINANCE_SPOT",
       "hunter": "BREAKOUT",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.03,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.0301,
       "entry_opportunity": 61,
       "entry_confidence": 68,
       "results": {},
@@ -5511,8 +5511,8 @@
       "symbol": "PORTO",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.435,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.437,
       "entry_opportunity": 100,
       "entry_confidence": 80,
       "results": {},
@@ -5524,8 +5524,8 @@
       "symbol": "CITY",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.227,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.229,
       "entry_opportunity": 100,
       "entry_confidence": 80,
       "results": {},
@@ -5537,7 +5537,7 @@
       "symbol": "ACT",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
       "entry_price": 0.01259,
       "entry_opportunity": 96,
       "entry_confidence": 74,
@@ -5550,7 +5550,7 @@
       "symbol": "SUSHI",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
       "entry_price": 0.132,
       "entry_opportunity": 95,
       "entry_confidence": 71,
@@ -5563,8 +5563,8 @@
       "symbol": "SHELL",
       "market": "BINANCE_SPOT",
       "hunter": "TREND",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.03295,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.03298,
       "entry_opportunity": 95,
       "entry_confidence": 68,
       "results": {},
@@ -5576,8 +5576,8 @@
       "symbol": "BARD",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.0808,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.081,
       "entry_opportunity": 94,
       "entry_confidence": 79,
       "results": {},
@@ -5589,8 +5589,8 @@
       "symbol": "RAD",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.143,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.141,
       "entry_opportunity": 93,
       "entry_confidence": 75,
       "results": {},
@@ -5602,8 +5602,8 @@
       "symbol": "STX",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.2004,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.2005,
       "entry_opportunity": 89,
       "entry_confidence": 67,
       "results": {},
@@ -5615,8 +5615,8 @@
       "symbol": "FIL",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
-      "entry_price": 0.3954,
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
+      "entry_price": 0.3953,
       "entry_opportunity": 89,
       "entry_confidence": 63,
       "results": {},
@@ -5628,7 +5628,7 @@
       "symbol": "DYDX",
       "market": "BINANCE_SPOT",
       "hunter": "RECOVERY",
-      "opened_at": "2026-12-12T16:53:00.729155+00:00",
+      "opened_at": "2026-12-12T16:53:57.487931+00:00",
       "entry_price": 0.05374,
       "entry_opportunity": 89,
       "entry_confidence": 62,
