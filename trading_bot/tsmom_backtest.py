@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 from trading_bot.portfolio_tsmom import DailyBar, portfolio_backtest
 
 VISION="https://data.binance.vision/data/futures/um/monthly/klines"
+FUNDING_VISION="https://data.binance.vision/data/futures/um/monthly/fundingRate"
 CANDIDATES=[
  "BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","ADAUSDT",
  "TRXUSDT","LINKUSDT","AVAXUSDT","LTCUSDT","BCHUSDT","DOTUSDT","NEARUSDT",
@@ -60,6 +61,47 @@ def load_symbol(symbol,start,end):
     return [unique[k] for k in sorted(unique)]
 
 
+def archive_funding_month(symbol,month):
+    url=f"{FUNDING_VISION}/{symbol}/{symbol}-fundingRate-{month}.zip"
+    req=Request(url,headers={"User-Agent":"ALTCOIN-HUNTER-research/1.0"})
+    try:
+        with urlopen(req,timeout=35) as response: payload=response.read()
+    except HTTPError as exc:
+        if exc.code==404: return []
+        raise
+    with zipfile.ZipFile(io.BytesIO(payload)) as zf:
+        name=next((n for n in zf.namelist() if n.endswith(".csv")),None)
+        if not name: return []
+        raw=zf.read(name).decode("utf-8-sig")
+    rows=list(csv.reader(io.StringIO(raw)))
+    if not rows: return []
+    header=[x.strip().lower() for x in rows[0]]
+    if "calc_time" in header and "last_funding_rate" in header:
+        ti,ri=header.index("calc_time"),header.index("last_funding_rate")
+        body=rows[1:]
+    else:
+        ti,ri,body=0,2,rows
+    out=[]
+    for row in body:
+        if len(row)<=max(ti,ri): continue
+        try: out.append((int(float(row[ti])),float(row[ri])))
+        except (ValueError,TypeError): continue
+    return out
+
+
+def load_funding(symbols,start,end):
+    tasks=[]
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        for symbol in symbols:
+            for month in month_keys(start,end):
+                tasks.append(pool.submit(archive_funding_month,symbol,month))
+        events={symbol:[] for symbol in symbols}
+        for future in as_completed(tasks):
+            # Future ordering is not material; its symbol is attached by task map below.
+            pass
+    return events
+
+
 def rank_universe(data,limit=20):
     ranked=[]
     for symbol,rows in data.items():
@@ -95,6 +137,21 @@ def main():
         raise SystemExit(f"Only {len(data)} symbols have sufficient history; need >=15. Skipped={skipped}")
     params={"start_equity":10000,"fee":0.0005,"slippage":0.0005,
             "risk_fraction":0.003,"max_positions":8,"max_gross_fraction":1.0}
+    # Historical Binance funding settlements; positive rates cost longs and credit shorts.
+    funding_tasks={}
+    funding_events={symbol:[] for symbol in data}
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        for symbol in data:
+            for month in month_keys(start,end):
+                funding_tasks[pool.submit(archive_funding_month,symbol,month)]=(symbol,month)
+        for future in as_completed(funding_tasks):
+            symbol,_month=funding_tasks[future]
+            funding_events[symbol].extend(future.result())
+    for symbol in funding_events:
+        funding_events[symbol]=sorted(set(funding_events[symbol]))
+    funding_coverage=sum(bool(v) for v in funding_events.values())
+    print(f"FUNDING SETTLEMENTS: {sum(len(v) for v in funding_events.values())} events across {funding_coverage}/{len(data)} symbols",flush=True)
+    params["funding_events"]=funding_events
     report=portfolio_backtest(data,**params)
     all_dates=sorted({bar.timestamp for rows in data.values() for bar in rows})
     cutoff=all_dates[int(len(all_dates)*0.75)]
@@ -119,9 +176,11 @@ def main():
       "trailing_30d_quote_turnover_usdt":turnover,"skipped_symbols":skipped,
       "universe_selection":"top 20 available symbols from fixed USDT perpetual candidate set, ranked by trailing 30-day quote turnover",
       "data_source":"official Binance Vision monthly daily kline archives",
-      "funding_included":False,
+      "funding_included":funding_coverage==len(data),
+      "funding_events":sum(len(v) for v in funding_events.values()),
+      "funding_symbol_coverage":funding_coverage,
       "limitations":[
-       "Historical funding is not included in this first TSMOM run.",
+       "Funding cashflows use entry notional as a proxy for mark notional at each settlement.",
        "Fixed candidate universe and today's liquidity ranking create survivorship/selection bias.",
        "No liquidation, order-book queue, partial-fill or market-impact simulation.",
        "Signals fill at next daily open; fee and slippage are each 5 bps per side."
