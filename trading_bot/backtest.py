@@ -67,7 +67,22 @@ def fetch_funding_history(exchange, symbol, since):
     rows.sort(key=lambda x: x["timestamp"])
     if not rows:
         raise RuntimeError(f"no historical Binance funding events returned for {symbol}")
+    now_ms = exchange.milliseconds()
+    if rows[0]["timestamp"] > since + 12 * 3600_000:
+        raise RuntimeError(f"funding history starts too late for {symbol}")
+    if rows[-1]["timestamp"] < now_ms - 12 * 3600_000:
+        raise RuntimeError(f"funding history ends too early for {symbol}")
     return rows
+
+
+def funding_cost(events, entry_ts, exit_ts, entry_price, quantity, side):
+    """Cash cost of actual funding events; positive means paid, negative means received."""
+    direction = 1 if side == "LONG" else -1
+    return sum(
+        entry_price * quantity * float(event["fundingRate"]) * direction
+        for event in events
+        if entry_ts < event["timestamp"] <= exit_ts
+    )
 
 
 def candles(rows):
@@ -172,12 +187,7 @@ def main():
         fill = exit_price * (1 - SLIPPAGE if direction == 1 else 1 + SLIPPAGE)
         gross = (fill - p["entry"]) * p["qty"] * direction
         held_hours = max(1, (timestamp-p["entry_ts"]) / 3600_000)
-        direction = 1 if p["side"] == "LONG" else -1
-        funding = sum(
-            p["entry"] * p["qty"] * float(event["fundingRate"]) * direction
-            for event in funding_by_symbol.get(symbol, [])
-            if p["entry_ts"] < event["timestamp"] <= timestamp
-        )
+        funding = funding_cost(funding_by_symbol.get(symbol, []), p["entry_ts"], timestamp, p["entry"], p["qty"], p["side"])
         exit_fee = fill * p["qty"] * FEE
         realized_delta = gross - exit_fee - funding
         net = trade_net_pnl(gross, p["entry_fee"], exit_fee, funding)
@@ -200,12 +210,7 @@ def main():
             mark = last_prices.get(position_symbol, position["entry"])
             direction = 1 if position["side"] == "LONG" else -1
             held_hours = max(0, (timestamp - position["entry_ts"]) / 3600_000)
-            direction = 1 if position["side"] == "LONG" else -1
-            accrued_funding = sum(
-                position["entry"] * position["qty"] * float(event["fundingRate"]) * direction
-                for event in funding_by_symbol.get(position_symbol, [])
-                if position["entry_ts"] < event["timestamp"] <= timestamp
-            )
+            accrued_funding = funding_cost(funding_by_symbol.get(position_symbol, []), position["entry_ts"], timestamp, position["entry"], position["qty"], position["side"])
             estimated_exit_fee = mark * position["qty"] * FEE
             unrealized = (mark - position["entry"]) * position["qty"] * direction
             marked_equity += unrealized - accrued_funding - estimated_exit_fee
