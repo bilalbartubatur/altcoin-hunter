@@ -6,7 +6,8 @@ This revision adds two distinct research tracks. Their positions and returns are
 
 - Replaces the previous 1h EMA-pullback + 20-bar range strategy as the new directional research engine.
 - Daily completed-candle signals; no 1h EMA pullback or range-reversion entry.
-- Entry requires simultaneous 20-day and 55-day Donchian breakouts.
+- Entry uses a 5-horizon Donchian ensemble (20/55/100/180/360 days), requiring at least 3 directional breakout votes.
+- The 360-day maximum lookback is protected by a 365-day warmup; OOS data includes the same pre-test warmup so no pre-OOS entries are counted.
 - Exit uses the 10-day/20-day Donchian exit channel and a 3 ATR trailing stop.
 - ATR sizing risks 0.30% of equity per position, capped at 15% notional per symbol.
 - Maximum 8 concurrent positions and 100% gross notional.
@@ -28,7 +29,8 @@ This revision adds two distinct research tracks. Their positions and returns are
 ## Validation and safety
 
 - GitHub Actions runs the full pytest suite and the 730-day Binance daily TSMOM backtest.
-- Research outputs include chronological in-sample and final 25% out-of-sample metrics.
+- Research outputs include chronological in-sample and final 25% out-of-sample metrics, plus separate Long/Short trade statistics.
+- A 2x execution-cost stress scenario doubles commission and slippage from 5 bps to 10 bps per side and reports full-window, in-sample and OOS results.
 - The OOS split uses a 120-day indicator warmup before the OOS entry window.
 - Backtest costs include commissions, slippage and historical funding where archives are available; no liquidation or order-book queue model exists.
 - No live orders, API keys, or real-money execution are enabled. A positive historical result is not proof of a durable edge.
@@ -44,3 +46,10 @@ The completed 730-day Binance Vision run (2024-12-01 through 2026-11-30) used 20
 - Funding cashflows use entry notional as a proxy for mark notional at each funding settlement. Liquidation, market impact, maker queue and partial-fill behavior are not modeled.
 
 These figures are research results, not a live-trading approval. Keep all real orders disabled pending a longer point-in-time, walk-forward validation.
+
+
+## Multi-horizon TSMOM revision (2026-12-12)
+
+The directional engine now uses five Donchian horizons (20, 55, 100, 180 and 360 daily bars). Each horizon votes bullish, bearish or neutral based on the completed close relative to the previous-bar channel; at least three votes in one direction are required. The longest horizon requires 365 bars of warmup. Long and Short statistics are reported separately.
+
+The 730-day run now includes a base-cost case (5 bps commission + 5 bps slippage per side) and a 2x cost stress case (10 bps + 10 bps per side). The final 25% OOS entry window uses a 365-day warmup before its start. These changes increase the warmup requirement and may reduce the number of OOS trades. The 2x scenario is intentionally harsher than the guide's 3–5 bps slippage suggestion; it is a stress test, not a claim about actual fills.
