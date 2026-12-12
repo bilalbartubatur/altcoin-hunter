@@ -30,10 +30,16 @@ def test_atr_and_position_sizing_are_positive_and_capped():
 
 
 def test_pair_signal_emits_mean_reversion_legs():
-    import math
-    a = [100*math.exp(0.001*i) for i in range(240)]
-    b = [v*math.exp(0.01*math.sin(i/8)) for i,v in enumerate(a)]
-    b[-1] *= math.exp(0.08)
+    import numpy as np
+    rng = np.random.default_rng(42)
+    n = 240
+    walk = np.cumsum(rng.normal(0, 0.01, n))
+    residual = np.zeros(n)
+    for i in range(1, n):
+        residual[i] = 0.6*residual[i-1] + rng.normal(0, 0.004)
+    a = (np.exp(4+walk)).tolist()
+    b = (np.exp(2+1.2*walk+residual)).tolist()
+    b[-1] *= np.exp(0.04)
     sig = pair_spread_signal("A/USDT", "B/USDT", a, b, lookback=180, z_window=60)
     assert sig is not None
     assert sig.side_a == "SHORT" and sig.side_b == "LONG"
