@@ -140,15 +140,15 @@ def evaluate(symbol: str, candles_1h: list[Candle], candles_4h: list[Candle]) ->
 
     macro_fast, macro_slow = ema(closes4, 50), ema(closes4, 200)
     exec_fast, exec_slow = ema(closes1, 20), ema(closes1, 50)
-    strength = adx(candles1, 14)
+    strength = adx(candles_1h, 14)
     momentum = rsi(closes1, 14)
     if strength < 18:
         return None
 
-    previous_high = max(c.high for c in candles1[-21:-1])
-    previous_low = min(c.low for c in candles1[-21:-1])
-    volume_base = sum(c.volume for c in candles1[-21:-1]) / 20
-    volume_ratio = candles1[-1].volume / volume_base if volume_base > 0 else 0.0
+    previous_high = max(c.high for c in candles_1h[-21:-1])
+    previous_low = min(c.low for c in candles_1h[-21:-1])
+    volume_base = sum(c.volume for c in candles_1h[-21:-1]) / 20
+    volume_ratio = candles_1h[-1].volume / volume_base if volume_base > 0 else 0.0
     previous_ema20 = ema(closes1[:-1], 20)
 
     bullish = (
@@ -171,9 +171,9 @@ def evaluate(symbol: str, candles_1h: list[Candle], candles_4h: list[Candle]) ->
     if bullish:
         breakout = price > previous_high and volume_ratio >= 1.15 and 48 <= momentum <= 82
         pullback = (
-            candles1[-2].low <= previous_ema20 * 1.01
+            candles_1h[-2].low <= previous_ema20 * 1.01
             and price > exec_fast
-            and candles1[-1].close > candles1[-1].open
+            and candles_1h[-1].close > candles_1h[-1].open
             and 45 <= momentum <= 72
             and volume_ratio >= 0.80
         )
@@ -191,9 +191,9 @@ def evaluate(symbol: str, candles_1h: list[Candle], candles_4h: list[Candle]) ->
     elif bearish:
         breakout = price < previous_low and volume_ratio >= 1.15 and 18 <= momentum <= 52
         pullback = (
-            candles1[-2].high >= previous_ema20 * 0.99
+            candles_1h[-2].high >= previous_ema20 * 0.99
             and price < exec_fast
-            and candles1[-1].close < candles1[-1].open
+            and candles_1h[-1].close < candles_1h[-1].open
             and 28 <= momentum <= 55
             and volume_ratio >= 0.80
         )
