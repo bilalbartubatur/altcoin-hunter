@@ -73,7 +73,10 @@ class PaperBroker:
             hit_target = price >= position.target if position.side == "LONG" else price <= position.target
         if not (hit_stop or hit_target):
             return None
-        exit_price = position.stop if hit_stop else position.target
+        if hit_stop and hasattr(price, "open"):
+            exit_price = min(position.stop, price.open) if position.side == "LONG" else max(position.stop, price.open)
+        else:
+            exit_price = position.stop if hit_stop else position.target
         exit_price *= (1 - self.slippage_rate if position.side == "LONG" else 1 + self.slippage_rate)
         direction = 1 if position.side == "LONG" else -1
         pnl = (exit_price - position.entry) * position.quantity * direction
