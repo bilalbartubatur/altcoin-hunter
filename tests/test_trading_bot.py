@@ -1,5 +1,6 @@
 from trading_bot.core import Candle, atr, ema, position_size, evaluate
 from trading_bot.paper import PaperBroker
+from trading_bot.backtest import trade_net_pnl
 from trading_bot.core import Signal
 
 
@@ -39,3 +40,7 @@ def test_position_limit_and_duplicate_protection():
 def test_insufficient_candles_produce_no_signal():
     bars = [Candle(i, 10, 11, 9, 10, 100) for i in range(30)]
     assert evaluate("BTC/USDT:USDT", bars, bars) is None
+
+
+def test_backtest_trade_net_pnl_deducts_both_entry_and_exit_fees():
+    assert trade_net_pnl(100, 2, 3, 1) == 94
