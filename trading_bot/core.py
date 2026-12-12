@@ -153,13 +153,13 @@ def evaluate(symbol: str, candles_1h: list[Candle], candles_4h: list[Candle]) ->
 
     bullish = (
         macro_fast > macro_slow
-        and candles4[-1].close > macro_fast
+        and candles_4h[-1].close > macro_fast
         and exec_fast > exec_slow
         and price > exec_fast
     )
     bearish = (
         macro_fast < macro_slow
-        and candles4[-1].close < macro_fast
+        and candles_4h[-1].close < macro_fast
         and exec_fast < exec_slow
         and price < exec_fast
     )
