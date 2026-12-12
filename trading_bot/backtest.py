@@ -123,7 +123,10 @@ def main():
     equity = START_EQUITY
     peak = equity
     max_dd = 0.0
+    peak_mtm = equity
+    max_dd_mtm = 0.0
     positions, trades = {}, []
+    last_prices = {}
     last_day, day_start = None, equity
     daily_locked = False
 
@@ -148,9 +151,24 @@ def main():
                        "fees":p["entry_fee"]+exit_fee,"funding_estimate":funding,"net_pnl":net,
                        "return_pct":net/(p["entry"]*p["qty"])*100,"reason":reason})
 
+    def update_mark_to_market(timestamp):
+        nonlocal peak_mtm, max_dd_mtm
+        marked_equity = equity
+        for position_symbol, position in positions.items():
+            mark = last_prices.get(position_symbol, position["entry"])
+            direction = 1 if position["side"] == "LONG" else -1
+            held_hours = max(0, (timestamp - position["entry_ts"]) / 3600_000)
+            accrued_funding = abs(position["entry"] * position["qty"]) * FUNDING_8H * (held_hours / 8)
+            estimated_exit_fee = mark * position["qty"] * FEE
+            unrealized = (mark - position["entry"]) * position["qty"] * direction
+            marked_equity += unrealized - accrued_funding - estimated_exit_fee
+        peak_mtm = max(peak_mtm, marked_equity)
+        max_dd_mtm = max(max_dd_mtm, (peak_mtm - marked_equity) / peak_mtm if peak_mtm else 0)
+
     for event_index, (ts, symbol, signal, nextbar) in enumerate(events, start=1):
         if event_index % 50000 == 0:
             print(f"SIMULATION PROGRESS: {event_index}/{len(events)} events", flush=True)
+        last_prices[symbol] = nextbar.close
         day = datetime.fromtimestamp(ts/1000,timezone.utc).date().isoformat()
         if day != last_day:
             last_day, day_start, daily_locked = day, equity, False
@@ -169,6 +187,7 @@ def main():
         if equity <= day_start * (1 - 0.02):
             daily_locked = True
         if signal is None or daily_locked or symbol in positions or len(positions) >= MAX_POSITIONS:
+            update_mark_to_market(ts)
             continue
         # Only take next-open entries, not signal-close fills.
         entry = nextbar.open * (1 + SLIPPAGE if signal.side == "LONG" else 1 - SLIPPAGE)
@@ -177,6 +196,7 @@ def main():
         target = signal.target + shift
         qty = position_size(equity, RISK, entry, stop)
         if qty <= 0:
+            update_mark_to_market(ts)
             continue
         entry_fee = entry * qty * FEE
         equity -= entry_fee
@@ -184,6 +204,7 @@ def main():
                              "stop":stop,"target":target,"entry_fee":entry_fee}
         peak = max(peak, equity)
         max_dd = max(max_dd, (peak-equity)/peak)
+        update_mark_to_market(ts)
 
     # Close remaining positions at each symbol's last available close.
     for symbol in list(positions):
@@ -191,14 +212,28 @@ def main():
         close_position(symbol, last.close, last.timestamp, "END_OF_TEST")
     peak = max(peak, equity)
     max_dd = max(max_dd, (peak-equity)/peak if peak else 0)
+    final_ts = max((v[0][-1].timestamp for v in data.values()), default=0)
+    update_mark_to_market(final_ts)
 
     wins = [t for t in trades if t["net_pnl"] > 0]
     losses = [t for t in trades if t["net_pnl"] <= 0]
     gross_profit = sum(t["net_pnl"] for t in wins)
     gross_loss = abs(sum(t["net_pnl"] for t in losses))
     breakdown = summarize_trades(trades)
+    oos_cutoff_ms = final_ts - int(DAYS * 0.25 * 86400_000)
+    in_sample_trades, out_of_sample_trades = [], []
+    for trade in trades:
+        exit_ms = int(datetime.fromisoformat(trade["exit_time"]).timestamp() * 1000)
+        (out_of_sample_trades if exit_ms >= oos_cutoff_ms else in_sample_trades).append(trade)
     report = {
         "trade_breakdown": breakdown,
+        "validation_periods": {
+            "in_sample": {"through_utc": datetime.fromtimestamp(oos_cutoff_ms/1000, timezone.utc).isoformat(),
+                          "summary": summarize_trades(in_sample_trades)},
+            "out_of_sample": {"from_utc": datetime.fromtimestamp(oos_cutoff_ms/1000, timezone.utc).isoformat(),
+                              "summary": summarize_trades(out_of_sample_trades)},
+            "note": "Chronological final 25% is reported separately; no parameter optimization is performed on it."
+        },
         "status":"completed" if data else "no_data",
         "exchange":"OKX public USDT perpetual OHLCV",
         "period_days_requested":DAYS,
@@ -210,6 +245,7 @@ def main():
         "start_equity":START_EQUITY,"end_equity":equity,
         "net_return_pct":(equity/START_EQUITY-1)*100,
         "max_drawdown_pct":max_dd*100,
+        "max_drawdown_mark_to_market_pct":max_dd_mtm*100,
         "trades":len(trades),"win_rate_pct":(len(wins)/len(trades)*100 if trades else 0),
         "profit_factor":gross_profit/gross_loss if gross_loss else None,
         "average_trade_net":sum(t["net_pnl"] for t in trades)/len(trades) if trades else 0,
@@ -218,8 +254,8 @@ def main():
                        "funding_estimate_per_8h":FUNDING_8H,
                        "entry":"next 1h open","intrabar_collision":"stop-first",
                        "funding":"flat adverse proxy, not historical funding data"},
-        "drawdown_method":"Realized balance drawdown; open-position mark-to-market drawdown is not included.",
-        "warning":"Fixed current-symbol universe; survivorship bias remains. Funding is a proxy, not historical exchange funding. Results are not a live-performance guarantee.",
+        "drawdown_method":"Both realized-balance drawdown and approximate mark-to-market drawdown are reported. Mark-to-market includes estimated exit fees and accrued proxy funding using the latest available close per symbol.",
+        "warning":"Fixed BTC/ETH/SOL universe; survivorship bias remains. Funding is a proxy, not historical exchange funding. No liquidation model. Results are not a live-performance guarantee.",
         "generated_at":datetime.now(timezone.utc).isoformat()
     }
     Path("backtest-results").mkdir(exist_ok=True)
