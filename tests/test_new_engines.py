@@ -1,6 +1,6 @@
 import pytest
 
-from trading_bot.portfolio_tsmom import DailyBar, atr, donchian, direction_signal, size_position
+from trading_bot.portfolio_tsmom import DailyBar, atr, donchian, direction_signal, size_position, funding_cost
 from trading_bot.relative_value import pair_spread_signal, okx_post_only_params, validate_post_only
 
 
@@ -51,3 +51,11 @@ def test_okx_order_is_post_only_and_guard_rejects_taker():
     validate_post_only(params)
     with pytest.raises(ValueError):
         validate_post_only({"postOnly": False})
+
+
+def test_funding_cashflow_sign_is_correct_for_long_and_short():
+    events = [(100, 0.001), (200, -0.0005)]
+    long_cost = funding_cost(events, 50, 150, 100, 2, 1)
+    short_cost = funding_cost(events, 50, 150, 100, 2, -1)
+    assert long_cost == pytest.approx(0.2)
+    assert short_cost == pytest.approx(-0.2)
