@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-import csv, json, os, time
+import csv, io, json, os, time, zipfile
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 from pathlib import Path
 
-import ccxt
 from trading_bot.core import Candle, evaluate, position_size
 from trading_bot.controls import RiskGuard, TripleBarrierConfig
 
@@ -25,54 +26,105 @@ BARRIERS = TripleBarrierConfig(max_holding_hours=int(os.getenv("MAX_HOLDING_HOUR
 MAX_DRAWDOWN_LOCK = float(os.getenv("MAX_DRAWDOWN_LOCK", "0.12"))
 
 
-def fetch_history(exchange, symbol, timeframe, since):
-    """Fetch bounded OHLCV history; fail fast on a stalled pagination cursor."""
-    rows, cursor = [], since
-    for page in range(1, MAX_PAGES + 1):
-        batch = exchange.fetch_ohlcv(symbol, timeframe, since=cursor, limit=300)
-        if not batch:
-            break
-        fresh = [r for r in batch if not rows or r[0] > rows[-1][0]]
-        if not fresh:
-            print(f"STOP {symbol} {timeframe}: pagination made no progress at page {page}", flush=True)
-            break
-        rows.extend(fresh)
-        cursor = fresh[-1][0] + 1
-        if page % 10 == 0:
-            print(f"FETCH {symbol} {timeframe}: page {page}, {len(rows)} candles", flush=True)
-        if len(batch) < 300 or cursor >= exchange.milliseconds() - 60_000:
-            break
-        time.sleep(exchange.rateLimit / 1000)
-    else:
-        print(f"PAGE LIMIT {symbol} {timeframe}: {MAX_PAGES}", flush=True)
-    return rows
+def month_keys(start_ms, end_ms):
+    current = datetime.fromtimestamp(start_ms / 1000, timezone.utc).replace(day=1)
+    last = datetime.fromtimestamp(end_ms / 1000, timezone.utc).replace(day=1)
+    while current <= last:
+        yield current.strftime("%Y-%m")
+        if current.month == 12:
+            current = current.replace(year=current.year + 1, month=1)
+        else:
+            current = current.replace(month=current.month + 1)
 
-def fetch_funding_history(exchange, symbol, since):
-    """Fetch actual Binance USD-M funding events, paginating by event timestamp."""
-    if not exchange.has.get("fetchFundingRateHistory"):
-        raise RuntimeError("CCXT exchange does not support historical funding-rate retrieval")
-    rows, cursor = [], since
-    for page in range(10):
-        batch = exchange.fetch_funding_rate_history(symbol, since=cursor, limit=1000)
-        if not batch:
-            break
-        fresh = [x for x in batch if x.get("timestamp") is not None and (not rows or x["timestamp"] > rows[-1]["timestamp"])]
-        if not fresh:
-            break
-        rows.extend(fresh)
-        cursor = int(fresh[-1]["timestamp"]) + 1
-        if len(batch) < 1000:
-            break
-        time.sleep(exchange.rateLimit / 1000)
-    rows.sort(key=lambda x: x["timestamp"])
-    if not rows:
-        raise RuntimeError(f"no historical Binance funding events returned for {symbol}")
-    now_ms = exchange.milliseconds()
-    if rows[0]["timestamp"] > since + 12 * 3600_000:
-        raise RuntimeError(f"funding history starts too late for {symbol}")
-    if rows[-1]["timestamp"] < now_ms - 12 * 3600_000:
-        raise RuntimeError(f"funding history ends too early for {symbol}")
-    return rows
+
+def download_archive_rows(url):
+    """Download and unpack one official Binance Vision CSV archive."""
+    request = Request(url, headers={"User-Agent": "ALTCOIN-HUNTER-backtest/1.0"})
+    try:
+        with urlopen(request, timeout=45) as response:
+            payload = response.read()
+    except HTTPError as exc:
+        raise RuntimeError(f"Binance Vision archive unavailable ({exc.code}): {url}") from exc
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        csv_names = [name for name in archive.namelist() if name.lower().endswith(".csv")]
+        if not csv_names:
+            raise RuntimeError(f"Archive contains no CSV: {url}")
+        with archive.open(csv_names[0]) as raw:
+            content = raw.read().decode("utf-8-sig")
+    return list(csv.reader(io.StringIO(content)))
+
+
+def fetch_monthly_klines(symbol, timeframe, since, end_ms):
+    """Read official Binance USD-M monthly kline ZIPs and clip to the test window."""
+    market = symbol.replace("/", "").replace(":USDT", "")
+    rows = []
+    for year_month in month_keys(since, end_ms):
+        url = (
+            "https://data.binance.vision/data/futures/um/monthly/klines/"
+            f"{market}/{timeframe}/{market}-{timeframe}-{year_month}.zip"
+        )
+        for row in download_archive_rows(url):
+            if len(row) < 6:
+                continue
+            try:
+                timestamp = int(float(row[0]))
+                values = [float(value) for value in row[1:6]]
+            except (TypeError, ValueError):
+                continue  # Skip an optional CSV header.
+            if since <= timestamp <= end_ms:
+                rows.append([timestamp, *values])
+        time.sleep(0.05)
+    rows.sort(key=lambda item: item[0])
+    deduped = {row[0]: row for row in rows}
+    return [deduped[key] for key in sorted(deduped)]
+
+
+def fetch_monthly_funding(symbol, since, end_ms):
+    """Read actual Binance USD-M funding settlements from monthly Vision ZIPs."""
+    market = symbol.replace("/", "").replace(":USDT", "")
+    events = []
+    for year_month in month_keys(since, end_ms):
+        url = (
+            "https://data.binance.vision/data/futures/um/monthly/fundingRate/"
+            f"{market}/{market}-fundingRate-{year_month}.zip"
+        )
+        rows = download_archive_rows(url)
+        if not rows:
+            continue
+        headers = [value.strip().lower() for value in rows[0]]
+        if "calc_time" not in headers or "last_funding_rate" not in headers:
+            # Some archive exports may omit the header; the official schema is
+            # calc_time, funding_interval_hours, last_funding_rate.
+            data_rows = rows
+            time_index, rate_index = 0, 2
+        else:
+            time_index, rate_index = headers.index("calc_time"), headers.index("last_funding_rate")
+            data_rows = rows[1:]
+        for row in data_rows:
+            if len(row) <= max(time_index, rate_index):
+                continue
+            try:
+                timestamp = int(float(row[time_index]))
+                rate = float(row[rate_index])
+            except (TypeError, ValueError):
+                continue
+            if since <= timestamp <= end_ms:
+                events.append({"timestamp": timestamp, "fundingRate": rate})
+        time.sleep(0.05)
+    events.sort(key=lambda item: item["timestamp"])
+    deduped = {event["timestamp"]: event for event in events}
+    events = [deduped[key] for key in sorted(deduped)]
+    if not events:
+        raise RuntimeError(f"no historical Binance funding archive rows returned for {symbol}")
+    if events[0]["timestamp"] > since + 12 * 3600_000:
+        raise RuntimeError(f"funding archive starts too late for {symbol}")
+    if events[-1]["timestamp"] < end_ms - 12 * 3600_000:
+        raise RuntimeError(f"funding archive ends too early for {symbol}")
+    return events
+
+
+def candles(rows):
+    return [Candle(int(r[0]), *map(float, r[1:6])) for r in rows]
 
 
 def funding_cost(events, entry_ts, exit_ts, entry_price, quantity, side):
@@ -121,9 +173,13 @@ def summarize_trades(trades):
 
 
 def main():
-    exchange = ccxt.binanceusdm({"enableRateLimit": True, "timeout": int(os.getenv("CCXT_TIMEOUT_MS", "20000")), "options": {"defaultType": "future"}})
-    exchange.load_markets()
-    since = exchange.milliseconds() - DAYS * 86400_000
+    # Use only complete UTC months so the 730-day window has fully published
+    # Binance Vision OHLCV and funding archives (no region-blocked REST dependency).
+    now = datetime.now(timezone.utc)
+    end_dt = datetime(now.year, now.month, 1, tzinfo=timezone.utc) - timedelta(milliseconds=1)
+    since_dt = end_dt - timedelta(days=DAYS) + timedelta(milliseconds=1)
+    since, end_ms = int(since_dt.timestamp() * 1000), int(end_dt.timestamp() * 1000)
+    print(f"BINANCE VISION WINDOW: {since_dt.isoformat()} -> {end_dt.isoformat()}", flush=True)
     data, skipped = {}, {}
     for symbol_index, symbol in enumerate(SYMBOLS, start=1):
         print(f"START DATA {symbol_index}/{len(SYMBOLS)} {symbol}", flush=True)
@@ -131,12 +187,11 @@ def main():
             if symbol not in exchange.markets:
                 skipped[symbol] = "market unavailable"
                 continue
-            raw1 = fetch_history(exchange, symbol, "1h", since)
-            raw4 = fetch_history(exchange, symbol, "4h", since)
-            funding = fetch_funding_history(exchange, symbol, since)
-            now_ms = exchange.milliseconds()
-            c1 = [bar for bar in candles(raw1) if bar.timestamp + 3600_000 <= now_ms]
-            c4 = [bar for bar in candles(raw4) if bar.timestamp + 4*3600_000 <= now_ms]
+            raw1 = fetch_monthly_klines(symbol, "1h", since, end_ms)
+            raw4 = fetch_monthly_klines(symbol, "4h", since, end_ms)
+            funding = fetch_monthly_funding(symbol, since, end_ms)
+            c1 = [bar for bar in candles(raw1) if bar.timestamp + 3600_000 <= end_ms + 1]
+            c4 = [bar for bar in candles(raw4) if bar.timestamp + 4*3600_000 <= end_ms + 1]
             if len(c1) < 24 * 90 or len(c4) < 6 * 90:
                 skipped[symbol] = f"insufficient history ({len(c1)} 1h, {len(c4)} 4h)"
                 continue
@@ -306,7 +361,7 @@ def main():
             "note": "Chronological final 25% is reported separately; no parameter optimization is performed on it."
         },
         "status":"completed" if data else "no_data",
-        "exchange":"Binance USD-M perpetual futures",
+        "exchange":"Binance USD-M perpetual futures (official Binance Vision archives)",
         "period_days_requested":DAYS,
         "symbols_requested":SYMBOLS,
         "symbols_tested":list(data),
@@ -322,7 +377,7 @@ def main():
         "average_trade_net":sum(t["net_pnl"] for t in trades)/len(trades) if trades else 0,
         "assumptions":{"risk_per_trade":RISK,"max_positions":MAX_POSITIONS,"daily_loss_lock_pct":2,"max_drawdown_lock_pct":MAX_DRAWDOWN_LOCK*100,"max_holding_hours":BARRIERS.max_holding_hours,"range_strategy":"single bounded mean reversion; no recursive grid/DCA",
                        "fee_per_side":FEE,"slippage_per_side":SLIPPAGE,
-                       "funding_source":"historical Binance funding-rate events fetched via CCXT",
+                       "funding_source":"historical Binance USD-M monthly fundingRate ZIP archives",
                        "entry":"next 1h open","intrabar_collision":"stop-first",
                        "funding":"historical funding events; positive rates cost longs and benefit shorts"},
         "drawdown_method":"Both realized-balance drawdown and approximate mark-to-market drawdown are reported. Mark-to-market includes estimated exit fees and accrued proxy funding using the latest available close per symbol.",
