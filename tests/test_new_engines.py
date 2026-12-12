@@ -16,7 +16,7 @@ def test_donchian_excludes_current_candle():
 
 
 def test_tsmom_requires_both_breakout_lookbacks():
-    data = bars([100.0]*56)
+    data = bars([100.0]*361)
     data[-1] = DailyBar(data[-1].timestamp, 100, 130, 99, 125, 1000)
     assert direction_signal(data) == 1
 
@@ -59,3 +59,12 @@ def test_funding_cashflow_sign_is_correct_for_long_and_short():
     short_cost = funding_cost(events, 50, 150, 100, 2, -1)
     assert long_cost == pytest.approx(0.2)
     assert short_cost == pytest.approx(-0.2)
+
+
+
+def test_multihorizon_donchian_requires_minimum_vote_count():
+    data = bars([100.0]*361)
+    data[-1] = DailyBar(data[-1].timestamp, 100, 130, 99, 125, 1000)
+    assert direction_signal(data, lookbacks=(20, 55, 100, 180, 360), min_votes=3) == 1
+    with pytest.raises(ValueError):
+        direction_signal(data, lookbacks=(20, 55, 100, 180, 360), min_votes=6)
