@@ -21,7 +21,7 @@ class Position:
 
 class PaperBroker:
     def __init__(self, equity: float = 10_000.0, risk_fraction: float = 0.005,
-                 max_positions: int = 3, fee_rate: float = 0.0005,
+                 max_positions: int = 2, fee_rate: float = 0.0005,
                  slippage_rate: float = 0.0003, daily_loss_limit: float = 0.02):
         self.equity = equity
         self.start_equity = equity
@@ -49,12 +49,15 @@ class PaperBroker:
         if qty <= 0:
             return False
         fill = signal.entry * (1 + self.slippage_rate if signal.side == "LONG" else 1 - self.slippage_rate)
+        shift = fill - signal.entry
+        stop = signal.stop + shift
+        target = signal.target + shift
         fee = qty * fill * self.fee_rate
         if fee >= self.equity:
             return False
         self.equity -= fee
         self.positions[signal.symbol] = Position(signal.symbol, signal.side, qty, fill,
-                                                  signal.stop, signal.target, self.day)
+                                                  stop, target, self.day)
         return True
 
     def mark(self, symbol: str, price) -> str | None:
