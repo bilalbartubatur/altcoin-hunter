@@ -53,7 +53,7 @@ def archive_month(symbol,month):
 def load_symbol(symbol,start,end):
     rows=[]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        jobs=[pool.submit(archive_month,s,m) for m in month_keys(start,end)]
+        jobs=[pool.submit(archive_month,symbol,m) for m in month_keys(start,end)]
         for future in as_completed(jobs): rows.extend(future.result())
     lo,hi=int(start.timestamp()*1000),int(end.timestamp()*1000)
     unique={b.timestamp:b for b in rows if lo<=b.timestamp<=hi}
