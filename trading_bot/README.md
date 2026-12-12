@@ -5,8 +5,8 @@ This module is an initial autonomous **paper-trading** engine. It does not place
 ## Design
 - Universe: active USDT-margined perpetual markets on OKX or Binance.
 - Large caps and altcoins are both included, ranked by reported quote volume.
-- 4h EMA20/EMA50 regime filter; 1h EMA alignment, 20-bar breakout/breakdown and volume confirmation.
-- LONG and SHORT paper positions, ATR stops, 3R targets, risk-based quantity, fees and slippage.
+- 4h and 1h EMA20/EMA50 alignment; ADX trend-strength filter, bounded RSI momentum, and either volume-confirmed 20-bar breakout/breakdown or EMA20 pullback/reclaim.
+- LONG and SHORT paper positions, ATR stops, 3R targets, risk-based quantity, fees and slippage. Backtest reports also break down results by direction and symbol.
 - Closed candles only; current forming candle is excluded.
 - Default risk 0.5% equity, maximum 3 concurrent positions, 2% daily realized-loss lock.
 
