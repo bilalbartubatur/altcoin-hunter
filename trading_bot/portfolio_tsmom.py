@@ -103,6 +103,7 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
 
     for ts in timestamps:
         todays={s:indexed[s][ts] for s in data if ts in indexed[s]}
+        closed_today=set()
         # First evaluate today's range against the stop known before today's session.
         for symbol in list(positions):
             if symbol not in todays:
@@ -123,6 +124,7 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
                                "entry":p.entry,"exit":fill,"net_pnl":net,
                                "reason":"ATR_STOP" if stop_hit else "DONCHIAN_EXIT"})
                 del positions[symbol]
+                closed_today.add(symbol)
             else:
                 # Today's high/low only tightens the stop for the next session.
                 p.highest=max(p.highest,bar.high)
@@ -137,7 +139,7 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
         candidates=[]
         for symbol,bar in todays.items():
             idx=row_index[symbol][ts]
-            if idx<warmup or symbol in positions:
+            if idx<warmup or symbol in positions or symbol in closed_today:
                 continue
             prior=data[symbol][:idx]
             side=direction_signal(prior)
