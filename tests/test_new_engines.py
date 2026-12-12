@@ -1,0 +1,47 @@
+import pytest
+
+from trading_bot.portfolio_tsmom import DailyBar, atr, donchian, direction_signal, size_position
+from trading_bot.relative_value import pair_spread_signal, okx_post_only_params, validate_post_only
+
+
+def bars(closes):
+    return [DailyBar(i*86400000, c, c*1.01, c*0.99, c, 1000) for i,c in enumerate(closes)]
+
+
+def test_donchian_excludes_current_candle():
+    data = bars([100+i for i in range(60)])
+    hi, lo = donchian(data, 20)
+    assert hi == max(x.high for x in data[-21:-1])
+    assert lo == min(x.low for x in data[-21:-1])
+
+
+def test_tsmom_requires_both_breakout_lookbacks():
+    data = bars([100.0]*56)
+    data[-1] = DailyBar(data[-1].timestamp, 100, 130, 99, 125, 1000)
+    assert direction_signal(data) == 1
+
+
+def test_atr_and_position_sizing_are_positive_and_capped():
+    data = bars([100+i for i in range(30)])
+    value = atr(data, 14)
+    qty = size_position(10_000, 100, value)
+    assert value > 0 and qty > 0
+    assert qty*100 <= 1_500
+
+
+def test_pair_signal_emits_mean_reversion_legs():
+    import math
+    a = [100*math.exp(0.001*i) for i in range(240)]
+    b = [v*math.exp(0.01*math.sin(i/8)) for i,v in enumerate(a)]
+    b[-1] *= math.exp(0.08)
+    sig = pair_spread_signal("A/USDT", "B/USDT", a, b, lookback=180, z_window=60)
+    assert sig is not None
+    assert sig.side_a == "SHORT" and sig.side_b == "LONG"
+
+
+def test_okx_order_is_post_only_and_guard_rejects_taker():
+    params = okx_post_only_params()
+    assert params["postOnly"] is True
+    validate_post_only(params)
+    with pytest.raises(ValueError):
+        validate_post_only({"postOnly": False})
