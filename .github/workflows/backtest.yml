@@ -25,7 +25,7 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Run OKX historical backtest
+      - name: Run and validate OKX historical backtest
         env:
           BACKTEST_DAYS: '730'
           BACKTEST_EQUITY: '10000'
@@ -33,11 +33,64 @@ jobs:
           MAX_POSITIONS: '2'
           CCXT_TIMEOUT_MS: '20000'
           BACKTEST_MAX_PAGES: '100'
-        run: python -u -m trading_bot.backtest | tee backtest-results-console.txt
-      - uses: actions/upload-artifact@v4
+        run: |
+          set -Eeuo pipefail
+          mkdir -p backtest-results
+          python -u -m trading_bot.backtest 2>&1 | tee backtest-results-console.txt
+          test -s backtest-results/report.json
+          test -s backtest-results/trades.csv
+          python - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+
+          report_path = Path("backtest-results/report.json")
+          trades_path = Path("backtest-results/trades.csv")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+
+          required = (
+              "status", "symbols_requested", "symbols_tested",
+              "candles_1h", "candles_4h", "trades", "end_equity",
+              "net_return_pct", "profit_factor",
+              "max_drawdown_mark_to_market_pct", "validation_periods",
+          )
+          missing = [key for key in required if key not in report]
+          if missing:
+              raise SystemExit(f"Backtest report missing fields: {missing}")
+          if report["status"] != "completed":
+              raise SystemExit(f"Backtest status is not completed: {report['status']}")
+          if not report["symbols_tested"]:
+              raise SystemExit("Backtest tested zero symbols.")
+          if report["candles_1h"] <= 0 or report["candles_4h"] <= 0:
+              raise SystemExit("Backtest has no usable candle data.")
+          if report["trades"] < 0:
+              raise SystemExit("Invalid trade count.")
+
+          with trades_path.open(newline="", encoding="utf-8") as handle:
+              rows = list(csv.DictReader(handle))
+          if len(rows) != report["trades"]:
+              raise SystemExit(
+                  f"Trade CSV count mismatch: {len(rows)} rows vs {report['trades']} reported"
+              )
+          print(
+              "BACKTEST_VALIDATED:",
+              json.dumps({
+                  "symbols_tested": report["symbols_tested"],
+                  "candles_1h": report["candles_1h"],
+                  "candles_4h": report["candles_4h"],
+                  "trades": report["trades"],
+                  "net_return_pct": report["net_return_pct"],
+                  "profit_factor": report["profit_factor"],
+                  "max_drawdown_mark_to_market_pct": report["max_drawdown_mark_to_market_pct"],
+              }),
+          )
+          PY
+      - name: Upload backtest report and logs
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: hybrid-bot-backtest
           path: |
             backtest-results/
             backtest-results-console.txt
-          if-no-files-found: error
+          if-no-files-found: warn
