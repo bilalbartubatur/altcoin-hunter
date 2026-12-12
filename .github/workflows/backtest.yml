@@ -1,0 +1,38 @@
+name: Hybrid Bot Historical Backtest
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'trading_bot/backtest.py'
+      - 'trading_bot/core.py'
+      - '.github/workflows/backtest.yml'
+      - 'requirements.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run OKX historical backtest
+        env:
+          BACKTEST_DAYS: '730'
+          BACKTEST_EQUITY: '10000'
+          RISK_PER_TRADE: '0.005'
+          MAX_POSITIONS: '3'
+        run: python -m trading_bot.backtest | tee backtest-results-console.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-bot-backtest
+          path: |
+            backtest-results/
+            backtest-results-console.txt
+          if-no-files-found: error
