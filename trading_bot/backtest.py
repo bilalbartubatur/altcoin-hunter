@@ -184,9 +184,6 @@ def main():
     for symbol_index, symbol in enumerate(SYMBOLS, start=1):
         print(f"START DATA {symbol_index}/{len(SYMBOLS)} {symbol}", flush=True)
         try:
-            if symbol not in exchange.markets:
-                skipped[symbol] = "market unavailable"
-                continue
             raw1 = fetch_monthly_klines(symbol, "1h", since, end_ms)
             raw4 = fetch_monthly_klines(symbol, "4h", since, end_ms)
             funding = fetch_monthly_funding(symbol, since, end_ms)
