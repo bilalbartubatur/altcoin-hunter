@@ -112,8 +112,8 @@ def main():
             closed_bar = one[i]
             while j < len(four) and four[j].timestamp + 4*3600_000 <= closed_bar.timestamp + 3600_000:
                 four_list.append(four[j]); j += 1
-            one_window = one[max(0, i - 249):i + 1]
-            four_window = four_list[-250:]
+            one_window = one[max(0, i - 299):i + 1]
+            four_window = four_list[-300:]
             signal = evaluate(symbol, one_window, four_window) if len(four_window) >= 60 else None
             # Keep every hourly bar so positions are checked even without a fresh signal.
             events.append((one[i+1].timestamp, symbol, signal, one[i+1]))
