@@ -49,6 +49,32 @@ def trade_net_pnl(gross_pnl, entry_fee, exit_fee, funding):
     return gross_pnl - entry_fee - exit_fee - funding
 
 
+
+
+def summarize_trades(trades):
+    """Return comparable net-PnL statistics grouped by side and symbol."""
+    groups = defaultdict(list)
+    for trade in trades:
+        groups[trade["symbol"]].append(trade)
+        groups[trade["side"]].append(trade)
+
+    def metrics(items):
+        winners = [x["net_pnl"] for x in items if x["net_pnl"] > 0]
+        losers = [x["net_pnl"] for x in items if x["net_pnl"] <= 0]
+        loss_total = abs(sum(losers))
+        return {
+            "trades": len(items),
+            "net_pnl": round(sum(x["net_pnl"] for x in items), 4),
+            "win_rate_pct": round(len(winners) / len(items) * 100, 2) if items else 0.0,
+            "profit_factor": round(sum(winners) / loss_total, 4) if loss_total else None,
+            "average_trade_net": round(sum(x["net_pnl"] for x in items) / len(items), 4) if items else 0.0,
+        }
+
+    sides = {key: metrics(value) for key, value in groups.items() if key in ("LONG", "SHORT")}
+    symbols = {key: metrics(value) for key, value in groups.items() if key not in ("LONG", "SHORT")}
+    return {"by_side": sides, "by_symbol": symbols}
+
+
 def main():
     exchange = ccxt.okx({"enableRateLimit": True, "options": {"defaultType": "swap"}})
     exchange.load_markets()
@@ -160,7 +186,9 @@ def main():
     losses = [t for t in trades if t["net_pnl"] <= 0]
     gross_profit = sum(t["net_pnl"] for t in wins)
     gross_loss = abs(sum(t["net_pnl"] for t in losses))
+    breakdown = summarize_trades(trades)
     report = {
+        "trade_breakdown": breakdown,
         "status":"completed" if data else "no_data",
         "exchange":"OKX public USDT perpetual OHLCV",
         "period_days_requested":DAYS,
