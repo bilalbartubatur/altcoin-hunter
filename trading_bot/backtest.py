@@ -19,7 +19,7 @@ RISK = float(os.getenv("RISK_PER_TRADE", "0.005"))
 MAX_POSITIONS = int(os.getenv("MAX_POSITIONS", "2"))
 FEE = float(os.getenv("BACKTEST_FEE", "0.0005"))       # 5 bps per side
 SLIPPAGE = float(os.getenv("BACKTEST_SLIPPAGE", "0.0005")) # 5 bps per side
-FUNDING_8H = float(os.getenv("BACKTEST_FUNDING_8H", "0.0001")) # conservative 1 bp/8h proxy
+RESEARCH_MODE = os.getenv("BACKTEST_MODE", "research").lower() == "research"
 MAX_PAGES = int(os.getenv("BACKTEST_MAX_PAGES", "100"))
 BARRIERS = TripleBarrierConfig(max_holding_hours=int(os.getenv("MAX_HOLDING_HOURS", "36")))
 MAX_DRAWDOWN_LOCK = float(os.getenv("MAX_DRAWDOWN_LOCK", "0.12"))
@@ -46,6 +46,29 @@ def fetch_history(exchange, symbol, timeframe, since):
     else:
         print(f"PAGE LIMIT {symbol} {timeframe}: {MAX_PAGES}", flush=True)
     return rows
+
+def fetch_funding_history(exchange, symbol, since):
+    """Fetch actual Binance USD-M funding events, paginating by event timestamp."""
+    if not exchange.has.get("fetchFundingRateHistory"):
+        raise RuntimeError("CCXT exchange does not support historical funding-rate retrieval")
+    rows, cursor = [], since
+    for page in range(10):
+        batch = exchange.fetch_funding_rate_history(symbol, since=cursor, limit=1000)
+        if not batch:
+            break
+        fresh = [x for x in batch if x.get("timestamp") is not None and (not rows or x["timestamp"] > rows[-1]["timestamp"])]
+        if not fresh:
+            break
+        rows.extend(fresh)
+        cursor = int(fresh[-1]["timestamp"]) + 1
+        if len(batch) < 1000:
+            break
+        time.sleep(exchange.rateLimit / 1000)
+    rows.sort(key=lambda x: x["timestamp"])
+    if not rows:
+        raise RuntimeError(f"no historical Binance funding events returned for {symbol}")
+    return rows
+
 
 def candles(rows):
     return [Candle(int(r[0]), *map(float, r[1:6])) for r in rows]
@@ -83,7 +106,7 @@ def summarize_trades(trades):
 
 
 def main():
-    exchange = ccxt.okx({"enableRateLimit": True, "timeout": int(os.getenv("CCXT_TIMEOUT_MS", "20000")), "options": {"defaultType": "swap"}})
+    exchange = ccxt.binanceusdm({"enableRateLimit": True, "timeout": int(os.getenv("CCXT_TIMEOUT_MS", "20000")), "options": {"defaultType": "future"}})
     exchange.load_markets()
     since = exchange.milliseconds() - DAYS * 86400_000
     data, skipped = {}, {}
@@ -95,13 +118,14 @@ def main():
                 continue
             raw1 = fetch_history(exchange, symbol, "1h", since)
             raw4 = fetch_history(exchange, symbol, "4h", since)
+            funding = fetch_funding_history(exchange, symbol, since)
             now_ms = exchange.milliseconds()
             c1 = [bar for bar in candles(raw1) if bar.timestamp + 3600_000 <= now_ms]
             c4 = [bar for bar in candles(raw4) if bar.timestamp + 4*3600_000 <= now_ms]
             if len(c1) < 24 * 90 or len(c4) < 6 * 90:
                 skipped[symbol] = f"insufficient history ({len(c1)} 1h, {len(c4)} 4h)"
                 continue
-            data[symbol] = (c1, c4)
+            data[symbol] = (c1, c4, funding)
             print(f"DATA {symbol}: {len(c1)} 1h / {len(c4)} 4h", flush=True)
         except Exception as exc:
             skipped[symbol] = f"{type(exc).__name__}: {exc}"
@@ -110,7 +134,7 @@ def main():
     # Build timestamp-indexed closed candles. Signals use only bars available before
     # the next bar; entries occur at the following bar open.
     events = []
-    for symbol, (one, four) in data.items():
+    for symbol, (one, four, _funding) in data.items():
         four_list = []
         j = 0
         for i in range(850, len(one)-1):
@@ -131,7 +155,12 @@ def main():
     peak_mtm = equity
     max_dd_mtm = 0.0
     positions, trades = {}, []
-    risk_guard = RiskGuard(START_EQUITY, daily_loss_limit=0.02, max_drawdown=MAX_DRAWDOWN_LOCK, max_positions=MAX_POSITIONS, max_total_notional_fraction=1.0)
+    # Research mode disables only the permanent global DD lock so the full
+    # chronological sample remains observable. Daily and per-side protections stay on.
+    # The separate risk_capped workflow run applies the real 12% global lock.
+    effective_max_drawdown = 0.999 if RESEARCH_MODE else MAX_DRAWDOWN_LOCK
+    risk_guard = RiskGuard(START_EQUITY, daily_loss_limit=0.02, max_drawdown=effective_max_drawdown, max_positions=MAX_POSITIONS, max_total_notional_fraction=1.0)
+    funding_by_symbol = {symbol: rows for symbol, (_one, _four, rows) in data.items()}
     last_prices = {}
     last_day, day_start = None, equity
     daily_locked = False
@@ -143,7 +172,12 @@ def main():
         fill = exit_price * (1 - SLIPPAGE if direction == 1 else 1 + SLIPPAGE)
         gross = (fill - p["entry"]) * p["qty"] * direction
         held_hours = max(1, (timestamp-p["entry_ts"]) / 3600_000)
-        funding = abs(p["entry"] * p["qty"]) * FUNDING_8H * (held_hours / 8)
+        direction = 1 if p["side"] == "LONG" else -1
+        funding = sum(
+            p["entry"] * p["qty"] * float(event["fundingRate"]) * direction
+            for event in funding_by_symbol.get(symbol, [])
+            if p["entry_ts"] < event["timestamp"] <= timestamp
+        )
         exit_fee = fill * p["qty"] * FEE
         realized_delta = gross - exit_fee - funding
         net = trade_net_pnl(gross, p["entry_fee"], exit_fee, funding)
@@ -166,7 +200,12 @@ def main():
             mark = last_prices.get(position_symbol, position["entry"])
             direction = 1 if position["side"] == "LONG" else -1
             held_hours = max(0, (timestamp - position["entry_ts"]) / 3600_000)
-            accrued_funding = abs(position["entry"] * position["qty"]) * FUNDING_8H * (held_hours / 8)
+            direction = 1 if position["side"] == "LONG" else -1
+            accrued_funding = sum(
+                position["entry"] * position["qty"] * float(event["fundingRate"]) * direction
+                for event in funding_by_symbol.get(position_symbol, [])
+                if position["entry_ts"] < event["timestamp"] <= timestamp
+            )
             estimated_exit_fee = mark * position["qty"] * FEE
             unrealized = (mark - position["entry"]) * position["qty"] * direction
             marked_equity += unrealized - accrued_funding - estimated_exit_fee
@@ -262,7 +301,7 @@ def main():
             "note": "Chronological final 25% is reported separately; no parameter optimization is performed on it."
         },
         "status":"completed" if data else "no_data",
-        "exchange":"OKX public USDT perpetual OHLCV",
+        "exchange":"Binance USD-M perpetual futures",
         "period_days_requested":DAYS,
         "symbols_requested":SYMBOLS,
         "symbols_tested":list(data),
@@ -278,11 +317,14 @@ def main():
         "average_trade_net":sum(t["net_pnl"] for t in trades)/len(trades) if trades else 0,
         "assumptions":{"risk_per_trade":RISK,"max_positions":MAX_POSITIONS,"daily_loss_lock_pct":2,"max_drawdown_lock_pct":MAX_DRAWDOWN_LOCK*100,"max_holding_hours":BARRIERS.max_holding_hours,"range_strategy":"single bounded mean reversion; no recursive grid/DCA",
                        "fee_per_side":FEE,"slippage_per_side":SLIPPAGE,
-                       "funding_estimate_per_8h":FUNDING_8H,
+                       "funding_source":"historical Binance funding-rate events fetched via CCXT",
                        "entry":"next 1h open","intrabar_collision":"stop-first",
-                       "funding":"flat adverse proxy, not historical funding data"},
+                       "funding":"historical funding events; positive rates cost longs and benefit shorts"},
         "drawdown_method":"Both realized-balance drawdown and approximate mark-to-market drawdown are reported. Mark-to-market includes estimated exit fees and accrued proxy funding using the latest available close per symbol.",
-        "warning":"Fixed BTC/ETH/SOL universe; survivorship bias remains. Funding is a proxy, not historical exchange funding. No liquidation model. Results are not a live-performance guarantee.",
+        "risk_mode":"research_unlocked" if RESEARCH_MODE else "risk_capped",
+        "global_drawdown_lock_pct":(effective_max_drawdown*100),
+        "funding_events":sum(len(v[2]) for v in data.values()),
+        "warning":"Fixed BTC/ETH/SOL universe; survivorship bias remains. Funding uses historical exchange events, but no liquidation model or order-book fill simulation is included. Results are not a live-performance guarantee.",
         "generated_at":datetime.now(timezone.utc).isoformat()
     }
     Path("backtest-results").mkdir(exist_ok=True)
