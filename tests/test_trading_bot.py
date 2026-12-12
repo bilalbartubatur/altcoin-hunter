@@ -82,6 +82,8 @@ def test_trade_summary_groups_by_side_and_symbol():
         {"symbol": "ETH/USDT", "side": "SHORT", "net_pnl": 4.0},
     ]
     result = summarize_trades(trades)
+    assert result["overall"]["trades"] == 3
+    assert result["overall"]["net_pnl"] == 9.0
     assert result["by_side"]["LONG"]["net_pnl"] == 5.0
     assert result["by_side"]["SHORT"]["trades"] == 1
     assert result["by_symbol"]["BTC/USDT"]["trades"] == 2
