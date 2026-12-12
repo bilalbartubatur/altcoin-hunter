@@ -32,3 +32,15 @@ This revision adds two distinct research tracks. Their positions and returns are
 - The OOS split uses a 120-day indicator warmup before the OOS entry window.
 - Backtest costs include commissions, slippage and historical funding where archives are available; no liquidation or order-book queue model exists.
 - No live orders, API keys, or real-money execution are enabled. A positive historical result is not proof of a durable edge.
+
+## Latest Binance TSMOM research result (2026-12-12)
+
+The completed 730-day Binance Vision run (2024-12-01 through 2026-11-30) used 20 USDT perpetuals, 43,800 historical funding events across all 20 symbols, 5 bps commission and 5 bps slippage per side:
+
+- Full window: 159 trades, +5.616% net return, PF 1.3471, 47.80% win rate, 4.584% maximum marked drawdown.
+- In-sample through 2026-05-31: 107 trades, +0.624%, PF 1.0566.
+- Final 25% OOS entry window from 2026-06-01: 55 trades, +4.719%, PF 1.9857, 54.55% win rate, 3.993% maximum drawdown.
+- The OOS sample is still only 55 trades; it is too small to establish a robust edge. The current-liquidity candidate universe is not point-in-time and therefore has survivorship/selection bias.
+- Funding cashflows use entry notional as a proxy for mark notional at each funding settlement. Liquidation, market impact, maker queue and partial-fill behavior are not modeled.
+
+These figures are research results, not a live-trading approval. Keep all real orders disabled pending a longer point-in-time, walk-forward validation.
