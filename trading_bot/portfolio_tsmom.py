@@ -53,15 +53,30 @@ def donchian(bars: list[DailyBar], lookback: int) -> tuple[float,float]:
     return max(x.high for x in window), min(x.low for x in window)
 
 
-def direction_signal(bars: list[DailyBar], entry_fast: int=20, entry_slow: int=55) -> int:
-    """Require simultaneous 20- and 55-day breakout confirmation."""
-    if len(bars) < entry_slow+1:
+def direction_signal(
+    bars: list[DailyBar],
+    lookbacks: tuple[int, ...] = (20, 55, 100, 180, 360),
+    min_votes: int = 3,
+) -> int:
+    """Multi-horizon Donchian ensemble; only prior completed candles form channels.
+
+    Each horizon casts +1 on an upside breakout, -1 on a downside breakout,
+    otherwise 0. Require a configurable majority to avoid one-window dependence.
+    """
+    if not lookbacks or min_votes < 1 or min_votes > len(lookbacks):
+        raise ValueError("invalid Donchian ensemble configuration")
+    if len(bars) < max(lookbacks) + 1:
         return 0
-    fast_hi,fast_lo=donchian(bars,entry_fast)
-    slow_hi,slow_lo=donchian(bars,entry_slow)
-    if bars[-1].close > fast_hi and bars[-1].close > slow_hi:
+    votes = []
+    for window in lookbacks:
+        upper, lower = donchian(bars, window)
+        close = bars[-1].close
+        votes.append(1 if close > upper else (-1 if close < lower else 0))
+    bullish = sum(vote == 1 for vote in votes)
+    bearish = sum(vote == -1 for vote in votes)
+    if bullish >= min_votes and bullish > bearish:
         return 1
-    if bars[-1].close < fast_lo and bars[-1].close < slow_lo:
+    if bearish >= min_votes and bearish > bullish:
         return -1
     return 0
 
@@ -108,7 +123,7 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
     funding_events=funding_events or {}
     trades=[]
     last_close={}
-    warmup=120
+    warmup=365
 
     for ts in timestamps:
         todays={s:indexed[s][ts] for s in data if ts in indexed[s]}
@@ -203,7 +218,7 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
             "win_rate_pct":round(len(wins)/len(trades)*100,2) if trades else 0.0,
             "profit_factor":round(sum(wins)/loss_sum,4) if loss_sum else None,
             "net_pnl":round(equity-start_equity,2),"trade_log":trades,
-            "symbols":len(data),"entry_lookbacks":[20,55],"exit_lookbacks":[10,20],
+            "symbols":len(data),"entry_lookbacks":[20,55,100,180,360],"entry_min_votes":3,"exit_lookbacks":[10,20],
             "risk_fraction_per_position":risk_fraction,"atr_stop_multiple":3.0,
             "fee_per_side":fee,"slippage_per_side":slippage,
             "funding_included":any(funding_events.values())}
