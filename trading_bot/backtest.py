@@ -167,6 +167,20 @@ def main():
         peak_mtm = max(peak_mtm, marked_equity)
         max_dd_mtm = max(max_dd_mtm, (peak_mtm - marked_equity) / peak_mtm if peak_mtm else 0)
 
+    def close_if_touched(symbol, bar, bar_open_ts):
+        if symbol not in positions:
+            return False
+        position = positions[symbol]
+        if position["side"] == "LONG":
+            stop_hit, target_hit = bar.low <= position["stop"], bar.high >= position["target"]
+        else:
+            stop_hit, target_hit = bar.high >= position["stop"], bar.low <= position["target"]
+        if stop_hit or target_hit:
+            close_position(symbol, position["stop"] if stop_hit else position["target"],
+                           bar_open_ts + 3600_000, "STOP" if stop_hit else "TARGET")
+            return True
+        return False
+
     for event_index, (ts, symbol, signal, nextbar) in enumerate(events, start=1):
         if event_index % 50000 == 0:
             print(f"SIMULATION PROGRESS: {event_index}/{len(events)} events", flush=True)
@@ -177,21 +191,11 @@ def main():
 
         # First manage any open position for this symbol using OHLC; if stop and target
         # both touch in the same bar, assume stop was hit first (conservative).
-        closed_this_bar = False
-        if symbol in positions:
-            p = positions[symbol]
-            bar = nextbar
-            if p["side"] == "LONG":
-                stop_hit, target_hit = bar.low <= p["stop"], bar.high >= p["target"]
-            else:
-                stop_hit, target_hit = bar.high >= p["stop"], bar.low <= p["target"]
-            if stop_hit or target_hit:
-                close_position(symbol, p["stop"] if stop_hit else p["target"], ts, "STOP" if stop_hit else "TARGET")
-                closed_this_bar = True
+        closed_this_bar = close_if_touched(symbol, nextbar, ts)
         if equity <= day_start * (1 - 0.02):
             daily_locked = True
         if signal is None or daily_locked or closed_this_bar or symbol in positions or len(positions) >= MAX_POSITIONS:
-            update_mark_to_market(ts)
+            update_mark_to_market(ts + 3600_000)
             continue
         # Only take next-open entries, not signal-close fills.
         entry = nextbar.open * (1 + SLIPPAGE if signal.side == "LONG" else 1 - SLIPPAGE)
@@ -206,17 +210,19 @@ def main():
         equity -= entry_fee
         positions[symbol] = {"side":signal.side,"entry":entry,"entry_ts":ts,"qty":qty,
                              "stop":stop,"target":target,"entry_fee":entry_fee}
+        # The entry occurs at this candle open; its OHLC range can hit the new stop/target.
+        close_if_touched(symbol, nextbar, ts)
         peak = max(peak, equity)
         max_dd = max(max_dd, (peak-equity)/peak)
-        update_mark_to_market(ts)
+        update_mark_to_market(ts + 3600_000)
 
     # Close remaining positions at each symbol's last available close.
     for symbol in list(positions):
         last = data[symbol][0][-1]
-        close_position(symbol, last.close, last.timestamp, "END_OF_TEST")
+        close_position(symbol, last.close, last.timestamp + 3600_000, "END_OF_TEST")
     peak = max(peak, equity)
     max_dd = max(max_dd, (peak-equity)/peak if peak else 0)
-    final_ts = max((v[0][-1].timestamp for v in data.values()), default=0)
+    final_ts = max((v[0][-1].timestamp + 3600_000 for v in data.values()), default=0)
     update_mark_to_market(final_ts)
 
     wins = [t for t in trades if t["net_pnl"] > 0]
