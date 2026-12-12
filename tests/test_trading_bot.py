@@ -105,3 +105,19 @@ def test_risk_guard_locks_only_repeatedly_stopped_side():
         guard.record_close("SHORT", f"S{i}", now + i, "STOP", -5)
     assert not guard.can_open("SHORT", "NEW", now + 4, 985, {})
     assert guard.can_open("LONG", "NEW", now + 4, 985, {})
+
+
+
+def test_historical_funding_is_directional_and_applied_only_while_open():
+    from trading_bot.backtest import funding_cost
+    events = [
+        {"timestamp": 100, "fundingRate": 0.001},
+        {"timestamp": 200, "fundingRate": -0.0005},
+        {"timestamp": 300, "fundingRate": 0.002},
+    ]
+    # Long pays positive funding and receives negative funding.
+    assert round(funding_cost(events, 100, 200, 100, 2, "LONG"), 8) == -0.1
+    # Short receives positive funding and pays when the rate is negative.
+    assert round(funding_cost(events, 100, 200, 100, 2, "SHORT"), 8) == 0.1
+    # Event at entry time is excluded; event after exit is excluded.
+    assert round(funding_cost(events, 200, 300, 100, 2, "LONG"), 8) == 0.4
