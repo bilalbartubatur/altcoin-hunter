@@ -153,7 +153,7 @@ def main():
       "in_sample":{"cutoff_exclusive":datetime.fromtimestamp(cutoff/1000,timezone.utc).isoformat(),
                    **{k:v for k,v in ins.items() if k!="trade_log"}},
       "out_of_sample":{"entry_window_start":datetime.fromtimestamp(cutoff/1000,timezone.utc).isoformat(),
-                       "warmup_start":datetime.fromtimestamp(cutoff/1000-warmup_ms,timezone.utc).isoformat(),
+                       "warmup_start":datetime.fromtimestamp((cutoff-warmup_ms)/1000,timezone.utc).isoformat(),
                        "warmup_days":120,
                        "trades_after_warmup":oos["trades"],
                        **{k:v for k,v in oos.items() if k!="trade_log"}}
