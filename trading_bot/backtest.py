@@ -10,10 +10,7 @@ from trading_bot.core import Candle, evaluate, position_size
 
 # Fixed, disclosed universe; this is not survivorship-bias-free.
 SYMBOLS = [
-    "BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "XRP/USDT:USDT",
-    "BNB/USDT:USDT", "DOGE/USDT:USDT", "ADA/USDT:USDT", "LINK/USDT:USDT",
-    "LTC/USDT:USDT", "AVAX/USDT:USDT", "DOT/USDT:USDT", "TRX/USDT:USDT",
-    "BCH/USDT:USDT", "SUI/USDT:USDT", "APT/USDT:USDT", "NEAR/USDT:USDT",
+    "BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT",
 ]
 DAYS = int(os.getenv("BACKTEST_DAYS", "730"))
 START_EQUITY = float(os.getenv("BACKTEST_EQUITY", "10000"))
@@ -111,12 +108,12 @@ def main():
     for symbol, (one, four) in data.items():
         four_list = []
         j = 0
-        for i in range(60, len(one)-1):
+        for i in range(850, len(one)-1):
             closed_bar = one[i]
             while j < len(four) and four[j].timestamp + 4*3600_000 <= closed_bar.timestamp + 3600_000:
                 four_list.append(four[j]); j += 1
-            one_window = one[max(0, i - 100):i + 1]
-            four_window = four_list[-60:]
+            one_window = one[max(0, i - 249):i + 1]
+            four_window = four_list[-250:]
             signal = evaluate(symbol, one_window, four_window) if len(four_window) >= 60 else None
             # Keep every hourly bar so positions are checked even without a fresh signal.
             events.append((one[i+1].timestamp, symbol, signal, one[i+1]))
