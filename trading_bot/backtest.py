@@ -44,6 +44,11 @@ def candles(rows):
     return [Candle(int(r[0]), *map(float, r[1:6])) for r in rows]
 
 
+def trade_net_pnl(gross_pnl, entry_fee, exit_fee, funding):
+    """Net trade PnL after both entry/exit fees and funding."""
+    return gross_pnl - entry_fee - exit_fee - funding
+
+
 def main():
     exchange = ccxt.okx({"enableRateLimit": True, "options": {"defaultType": "swap"}})
     exchange.load_markets()
@@ -89,7 +94,7 @@ def main():
     daily_locked = False
 
     def close_position(symbol, exit_price, timestamp, reason):
-        nonlocal equity
+        nonlocal equity, peak, max_dd
         p = positions.pop(symbol)
         direction = 1 if p["side"] == "LONG" else -1
         fill = exit_price * (1 - SLIPPAGE if direction == 1 else 1 + SLIPPAGE)
@@ -97,8 +102,12 @@ def main():
         held_hours = max(1, (timestamp-p["entry_ts"]) / 3600_000)
         funding = abs(p["entry"] * p["qty"]) * FUNDING_8H * (held_hours / 8)
         exit_fee = fill * p["qty"] * FEE
-        net = gross - exit_fee - funding
-        equity += net
+        realized_delta = gross - exit_fee - funding
+        net = trade_net_pnl(gross, p["entry_fee"], exit_fee, funding)
+        # Entry fee was already deducted from equity when the position opened.
+        equity += realized_delta
+        peak = max(peak, equity)
+        max_dd = max(max_dd, (peak-equity)/peak if peak else 0)
         trades.append({"symbol":symbol,"side":p["side"],"entry_time":datetime.fromtimestamp(p["entry_ts"]/1000,timezone.utc).isoformat(),
                        "exit_time":datetime.fromtimestamp(timestamp/1000,timezone.utc).isoformat(),
                        "entry":p["entry"],"exit":fill,"qty":p["qty"],"gross_pnl":gross,
@@ -171,6 +180,7 @@ def main():
                        "funding_estimate_per_8h":FUNDING_8H,
                        "entry":"next 1h open","intrabar_collision":"stop-first",
                        "funding":"flat adverse proxy, not historical funding data"},
+        "drawdown_method":"Realized balance drawdown; open-position mark-to-market drawdown is not included.",
         "warning":"Fixed current-symbol universe; survivorship bias remains. Funding is a proxy, not historical exchange funding. Results are not a live-performance guarantee.",
         "generated_at":datetime.now(timezone.utc).isoformat()
     }
