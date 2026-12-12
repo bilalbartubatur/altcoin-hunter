@@ -175,6 +175,7 @@ def main():
 
         # First manage any open position for this symbol using OHLC; if stop and target
         # both touch in the same bar, assume stop was hit first (conservative).
+        closed_this_bar = False
         if symbol in positions:
             p = positions[symbol]
             bar = nextbar
@@ -184,9 +185,10 @@ def main():
                 stop_hit, target_hit = bar.high >= p["stop"], bar.low <= p["target"]
             if stop_hit or target_hit:
                 close_position(symbol, p["stop"] if stop_hit else p["target"], ts, "STOP" if stop_hit else "TARGET")
+                closed_this_bar = True
         if equity <= day_start * (1 - 0.02):
             daily_locked = True
-        if signal is None or daily_locked or symbol in positions or len(positions) >= MAX_POSITIONS:
+        if signal is None or daily_locked or closed_this_bar or symbol in positions or len(positions) >= MAX_POSITIONS:
             update_mark_to_market(ts)
             continue
         # Only take next-open entries, not signal-close fills.
