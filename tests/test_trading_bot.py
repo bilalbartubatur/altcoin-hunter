@@ -1,0 +1,41 @@
+from trading_bot.core import Candle, atr, ema, position_size, evaluate
+from trading_bot.paper import PaperBroker
+from trading_bot.core import Signal
+
+
+def test_ema_and_atr():
+    assert ema([1, 2, 3, 4, 5], 3) > 3
+    bars = [Candle(i, 10, 12, 9, 11, 100) for i in range(20)]
+    assert atr(bars, 14) > 0
+
+
+def test_position_size_respects_risk_and_notional_cap():
+    qty = position_size(10_000, 0.005, 100, 98)
+    assert qty > 0
+    assert qty * 100 <= 5_000
+    assert position_size(10_000, 0.03, 100, 98) == 0
+
+
+def test_paper_long_stop_and_short_target():
+    broker = PaperBroker()
+    long = Signal("BTC/USDT:USDT", "LONG", 80, 100, 98, 106, 1, ("test",))
+    short = Signal("ETH/USDT:USDT", "SHORT", 80, 100, 102, 94, 1, ("test",))
+    assert broker.open(long)
+    assert broker.mark(long.symbol, 97) == "STOP"
+    assert broker.open(short)
+    assert broker.mark(short.symbol, 93) == "TARGET"
+    assert not broker.positions
+
+
+def test_position_limit_and_duplicate_protection():
+    broker = PaperBroker(max_positions=1)
+    a = Signal("A/USDT:USDT", "LONG", 80, 100, 98, 106, 1, ())
+    b = Signal("B/USDT:USDT", "SHORT", 80, 100, 102, 94, 1, ())
+    assert broker.open(a)
+    assert not broker.open(a)
+    assert not broker.open(b)
+
+
+def test_insufficient_candles_produce_no_signal():
+    bars = [Candle(i, 10, 11, 9, 10, 100) for i in range(30)]
+    assert evaluate("BTC/USDT:USDT", bars, bars) is None
