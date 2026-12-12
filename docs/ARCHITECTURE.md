@@ -42,3 +42,35 @@
 - Solana DEX candle-based technical evaluation and verified cross-market token identity.
 - More extensive false-breakout validation and cross-market relative-strength research.
 - Long-running reliability observation. A successful individual run is not proof of continuous production reliability.
+
+
+## Trading engine: competitor-informed design
+
+The hybrid paper engine is kept separate from the Midas/spot discovery scanner. It evaluates liquid USDT perpetuals on OKX/Binance public market data and does not send orders.
+
+### What was adopted from established open-source systems
+
+- **Freqtrade:** multi-timeframe strategy structure, explicit dry-run-first operation, fee-aware backtests, and bias/protection validation. Freqtrade documents lookahead analysis because full-dataframe indicator calculations can accidentally leak future candles; this project therefore uses closed candles and next-bar-open fills in the historical simulator. Freqtrade also provides stop-loss guards, max-drawdown locks and cooldown protections; these are validation targets for our own risk layer, not claims that all are implemented.
+- **Hummingbot:** position lifecycle should be managed independently from signal generation. Its PositionExecutor uses triple barriers (stop loss, take profit and time limit), with optional trailing stops. Our current backtest has stop/target exits and conservative stop-first collision handling; time-limit and trailing-stop exits remain future work.
+
+### Current strategy revision
+
+- 4h EMA20/EMA50 regime alignment plus 1h EMA20/EMA50 alignment.
+- ADX >= 18 to avoid weak directional conditions.
+- RSI bounds to avoid chasing the most extended momentum candles.
+- Entry confirmation by either a 20-bar range break with at least 1.10x relative volume, or a directional EMA20 pullback/reclaim with at least 0.90x relative volume.
+- ATR-based stop distance and 3R target.
+- Trade diagnostics now report aggregate, LONG/SHORT and per-symbol results.
+
+### Validation gates before any live execution
+
+1. All unit tests pass.
+2. Corrected fee accounting reconciles trade net PnL to ending equity.
+3. Compare old and revised strategy over identical data, costs and universe.
+4. Split chronological data into development and untouched out-of-sample windows; do not tune on the final window.
+5. Add lookahead checks and recursive-indicator stability checks.
+6. Add historical funding, exchange contract/precision rules, liquidation and mark-to-market drawdown.
+7. Add position persistence/reconciliation, exchange-side protective orders, time-limit exits and cooldown/drawdown protections.
+8. Complete a sustained paper-forward run before any live mode is considered.
+
+A positive backtest alone is not sufficient. The fixed current-symbol universe has survivorship bias, and a flat funding estimate is not a substitute for historical funding records.
