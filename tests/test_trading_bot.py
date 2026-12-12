@@ -1,4 +1,4 @@
-from trading_bot.core import Candle, atr, ema, position_size, evaluate
+from trading_bot.core import Candle, adx, atr, ema, position_size, rsi, evaluate
 from trading_bot.paper import PaperBroker
 from trading_bot.backtest import trade_net_pnl
 from trading_bot.core import Signal
@@ -6,8 +6,16 @@ from trading_bot.core import Signal
 
 def test_ema_and_atr():
     assert ema([1, 2, 3, 4, 5], 3) > 3
-    bars = [Candle(i, 10, 12, 9, 11, 100) for i in range(20)]
+    bars = [Candle(i, 10, 12, 9, 11, 100) for i in range(40)]
     assert atr(bars, 14) > 0
+
+
+def test_rsi_and_adx_are_bounded():
+    bars = [Candle(i, 100+i, 102+i, 99+i, 101+i, 100+i) for i in range(50)]
+    value = rsi([c.close for c in bars])
+    strength = adx(bars)
+    assert 0 <= value <= 100
+    assert 0 <= strength <= 100
 
 
 def test_position_size_respects_risk_and_notional_cap():
