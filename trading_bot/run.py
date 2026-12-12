@@ -34,24 +34,20 @@ def main():
         risk_fraction=float(os.getenv("RISK_PER_TRADE", "0.005")),
         max_positions=int(os.getenv("MAX_POSITIONS", "3")),
     )
-    universe_limit = int(os.getenv("UNIVERSE_LIMIT", "60"))
+    universe = ["BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT"]
     interval = int(os.getenv("POLL_SECONDS", "900"))
     markets = exchange.load_markets()
-    symbols = [s for s, m in markets.items()
-               if m.get("swap") and m.get("quote") == "USDT" and m.get("active", True)]
-    tickers = exchange.fetch_tickers(symbols)
-    symbols = sorted(symbols, key=lambda s: float((tickers.get(s) or {}).get("quoteVolume") or 0),
-                     reverse=True)[:universe_limit]
+    symbols = [s for s in universe if s in markets and markets[s].get("active", True)]
     log.info("Loaded %d USDT perpetual markets from %s", len(symbols), exchange.id)
     while True:
         for symbol in symbols:
             try:
-                one = to_candles(exchange.fetch_ohlcv(symbol, "1h", limit=100))
-                four = to_candles(exchange.fetch_ohlcv(symbol, "4h", limit=100))
+                one = to_candles(exchange.fetch_ohlcv(symbol, "1h", limit=300))
+                four = to_candles(exchange.fetch_ohlcv(symbol, "4h", limit=300))
                 if not one or not four:
                     continue
-                current = one[-1].close
-                exit_reason = broker.mark(symbol, current)
+                current_bar = one[-1]
+                exit_reason = broker.mark(symbol, current_bar)
                 if exit_reason:
                     log.info("PAPER EXIT %s %s equity=%.2f", symbol, exit_reason, broker.equity)
                 signal = evaluate(symbol, one, four)
