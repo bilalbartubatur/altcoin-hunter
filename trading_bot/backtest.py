@@ -169,7 +169,7 @@ def summarize_trades(trades):
 
     sides = {key: metrics(value) for key, value in groups.items() if key in ("LONG", "SHORT")}
     symbols = {key: metrics(value) for key, value in groups.items() if key not in ("LONG", "SHORT")}
-    return {"by_side": sides, "by_symbol": symbols}
+    return {"overall": metrics(trades), "by_side": sides, "by_symbol": symbols}
 
 
 def main():
@@ -372,12 +372,12 @@ def main():
         "trades":len(trades),"win_rate_pct":(len(wins)/len(trades)*100 if trades else 0),
         "profit_factor":gross_profit/gross_loss if gross_loss else None,
         "average_trade_net":sum(t["net_pnl"] for t in trades)/len(trades) if trades else 0,
-        "assumptions":{"risk_per_trade":RISK,"max_positions":MAX_POSITIONS,"daily_loss_lock_pct":2,"max_drawdown_lock_pct":MAX_DRAWDOWN_LOCK*100,"max_holding_hours":BARRIERS.max_holding_hours,"range_strategy":"single bounded mean reversion; no recursive grid/DCA",
+        "assumptions":{"risk_per_trade":RISK,"max_positions":MAX_POSITIONS,"daily_loss_lock_pct":2,"global_drawdown_lock_pct":effective_max_drawdown*100,"max_holding_hours":BARRIERS.max_holding_hours,"range_strategy":"single bounded mean reversion; no recursive grid/DCA",
                        "fee_per_side":FEE,"slippage_per_side":SLIPPAGE,
                        "funding_source":"historical Binance USD-M monthly fundingRate ZIP archives",
                        "entry":"next 1h open","intrabar_collision":"stop-first",
-                       "funding":"historical funding events; positive rates cost longs and benefit shorts"},
-        "drawdown_method":"Both realized-balance drawdown and approximate mark-to-market drawdown are reported. Mark-to-market includes estimated exit fees and accrued proxy funding using the latest available close per symbol.",
+                       "funding":"historical Binance settlement rates; positive rates cost longs and benefit shorts; funding notional uses entry price approximation"},
+        "drawdown_method":"Both realized-balance drawdown and approximate mark-to-market drawdown are reported. Mark-to-market includes estimated exit fees and historical funding settlements accrued using entry-notional approximation and the latest available close per symbol.",
         "risk_mode":"research_unlocked" if RESEARCH_MODE else "risk_capped",
         "global_drawdown_lock_pct":(effective_max_drawdown*100),
         "funding_events":sum(len(v[2]) for v in data.values()),
