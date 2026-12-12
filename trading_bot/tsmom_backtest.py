@@ -176,7 +176,7 @@ def main():
     Path("tsmom-results").mkdir(exist_ok=True)
     Path("tsmom-results/report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     with Path("tsmom-results/trades.csv").open("w",newline="",encoding="utf-8") as f:
-        fields=["symbol","side","entry","exit","net_pnl","reason"]
+        fields=["symbol","side","entry","exit","net_pnl","funding_cost","reason"]
         writer=csv.DictWriter(f,fieldnames=fields); writer.writeheader()
         writer.writerows(report["trade_log"])
     print("TSMOM_REPORT",json.dumps({k:v for k,v in report.items() if k!="trade_log"},indent=2),flush=True)
