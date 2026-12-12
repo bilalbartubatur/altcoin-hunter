@@ -119,14 +119,15 @@ def adx(candles: list[Candle], period: int = 14) -> float:
 
 def evaluate(symbol: str, candles_1h: list[Candle], candles_4h: list[Candle]) -> Signal | None:
     """
-    Regime-aware LONG/SHORT trend system:
-    - 4h EMA50/EMA200 macro regime.
-    - 1h EMA20/EMA50 execution trend.
-    - 20-bar Donchian breakout OR EMA20 pullback/reclaim.
-    - Wilder ADX/RSI/ATR and relative-volume confirmation.
-    Caller must pass completed candles only and align the 4h series by close time.
+    Trend-pullback continuation system (v2):
+    - 4h EMA50/EMA200 regime plus positive/negative EMA50 slope.
+    - 1h EMA20/EMA50 alignment and EMA20 slope.
+    - Wait for a pullback into EMA20 and a confirmed reclaim/rejection.
+    - Avoid late, overheated moves with bounded ADX/RSI and volume filters.
+    - No standalone breakout chasing.
+    Caller must pass completed candles only and align 4h bars by close time.
     """
-    if len(candles_1h) < 60 or len(candles_4h) < 210:
+    if len(candles_1h) < 80 or len(candles_4h) < 210:
         return None
 
     closes1 = [c.close for c in candles_1h]
@@ -135,89 +136,85 @@ def evaluate(symbol: str, candles_1h: list[Candle], candles_4h: list[Candle]) ->
     volatility = atr(candles_1h, 14)
     if not all(isfinite(x) and x > 0 for x in (price, volatility)):
         return None
-    if volatility / price > 0.10:
+    atr_pct = volatility / price
+    if not 0.002 <= atr_pct <= 0.08:
         return None
 
-    macro_fast, macro_slow = ema(closes4, 50), ema(closes4, 200)
-    exec_fast, exec_slow = ema(closes1, 20), ema(closes1, 50)
+    macro_fast = ema(closes4, 50)
+    macro_slow = ema(closes4, 200)
+    macro_fast_prev = ema(closes4[:-12], 50)
+    exec_fast = ema(closes1, 20)
+    exec_slow = ema(closes1, 50)
+    exec_fast_prev = ema(closes1[:-6], 20)
     strength = adx(candles_1h, 14)
     momentum = rsi(closes1, 14)
-    if strength < 18:
+
+    # ADX measures trend strength, not direction. Direction comes from aligned
+    # averages and their slopes. Very extended ADX readings are filtered out.
+    if not 20 <= strength <= 42:
         return None
 
-    previous_high = max(c.high for c in candles_1h[-21:-1])
-    previous_low = min(c.low for c in candles_1h[-21:-1])
-    volume_base = sum(c.volume for c in candles_1h[-21:-1]) / 20
-    volume_ratio = candles_1h[-1].volume / volume_base if volume_base > 0 else 0.0
+    previous = candles_1h[-2]
+    current = candles_1h[-1]
     previous_ema20 = ema(closes1[:-1], 20)
+    volume_base = sum(c.volume for c in candles_1h[-21:-1]) / 20
+    volume_ratio = current.volume / volume_base if volume_base > 0 else 0.0
+    if not 0.70 <= volume_ratio <= 2.80:
+        return None
 
     bullish = (
         macro_fast > macro_slow
+        and macro_fast > macro_fast_prev
         and candles_4h[-1].close > macro_fast
         and exec_fast > exec_slow
-        and price > exec_fast
+        and exec_fast > exec_fast_prev
+        and price > exec_slow
     )
     bearish = (
         macro_fast < macro_slow
+        and macro_fast < macro_fast_prev
         and candles_4h[-1].close < macro_fast
         and exec_fast < exec_slow
-        and price < exec_fast
+        and exec_fast < exec_fast_prev
+        and price < exec_slow
     )
 
     side = None
     reasons: list[str] = []
-    setup_points = 0.0
-
     if bullish:
-        breakout = price > previous_high and volume_ratio >= 1.15 and 48 <= momentum <= 82
-        pullback = (
-            candles_1h[-2].low <= previous_ema20 * 1.01
-            and price > exec_fast
-            and candles_1h[-1].close > candles_1h[-1].open
-            and 45 <= momentum <= 72
-            and volume_ratio >= 0.80
-        )
-        if breakout or pullback:
+        # Require a genuine touch/pierce of EMA20 followed by a bullish close
+        # back above it; this avoids buying an already extended candle.
+        touched = previous.low <= previous_ema20 * 1.003
+        reclaimed = previous.close <= previous_ema20 and price > exec_fast
+        held_reclaim = touched and current.close > current.open and price > exec_fast
+        if touched and (reclaimed or held_reclaim) and 48 <= momentum <= 64:
             side = "LONG"
-            reasons.append("4h bullish EMA50/EMA200 regime")
-            reasons.append("1h EMA20/EMA50 execution trend")
-            if breakout:
-                reasons.append("20-bar Donchian upside breakout")
-                setup_points = 10
-            else:
-                reasons.append("EMA20 pullback reclaim")
-                setup_points = 6
-
+            reasons.extend((
+                "4h bullish EMA50/EMA200 regime with rising EMA50",
+                "1h EMA20/EMA50 trend alignment",
+                "EMA20 pullback touch and bullish reclaim",
+            ))
     elif bearish:
-        breakout = price < previous_low and volume_ratio >= 1.15 and 18 <= momentum <= 52
-        pullback = (
-            candles_1h[-2].high >= previous_ema20 * 0.99
-            and price < exec_fast
-            and candles_1h[-1].close < candles_1h[-1].open
-            and 28 <= momentum <= 55
-            and volume_ratio >= 0.80
-        )
-        if breakout or pullback:
+        touched = previous.high >= previous_ema20 * 0.997
+        reclaimed = previous.close >= previous_ema20 and price < exec_fast
+        held_rejection = touched and current.close < current.open and price < exec_fast
+        if touched and (reclaimed or held_rejection) and 36 <= momentum <= 52:
             side = "SHORT"
-            reasons.append("4h bearish EMA50/EMA200 regime")
-            reasons.append("1h EMA20/EMA50 execution trend")
-            if breakout:
-                reasons.append("20-bar Donchian downside breakout")
-                setup_points = 10
-            else:
-                reasons.append("EMA20 pullback rejection")
-                setup_points = 6
+            reasons.extend((
+                "4h bearish EMA50/EMA200 regime with falling EMA50",
+                "1h EMA20/EMA50 trend alignment",
+                "EMA20 pullback touch and bearish rejection",
+            ))
 
     if side is None:
         return None
 
-    strength_points = min(15.0, max(0.0, (strength - 18.0) * 0.8))
-    volume_points = min(10.0, max(0.0, (volume_ratio - 0.8) * 10.0))
-    score = min(100.0, 60.0 + strength_points + volume_points + setup_points)
-    if score < 68:
-        return None
-
-    stop_distance = max(2.0 * volatility, price * 0.006)
+    # Keep score interpretable; it is a signal-strength label, not a probability.
+    trend_separation = abs(exec_fast - exec_slow) / price * 10_000
+    score = min(95.0, 68.0 + min(12.0, (strength - 20.0) * 0.5)
+                + min(8.0, trend_separation * 0.15)
+                + min(7.0, abs(volume_ratio - 0.7) * 3.0))
+    stop_distance = max(1.8 * volatility, price * 0.006)
     reward_multiple = 2.5
     if side == "LONG":
         stop, target = price - stop_distance, price + reward_multiple * stop_distance
@@ -233,7 +230,6 @@ def evaluate(symbol: str, candles_1h: list[Candle], candles_4h: list[Candle]) ->
         f"planned reward/risk {reward_multiple:.1f}R",
     ))
     return Signal(symbol, side, round(score, 2), price, stop, target, volatility, tuple(reasons))
-
 
 def position_size(
     equity: float,
