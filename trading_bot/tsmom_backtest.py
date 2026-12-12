@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-"""Fetch current liquid Binance USD-M universe and run daily Donchian TSMOM research."""
-import csv, io, json, time, zipfile
+"""Fetch liquid Binance USD-M candidates from Vision archives and run daily TSMOM."""
+import csv, io, json, zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -10,28 +10,13 @@ from urllib.request import Request, urlopen
 
 from trading_bot.portfolio_tsmom import DailyBar, portfolio_backtest
 
-BASE="https://fapi.binance.com"
 VISION="https://data.binance.vision/data/futures/um/monthly/klines"
-EXCLUDE={"USDCUSDT","BUSDUSDT","TUSDUSDT","FDUSDUSDT","USDPUSDT","USTCUSDT"}
-LEVERAGED=("UPUSDT","DOWNUSDT","BULLUSDT","BEARUSDT")
-
-
-def get_json(url):
-    req=Request(url,headers={"User-Agent":"ALTCOIN-HUNTER-research/1.0"})
-    with urlopen(req,timeout=25) as response:
-        return json.loads(response.read())
-
-
-def liquid_universe(limit=20):
-    info=get_json(BASE+"/fapi/v1/exchangeInfo")
-    tickers=get_json(BASE+"/fapi/v1/ticker/24hr")
-    active={x["symbol"] for x in info["symbols"]
-            if x.get("status")=="TRADING" and x.get("contractType")=="PERPETUAL"
-            and x.get("quoteAsset")=="USDT" and x.get("symbol") not in EXCLUDE
-            and not x.get("symbol","").endswith(LEVERAGED)}
-    ranked=sorted((x for x in tickers if x.get("symbol") in active),
-                  key=lambda x:float(x.get("quoteVolume",0)),reverse=True)
-    return [(x["symbol"],float(x.get("quoteVolume",0))) for x in ranked[:limit]]
+CANDIDATES=[
+ "BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","ADAUSDT",
+ "TRXUSDT","LINKUSDT","AVAXUSDT","LTCUSDT","BCHUSDT","DOTUSDT","NEARUSDT",
+ "SUIUSDT","APTUSDT","ARBUSDT","OPUSDT","FILUSDT","ETCUSDT","ATOMUSDT",
+ "UNIUSDT","INJUSDT","AAVEUSDT","ICPUSDT","XLMUSDT","XMRUSDT","1000PEPEUSDT"
+]
 
 
 def month_keys(start,end):
@@ -59,8 +44,7 @@ def archive_month(symbol,month):
     for row in csv.reader(io.StringIO(raw)):
         if len(row)<6: continue
         try:
-            ts=int(float(row[0]))
-            vals=[float(v) for v in row[1:6]]
+            ts=int(float(row[0])); vals=[float(v) for v in row[1:6]]
         except (ValueError,TypeError): continue
         out.append(DailyBar(ts,*vals))
     return out
@@ -68,56 +52,71 @@ def archive_month(symbol,month):
 
 def load_symbol(symbol,start,end):
     rows=[]
-    months=list(month_keys(start,end))
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futures=[pool.submit(archive_month,symbol,m) for m in months]
-        for future in as_completed(futures): rows.extend(future.result())
-    unique={b.timestamp:b for b in rows if int(start.timestamp()*1000)<=b.timestamp<=int(end.timestamp()*1000)}
+        jobs=[pool.submit(archive_month,s,m) for m in month_keys(start,end)]
+        for future in as_completed(jobs): rows.extend(future.result())
+    lo,hi=int(start.timestamp()*1000),int(end.timestamp()*1000)
+    unique={b.timestamp:b for b in rows if lo<=b.timestamp<=hi}
     return [unique[k] for k in sorted(unique)]
+
+
+def rank_universe(data,limit=20):
+    ranked=[]
+    for symbol,rows in data.items():
+        turnover=sum(x.close*x.volume for x in rows[-30:])
+        ranked.append((symbol,turnover))
+    return sorted(ranked,key=lambda x:x[1],reverse=True)[:limit]
 
 
 def main():
     now=datetime.now(timezone.utc)
     end=datetime(now.year,now.month,1,tzinfo=timezone.utc)-timedelta(milliseconds=1)
     start=end-timedelta(days=730)+timedelta(milliseconds=1)
-    universe=liquid_universe(20)
-    print("BINANCE USD-M TOP-20 BY CURRENT 24H QUOTE VOLUME")
-    data,volume,skipped={}, {}, {}
+    print(f"BINANCE VISION DAILY WINDOW {start.isoformat()} -> {end.isoformat()}",flush=True)
+    print(f"Downloading {len(CANDIDATES)} liquid USDT perpetual candidates",flush=True)
+    available,skipped={},{}
     with ThreadPoolExecutor(max_workers=8) as pool:
-        jobs={pool.submit(load_symbol,s,start,end):s for s,_ in universe}
+        jobs={pool.submit(load_symbol,s,start,end):s for s in CANDIDATES}
         for future in as_completed(jobs):
             symbol=jobs[future]
             try:
                 rows=future.result()
-                if len(rows)<180: skipped[symbol]=f"only {len(rows)} daily bars"; continue
-                data[symbol]=rows
-                volume[symbol]=dict(universe)[symbol]
-                print(f"LOADED {symbol}: {len(rows)} daily bars")
+                if len(rows)<180:
+                    skipped[symbol]=f"only {len(rows)} daily bars"
+                else:
+                    available[symbol]=rows
+                    print(f"LOADED {symbol}: {len(rows)} daily bars",flush=True)
             except Exception as exc:
                 skipped[symbol]=f"{type(exc).__name__}: {exc}"
+    universe=rank_universe(available,20)
+    data={symbol:available[symbol] for symbol,_ in universe}
+    turnover=dict(universe)
     if len(data)<15:
         raise SystemExit(f"Only {len(data)} symbols have sufficient history; need >=15. Skipped={skipped}")
     report=portfolio_backtest(data,start_equity=10000,fee=0.0005,slippage=0.0005,
                               risk_fraction=0.003,max_positions=8,max_gross_fraction=1.0)
-    report.update({"exchange":"Binance USD-M perpetuals","timeframe":"1d",
-                   "window_start":start.isoformat(),"window_end":end.isoformat(),
-                   "requested_universe":[s for s,_ in universe],
-                   "tested_symbols":sorted(data),"symbol_24h_quote_volume_usdt":volume,
-                   "skipped_symbols":skipped,
-                   "universe_selection":"current top 20 active USDT perpetuals by 24h quote volume; survivorship bias applies",
-                   "data_source":"official Binance Vision monthly daily kline archives",
-                   "funding_included":False,
-                   "limitations":["Historical funding is not yet included in this TSMOM report.",
-                                  "Today's top-20 universe applied retrospectively creates survivorship bias.",
-                                  "No liquidation, queue-position, partial-fill or order-book simulation.",
-                                  "Signals fill at next daily open; 5 bps fee and 5 bps slippage per side."]})
+    report.update({
+      "exchange":"Binance USD-M perpetuals","timeframe":"1d",
+      "window_start":start.isoformat(),"window_end":end.isoformat(),
+      "requested_universe":CANDIDATES,"tested_symbols":sorted(data),
+      "trailing_30d_quote_turnover_usdt":turnover,"skipped_symbols":skipped,
+      "universe_selection":"top 20 available symbols from fixed USDT perpetual candidate set, ranked by trailing 30-day quote turnover",
+      "data_source":"official Binance Vision monthly daily kline archives",
+      "funding_included":False,
+      "limitations":[
+       "Historical funding is not included in this first TSMOM run.",
+       "Fixed candidate universe and today's liquidity ranking create survivorship/selection bias.",
+       "No liquidation, order-book queue, partial-fill or market-impact simulation.",
+       "Signals fill at next daily open; fee and slippage are each 5 bps per side."
+      ]
+    })
     Path("tsmom-results").mkdir(exist_ok=True)
     Path("tsmom-results/report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     with Path("tsmom-results/trades.csv").open("w",newline="",encoding="utf-8") as f:
         fields=["symbol","side","entry","exit","net_pnl","reason"]
         writer=csv.DictWriter(f,fieldnames=fields); writer.writeheader()
         writer.writerows(report["trade_log"])
-    print("TSMOM_REPORT",json.dumps({k:v for k,v in report.items() if k!="trade_log"},indent=2))
+    print("TSMOM_REPORT",json.dumps({k:v for k,v in report.items() if k!="trade_log"},indent=2),flush=True)
 
 
 if __name__=="__main__":
