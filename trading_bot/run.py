@@ -32,7 +32,7 @@ def main():
     broker = PaperBroker(
         equity=float(os.getenv("PAPER_EQUITY", "10000")),
         risk_fraction=float(os.getenv("RISK_PER_TRADE", "0.005")),
-        max_positions=int(os.getenv("MAX_POSITIONS", "3")),
+        max_positions=int(os.getenv("MAX_POSITIONS", "2")),
     )
     universe = ["BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT"]
     interval = int(os.getenv("POLL_SECONDS", "900"))
