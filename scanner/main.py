@@ -71,6 +71,15 @@ async def run_scan():
     all_signal_dicts=[s.model_dump(mode="json") for s in signals]
     signal_dicts=all_signal_dicts[:250]
     status="ok" if source_status.get("midas_universe")=="ok" and source_status.get("midas_market_data")=="ok" and signals and not errors and not midas_uncovered else "partial"
+    top_by_hunter = {}
+    for hunter in (Hunter.BREAKOUT,Hunter.TREND,Hunter.RECOVERY):
+        ranked = sorted(
+            [signal for signal in signals if signal.hunter == hunter],
+            key=lambda signal:(not signal.vetoed,signal.opportunity_score,signal.confidence_score),
+            reverse=True,
+        )
+        top_by_hunter[hunter.value] = [signal.model_dump(mode="json") for signal in ranked[:5]]
+
     return {
         "schema_version":4,"status":status,"generated_at":datetime.now(timezone.utc).isoformat(),
         "asset_count":len(midas_assets),"signal_count":len(signals),"source_status":source_status,
@@ -80,10 +89,7 @@ async def run_scan():
         "midas_uncovered_count":len(midas_uncovered),"midas_uncovered_symbols":sorted(midas_uncovered)[:100],
         "errors":errors[:30],"signals":signal_dicts,
         "paper_trading":update_paper_portfolio(all_signal_dicts),
-        "top_by_hunter":{h.value:[s.model_dump(mode="json") for s in sorted(
-            [x for x in signals if x.hunter==h],
-            key=lambda x:(not x.vetoed,x.opportunity_score,x.confidence_score),reverse=True)[:5]
-            for h in (Hunter.BREAKOUT,Hunter.TREND,Hunter.RECOVERY)}
+        "top_by_hunter":top_by_hunter,
     }
 
 
