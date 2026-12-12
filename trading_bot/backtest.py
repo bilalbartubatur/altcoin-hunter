@@ -176,8 +176,12 @@ def main():
         else:
             stop_hit, target_hit = bar.high >= position["stop"], bar.low <= position["target"]
         if stop_hit or target_hit:
-            close_position(symbol, position["stop"] if stop_hit else position["target"],
-                           bar_open_ts + 3600_000, "STOP" if stop_hit else "TARGET")
+            if stop_hit:
+                exit_price = min(position["stop"], bar.open) if position["side"] == "LONG" else max(position["stop"], bar.open)
+            else:
+                exit_price = position["target"]
+            close_position(symbol, exit_price, bar_open_ts + 3600_000,
+                           "STOP" if stop_hit else "TARGET")
             return True
         return False
 
