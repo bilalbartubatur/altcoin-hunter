@@ -39,6 +39,14 @@ def test_paper_long_stop_and_short_target():
     assert not broker.positions
 
 
+def test_paper_ohlc_stop_first_when_both_levels_touched():
+    broker = PaperBroker()
+    long = Signal("BTC/USDT:USDT", "LONG", 80, 100, 98, 106, 1, ())
+    assert broker.open(long)
+    bar = Candle(1, 100, 107, 97, 102, 1000)
+    assert broker.mark(long.symbol, bar) == "STOP"
+
+
 def test_position_limit_and_duplicate_protection():
     broker = PaperBroker(max_positions=1)
     a = Signal("A/USDT:USDT", "LONG", 80, 100, 98, 106, 1, ())
