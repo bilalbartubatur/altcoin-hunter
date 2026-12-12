@@ -57,15 +57,19 @@ class PaperBroker:
                                                   signal.stop, signal.target, self.day)
         return True
 
-    def mark(self, symbol: str, price: float) -> str | None:
+    def mark(self, symbol: str, price) -> str | None:
         position = self.positions.get(symbol)
         if position is None:
             return None
-        hit_stop = price <= position.stop if position.side == "LONG" else price >= position.stop
-        hit_target = price >= position.target if position.side == "LONG" else price <= position.target
+        # Candle input uses OHLC and conservatively assumes stop-first if both levels trade.
+        if hasattr(price, "high") and hasattr(price, "low"):
+            hit_stop = price.low <= position.stop if position.side == "LONG" else price.high >= position.stop
+            hit_target = price.high >= position.target if position.side == "LONG" else price.low <= position.target
+        else:
+            hit_stop = price <= position.stop if position.side == "LONG" else price >= position.stop
+            hit_target = price >= position.target if position.side == "LONG" else price <= position.target
         if not (hit_stop or hit_target):
             return None
-        # If both could be touched within one bar, callers must pass stop-first conservative price.
         exit_price = position.stop if hit_stop else position.target
         exit_price *= (1 - self.slippage_rate if position.side == "LONG" else 1 + self.slippage_rate)
         direction = 1 if position.side == "LONG" else -1
