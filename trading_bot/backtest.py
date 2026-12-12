@@ -204,7 +204,7 @@ def main():
         target = signal.target + shift
         qty = position_size(equity, RISK, entry, stop)
         if qty <= 0:
-            update_mark_to_market(ts)
+            update_mark_to_market(ts + 3600_000)
             continue
         entry_fee = entry * qty * FEE
         equity -= entry_fee
