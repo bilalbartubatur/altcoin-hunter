@@ -27,39 +27,57 @@ class Signal:
 
 
 def ema(values: list[float], period: int) -> float:
-    if len(values) < period or period < 2:
+    """EMA seeded with the first-period SMA; input must be chronological."""
+    if period < 2 or len(values) < period:
         raise ValueError("not enough values for EMA")
     alpha = 2.0 / (period + 1)
     result = sum(values[:period]) / period
     for value in values[period:]:
-        result = value * alpha + result * (1 - alpha)
+        result += alpha * (value - result)
+    return result
+
+
+def _true_ranges(candles: list[Candle]) -> list[float]:
+    return [
+        max(c.high - c.low, abs(c.high - p.close), abs(c.low - p.close))
+        for p, c in zip(candles[:-1], candles[1:])
+    ]
+
+
+def _wilder(values: list[float], period: int) -> float:
+    if period < 2 or len(values) < period:
+        raise ValueError("not enough values for Wilder smoothing")
+    result = sum(values[:period]) / period
+    for value in values[period:]:
+        result = (result * (period - 1) + value) / period
     return result
 
 
 def atr(candles: list[Candle], period: int = 14) -> float:
+    """Wilder ATR, using only completed candles supplied by the caller."""
     if len(candles) < period + 1:
         raise ValueError("not enough candles for ATR")
-    ranges = []
-    for previous, current in zip(candles[-period-1:-1], candles[-period:]):
-        ranges.append(max(current.high-current.low, abs(current.high-previous.close),
-                          abs(current.low-previous.close)))
-    return sum(ranges) / len(ranges)
+    return _wilder(_true_ranges(candles), period)
 
 
 def rsi(values: list[float], period: int = 14) -> float:
-    if len(values) < period + 1:
+    """Wilder RSI (not a simple rolling-average approximation)."""
+    if period < 2 or len(values) < period + 1:
         raise ValueError("not enough values for RSI")
-    changes = [b-a for a, b in zip(values[:-1], values[1:])][-period:]
-    gains = sum(max(x, 0.0) for x in changes) / period
-    losses = sum(max(-x, 0.0) for x in changes) / period
-    if losses == 0:
-        return 100.0 if gains > 0 else 50.0
-    return 100.0 - 100.0 / (1.0 + gains / losses)
+    changes = [b - a for a, b in zip(values[:-1], values[1:])]
+    gains = [max(change, 0.0) for change in changes]
+    losses = [max(-change, 0.0) for change in changes]
+    avg_gain = _wilder(gains, period)
+    avg_loss = _wilder(losses, period)
+    if avg_loss == 0:
+        return 100.0 if avg_gain > 0 else 50.0
+    rs = avg_gain / avg_loss
+    return 100.0 - 100.0 / (1.0 + rs)
 
 
 def adx(candles: list[Candle], period: int = 14) -> float:
-    """Simple rolling ADX estimate; used as a trend-strength filter, not direction."""
-    if len(candles) < period * 2 + 1:
+    """Wilder ADX; measures strength, not trend direction."""
+    if period < 2 or len(candles) < period * 2 + 1:
         raise ValueError("not enough candles for ADX")
     plus_dm, minus_dm, true_ranges = [], [], []
     for previous, current in zip(candles[:-1], candles[1:]):
@@ -67,119 +85,170 @@ def adx(candles: list[Candle], period: int = 14) -> float:
         down = previous.low - current.low
         plus_dm.append(up if up > down and up > 0 else 0.0)
         minus_dm.append(down if down > up and down > 0 else 0.0)
-        true_ranges.append(max(current.high-current.low,
-                               abs(current.high-previous.close),
-                               abs(current.low-previous.close)))
-    dx = []
-    for i in range(len(true_ranges) - period + 1):
-        tr_sum = sum(true_ranges[i:i+period])
-        if tr_sum <= 0:
-            continue
-        plus_di = 100.0 * sum(plus_dm[i:i+period]) / tr_sum
-        minus_di = 100.0 * sum(minus_dm[i:i+period]) / tr_sum
-        denominator = plus_di + minus_di
-        dx.append(100.0 * abs(plus_di-minus_di) / denominator if denominator else 0.0)
-    if not dx:
-        return 0.0
-    return sum(dx[-period:]) / len(dx[-period:])
+        true_ranges.append(max(
+            current.high - current.low,
+            abs(current.high - previous.close),
+            abs(current.low - previous.close),
+        ))
+
+    sm_tr = sum(true_ranges[:period])
+    sm_plus = sum(plus_dm[:period])
+    sm_minus = sum(minus_dm[:period])
+    dx_values = []
+
+    def append_dx():
+        if sm_tr <= 0:
+            dx_values.append(0.0)
+            return
+        plus_di = 100.0 * sm_plus / sm_tr
+        minus_di = 100.0 * sm_minus / sm_tr
+        total = plus_di + minus_di
+        dx_values.append(100.0 * abs(plus_di - minus_di) / total if total else 0.0)
+
+    append_dx()
+    for index in range(period, len(true_ranges)):
+        sm_tr = sm_tr - sm_tr / period + true_ranges[index]
+        sm_plus = sm_plus - sm_plus / period + plus_dm[index]
+        sm_minus = sm_minus - sm_minus / period + minus_dm[index]
+        append_dx()
+
+    if len(dx_values) < period:
+        raise ValueError("not enough DX values for ADX")
+    return _wilder(dx_values, period)
 
 
 def evaluate(symbol: str, candles_1h: list[Candle], candles_4h: list[Candle]) -> Signal | None:
-    """Closed-candle trend continuation. Caller must exclude still-forming candles."""
-    if len(candles_1h) < 60 or len(candles_4h) < 60:
+    """
+    Regime-aware LONG/SHORT trend system:
+    - 4h EMA50/EMA200 macro regime.
+    - 1h EMA20/EMA50 execution trend.
+    - 20-bar Donchian breakout OR EMA20 pullback/reclaim.
+    - Wilder ADX/RSI/ATR and relative-volume confirmation.
+    Caller must pass completed candles only and align the 4h series by close time.
+    """
+    if len(candles_1h) < 60 or len(candles_4h) < 210:
         return None
 
     closes1 = [c.close for c in candles_1h]
     closes4 = [c.close for c in candles_4h]
     price = closes1[-1]
-    volatility = atr(candles_1h)
-    if not all(isfinite(x) and x > 0 for x in (price, volatility)) or volatility / price > 0.12:
+    volatility = atr(candles_1h, 14)
+    if not all(isfinite(x) and x > 0 for x in (price, volatility)):
+        return None
+    if volatility / price > 0.10:
         return None
 
-    fast4, slow4 = ema(closes4, 20), ema(closes4, 50)
-    fast1, slow1 = ema(closes1, 20), ema(closes1, 50)
-    trend_strength = adx(candles_1h)
-    momentum = rsi(closes1)
-    if trend_strength < 18:
+    macro_fast, macro_slow = ema(closes4, 50), ema(closes4, 200)
+    exec_fast, exec_slow = ema(closes1, 20), ema(closes1, 50)
+    strength = adx(candles1, 14)
+    momentum = rsi(closes1, 14)
+    if strength < 18:
         return None
 
-    previous_high = max(c.high for c in candles_1h[-21:-1])
-    previous_low = min(c.low for c in candles_1h[-21:-1])
-    volume_baseline = sum(c.volume for c in candles_1h[-21:-1]) / 20
-    volume_ratio = candles_1h[-1].volume / volume_baseline if volume_baseline > 0 else 0.0
+    previous_high = max(c.high for c in candles1[-21:-1])
+    previous_low = min(c.low for c in candles1[-21:-1])
+    volume_base = sum(c.volume for c in candles1[-21:-1]) / 20
+    volume_ratio = candles1[-1].volume / volume_base if volume_base > 0 else 0.0
+    previous_ema20 = ema(closes1[:-1], 20)
 
-    # A continuation can enter on a confirmed range break or on an EMA20 retest
-    # that closes back in trend direction. No current/future candle is referenced.
-    previous_ema = ema(closes1[:-1], 20)
-    bullish_regime = fast4 > slow4 and price > fast1 > slow1
-    bearish_regime = fast4 < slow4 and price < fast1 < slow1
+    bullish = (
+        macro_fast > macro_slow
+        and candles4[-1].close > macro_fast
+        and exec_fast > exec_slow
+        and price > exec_fast
+    )
+    bearish = (
+        macro_fast < macro_slow
+        and candles4[-1].close < macro_fast
+        and exec_fast < exec_slow
+        and price < exec_fast
+    )
 
     side = None
     reasons: list[str] = []
-    confirmation = 0.0
+    setup_points = 0.0
 
-    if bullish_regime and 50 <= momentum <= 78:
-        breakout = price > previous_high and volume_ratio >= 1.10
+    if bullish:
+        breakout = price > previous_high and volume_ratio >= 1.15 and 48 <= momentum <= 82
         pullback = (
-            candles_1h[-2].low <= previous_ema * 1.01
-            and candles_1h[-1].close > fast1
-            and candles_1h[-1].close > candles_1h[-1].open
-            and volume_ratio >= 0.90
+            candles1[-2].low <= previous_ema20 * 1.01
+            and price > exec_fast
+            and candles1[-1].close > candles1[-1].open
+            and 45 <= momentum <= 72
+            and volume_ratio >= 0.80
         )
         if breakout or pullback:
             side = "LONG"
-            reasons.append("4h/1h bullish EMA trend alignment")
+            reasons.append("4h bullish EMA50/EMA200 regime")
+            reasons.append("1h EMA20/EMA50 execution trend")
             if breakout:
-                reasons.append("20-bar high breakout with volume confirmation")
-                confirmation += 10
+                reasons.append("20-bar Donchian upside breakout")
+                setup_points = 10
             else:
-                reasons.append("EMA20 pullback reclaim in bullish trend")
-                confirmation += 5
+                reasons.append("EMA20 pullback reclaim")
+                setup_points = 6
 
-    elif bearish_regime and 22 <= momentum <= 50:
-        breakdown = price < previous_low and volume_ratio >= 1.10
+    elif bearish:
+        breakout = price < previous_low and volume_ratio >= 1.15 and 18 <= momentum <= 52
         pullback = (
-            candles_1h[-2].high >= previous_ema * 0.99
-            and candles_1h[-1].close < fast1
-            and candles_1h[-1].close < candles_1h[-1].open
-            and volume_ratio >= 0.90
+            candles1[-2].high >= previous_ema20 * 0.99
+            and price < exec_fast
+            and candles1[-1].close < candles1[-1].open
+            and 28 <= momentum <= 55
+            and volume_ratio >= 0.80
         )
-        if breakdown or pullback:
+        if breakout or pullback:
             side = "SHORT"
-            reasons.append("4h/1h bearish EMA trend alignment")
-            if breakdown:
-                reasons.append("20-bar low breakdown with volume confirmation")
-                confirmation += 10
+            reasons.append("4h bearish EMA50/EMA200 regime")
+            reasons.append("1h EMA20/EMA50 execution trend")
+            if breakout:
+                reasons.append("20-bar Donchian downside breakout")
+                setup_points = 10
             else:
-                reasons.append("EMA20 pullback rejection in bearish trend")
-                confirmation += 5
+                reasons.append("EMA20 pullback rejection")
+                setup_points = 6
 
     if side is None:
         return None
 
-    strength_points = min(15.0, max(0.0, (trend_strength - 18.0) * 0.75))
-    volume_points = min(10.0, max(0.0, (volume_ratio - 0.80) * 10.0))
-    score = min(100.0, 55.0 + strength_points + volume_points + confirmation)
+    strength_points = min(15.0, max(0.0, (strength - 18.0) * 0.8))
+    volume_points = min(10.0, max(0.0, (volume_ratio - 0.8) * 10.0))
+    score = min(100.0, 60.0 + strength_points + volume_points + setup_points)
     if score < 68:
         return None
 
-    stop_distance = max(2.0 * volatility, price * 0.008)
+    stop_distance = max(2.0 * volatility, price * 0.006)
+    reward_multiple = 2.5
     if side == "LONG":
-        stop, target = price - stop_distance, price + 3.0 * stop_distance
+        stop, target = price - stop_distance, price + reward_multiple * stop_distance
     else:
-        stop, target = price + stop_distance, price - 3.0 * stop_distance
+        stop, target = price + stop_distance, price - reward_multiple * stop_distance
     if stop <= 0 or target <= 0:
         return None
 
-    reasons.extend((f"ADX trend strength {trend_strength:.1f}",
-                    f"RSI momentum {momentum:.1f}",
-                    f"relative volume {volume_ratio:.2f}x"))
+    reasons.extend((
+        f"Wilder ADX {strength:.1f}",
+        f"Wilder RSI {momentum:.1f}",
+        f"relative volume {volume_ratio:.2f}x",
+        f"planned reward/risk {reward_multiple:.1f}R",
+    ))
     return Signal(symbol, side, round(score, 2), price, stop, target, volatility, tuple(reasons))
 
 
-def position_size(equity: float, risk_fraction: float, entry: float, stop: float,
-                  max_notional_fraction: float = 0.5) -> float:
-    if equity <= 0 or not 0 < risk_fraction <= 0.02 or entry <= 0 or stop <= 0:
+def position_size(
+    equity: float,
+    risk_fraction: float,
+    entry: float,
+    stop: float,
+    max_notional_fraction: float = 0.5,
+) -> float:
+    if (
+        equity <= 0
+        or not 0 < risk_fraction <= 0.02
+        or entry <= 0
+        or stop <= 0
+        or not 0 < max_notional_fraction <= 1
+    ):
         return 0.0
     distance = abs(entry - stop)
     if distance <= 0:
