@@ -7,6 +7,7 @@ from pathlib import Path
 
 import ccxt
 from trading_bot.core import Candle, evaluate, position_size
+from trading_bot.controls import RiskGuard, TripleBarrierConfig
 
 # Fixed, disclosed universe; this is not survivorship-bias-free.
 SYMBOLS = [
@@ -20,6 +21,8 @@ FEE = float(os.getenv("BACKTEST_FEE", "0.0005"))       # 5 bps per side
 SLIPPAGE = float(os.getenv("BACKTEST_SLIPPAGE", "0.0005")) # 5 bps per side
 FUNDING_8H = float(os.getenv("BACKTEST_FUNDING_8H", "0.0001")) # conservative 1 bp/8h proxy
 MAX_PAGES = int(os.getenv("BACKTEST_MAX_PAGES", "100"))
+BARRIERS = TripleBarrierConfig(max_holding_hours=int(os.getenv("MAX_HOLDING_HOURS", "36")))
+MAX_DRAWDOWN_LOCK = float(os.getenv("MAX_DRAWDOWN_LOCK", "0.12"))
 
 
 def fetch_history(exchange, symbol, timeframe, since):
@@ -128,6 +131,7 @@ def main():
     peak_mtm = equity
     max_dd_mtm = 0.0
     positions, trades = {}, []
+    risk_guard = RiskGuard(START_EQUITY, daily_loss_limit=0.02, max_drawdown=MAX_DRAWDOWN_LOCK, max_positions=MAX_POSITIONS, max_total_notional_fraction=1.0)
     last_prices = {}
     last_day, day_start = None, equity
     daily_locked = False
@@ -152,6 +156,8 @@ def main():
                        "entry":p["entry"],"exit":fill,"qty":p["qty"],"gross_pnl":gross,
                        "fees":p["entry_fee"]+exit_fee,"funding_estimate":funding,"net_pnl":net,
                        "return_pct":net/(p["entry"]*p["qty"])*100,"reason":reason})
+        risk_guard.record_close(p["side"], symbol, timestamp, reason, net)
+        risk_guard.observe_equity(equity, timestamp)
 
     def update_mark_to_market(timestamp):
         nonlocal peak_mtm, max_dd_mtm
@@ -196,9 +202,16 @@ def main():
         # First manage any open position for this symbol using OHLC; if stop and target
         # both touch in the same bar, assume stop was hit first (conservative).
         closed_this_bar = close_if_touched(symbol, nextbar, ts)
+        if not closed_this_bar and symbol in positions:
+            held_hours = (ts - positions[symbol]["entry_ts"]) / 3600000
+            if held_hours >= BARRIERS.max_holding_hours:
+                close_position(symbol, nextbar.open, ts, "TIME")
+                closed_this_bar = True
+        risk_guard.observe_equity(equity, ts)
         if equity <= day_start * (1 - 0.02):
             daily_locked = True
-        if signal is None or daily_locked or closed_this_bar or symbol in positions or len(positions) >= MAX_POSITIONS:
+        if (signal is None or daily_locked or closed_this_bar or symbol in positions
+                or not risk_guard.can_open(signal.side, symbol, ts, equity, positions)):
             update_mark_to_market(ts + 3600_000)
             continue
         # Only take next-open entries, not signal-close fills.
@@ -263,7 +276,7 @@ def main():
         "trades":len(trades),"win_rate_pct":(len(wins)/len(trades)*100 if trades else 0),
         "profit_factor":gross_profit/gross_loss if gross_loss else None,
         "average_trade_net":sum(t["net_pnl"] for t in trades)/len(trades) if trades else 0,
-        "assumptions":{"risk_per_trade":RISK,"max_positions":MAX_POSITIONS,"daily_loss_lock_pct":2,
+        "assumptions":{"risk_per_trade":RISK,"max_positions":MAX_POSITIONS,"daily_loss_lock_pct":2,"max_drawdown_lock_pct":MAX_DRAWDOWN_LOCK*100,"max_holding_hours":BARRIERS.max_holding_hours,"range_strategy":"single bounded mean reversion; no recursive grid/DCA",
                        "fee_per_side":FEE,"slippage_per_side":SLIPPAGE,
                        "funding_estimate_per_8h":FUNDING_8H,
                        "entry":"next 1h open","intrabar_collision":"stop-first",
