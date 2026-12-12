@@ -92,7 +92,9 @@ def main():
                 continue
             raw1 = fetch_history(exchange, symbol, "1h", since)
             raw4 = fetch_history(exchange, symbol, "4h", since)
-            c1, c4 = candles(raw1), candles(raw4)
+            now_ms = exchange.milliseconds()
+            c1 = [bar for bar in candles(raw1) if bar.timestamp + 3600_000 <= now_ms]
+            c4 = [bar for bar in candles(raw4) if bar.timestamp + 4*3600_000 <= now_ms]
             if len(c1) < 24 * 90 or len(c4) < 6 * 90:
                 skipped[symbol] = f"insufficient history ({len(c1)} 1h, {len(c4)} 4h)"
                 continue
