@@ -1,6 +1,6 @@
 # ALTCOIN HUNTER
 
-Centralized-exchange crypto research scanner with a strictly simulated paper portfolio. Solana DEX tokens and on-chain swaps are out of scope. No live exchange credentials, wallet access, trade execution, or swap functionality.
+Centralized-exchange crypto research scanner with a strictly simulated paper portfolio. Solana DEX tokens and on-chain swaps are out of scope. The research scanner remains paper-only. A separate experimental hybrid LONG/SHORT perpetual paper engine is in `trading_bot/`; it uses public market data only and does not place real orders.
 
 ## Current implementation
 
