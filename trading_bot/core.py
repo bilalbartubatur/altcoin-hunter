@@ -117,118 +117,84 @@ def adx(candles: list[Candle], period: int = 14) -> float:
     return _wilder(dx_values, period)
 
 
+def classify_regime(candles_1h: list[Candle], candles_4h: list[Candle]) -> str:
+    """Classify completed-candle data into TREND, RANGE, HIGH_VOL or NO_TRADE."""
+    if len(candles_1h) < 80 or len(candles_4h) < 210:
+        return "UNKNOWN"
+    price = candles_1h[-1].close
+    volatility = atr(candles_1h, 14)
+    if price <= 0 or not isfinite(volatility):
+        return "UNKNOWN"
+    atr_pct = volatility / price
+    if atr_pct > 0.06:
+        return "HIGH_VOL"
+    strength = adx(candles_1h, 14)
+    closes4 = [c.close for c in candles_4h]
+    fast, slow = ema(closes4, 50), ema(closes4, 200)
+    slope = fast - ema(closes4[:-12], 50)
+    if strength >= 18 and fast != slow and abs(slope) / price > 0.00015:
+        return "TREND"
+    if strength < 18 and 0.002 <= atr_pct <= 0.04:
+        return "RANGE"
+    return "NO_TRADE"
+
+
 def evaluate(symbol: str, candles_1h: list[Candle], candles_4h: list[Candle]) -> Signal | None:
-    """
-    Trend-pullback continuation system (v2):
-    - 4h EMA50/EMA200 regime plus positive/negative EMA50 slope.
-    - 1h EMA20/EMA50 alignment and EMA20 slope.
-    - Wait for a pullback into EMA20 and a confirmed reclaim/rejection.
-    - Avoid late, overheated moves with bounded ADX/RSI and volume filters.
-    - No standalone breakout chasing.
-    Caller must pass completed candles only and align 4h bars by close time.
-    """
+    """Multi-regime signals: trend pullback or one bounded range reversion entry."""
     if len(candles_1h) < 80 or len(candles_4h) < 210:
         return None
-
-    closes1 = [c.close for c in candles_1h]
-    closes4 = [c.close for c in candles_4h]
-    price = closes1[-1]
-    volatility = atr(candles_1h, 14)
+    closes1, closes4 = [c.close for c in candles_1h], [c.close for c in candles_4h]
+    price, volatility = closes1[-1], atr(candles_1h, 14)
     if not all(isfinite(x) and x > 0 for x in (price, volatility)):
         return None
     atr_pct = volatility / price
-    if not 0.002 <= atr_pct <= 0.08:
+    if not 0.002 <= atr_pct <= 0.06:
         return None
-
-    macro_fast = ema(closes4, 50)
-    macro_slow = ema(closes4, 200)
-    macro_fast_prev = ema(closes4[:-12], 50)
-    exec_fast = ema(closes1, 20)
-    exec_slow = ema(closes1, 50)
-    exec_fast_prev = ema(closes1[:-6], 20)
-    strength = adx(candles_1h, 14)
-    momentum = rsi(closes1, 14)
-
-    # ADX measures trend strength, not direction. Direction comes from aligned
-    # averages and their slopes. Very extended ADX readings are filtered out.
-    if not 20 <= strength <= 42:
-        return None
-
-    previous = candles_1h[-2]
-    current = candles_1h[-1]
-    previous_ema20 = ema(closes1[:-1], 20)
+    regime = classify_regime(candles_1h, candles_4h)
+    strength, momentum = adx(candles_1h, 14), rsi(closes1, 14)
+    current, previous = candles_1h[-1], candles_1h[-2]
+    fast1, slow1 = ema(closes1, 20), ema(closes1, 50)
+    prior_fast = ema(closes1[:-1], 20)
     volume_base = sum(c.volume for c in candles_1h[-21:-1]) / 20
     volume_ratio = current.volume / volume_base if volume_base > 0 else 0.0
-    if not 0.70 <= volume_ratio <= 2.80:
+    if not 0.5 <= volume_ratio <= 3.0:
         return None
-
-    bullish = (
-        macro_fast > macro_slow
-        and macro_fast > macro_fast_prev
-        and candles_4h[-1].close > macro_fast
-        and exec_fast > exec_slow
-        and exec_fast > exec_fast_prev
-        and price > exec_slow
-    )
-    bearish = (
-        macro_fast < macro_slow
-        and macro_fast < macro_fast_prev
-        and candles_4h[-1].close < macro_fast
-        and exec_fast < exec_slow
-        and exec_fast < exec_fast_prev
-        and price < exec_slow
-    )
-
-    side = None
-    reasons: list[str] = []
-    if bullish:
-        # Require a genuine touch/pierce of EMA20 followed by a bullish close
-        # back above it; this avoids buying an already extended candle.
-        touched = previous.low <= previous_ema20 * 1.003
-        reclaimed = previous.close <= previous_ema20 and price > exec_fast
-        held_reclaim = touched and current.close > current.open and price > exec_fast
-        if touched and (reclaimed or held_reclaim) and 48 <= momentum <= 64:
+    fast4, slow4 = ema(closes4, 50), ema(closes4, 200)
+    slope4 = fast4 - ema(closes4[:-12], 50)
+    side, reasons, stop_mult, target_mult = None, [], 1.8, 2.5
+    if regime == "TREND":
+        bull = fast4 > slow4 and slope4 > 0 and candles_4h[-1].close > fast4 and fast1 > slow1
+        bear = fast4 < slow4 and slope4 < 0 and candles_4h[-1].close < fast4 and fast1 < slow1
+        if bull and previous.low <= prior_fast * 1.004 and current.close > fast1 and current.close > current.open and 45 <= momentum <= 66:
             side = "LONG"
-            reasons.extend((
-                "4h bullish EMA50/EMA200 regime with rising EMA50",
-                "1h EMA20/EMA50 trend alignment",
-                "EMA20 pullback touch and bullish reclaim",
-            ))
-    elif bearish:
-        touched = previous.high >= previous_ema20 * 0.997
-        reclaimed = previous.close >= previous_ema20 and price < exec_fast
-        held_rejection = touched and current.close < current.open and price < exec_fast
-        if touched and (reclaimed or held_rejection) and 36 <= momentum <= 52:
+        elif bear and previous.high >= prior_fast * 0.996 and current.close < fast1 and current.close < current.open and 34 <= momentum <= 55:
             side = "SHORT"
-            reasons.extend((
-                "4h bearish EMA50/EMA200 regime with falling EMA50",
-                "1h EMA20/EMA50 trend alignment",
-                "EMA20 pullback touch and bearish rejection",
-            ))
-
+        if side:
+            reasons.extend(("regime=TREND", "4h macro direction aligned", "1h EMA20 pullback confirmation"))
+    elif regime == "RANGE":
+        window = closes1[-20:]
+        mean = sum(window) / len(window)
+        variance = sum((x - mean) ** 2 for x in window) / len(window)
+        band = 2.0 * variance ** 0.5
+        if price <= mean - band and momentum <= 35 and current.close > current.open:
+            side, stop_mult, target_mult = "LONG", 1.5, 1.0
+        elif price >= mean + band and momentum >= 65 and current.close < current.open:
+            side, stop_mult, target_mult = "SHORT", 1.5, 1.0
+        if side:
+            reasons.extend(("regime=RANGE", "2-sigma envelope excursion", "RSI extreme reversal"))
     if side is None:
         return None
-
-    # Keep score interpretable; it is a signal-strength label, not a probability.
-    trend_separation = abs(exec_fast - exec_slow) / price * 10_000
-    score = min(95.0, 68.0 + min(12.0, (strength - 20.0) * 0.5)
-                + min(8.0, trend_separation * 0.15)
-                + min(7.0, abs(volume_ratio - 0.7) * 3.0))
-    stop_distance = max(1.8 * volatility, price * 0.006)
-    reward_multiple = 2.5
-    if side == "LONG":
-        stop, target = price - stop_distance, price + reward_multiple * stop_distance
-    else:
-        stop, target = price + stop_distance, price - reward_multiple * stop_distance
+    score = min(92.0, 65.0 + min(12.0, abs(momentum - 50) * 0.35)
+                + min(8.0, abs(fast1 - slow1) / price * 1000)
+                + min(7.0, volume_ratio * 2))
+    distance = max(stop_mult * volatility, price * 0.005)
+    stop, target = ((price - distance, price + target_mult * distance) if side == "LONG"
+                    else (price + distance, price - target_mult * distance))
     if stop <= 0 or target <= 0:
         return None
-
-    reasons.extend((
-        f"Wilder ADX {strength:.1f}",
-        f"Wilder RSI {momentum:.1f}",
-        f"relative volume {volume_ratio:.2f}x",
-        f"planned reward/risk {reward_multiple:.1f}R",
-    ))
+    reasons.extend((f"ADX {strength:.1f}", f"RSI {momentum:.1f}",
+                    f"relative volume {volume_ratio:.2f}x",
+                    f"planned reward/risk {target_mult / stop_mult:.2f}R"))
     return Signal(symbol, side, round(score, 2), price, stop, target, volatility, tuple(reasons))
 
 def position_size(
