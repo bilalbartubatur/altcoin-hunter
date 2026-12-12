@@ -75,6 +75,12 @@ def exit_signal(bars: list[DailyBar], side: int, fast: int=10, slow: int=20) -> 
     return close < max(lo_fast,lo_slow) if side==1 else close > min(hi_fast,hi_slow)
 
 
+def funding_cost(events: list[tuple[int,float]], entry_ts: int, exit_ts: int,
+                  entry_price: float, qty: float, side: int) -> float:
+    """Positive is paid; positive funding costs longs and credits shorts."""
+    return sum(entry_price*qty*rate*side for event_ts,rate in events if entry_ts<event_ts<=exit_ts)
+
+
 def size_position(equity: float, price: float, atr_value: float,
                   risk_fraction: float=0.003, stop_atr: float=3.0,
                   max_notional_fraction: float=0.15) -> float:
@@ -121,7 +127,7 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
                 fill=raw_exit*(1-slippage if p.side==1 else 1+slippage)
                 gross=(fill-p.entry)*p.qty*p.side
                 exit_fee=abs(fill*p.qty)*fee
-                funding=sum(p.entry*p.qty*rate*p.side for event_ts,rate in funding_events.get(symbol,[]) if p.entry_ts<event_ts<=ts)
+                funding=funding_cost(funding_events.get(symbol,[]),p.entry_ts,ts,p.entry,p.qty,p.side)
                 net=gross-exit_fee-p.entry_fee-funding
                 equity+=gross-exit_fee-funding
                 trades.append({"symbol":symbol,"side":"LONG" if p.side==1 else "SHORT",
@@ -169,7 +175,7 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
         for symbol,bar in todays.items():
             last_close[symbol]=bar.close
         marked=equity+sum((last_close.get(s,p.entry)-p.entry)*p.qty*p.side
-                           -sum(p.entry*p.qty*rate*p.side for event_ts,rate in funding_events.get(s,[]) if p.entry_ts<event_ts<=ts)
+                           -funding_cost(funding_events.get(s,[]),p.entry_ts,ts,p.entry,p.qty,p.side)
                            for s,p in positions.items())
         peak=max(peak,marked)
         max_dd=max(max_dd,(peak-marked)/peak if peak else 0.0)
@@ -179,10 +185,12 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
         fill=px*(1-slippage if p.side==1 else 1+slippage)
         gross=(fill-p.entry)*p.qty*p.side
         exit_fee=abs(fill*p.qty)*fee
-        equity+=gross-exit_fee
+        final_ts=timestamps[-1]
+        funding=funding_cost(funding_events.get(symbol,[]),p.entry_ts,final_ts,p.entry,p.qty,p.side)
+        equity+=gross-exit_fee-funding
         trades.append({"symbol":symbol,"side":"LONG" if p.side==1 else "SHORT",
-                       "entry":p.entry,"exit":fill,"net_pnl":gross-exit_fee-p.entry_fee,
-                       "reason":"END_OF_TEST"})
+                       "entry":p.entry,"exit":fill,"net_pnl":gross-exit_fee-p.entry_fee-funding,
+                       "funding_cost":funding,"reason":"END_OF_TEST"})
         peak=max(peak,equity)
         max_dd=max(max_dd,(peak-equity)/peak if peak else 0.0)
 
@@ -198,4 +206,4 @@ def portfolio_backtest(data: dict[str,list[DailyBar]], start_equity: float=10_00
             "symbols":len(data),"entry_lookbacks":[20,55],"exit_lookbacks":[10,20],
             "risk_fraction_per_position":risk_fraction,"atr_stop_multiple":3.0,
             "fee_per_side":fee,"slippage_per_side":slippage,
-            "funding_included":bool(funding_events)}
+            "funding_included":any(funding_events.values())}
