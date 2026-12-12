@@ -1,0 +1,55 @@
+name: Binance Daily TSMOM Backtest
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'trading_bot/portfolio_tsmom.py'
+      - 'trading_bot/tsmom_backtest.py'
+      - 'trading_bot/relative_value.py'
+      - 'tests/test_new_engines.py'
+      - '.github/workflows/tsmom-backtest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: binance-daily-tsmom-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test-and-backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run full test suite
+        run: pytest -q
+      - name: Run 730-day Binance USD-M TSMOM portfolio backtest
+        run: |
+          set -Eeuo pipefail
+          python -u -m trading_bot.tsmom_backtest 2>&1 | tee tsmom-backtest-console.txt
+          test -s tsmom-results/report.json
+          test -s tsmom-results/trades.csv
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          r=json.loads(Path("tsmom-results/report.json").read_text())
+          assert r["symbols"] >= 15, r["symbols"]
+          assert len(r["tested_symbols"]) >= 15
+          assert r["trades"] == len(list(csv.DictReader(Path("tsmom-results/trades.csv").open())))
+          assert r["timeframe"] == "1d" and r["funding_included"] is False
+          print("TSMOM_VALIDATED", {k:r[k] for k in ("symbols","trades","win_rate_pct","profit_factor","net_return_pct","max_drawdown_pct")})
+          PY
+      - name: Upload TSMOM report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: binance-daily-tsmom-730d
+          path: |
+            tsmom-results/
+            tsmom-backtest-console.txt
+          if-no-files-found: warn
