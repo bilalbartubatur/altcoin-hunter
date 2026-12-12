@@ -70,21 +70,17 @@ def main():
     # the next bar; entries occur at the following bar open.
     events = []
     for symbol, (one, four) in data.items():
-        four_by_ts = {c.timestamp: c for c in four}
         four_list = []
         j = 0
         for i in range(60, len(one)-1):
-            bar = one[i]
-            # Include only 4h candles that have fully closed by this 1h bar's close.
-            while j < len(four) and four[j].timestamp + 4*3600_000 <= bar.timestamp + 3600_000:
+            closed_bar = one[i]
+            while j < len(four) and four[j].timestamp + 4*3600_000 <= closed_bar.timestamp + 3600_000:
                 four_list.append(four[j]); j += 1
-            if len(four_list) < 60:
-                continue
-            signal = evaluate(symbol, one[:i+1], four_list)
-            if signal:
-                events.append((one[i+1].timestamp, symbol, signal, one[i+1]))
+            signal = evaluate(symbol, one[:i+1], four_list) if len(four_list) >= 60 else None
+            # Keep every hourly bar so positions are checked even without a fresh signal.
+            events.append((one[i+1].timestamp, symbol, signal, one[i+1]))
 
-    events.sort(key=lambda x: x[0])
+    events.sort(key=lambda x: (x[0], x[1]))
     equity = START_EQUITY
     peak = equity
     max_dd = 0.0
@@ -127,7 +123,7 @@ def main():
                 close_position(symbol, p["stop"] if stop_hit else p["target"], ts, "STOP" if stop_hit else "TARGET")
         if equity <= day_start * (1 - 0.02):
             daily_locked = True
-        if daily_locked or symbol in positions or len(positions) >= MAX_POSITIONS:
+        if signal is None or daily_locked or symbol in positions or len(positions) >= MAX_POSITIONS:
             continue
         # Only take next-open entries, not signal-close fills.
         entry = nextbar.open * (1 + SLIPPAGE if signal.side == "LONG" else 1 - SLIPPAGE)
