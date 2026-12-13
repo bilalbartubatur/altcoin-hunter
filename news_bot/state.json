@@ -51,7 +51,30 @@
     "788a309426c46ca96e2698dec60574786c839d47ccd5bb7fd403213e960002fb",
     "29cf3b8edb51f2cc3d3ab79b063ddc57c4659c9f5e5f93316459a8ea90ef9f50",
     "c03278aea1f9b28a67f60d5b4a3d3dead05f339c14d402d70f4e892e57c41ddf",
-    "29d885f32cab9ccd8f1121dbcd86ee2fcfce3de335cb3a1e1c0ba098f098689f"
+    "29d885f32cab9ccd8f1121dbcd86ee2fcfce3de335cb3a1e1c0ba098f098689f",
+    "d6cc238bd18f914c563a80eba1c33cb402eed6cab665ad9342c7b6c7dc3cdaec",
+    "4811c66b1978d401c229798183ad32a76d295fa873752bd7b32d9e21bd87443b",
+    "1fc54c65af8a3d831c052fdb3cf33e8a43c90cd78ee63466e781cf3bce246f72",
+    "12e1ae111a6bd96e62704aa0f443377540083c8b137c085748c86f005abcb69d",
+    "2f974fd95a25cf1beb28dc9c1f525f1025c2b228678a86ed5a9e25c098799e42",
+    "3fa30d81bd3c8cc16ae31f44640d4133678a21fddcde87df7415ab1a4402ffab",
+    "59ef36128d1f58552596f070709e8ada35ca4ebd5441cd5258cd9d76124cf7e9",
+    "e833fdb3d58ba57eab25d5a36e5c11d764d7069c6272679c1d3fc79cd3fbb43c",
+    "51c4cd2d1788ce84f9bde4cdcf9ec39a2063a17411e989301bdbfe3738959d41",
+    "5847936f1bb1babd7347a6b6249627fbb1bc52ccddb97ddeb31a562d87f8afe1",
+    "40edb8041da5be153586afa0268d5fbcf39e50cac91a54757afc2b1d6aff2814",
+    "29e9485d173e9210dab83b5c885c1c0ed6b7c0545956b553d8161fd7fba3985e",
+    "ff8683bed866e08fcc35f7b9635c56759cd31b0083264d1ba3e79c3ecda9cd96",
+    "ae3fed0155d1fba110c3337d7cc3dc8d22c9387408f21402ef9ed555351c7f44",
+    "662633f08fd2f28a5f7470abea6e072a4d3f9691e5b3ad5fc7abab406a5fdc69",
+    "e80f21c5a2ca80b1e660c10cf4b5aa1de58eb9218928104a672fada79de33656",
+    "0a82cc59f42bc87cd5bee579299a5f1f524cb237cd504717f15d67fd72e871b1",
+    "e95c8271ea0599db32d8afc8ccba59b30150dfc365b1408244092a25e5631d96",
+    "6daec47580dc755e6b27a4db9aa50a174ac5b6dcd1c18ce170cf8aaf23f0d0cd",
+    "5fa1e1afd9212fc6d66efef333a636f459b9f939051cfd66db70d14159b35ef4",
+    "ef2e60b0ad46450e90fa5c78ddfd431921942c2de45012ae3905740c6bf4b494",
+    "a0c5f88fa0985e344a22f8759b42c0faf608ba8ab203efc0587916f86d493e47",
+    "542781533fa9574c40a8012c91f0841f630665198dff216c63cdc61312423997"
   ],
   "recent_analysis": [
     {
@@ -623,204 +646,643 @@
       }
     },
     {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Borsada bu hafta en çok artan 3 hisse - Platin Dergisi",
-      "description": "Borsada bu hafta en çok artan 3 hisse &nbsp;&nbsp; Platin Dergisi",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNd0FUXzVGSm53NjFGcm03b0trVHY2VWZ2ZHFKMU12WUJXS1RNMmtzT0x4T0dVWlNjR2ZRRXZRaERSLUJfSmxlUjZrVGhtekpYTThISGNUUnlqTTB4d3hDNDlfRlN2YmI3T0Y5LW85VExCZnF3a0Y1YnJxLUZVZEJaUlFyRUtnLUk",
-      "published_at": "2026-12-12T08:15:44+00:00",
-      "id": "350c0604446e65a7e21dd91cb9d35a8a1b643c936eb29d6ec942fdf27b07d5c6",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Is the S&P 500 Heading Into a Bear Market? Bank of America's 10-Point Checklist Weighs In",
+      "description": "Bank of America says 4 of 10 bear market warning signs are flashing red. Here is what the signals show for stocks.",
+      "url": "https://beincrypto.com/bofa-bear-market-warning-signs-flashing",
+      "published_at": "2026-12-13T08:00:00+00:00",
+      "id": "d6cc238bd18f914c563a80eba1c33cb402eed6cab665ad9342c7b6c7dc3cdaec",
       "analysis": {
-        "title": "Borsada Haftanın En Yüksek Prim Yapan Üç Hissesi",
-        "summary": "Borsa İstanbul'da haftalık periyotta yatırımcısına en çok kazandıran ilk 3 hisse senedinin performansı değerlendirildi.",
-        "why_it_matters": "Haftalık performans liderleri piyasadaki sektörel veya şirket bazlı pozitif ayrışmaları anlamak açısından göstergedir.",
-        "impact": "neutral",
-        "impact_score": 30,
-        "confidence": 70,
-        "timeframe": "short_term",
-        "affected_assets": [],
+        "title": "BofA: S&P 500 Ayı Piyasası Göstergelerinden 4'ü Kırmızı Sinyal Veriyor",
+        "summary": "Bank of America'nın 10 maddelik ayı piyasası kontrol listesinde yer alan sinyallerden 4'ünün kırmızıya döndüğü bildirildi. Bu durum ABD hisse senedi piyasalarında olası bir düzeltme veya ayı piyasası riskine dair endişeleri artırıyor.",
+        "why_it_matters": "Geniş piyasa endeksi S&P 500 için BofA gibi büyük yatırım bankalarının sunduğu risk göstergeleri genel piyasa duyarlılığını ve risk iştahını doğrudan etkileyebilir.",
+        "impact": "negative",
+        "impact_score": 60,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "SPY"
+        ],
         "category": "market",
-        "market": "BIST",
-        "action_note": "Sert prim yapan hisselerde hacim ve işlem dinamiklerinin devamlılığı izlenmelidir.",
+        "market": "US",
+        "action_note": "Risk iştahında zayıflama ihtimaline karşı genel ABD endeks pozisyonlarındaki risk yönetimi gözden geçirilebilir.",
         "alert": false
       }
     },
     {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Borsa İstanbul'da geride kalan haftanın öne çıkan hisseleri! - Borsa Gundem",
-      "description": "Borsa İstanbul'da geride kalan haftanın öne çıkan hisseleri! &nbsp;&nbsp; Borsa Gundem",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNT1llRjVJbmhxWDU4c1hCNXFFa0k0bVE2c1pCd3Fmb0kyenNfRDVISktLVVhyZGZIUWp2N2l3Vmg2MXJCZldJSEd6MGt2aExOVklDOEFTVmFlU01TRW9rUXNxTnVNbE4weDFtMnUxd2JZVjhhVHN1TnFoMHhIUDdzeTNZMkpmamlnbXZ0R0dMRnVPalU",
-      "published_at": "2026-12-12T07:00:00+00:00",
-      "id": "c86f7d83ddb1ed2b26e93068aaf28e71cc1d07aa59e89792050f8391101579c3",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Should You Buy Nike Stock Before Dec. 17?",
+      "description": "This fallen blue chip stock still isn’t a turnaround play.",
+      "url": "https://www.fool.com/investing/2026/12/13/should-you-buy-nike-stock-before-dec-17",
+      "published_at": "2026-12-13T07:20:02+00:00",
+      "id": "4811c66b1978d401c229798183ad32a76d295fa873752bd7b32d9e21bd87443b",
       "analysis": {
-        "title": "BIST'te Haftanın Öne Çıkan Hisseleri",
-        "summary": "Borsa İstanbul'da geride kalan işlem haftasında en çok dikkat çeken ve öne çıkan hisseler değerlendirildi. Detaylı hisse listesi veya oranlar başlıkta yer almamaktadır.",
-        "why_it_matters": "Haftalık performans özetleri, yatırımcıların piyasa trendlerini ve sektör rotasyonlarını anlamasına yardımcı olur.",
+        "title": "Nike Hisseleri İçin Toparlanma Şüpheleri Sürüyor",
+        "summary": "Analiz haberinde, değer kaybeden dev mavi çip hissesi Nike'ın henüz bir toparlanma hikayesi sunmadığı ve 17 Aralık öncesinde dikkatli olunması gerektiği ifade ediliyor. Şirketin operasyonel dönüşümüne yönelik temkinli duruş korunuyor.",
+        "why_it_matters": "Tüketici ürünleri sektörünün öncülerinden olan Nike'ın toparlanma sürecindeki gecikmeler, perakende ve giyim sektöründeki genel talep zayıflığına işaret edebilir.",
         "impact": "neutral",
-        "impact_score": 30,
-        "confidence": 70,
+        "impact_score": 35,
+        "confidence": 75,
         "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "market",
-        "market": "BIST",
-        "action_note": "BIST genelindeki sektörel ve hisse bazlı ayrışmalar takip edilmelidir.",
+        "affected_assets": [
+          "NKE"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Aralık ortasındaki finansal sonuçlar veya şirket açıklamaları yakından takip edilmeli.",
         "alert": false
       }
     },
     {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Borsada haftanın kazanç şampiyonu Tofaş oldu: İki hissede çift haneli kayıp - Ekonomim",
-      "description": "Borsada haftanın kazanç şampiyonu Tofaş oldu: İki hissede çift haneli kayıp &nbsp;&nbsp; Ekonomim",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQaHRsSEhDcUQwVVZVc1IxazAyTjFjNGt6M1RiV3RpbjBmcGVORlVseVY4bFJGY2liQThDT18xajNCYjZXU1BMMGVJSjVXbVNxN3ZoNE5ZRG90dkxfOWl0SjNMZVRsNDBZVFhUOXp1MTFIR3VMNEFPUGtKdUg4RkV5MWZCNW53RHFvY2FIclpxdExSVkRQQkhXNHJ2cVlreVZXc1lsUXE4NnNEWnU4WGxPcGlWOGJCbEw2aHlkZmtudVc3Q2VYRVpBTHg2VUh1NEI3",
-      "published_at": "2026-12-12T06:50:00+00:00",
-      "id": "198733c5dd6d6809ecc2a5af4511fcf52a145427c14b9ebce847b31da32edd9c",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Coinbase Global (COIN) Gets Washington Ruling That Erases $4 Million Staking Fine",
+      "description": "Coinbase Global (NasdaqGS:COIN) won a ruling in Washington state that its crypto staking service is not a security. A Washington administrative law judge overturned a previous regulatory order and voided a US$4 million fine against Coinbase. The decision applies to Coinbase's staking program under Washington law and addresses how those services are classified by the state. This Washington ruling that Coinbase staking is not a security is an important piece to weigh alongside the rest of our...",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-global-coin-gets-washington-070746033.html",
+      "published_at": "2026-12-13T07:07:46+00:00",
+      "id": "1fc54c65af8a3d831c052fdb3cf33e8a43c90cd78ee63466e781cf3bce246f72",
       "analysis": {
-        "title": "Borsada Haftanın Şampiyonu Tofaş Oldu",
-        "summary": "Borsa İstanbul'da haftanın en çok kazandıran hissesi Tofaş olurken, iki hissede ise çift haneli kayıplar görüldü.",
-        "why_it_matters": "Hisse bazlı sert yükseliş ve düşüşler, şirket ve sektör dinamiklerinin endeksten ayrıştığını gösterir.",
+        "title": "Coinbase, Washington Eyaletindeki Staking Davasını Kazandı ve 4 Milyon Dolarlık Ceza İptal Edildi",
+        "summary": "Coinbase Global, Washington eyaletinde açılan davayı kazanarak kripto staking hizmetinin menkul kıymet olmadığı yönünde karar aldırdı. İdari mahkeme hakimi, şirkete daha önce verilen 4 milyon dolarlık cezayı iptal etti.",
+        "why_it_matters": "Kripto varlık hizmetleri sunan halka açık şirket için yasal belirsizlikleri azaltan ve regülasyon baskısını hafifleten olumlu bir emsal teşkil ediyor.",
         "impact": "positive",
         "impact_score": 65,
         "confidence": 90,
-        "timeframe": "immediate",
+        "timeframe": "short_term",
         "affected_assets": [
-          "TOASO"
+          "COIN"
         ],
-        "category": "company",
-        "market": "BIST",
-        "action_note": "TOASO hissesindeki güçlü momentumun devamı ve çift haneli düşen hisselerdeki tepki alımları izlenebilir.",
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Eyalet düzeyindeki bu kararın federal regülasyon davalarına ve şirketin staking gelirlerine etkisi izlenmeli.",
         "alert": false
       }
     },
     {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Son halka arz hisselerinde haftalık tablo: Arz sonrası yalnızca 2 hisse kazandırdı - Borsa Gundem",
-      "description": "Son halka arz hisselerinde haftalık tablo: Arz sonrası yalnızca 2 hisse kazandırdı &nbsp;&nbsp; Borsa Gundem",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQd3FldnRPZDB4V3I0M3JldkhzWlp4QVo2Szc1eUNhT0dWMmV0UEZLb0FmS1VfbnluMkJhNnN4MzZPSjhrV3VOekl4SG5WYXUtUWxvYXhydEtqUmtoOGR1bGFMWVF1N0x5RUp4RmlqYXBON0pRMTRoV2k5ZjZTa21zbVlRRC1oekt5U3ZlZHFDQVNmN0JvcGpEU3NKekh1R2RoMVEzSmFTeFhjc1dnYjRQazVB",
-      "published_at": "2026-12-12T06:15:00+00:00",
-      "id": "365c4c49651fdd3a57d06ec7098da85fac6a168e4d527d5c8198a4ec39ad2d48",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "What Investors Got Wrong About Lucid Group Before A 76% Slide",
+      "description": "If you had backed Lucid Group for the past year expecting autonomous fleets, Uber and Nuro partnerships, and a midsize EV push to reshape its prospects, the result would have been brutal. Holding Lucid Group over the past year would have meant a 76.2% loss, including dividends. If the December 2025 case rested on rapid revenue expansion, margin recovery to industry levels, and a rich future P/E, what did those projections miss about execution, funding dependence, and legal risk? A Narrative...",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/investors-got-wrong-lucid-group-070702517.html",
+      "published_at": "2026-12-13T07:07:02+00:00",
+      "id": "12e1ae111a6bd96e62704aa0f443377540083c8b137c085748c86f005abcb69d",
       "analysis": {
-        "title": "Son Halka Arzlarda Zayıf Haftalık Performans",
-        "summary": "Son dönemde halka arz edilen hisseler arasında halka arz sonrasında yalnızca 2 hissenin haftalık bazda kazanç sağladığı bildirildi.",
-        "why_it_matters": "Halka arz piyasasındaki ivme kaybı, yerli yatırımcı iştahının zayıfladığına ve seçici davranıldığına işaret eder.",
-        "impact": "negative",
+        "title": "Lucid Group Hisselerindeki %76'lık Düşüşün Nedenleri Tartışılıyor",
+        "summary": "Yatırımcıların Lucid Group'un otonom filo, ortaklıklar ve pazar genişlemesi beklentilerinin karşılanamaması sonucu hissenin son bir yılda %76 değer kaybettiği belirtildi. Şirketin operasyonel uygulama, finansman bağımlılığı ve yasal riskleri gerilemede etkili oldu.",
+        "why_it_matters": "Elektrikli araç sektöründeki yoğun rekabet ve nakit yakma oranlarının küçük/orta ölçekli üreticiler üzerindeki baskısını net şekilde göstermektedir.",
+        "impact": "neutral",
+        "impact_score": 40,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "LCID"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Şirketin nakit pozisyonu, finansman ihtiyacı ve üretim hedeflerindeki güncellemeler takip edilmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "What Is Lockheed Martin (LMT) Testing In Missile Defense And Space Welding?",
+      "description": "Lockheed Martin (NYSE:LMT) plans a flight test of its new exo-atmospheric midcourse kill vehicle after a reported 17-month development cycle. The kill vehicle is designed for midcourse interception outside the atmosphere, addressing current missile defense requirements for long range threats. Lockheed Martin is also advancing in-space robotic welding research on the International Space Station to support future orbital construction and repair. The upcoming kill vehicle flight test and ISS...",
+      "url": "https://finance.yahoo.com/technology/articles/lockheed-martin-lmt-testing-missile-070638268.html",
+      "published_at": "2026-12-13T07:06:38+00:00",
+      "id": "2f974fd95a25cf1beb28dc9c1f525f1025c2b228678a86ed5a9e25c098799e42",
+      "analysis": {
+        "title": "Lockheed Martin Yeni Füze Savunma Aracını Test Etmeye Hazırlanıyor",
+        "summary": "Lockheed Martin, 17 aylık geliştirme sürecinin ardından atmosfer dışı yeni füze önleme aracının uçuş testini planladığını bildirdi. Şirket ayrıca Uluslararası Uzay İstasyonu'nda uzayda robotik kaynak araştırmalarını sürdürüyor.",
+        "why_it_matters": "Savunma ve uzay harcamalarındaki artış ortamında yeni teknoloji testlerinin başarıyla ilerlemesi, şirketin uzun vadeli savunma ihalelerindeki konumunu güçlendirebilir.",
+        "impact": "positive",
         "impact_score": 55,
         "confidence": 85,
-        "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "market",
-        "market": "BIST",
-        "action_note": "Yeni halka arzlarda iskonto oranları ve açılış sonrası likidite performansı temkinli izlenmelidir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News US Markets",
-      "feed_category": "us",
-      "title": "S&P 500 Earnings Set to Grow 15% in 2027 - Coinpedia",
-      "description": "S&P 500 Earnings Set to Grow 15% in 2027 &nbsp;&nbsp; Coinpedia",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaWhNWi1wNDNfY3czbmszcENKa0czMEpoUkpROGhqWU1xQ2JLcWZEWFhVMnBxT25IMUpyLXdZSFhiajF4akROLTdlR25Wdk9maVhVTzZCMWp5MURzNFJCa1REUkljX0NoanFtVlVud2pwX0U1M0lkWUkxSWF0ODhMWWtJN3BXd9IBiwFBVV95cUxOM2lTX25Wd0g3U1hGdW11OGhiWHFhQ2RhS2xMRlE0bXprRVN2YnpVX19OU01GdEYzbWttLTZIT2lPckJaQW9JMDBOcndJSUpEMS1VbV81cVlZa3JIRDlZcDN0UzNKVTlLZHJUbGJEOXVXWVRQR1puMERlbllOaFcweVZOLWxkLUx6X3Jn",
-      "published_at": "2026-12-12T01:39:49+00:00",
-      "id": "788a309426c46ca96e2698dec60574786c839d47ccd5bb7fd403213e960002fb",
-      "analysis": {
-        "title": "S&P 500 Kârlarının 2027'de %15 Büyümesi Bekleniyor",
-        "summary": "S&P 500 şirketlerinin toplam kârlılığının 2027 yılında %15 oranında büyüme kaydedeceği öngörülüyor.",
-        "why_it_matters": "Uzun vadeli güçlü kâr beklentileri, ABD hisse senedi piyasalarında değerlemeleri ve kurumsal yatırımcı güvenini destekler.",
-        "impact": "positive",
-        "impact_score": 60,
-        "confidence": 70,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "earnings",
-        "market": "US",
-        "action_note": "Geniş piyasa endekslerine yönelik orta/uzun vadeli büyüme tahminleri ve makro revizyonlar izlenmeli.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News US Markets",
-      "feed_category": "us",
-      "title": "Wall St Week Ahead Investors seek balm in tech earnings after bruising week - Reuters",
-      "description": "Wall St Week Ahead Investors seek balm in tech earnings after bruising week &nbsp;&nbsp; Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWE9yZUZMTXhTYVVnY2lrZ01lNlNGY2RmeXpKWm15aFE1TEdaT0dPLVdfTzRKQlJOTE5OTTV5dVlFRGRuNmRPTGg4SlVUcVUxYjc0Uk5OYUpzZUE2Um1NcjZWZDVxYV9RR01OWDBWY3RzeTZfLVhxeWg4dHYxWTFlcmZOa2djUnFyZUs5S3hsWEQ5WS1WWHN6YUoycm9jNDFmd3pseDV6VEVaRDFlOEFJelhWZ1g",
-      "published_at": "2026-12-11T23:26:44+00:00",
-      "id": "29cf3b8edb51f2cc3d3ab79b063ddc57c4659c9f5e5f93316459a8ea90ef9f50",
-      "analysis": {
-        "title": "Wall Street Teknoloji Bilançolarına Odaklandı",
-        "summary": "Zorlu bir haftanın ardından Wall Street yatırımcıları, kayıpları telafi etmek için önümüzdeki hafta açıklanacak teknoloji sektörü bilançolarına odaklandı.",
-        "why_it_matters": "Büyük teknoloji şirketlerinin bilançoları, genel ABD piyasa duyarlılığı ve endekslerin yönü açısından belirleyici rol oynar.",
-        "impact": "mixed",
-        "impact_score": 65,
-        "confidence": 85,
-        "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "earnings",
-        "market": "US",
-        "action_note": "Önümüzdeki hafta açıklanacak teknoloji bilançoları ve şirketlerin ileriye dönük beklentileri yakından takip edilmelidir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News US Markets",
-      "feed_category": "us",
-      "title": "Stock Market Today, Dec. 11: American Airlines Soars Nearly 10% as Oil Hits a Four-Month Low - Yahoo Finance",
-      "description": "Stock Market Today, Dec. 11: American Airlines Soars Nearly 10% as Oil Hits a Four-Month Low &nbsp;&nbsp; Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRTNvYUliSVFOTUNZd1VWTFVtdGhEZXRiUjVkeXpodkl2UXE3WWVWeVlicDNtOTNfTW05Q25zUUVsandkZ053N1pHV0xVOVV0cERfeThweGhNMmM5c185dzJyWUJsLTNmdlZJVTNxRWwzVGRvOVNWajNNNU5FaVMwOUJNcTJiSHNRNFRfczVDU3lwbkdG",
-      "published_at": "2026-12-11T22:36:53+00:00",
-      "id": "c03278aea1f9b28a67f60d5b4a3d3dead05f339c14d402d70f4e892e57c41ddf",
-      "analysis": {
-        "title": "Petrolün Düşüşüyle American Airlines %10 Yükseldi",
-        "summary": "Petrol fiyatlarının son dört ayın en düşük seviyesine gerilemesiyle birlikte American Airlines hisseleri yaklaşık %10 değer kazandı.",
-        "why_it_matters": "Düşen petrol fiyatları havayolu şirketlerinin en büyük maliyet kalemini hafifleterek kâr marjlarını doğrudan iyileştirir.",
-        "impact": "positive",
-        "impact_score": 75,
-        "confidence": 95,
-        "timeframe": "immediate",
+        "timeframe": "medium_term",
         "affected_assets": [
-          "AAL"
+          "LMT"
         ],
         "category": "company",
         "market": "US",
-        "action_note": "Petrol fiyatlarındaki seyrin AAL ve diğer havacılık hisselerinin kâr marjlarına etkisi izlenmelidir.",
+        "action_note": "Yapılacak uçuş testinin sonuçları ve Savunma Bakanlığı tedarik programlarındaki ilerlemeler izlenebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Daily Mail owner takes stakes in TikTok and SpaceX",
+      "description": "The billionaire owner of the Daily Mail has taken stakes in Elon Musk’s SpaceX and the Chinese tech giant behind TikTok.",
+      "url": "https://www.telegraph.co.uk/business/2026/12/13/daily-mail-owner-takes-stakes-tiktok-musk-spacex",
+      "published_at": "2026-12-13T07:00:00+00:00",
+      "id": "3fa30d81bd3c8cc16ae31f44640d4133678a21fddcde87df7415ab1a4402ffab",
+      "analysis": {
+        "title": "Daily Mail Sahibi SpaceX ve TikTok'a Yatırım Yaptı",
+        "summary": "Daily Mail'in sahibi milyarderin, Elon Musk'ın özel şirketi SpaceX ile TikTok'un çatı şirketi ByteDance'ten hisse aldığı bildirildi. Şirketler halka açık piyasada doğrudan işlem görmeyen özel girişimlerdir.",
+        "why_it_matters": "Halka açık olmayan şirketlere yönelik özel sermaye yatırımı olup halka açık borsa piyasaları için doğrudan ve ölçülebilir bir etki taşımamaktadır.",
+        "impact": "neutral",
+        "impact_score": 20,
+        "confidence": 80,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "other",
+        "market": "US",
+        "action_note": "Doğrudan halka açık hisse senedi piyasasını etkilemediğinden genel takip düzeyinde kalmalıdır.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "KLA Sees Chip Equipment Market Topping $200 Billion in 2027, Expects to Outgrow It",
+      "description": "KLA (NASDAQ:KLAC) expects the market for wafer fabrication equipment to exceed $200 billion in 2027 and believes it is positioned to grow faster than that market, executives said during a discussion with Wells Fargo semiconductor analyst Joe Quatrochi. Kevin Kessel, KLA’s vice president of investor",
+      "url": "https://www.marketbeat.com/instant-alerts/event-kla-sees-chip-equipment-market-topping-200-billion-in-2027-expects-to-outgrow-it-2026-12-13",
+      "published_at": "2026-12-13T06:12:11+00:00",
+      "id": "59ef36128d1f58552596f070709e8ada35ca4ebd5441cd5258cd9d76124cf7e9",
+      "analysis": {
+        "title": "KLA, 2027 Çip Ekipmanı Pazarının 200 Milyar Doları Aşmasını Bekliyor",
+        "summary": "KLA yöneticileri, wafer fabrikasyon ekipmanı pazarının 2027 yılına kadar 200 milyar doları aşacağını ve şirketin bu pazar büyümesinden daha hızlı bir performans sergileyeceğini öngördüklerini açıkladı.",
+        "why_it_matters": "Yarı iletken ekipman sektöründeki güçlü büyüme beklentileri, çip sektöründeki yatırımların ve talebin orta-uzun vadede canlı kalacağına işaret ediyor.",
+        "impact": "positive",
+        "impact_score": 70,
+        "confidence": 90,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "KLAC"
+        ],
+        "category": "guidance",
+        "market": "US",
+        "action_note": "Yarı iletken sektörü yatırımlarında ekipman üreticilerinin sipariş ve gelir beklentileri takip edilebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "India’s $814 billion stock market rebound faces major tests in 2027",
+      "description": "Investing.com -- Indian equities have recovered $814 billion in market value since October, but elevated valuations, monetary tightening and political uncertainty threaten to complicate the rally in 2027.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/india-814-billion-stock-market-050218210.html",
+      "published_at": "2026-12-13T05:02:18+00:00",
+      "id": "e833fdb3d58ba57eab25d5a36e5c11d764d7069c6272679c1d3fc79cd3fbb43c",
+      "analysis": {
+        "title": "Hindistan Borsalarının 814 Milyar Dolarlık Rallisi 2027'de Risklerle Karşılaşabilir",
+        "summary": "Hindistan hisse senetleri Ekim ayından bu yana 814 milyar dolarlık toparlanma kaydetti ancak yüksek değerlemeler, para politikasındaki sıkılaşma ve siyasi belirsizliklerin gelecekteki yükselişi zorlaştırabileceği uyarısı yapıldı.",
+        "why_it_matters": "Gelişmekte olan piyasaların en büyük aktörlerinden Hindistan'daki yavaşlama veya değerleme riskleri, küresel gelişmekte olan piyasa fon akımlarını ve BIST dahil diğer GOÜ borsalarını dolaylı olarak etkileyebilir.",
+        "impact": "mixed",
+        "impact_score": 50,
+        "confidence": 75,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "INDA"
+        ],
+        "category": "market",
+        "market": "MACRO",
+        "action_note": "Gelişmekte olan piyasalara yönelik küresel fon akımları ve faiz politikaları izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Warren Buffett Called Economic Forecasts an \"Expensive Distraction.\" History Says He Was Right About the Stock Market.",
+      "description": "The 30 years covered by his 1995 prediction are over, and they included four bear markets.",
+      "url": "https://www.fool.com/investing/2026/12/12/warren-buffett-called-economic-forecasts-an-expensive-distraction-history-says-he-was-right-about-the-stock-market",
+      "published_at": "2026-12-13T04:33:02+00:00",
+      "id": "51c4cd2d1788ce84f9bde4cdcf9ec39a2063a17411e989301bdbfe3738959d41",
+      "analysis": {
+        "title": "Warren Buffett'ın Ekonomik Tahmin Eleştirisi ve Hisse Piyasası",
+        "summary": "Warren Buffett'ın 1995 yılındaki ekonomik tahminleri 'pahalı bir dikkat dağıtıcı' olarak nitelediği görüşü, aradan geçen 30 yılda yaşanan dört ayı piyasasına rağmen borsa tarihi tarafından doğrulandı. Makale, uzun vadeli hisse senedi yatırımcıları için makroekonomik tahminlere aşırı odaklanmanın gereksizliğini ele alıyor.",
+        "why_it_matters": "Piyasa zamanlaması yapmaya çalışan ve kısa vadeli makro tahminlere göre pozisyon alan yatırımcılar için uzun vadeli değer yatırımının önemini vurgulamaktadır.",
+        "impact": "neutral",
+        "impact_score": 25,
+        "confidence": 90,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "BRK.A",
+          "BRK.B"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Kısa vadeli işlem kararlarından ziyade uzun vadeli portföy stratejisi açısından bilgilendirici niteliktedir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Michael Saylor Fires Back At Bitcoin Quantum Alarmists: ‘Panic’ Will Make BTC Stronger",
+      "description": "Bitcoin cryptographer Tim Ruffing believes the network should prioritize abandoning secp256k1 elliptic-curve cryptography.",
+      "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/michael-saylor-fires-back-at-bitcoin-quantum-alarmists-panic-will-make-btc-stronger/cN5taxpR9zm",
+      "published_at": "2026-12-13T04:22:52+00:00",
+      "id": "5847936f1bb1babd7347a6b6249627fbb1bc52ccddb97ddeb31a562d87f8afe1",
+      "analysis": {
+        "title": "Michael Saylor'dan Kripto Ağ Kriptografisi Yorumu",
+        "summary": "Michael Saylor, kuantum tehditlerine ilişkin kripto protokolü tartışmalarında paniğin Bitcoin'i daha dayanıklı kılacağını belirtti. Geliştiriciler şifreleme algoritmalarının güncellenmesini tartışıyor.",
+        "why_it_matters": "Haber doğrudan kripto varlık protokolü teknik tartışmalarıyla ilgilidir ve hisse senedi piyasalarıyla doğrudan bir bağı bulunmamaktadır.",
+        "impact": "neutral",
+        "impact_score": 10,
+        "confidence": 95,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "other",
+        "market": "MACRO",
+        "action_note": "Kripto varlık odaklı teknik bir tartışma olduğundan hisse senedi piyasaları için doğrudan izleme gerektirmez.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Morgan Advanced Materials (LSE:MGAM) Stock Gets Fair Value Boost On Thermal Sale Hopes",
+      "description": "Price targets for Morgan Advanced Materials have been lifted into a range of about 285 GBp to 330 GBp, with the updated fair value estimate moving from £2.78 to £3.03 per share. Recent research links this higher price target range to growing confidence around the potential sale of the thermal business, management’s portfolio plans, and a shift from more cautious to more positive ratings, even as some analysts remain wary about valuation and near term upside. Read on to see how to interpret...",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/morgan-advanced-materials-lse-mgam-040907207.html",
+      "published_at": "2026-12-13T04:09:07+00:00",
+      "id": "40edb8041da5be153586afa0268d5fbcf39e50cac91a54757afc2b1d6aff2814",
+      "analysis": {
+        "title": "Morgan Advanced Materials İçin Hedef Fiyat Artışı",
+        "summary": "Morgan Advanced Materials için analist hedef fiyatları, termal iş kolunun olası satışına yönelik beklentilerle 285-330 GBp aralığına yükseltildi. Güncellenen adil değer tahmini hisse başına 2,78 sterlinden 3,03 sterline çıkarıldı.",
+        "why_it_matters": "Londra Borsası'nda işlem gören şirketin portföy optimizasyonu ve varlık satışı potansiyeli analist değerlemelerini olumlu etkilemektedir.",
+        "impact": "positive",
+        "impact_score": 45,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "company",
+        "market": "MACRO",
+        "action_note": "LSE kotasyonlu hisse olup BIST ve ABD ana piyasaları dışındadır; küresel malzeme sektörü çarpanları için referans alınabilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "SpaceX's 4.3-Gigawatt Bloom Energy Plan Could Be Worth $14 Billion -- More Than 3 Times Bloom's 2026 Revenue. Here's Why I'm Still Not Chasing the Stock.",
+      "description": "SpaceX's ambitious fuel-cell plans could be a major growth opportunity for Bloom Energy.",
+      "url": "https://www.fool.com/investing/2026/12/12/spacexs-43-gigawatt-bloom-energy-plan-could-be-worth-14-billion-more-than-3-times-blooms-2026-revenue-heres-why-im-still-not-chasing-the-stock",
+      "published_at": "2026-12-13T03:35:02+00:00",
+      "id": "29e9485d173e9210dab83b5c885c1c0ed6b7c0545956b553d8161fd7fba3985e",
+      "analysis": {
+        "title": "SpaceX İle Bloom Energy Arasında 14 Milyar Dolarlık Potansiyel Plan",
+        "summary": "SpaceX'in 4,3 gigavatlık yakıt hücresi planlarının Bloom Energy için 14 milyar dolar değer yaratabileceği öne sürülüyor. Bu rakam şirketin 2026 yılı gelir beklentisinin üç katından fazlasına işaret ediyor.",
+        "why_it_matters": "Bloom Energy için devasa bir büyüme potansiyeline işaret eden iş birliği olasılığı, şirketin temel göstergeleri ve gelir projeksiyonları açısından kritik bir katalizör olabilir.",
+        "impact": "positive",
+        "impact_score": 75,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "BE"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "BE hissesinde SpaceX kaynaklı resmi sipariş veya anlaşma duyuruları ile değerleme seviyeleri takip edilmelidir.",
+        "alert": true
+      }
+    },
+    {
+      "source": "SEC",
+      "feed_category": "us_regulation",
+      "title": "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
+      "description": "The Securities and Exchange Commission today proposed amendments to Exchange Act Rule 10c-1a to simplify and reduce the burdens associated with reporting information about covered securities loans to a registered national securities association (RNSA).…",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+      "published_at": "2026-12-11T19:00:00+00:00",
+      "id": "ff8683bed866e08fcc35f7b9635c56759cd31b0083264d1ba3e79c3ecda9cd96",
+      "analysis": {
+        "title": "SEC Menkul Kıymet Kredileri ve Açığa Satış Raporlamasını Kolaylaştırıyor",
+        "summary": "ABD Menkul Kıymetler ve Borsa Komisyonu (SEC), Kural 10c-1a kapsamında menkul kıymet kredilerinin raporlanmasına yönelik operasyonel yükleri hafifletmeyi amaçlayan kural değişiklikleri teklif etti. Düzenleme, ulusal menkul kıymet kuruluşlarına yapılan bildirim süreçlerini sadeleştirmeyi hedefliyor.",
+        "why_it_matters": "Açığa satış ve menkul kıymet borçlanma piyasalarında faaliyet gösteren aracı kurumlar ve kurumsal yatırımcılar için uyum maliyetlerini düşürebilir ve piyasa şeffaflığını optimize edebilir.",
+        "impact": "mixed",
+        "impact_score": 60,
+        "confidence": 90,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Kurumsal aracı kurumlar ve prime brokerlık hizmeti veren ABD finans kuruluşları üzerindeki operasyonel etkisi izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "SEC",
+      "feed_category": "us_regulation",
+      "title": "SEC Seeks Candidates for Membership on the Investor Advisory Committee",
+      "description": "The Securities and Exchange Commission is seeking candidates for appointment as members of the SEC’s&nbsp;Investor Advisory Committee, established pursuant to Section 39 of the Securities Exchange Act of 1934, to help protect investors and improve…",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee",
+      "published_at": "2026-12-11T17:39:07+00:00",
+      "id": "ae3fed0155d1fba110c3337d7cc3dc8d22c9387408f21402ef9ed555351c7f44",
+      "analysis": {
+        "title": "SEC Yatırımcı Danışma Komitesi İçin Aday Başvuruları Alıyor",
+        "summary": "SEC, yatırımcıların korunması ve piyasa düzenlemelerine katkı sağlanması amacıyla faaliyet gösteren Yatırımcı Danışma Komitesi için yeni üye adayları aradığını duyurdu.",
+        "why_it_matters": "Rutin bir idari süreç olup piyasa fiyatlamaları veya hisse değerlemeleri üzerinde doğrudan bir etkisi bulunmamaktadır.",
+        "impact": "neutral",
+        "impact_score": 10,
+        "confidence": 95,
+        "timeframe": "immediate",
+        "affected_assets": [],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Hisse senedi piyasaları üzerinde doğrudan etkisi olmayan rutin bir kurum içi duyurudur.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News US Markets",
+      "feed_category": "us",
+      "title": "Stock Market Today: Stock Market News And Analysis - Investor's Business Daily",
+      "description": "Stock Market Today: Stock Market News And Analysis &nbsp;&nbsp; Investor's Business Daily",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8zdGl1MmxTM2JJa2pLNlFSWVhuZUd1ekRIeVpDcGVqckVJcloxaWlnRHJ3b0hqb291NXk4dlo0SmRQNlhDaGpubDh6ZWNTUHZiYVhjOVJINUxSYXE0NHRiNVE2OW51R2h4N1daaXRIdzVBR1UxT0g4",
+      "published_at": "2026-12-11T17:25:00+00:00",
+      "id": "662633f08fd2f28a5f7470abea6e072a4d3f9691e5b3ad5fc7abab406a5fdc69",
+      "analysis": {
+        "title": "ABD Piyasa Gün Özeti ve Analizi",
+        "summary": "Investor's Business Daily, ABD borsalarındaki günlük gelişmeleri ve piyasa eğilimlerini özetleyen genel analiz bültenini yayımladı.",
+        "why_it_matters": "Spesifik bir şirket veya veri detayı içermeyen genel bir günlük bülten başlığıdır.",
+        "impact": "neutral",
+        "impact_score": 15,
+        "confidence": 70,
+        "timeframe": "immediate",
+        "affected_assets": [],
+        "category": "market",
+        "market": "US",
+        "action_note": "Ayrıntı içermeyen genel akış başlığı olduğundan doğrudan aksiyon gerektirmez.",
+        "alert": false
+      }
+    },
+    {
+      "source": "SEC",
+      "feed_category": "us_regulation",
+      "title": "SEC Appoints Steven D. Laughton to Second Term on PCAOB",
+      "description": "The Securities and Exchange Commission today announced the appointment of Steven D. Laughton to a second term as a Board Member of the Public Company Accounting Oversight Board (PCAOB). Mr. Laughton joined the Board on Feb. 10, 2026, filling the…",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
+      "published_at": "2026-12-11T16:18:00+00:00",
+      "id": "e80f21c5a2ca80b1e660c10cf4b5aa1de58eb9218928104a672fada79de33656",
+      "analysis": {
+        "title": "SEC, PCAOB Yönetim Kurulu Üyesi Laughton'ı İkinci Dönem İçin Atadı",
+        "summary": "SEC, Halka Açık Şirketler Muhasebe Gözetim Kurulu (PCAOB) yönetim kurulu üyeliğine Steven D. Laughton'ın ikinci dönem için yeniden atandığını duyurdu.",
+        "why_it_matters": "Kurumsal denetim standartlarını denetleyen organda yönetim devamlılığı sağlayan idari bir atamadır.",
+        "impact": "neutral",
+        "impact_score": 10,
+        "confidence": 95,
+        "timeframe": "immediate",
+        "affected_assets": [],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Denetim ve muhasebe mevzuatı açısından bürokratik bir gelişme olup hisse fiyatlamalarını etkilemez.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Federal Reserve",
+      "feed_category": "macro",
+      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "description": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+      "published_at": "2026-12-11T16:00:00+00:00",
+      "id": "0a82cc59f42bc87cd5bee579299a5f1f524cb237cd504717f15d67fd72e871b1",
+      "analysis": {
+        "title": "Fed'den Üç Bölgesel Bankanın Eski Çalışanlarına Yaptırım",
+        "summary": "Federal Rezerv Kurulu, BancFirst, Bank of Hawaii ve Frost Bank'ın eski çalışanları hakkında icra takibi ve yaptırım kararları aldığını açıkladı.",
+        "why_it_matters": "Yaptırımlar kurumsal değil bireysel düzeyde olsa da bölgesel bankalardaki iç denetim ve uyum süreçlerine yönelik regülasyon baskısının sürdüğünü göstermektedir.",
+        "impact": "neutral",
+        "impact_score": 15,
+        "confidence": 85,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "BANF",
+          "BOH",
+          "CFR"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Banka operasyonları üzerinde doğrudan bir mali yükümlülük oluşturmadığından hisse etkisi sınırlı kalabilir, rutin uyum haberleri kapsamında izlenebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News US Markets",
+      "feed_category": "us",
+      "title": "Earnings Calendar and Analysis for This Week (December 14-18) - Kiplinger",
+      "description": "Earnings Calendar and Analysis for This Week (December 14-18) &nbsp;&nbsp; Kiplinger",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT2JlZjF1QU9yZTBqNVJ4aXJUUjVFMDA4SWxPdEVienI3d2dFcFF4Z3BVNE40LWxmOHV1REljUVFaSFY3X2FrQm1xV2NMYWY3SHRoOFdhMXc2ZWFyZGtYTGV3Ul9lY1htRExZOFpMLXJGRWVRSWU1dTBUcjVSc0lEckdXTEhkck45Ujh3",
+      "published_at": "2026-12-11T15:59:01+00:00",
+      "id": "e95c8271ea0599db32d8afc8ccba59b30150dfc365b1408244092a25e5631d96",
+      "analysis": {
+        "title": "Haftalık ABD Bilanço Takvimi ve Piyasa Analizi",
+        "summary": "Kiplinger, 14-18 Aralık haftasına ilişkin ABD hisse senedi piyasalarında açıklanacak şirket bilançolarının takvimini ve analizini yayımladı.",
+        "why_it_matters": "Şirket finansal sonuçları hisse bazlı oynaklığı artırabilir ve ilgili sektörlerin kârlılık eğilimleri hakkında yatırımcılara güncel görünüm sunar.",
+        "impact": "neutral",
+        "impact_score": 20,
+        "confidence": 75,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Hafta boyunca finansal sonuçlarını açıklayacak majör şirketlerin bilanço ve ileriye dönük beklenti açıklamaları takip edilmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "SEC",
+      "feed_category": "us_regulation",
+      "title": "SEC Publishes Staff Report on Capital-Raising Dynamics",
+      "description": "The Securities and Exchange Commission’s&nbsp;Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its&nbsp;2026 staff report that serves as a comprehensive and data-rich resource on capital-raising…",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
+      "published_at": "2026-12-11T15:20:46+00:00",
+      "id": "6daec47580dc755e6b27a4db9aa50a174ac5b6dcd1c18ce170cf8aaf23f0d0cd",
+      "analysis": {
+        "title": "SEC Sermaye Piyasaları Raporunu Kongre'ye Sundu",
+        "summary": "SEC Küçük İşletmeler Sermaye Oluşumu Ofisi, sermaye artırımı dinamiklerini ve veri trendlerini içeren 2026 personel raporunu yayımlayarak Kongre'ye iletti.",
+        "why_it_matters": "Küçük işletmelerin ve halka arzların sermayeye erişim dinamiklerini ele alan rapor, gelecekteki regülasyon ve piyasa reformu tartışmalarına zemin hazırlayabilir.",
+        "impact": "neutral",
+        "impact_score": 25,
+        "confidence": 80,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Doğrudan bir kural değişikliği içermediğinden piyasalara anlık etkisi düşüktür; sermaye piyasası regülasyonlarındaki uzun vadeli eğilimler izlenebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "BLS",
+      "feed_category": "macro",
+      "title": "Major Economic Indicators Latest Numbers",
+      "description": "Consumer Price Index (CPI): -0.1% in Nov 2026 News Release Historical Data Unemployment Rate: 4.0% in Nov 2026 News Release Historical Data Payroll Employment: -6,000(p) in Nov 2026 News Release Historical Data Average Hourly Earnings: +$0.08(p) in Nov 2026 News Release Historical Data Producer Price Index - Final Demand: +0.3%(p) in Oct 2026 News Release Historical Data Employment Cost Index (ECI): +0.8% in 3rd Qtr of 2026 News Release Historical Data Productivity: +4.9%(r) in 3rd Qtr of 2026 News Release Historical Data U.S. Import Price Index: +1.1% in Oct 2026 News Release Historical Data U.S. Export Price Index: +1.1% in Oct 2026 News Release Historical Data p - preliminary",
+      "url": "https://www.bls.gov/bls",
+      "published_at": "2026-12-11T15:01:02+00:00",
+      "id": "5fa1e1afd9212fc6d66efef333a636f459b9f939051cfd66db70d14159b35ef4",
+      "analysis": {
+        "title": "ABD Temel Ekonomik Göstergeleri Açıklandı: TÜFE ve İstihdam Verileri",
+        "summary": "ABD Çalışma İstatistikleri Bürosu Kasım ayı verilerini duyurdu; TÜFE aylık %-0,1 gerilerken, işsizlik oranı %4,0 ve tarım dışı istihdam -6.000 olarak kaydedildi.",
+        "why_it_matters": "Enflasyondaki eksi veri ile istihdamdaki daralma Fed'in para politikası rotasında güvercin adımlar atma ihtimalini güçlendirebilecek önemli makro sinyallerdir.",
+        "impact": "mixed",
+        "impact_score": 75,
+        "confidence": 95,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "macro",
+        "market": "MACRO",
+        "action_note": "İstihdamdaki daralma resesyon endişelerini tetikleyebilirken, zayıflayan enflasyon faiz indirimi beklentilerini artırabilir; piyasaların tahvil ve endeks tepkileri izlenmelidir.",
         "alert": true
       }
     },
     {
       "source": "Google News US Markets",
       "feed_category": "us",
-      "title": "US Stock Market Today: Nasdaq Jumps 1% as Nvidia and Broadcom Rally, Dow Falls - Stocks Down Under",
-      "description": "US Stock Market Today: Nasdaq Jumps 1% as Nvidia and Broadcom Rally, Dow Falls &nbsp;&nbsp; Stocks Down Under",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPQkZqWXFhZmhjSnB1SkFVYi1pVUcybm9Pa3FMX0ZjSGFWU2RBNW9EVExFWjE3QXlGSzZqZG1YaTlCY2Nmd2JfSUFoWXhvT1ZlMjlaNWdmaG0zQUt3N3ZDWXZrRkpkdC1vajZuYldWTDdDVm4wVHBDaHhkSTJNcXZoaA",
-      "published_at": "2026-12-11T22:16:16+00:00",
-      "id": "29d885f32cab9ccd8f1121dbcd86ee2fcfce3de335cb3a1e1c0ba098f098689f",
+      "title": "US Stocks Mixed; Costco Earnings Top Views - Benzinga",
+      "description": "US Stocks Mixed; Costco Earnings Top Views &nbsp;&nbsp; Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWXk0Q1dpV0RkSWQ3YWRNSm9mYVVGZVFKQ2NoQnV1WWtmaGZHNkRHM29DWnFBblpGOV9tdlg5YTgyd0dITVFuT0dBbE5LenozZ3hvZ0xjLXZENnlVUnFydF9KUzRxWU1CVlN3QWMzdTMtaU11VEx6TGtGanBSR2MtRTBTaDNfazIzR09WY2RaRFNkYTlucmtjY0VYZlVmQ0xzbmNVMUZxdw",
+      "published_at": "2026-12-11T14:41:49+00:00",
+      "id": "ef2e60b0ad46450e90fa5c78ddfd431921942c2de45012ae3905740c6bf4b494",
       "analysis": {
-        "title": "Nvidia ve Broadcom Rallisiyle Nasdaq Yükseldi",
-        "summary": "Nvidia ve Broadcom hisselerindeki güçlü yükselişin öncülüğünde Nasdaq %1 prim yaparken, Dow Jones endeksi günü düşüşle tamamladı.",
-        "why_it_matters": "Yarı iletken sektöründeki güçlü talep teknoloji hisselerini yukarı taşırken, geleneksel sektörlerden teknolojiye doğru bir rotasyon olduğunu gösterir.",
+        "title": "ABD Piyasaları Karışık Seyretti; Costco Bilançosu Beklentileri Aştı",
+        "summary": "ABD hisse senedi endeksleri güne karışık bir seyirle devam ederken, Costco açıkladığı finansal sonuçlarda analist beklentilerini geride bıraktı.",
+        "why_it_matters": "Perakende devinin güçlü gelen finansal sonuçları tüketici harcamalarının dirençli kaldığına işaret ederken hisse performansını destekleyebilir.",
         "impact": "positive",
-        "impact_score": 70,
-        "confidence": 95,
-        "timeframe": "immediate",
+        "impact_score": 55,
+        "confidence": 90,
+        "timeframe": "short_term",
         "affected_assets": [
-          "NVDA",
-          "AVGO"
+          "COST"
         ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "COST hisselerinin bilanço sonrası fiyat hareketleri ve perakende sektörüne yansımaları takip edilmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News US Markets",
+      "feed_category": "us",
+      "title": "US Stock Market Outlook: Can Earnings Offset a Higher-for-Longer Rate Path? - kalkine.ca",
+      "description": "US Stock Market Outlook: Can Earnings Offset a Higher-for-Longer Rate Path? &nbsp;&nbsp; kalkine.ca",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONkM3d1BDSUVmM1g1UWtjOXM1cmtFdXRZRlpRUFphWVFqY0wtNUlOVDc1TWVNaFVySEpnaUxkUDc3QUNRa2JfNXZ4dm1zRUtZeWswalVkeTBzd1RscXpXeFNMbUhERnlEUVBSU2xNNmdmWkF1b1VsYmVyN1hoeUd5SWNzZ0xobHZlcFhaUVBQZlBTdW5rano5bmp6OE9OWkcwaXN6cUlTWVRySVZYbjFZ",
+      "published_at": "2026-12-11T14:34:00+00:00",
+      "id": "a0c5f88fa0985e344a22f8759b42c0faf608ba8ab203efc0587916f86d493e47",
+      "analysis": {
+        "title": "ABD Borsalarında Kârlılıklar Yüksek Faiz Ortamını Dengeleyebilir mi?",
+        "summary": "Piyasa analizi, şirket kazançlarının uzun süre yüksek kalması beklenen faiz ortamının borsa üzerindeki baskısını dengeleyip dengeleyemeyeceğini değerlendiriyor.",
+        "why_it_matters": "Yüksek faizlerin değerlemeler üzerindeki baskısını aşmak için şirketlerin operasyonel kârlılıklarını ve kâr marjlarını koruyup koruyamayacağı piyasa yönü için kritiktir.",
+        "impact": "unclear",
+        "impact_score": 40,
+        "confidence": 70,
+        "timeframe": "medium_term",
+        "affected_assets": [],
         "category": "market",
         "market": "US",
-        "action_note": "Yarı iletken sektöründeki güçlü seyrin sürdürülebilirliği ve endeksler arası ayrışma takip edilmelidir.",
+        "action_note": "Geniş piyasa endeksleri ve faize duyarlı büyüme odaklı sektörlerin genel kâr büyüme performansı izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News US Markets",
+      "feed_category": "us",
+      "title": "Can the U.S. stock market withstand another two Fed rate hikes? UBS weighs in - Yahoo Finance",
+      "description": "Can the U.S. stock market withstand another two Fed rate hikes? UBS weighs in &nbsp;&nbsp; Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZzA5NGhBT29DM0xiMG5fOWZYRnIwSGV5aFpTckNLWldRWTBvdk0xN3NlYVFDcEFIY1c0emtzWGtldmFKblVKWF9fVjFlbU9qeDBrdlFUSnRTcXhicmhJcGVFRUlZZ05UM2FFZDFRaTltcTA4RUE4Zk0wY0V2VWdVa3Q0S1ZjNEI1RkV4X3NuOVVPc2N1amdfUHhEaVhidw",
+      "published_at": "2026-12-11T11:12:15+00:00",
+      "id": "542781533fa9574c40a8012c91f0841f630665198dff216c63cdc61312423997",
+      "analysis": {
+        "title": "UBS'ten Fed Faiz Artırımı ve Borsa Değerlendirmesi",
+        "summary": "UBS analistleri, ABD hisse senedi piyasasının olası iki ilave Fed faiz artışına karşı dayanıklılığını değerlendiren bir analiz yayımladı.",
+        "why_it_matters": "Piyasa aktörlerinin ilave faiz artışı senaryolarına yönelik risk iştahını ve kurumsal beklentilerini yansıtarak hisse değerlemeleri üzerinde belirleyici olabilir.",
+        "impact": "unclear",
+        "impact_score": 45,
+        "confidence": 75,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "macro",
+        "market": "US",
+        "action_note": "Fed faiz beklentilerindeki değişimlerin riskli varlıklar ve özellikle teknoloji hisseleri üzerindeki baskısı takip edilmelidir.",
         "alert": false
       }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-13T08:59:17.860670+00:00",
+  "updated_at": "2026-12-13T09:07:44.010252+00:00",
   "last_run": {
-    "fetched": 31,
-    "new": 31,
-    "analyzed": 31,
-    "alerts_sent": 4,
-    "feed_errors": []
+    "fetched": 43,
+    "new": 23,
+    "analyzed": 23,
+    "alerts_sent": 2,
+    "feed_errors": [],
+    "feed_diagnostics": {
+      "sources": [
+        {
+          "source": "Google News BIST",
+          "category": "bist",
+          "fetched": 100,
+          "status": "ok"
+        },
+        {
+          "source": "Google News KAP",
+          "category": "bist",
+          "fetched": 100,
+          "status": "ok"
+        },
+        {
+          "source": "Yahoo Finance BIST Watchlist",
+          "category": "bist",
+          "fetched": 16,
+          "status": "ok"
+        },
+        {
+          "source": "Google News US Markets",
+          "category": "us",
+          "fetched": 100,
+          "status": "ok"
+        },
+        {
+          "source": "Google News US Companies",
+          "category": "us",
+          "fetched": 92,
+          "status": "ok"
+        },
+        {
+          "source": "Yahoo Finance US Watchlist",
+          "category": "us",
+          "fetched": 19,
+          "status": "ok"
+        },
+        {
+          "source": "Federal Reserve",
+          "category": "macro",
+          "fetched": 20,
+          "status": "ok"
+        },
+        {
+          "source": "BLS",
+          "category": "macro",
+          "fetched": 1,
+          "status": "ok"
+        },
+        {
+          "source": "SEC",
+          "category": "us_regulation",
+          "fetched": 25,
+          "status": "ok"
+        }
+      ],
+      "category_counts": {
+        "bist": {
+          "fresh": 9,
+          "selected": 9
+        },
+        "us": {
+          "fresh": 28,
+          "selected": 28
+        },
+        "macro": {
+          "fresh": 2,
+          "selected": 2
+        },
+        "us_regulation": {
+          "fresh": 4,
+          "selected": 4
+        }
+      }
+    }
   }
 }
