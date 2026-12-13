@@ -44,3 +44,16 @@ def test_news_feeds_cover_bist_and_us_without_crypto_feeds():
     assert "us" in categories
     assert "macro" in categories
     assert "crypto" not in categories
+
+
+
+def test_expanded_watchlists_have_broad_equity_coverage():
+    bist_feed = next(url for name, category, url in FEEDS if "BIST Watchlist" in name)
+    us_feed = next(url for name, category, url in FEEDS if "US Watchlist" in name)
+    assert len(bist_feed.split("s=")[1].split("&")[0].split(",")) >= 60
+    assert len(us_feed.split("s=")[1].split("&")[0].split(",")) >= 70
+
+
+def test_source_diagnostics_are_configured_for_both_markets():
+    categories = {category for _, category, _ in FEEDS}
+    assert {"bist", "us", "macro", "us_regulation"}.issubset(categories)
