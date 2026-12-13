@@ -313,7 +313,8 @@ def analyze_in_batches(
         try:
             analyzed.extend(analyze_with_gemini(batch, api_key, client))
         except Exception as exc:
-            errors.append(f"Gemini batch {offset // batch_size + 1}: {type(exc).__name__}: {exc}")
+            status = f" HTTP {exc.response.status_code}" if isinstance(exc, httpx.HTTPStatusError) else ""
+            errors.append(f"Gemini batch {offset // batch_size + 1}:{status} {type(exc).__name__}: {exc}")
             # Stop after a quota failure; unprocessed stories remain unseen and retry next scan.
             break
     return analyzed, errors
