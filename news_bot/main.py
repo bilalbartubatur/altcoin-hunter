@@ -187,15 +187,29 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
         + json.dumps(articles, ensure_ascii=False)
     )
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
-    response = client.post(
-        endpoint,
-        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-        json={
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
-        },
-    )
-    response.raise_for_status()
+    response = None
+    for attempt in range(3):
+        try:
+            response = client.post(
+                endpoint,
+                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
+                },
+                timeout=httpx.Timeout(100.0, connect=15.0),
+            )
+            response.raise_for_status()
+            break
+        except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError) as exc:
+            if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code < 500 and exc.response.status_code != 429:
+                raise
+            if attempt == 2:
+                raise
+            import time
+            time.sleep(2 ** attempt)
+    if response is None:
+        raise RuntimeError("Gemini request failed after retries")
     payload = response.json()
     response_text = payload["candidates"][0]["content"]["parts"][0]["text"]
     parsed = extract_json(response_text)
@@ -230,6 +244,13 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
             },
         })
     return output
+
+
+def analyze_in_batches(articles: list[dict[str, Any]], api_key: str, client: httpx.Client) -> list[dict[str, Any]]:
+    analyzed: list[dict[str, Any]] = []
+    for offset in range(0, len(articles), 8):
+        analyzed.extend(analyze_with_gemini(articles[offset:offset + 8], api_key, client))
+    return analyzed
 
 
 def format_alert(item: dict[str, Any]) -> str:
@@ -293,10 +314,10 @@ def run() -> None:
         raise RuntimeError("GEMINI_API_KEY, TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are required")
     state = load_state()
     seen = set(state["seen_ids"])
-    with httpx.Client(timeout=httpx.Timeout(25.0, connect=10.0), follow_redirects=True) as client:
+    with httpx.Client(timeout=httpx.Timeout(60.0, connect=15.0), follow_redirects=True) as client:
         articles, feed_errors = fetch_news(client)
         unseen = [article for article in articles if article["id"] not in seen]
-        analyses = analyze_with_gemini(unseen, gemini_key, client) if unseen else []
+        analyses = analyze_in_batches(unseen, gemini_key, client) if unseen else []
         alerts = sorted(
             [item for item in analyses if item["analysis"]["alert"] and item["analysis"]["impact_score"] >= ALERT_THRESHOLD],
             key=lambda item: item["analysis"]["impact_score"],
