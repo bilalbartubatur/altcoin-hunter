@@ -378,6 +378,14 @@ def run() -> None:
             send_telegram(format_alert(item), telegram_token, telegram_chat_id, client)
 
         now = utc_now()
+        run_count = int(state.get("run_count", 0)) + 1
+        recent = [
+            item for item in state.get("recent_analysis", [])
+            if item.get("feed_category") in {"bist", "us", "macro", "us_regulation"}
+            and is_recent(item.get("published_at", ""), now - timedelta(hours=24))
+        ]
+        recent.extend(analyses)
+        recent = recent[-100:]
         # Only successfully analyzed stories are marked seen. Failed batches retry next scan.
         successful_ids = {item["id"] for item in analyses}
         state["seen_ids"] = list(dict.fromkeys(state["seen_ids"] + list(successful_ids)))[-3000:]
