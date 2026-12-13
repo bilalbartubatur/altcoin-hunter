@@ -1,4 +1,4 @@
-from news_bot.main import FEEDS, article_id, canonical_url, extract_json, parse_feed
+from news_bot.main import FEEDS, article_id, canonical_url, deduplicate_articles, extract_json, parse_feed, same_story, title_fingerprint
 
 
 def test_parse_rss_item():
@@ -57,3 +57,27 @@ def test_expanded_watchlists_have_broad_equity_coverage():
 def test_source_diagnostics_are_configured_for_both_markets():
     categories = {category for _, category, _ in FEEDS}
     assert {"bist", "us", "macro", "us_regulation"}.issubset(categories)
+
+
+def test_duplicate_headlines_from_different_feeds_are_removed():
+    items = [
+        {"title": "Company X announces record quarterly earnings", "source": "Google", "published_at": "2026-12-13T10:00:00+00:00"},
+        {"title": "Company X announces record quarterly earnings!", "source": "Yahoo", "published_at": "2026-12-13T09:00:00+00:00"},
+    ]
+    assert len(deduplicate_articles(items)) == 1
+
+
+def test_near_duplicate_headlines_are_detected():
+    assert same_story(
+        "Acme Corp reports strong fourth quarter earnings and raises outlook",
+        "Acme Corp reports strong fourth-quarter earnings and raises its outlook"
+    )
+
+
+def test_previously_seen_headline_is_not_reprocessed():
+    items = [{"title": "Company X announces record quarterly earnings", "published_at": "2026-12-13T10:00:00+00:00"}]
+    assert deduplicate_articles(items, ["Company X announces record quarterly earnings"]) == []
+
+
+def test_title_fingerprint_is_stable_for_punctuation():
+    assert title_fingerprint("Company X: Earnings rise!") == title_fingerprint("Company X Earnings rise")
