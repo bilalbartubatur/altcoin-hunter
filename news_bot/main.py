@@ -22,6 +22,7 @@ MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "180"))
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN", "5"))
 ALERT_THRESHOLD = int(os.getenv("ALERT_THRESHOLD", "65"))
 DIGEST_HOUR_UTC = int(os.getenv("DIGEST_HOUR_UTC", "7"))
+STATUS_INTERVAL_RUNS = max(1, int(os.getenv("STATUS_INTERVAL_RUNS", "4")) )
 
 FEEDS = [
     ("Google News BIST", "bist", "https://news.google.com/rss/search?q=BIST%20OR%20%22Borsa%20%C4%B0stanbul%22%20OR%20BIST100%20hisse&hl=tr&gl=TR&ceid=TR:tr"),
@@ -363,6 +364,23 @@ def build_digest(items: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def format_status(last_run: dict[str, Any], run_count: int) -> str:
+    counts = last_run.get("feed_diagnostics", {}).get("category_counts", {})
+    bist = counts.get("bist", {}).get("fresh", 0)
+    us = counts.get("us", {}).get("fresh", 0)
+    macro = counts.get("macro", {}).get("fresh", 0) + counts.get("us_regulation", {}).get("fresh", 0)
+    errors = len(last_run.get("feed_errors", []))
+    return (
+        "HISSE HABER BOTU DURUM\\n"
+        "Tarama tamamlandı; bu turda eşik üstü yeni alarm bulunmadı.\\n"
+        f"BIST: {bist} | ABD: {us} | Makro/SEC: {macro}\\n"
+        f"Yeni: {last_run.get('new', 0)} | Analiz: {last_run.get('analyzed', 0)} | "
+        f"Alarm: {last_run.get('alerts_sent', 0)} | Kaynak hatası: {errors}\\n"
+        f"Tarama sayacı: {run_count}\\n"
+        "Bu mesaj sistem durumudur; al/sat sinyali veya yatırım tavsiyesi değildir."
+    )
+
+
 def run() -> None:
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     telegram_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
@@ -387,6 +405,7 @@ def run() -> None:
             send_telegram(format_alert(item), telegram_token, telegram_chat_id, client)
 
         now = utc_now()
+        run_count = int(state.get("run_count", 0)) + 1
         recent = [
             item for item in state["recent_analysis"]
             if item.get("feed_category") in {"bist", "us", "macro", "us_regulation"}
@@ -395,7 +414,7 @@ def run() -> None:
         recent.extend(analyses)
         recent = recent[-100:]
         digest_date = now.date().isoformat()
-        if now.hour == DIGEST_HOUR_UTC and state.get("last_digest_date") != digest_date and recent:
+        if now.hour >= DIGEST_HOUR_UTC and state.get("last_digest_date") != digest_date and recent:
             send_telegram(build_digest(recent), telegram_token, telegram_chat_id, client)
             state["last_digest_date"] = digest_date
 
@@ -405,11 +424,19 @@ def run() -> None:
             state.get("seen_titles", []) + [item.get("title", "") for item in analyses]
         ))[-3000:]
         state["updated_at"] = now.isoformat()
-        state["last_run"] = {
+        state["run_count"] = run_count
+        last_run = {
             "fetched": len(articles), "new": len(unseen), "analyzed": len(analyses),
             "alerts_sent": len(alerts), "feed_errors": feed_errors[:12],
             "feed_diagnostics": feed_diagnostics,
         }
+        status_sent = False
+        # A heartbeat every four quiet scans prevents long silence without spamming every run.
+        if not alerts and run_count % STATUS_INTERVAL_RUNS == 0:
+            send_telegram(format_status(last_run, run_count), telegram_token, telegram_chat_id, client)
+            status_sent = True
+        last_run["status_message_sent"] = status_sent
+        state["last_run"] = last_run
         save_state(state)
         print("NEWS_BOT_RUN=" + json.dumps(state["last_run"], ensure_ascii=False))
         print("SOURCE_DIAGNOSTICS=" + json.dumps(feed_diagnostics, ensure_ascii=False))
