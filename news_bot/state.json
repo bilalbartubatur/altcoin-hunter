@@ -939,274 +939,15 @@
         "action_note": "BE hissesinde SpaceX kaynaklı resmi sipariş veya anlaşma duyuruları ile değerleme seviyeleri takip edilmelidir.",
         "alert": true
       }
-    },
-    {
-      "source": "SEC",
-      "feed_category": "us_regulation",
-      "title": "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
-      "description": "The Securities and Exchange Commission today proposed amendments to Exchange Act Rule 10c-1a to simplify and reduce the burdens associated with reporting information about covered securities loans to a registered national securities association (RNSA).…",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
-      "published_at": "2026-12-11T19:00:00+00:00",
-      "id": "ff8683bed866e08fcc35f7b9635c56759cd31b0083264d1ba3e79c3ecda9cd96",
-      "analysis": {
-        "title": "SEC Menkul Kıymet Kredileri ve Açığa Satış Raporlamasını Kolaylaştırıyor",
-        "summary": "ABD Menkul Kıymetler ve Borsa Komisyonu (SEC), Kural 10c-1a kapsamında menkul kıymet kredilerinin raporlanmasına yönelik operasyonel yükleri hafifletmeyi amaçlayan kural değişiklikleri teklif etti. Düzenleme, ulusal menkul kıymet kuruluşlarına yapılan bildirim süreçlerini sadeleştirmeyi hedefliyor.",
-        "why_it_matters": "Açığa satış ve menkul kıymet borçlanma piyasalarında faaliyet gösteren aracı kurumlar ve kurumsal yatırımcılar için uyum maliyetlerini düşürebilir ve piyasa şeffaflığını optimize edebilir.",
-        "impact": "mixed",
-        "impact_score": 60,
-        "confidence": 90,
-        "timeframe": "medium_term",
-        "affected_assets": [],
-        "category": "regulation",
-        "market": "US",
-        "action_note": "Kurumsal aracı kurumlar ve prime brokerlık hizmeti veren ABD finans kuruluşları üzerindeki operasyonel etkisi izlenmelidir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "SEC",
-      "feed_category": "us_regulation",
-      "title": "SEC Seeks Candidates for Membership on the Investor Advisory Committee",
-      "description": "The Securities and Exchange Commission is seeking candidates for appointment as members of the SEC’s&nbsp;Investor Advisory Committee, established pursuant to Section 39 of the Securities Exchange Act of 1934, to help protect investors and improve…",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee",
-      "published_at": "2026-12-11T17:39:07+00:00",
-      "id": "ae3fed0155d1fba110c3337d7cc3dc8d22c9387408f21402ef9ed555351c7f44",
-      "analysis": {
-        "title": "SEC Yatırımcı Danışma Komitesi İçin Aday Başvuruları Alıyor",
-        "summary": "SEC, yatırımcıların korunması ve piyasa düzenlemelerine katkı sağlanması amacıyla faaliyet gösteren Yatırımcı Danışma Komitesi için yeni üye adayları aradığını duyurdu.",
-        "why_it_matters": "Rutin bir idari süreç olup piyasa fiyatlamaları veya hisse değerlemeleri üzerinde doğrudan bir etkisi bulunmamaktadır.",
-        "impact": "neutral",
-        "impact_score": 10,
-        "confidence": 95,
-        "timeframe": "immediate",
-        "affected_assets": [],
-        "category": "regulation",
-        "market": "US",
-        "action_note": "Hisse senedi piyasaları üzerinde doğrudan etkisi olmayan rutin bir kurum içi duyurudur.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News US Markets",
-      "feed_category": "us",
-      "title": "Stock Market Today: Stock Market News And Analysis - Investor's Business Daily",
-      "description": "Stock Market Today: Stock Market News And Analysis &nbsp;&nbsp; Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8zdGl1MmxTM2JJa2pLNlFSWVhuZUd1ekRIeVpDcGVqckVJcloxaWlnRHJ3b0hqb291NXk4dlo0SmRQNlhDaGpubDh6ZWNTUHZiYVhjOVJINUxSYXE0NHRiNVE2OW51R2h4N1daaXRIdzVBR1UxT0g4",
-      "published_at": "2026-12-11T17:25:00+00:00",
-      "id": "662633f08fd2f28a5f7470abea6e072a4d3f9691e5b3ad5fc7abab406a5fdc69",
-      "analysis": {
-        "title": "ABD Piyasa Gün Özeti ve Analizi",
-        "summary": "Investor's Business Daily, ABD borsalarındaki günlük gelişmeleri ve piyasa eğilimlerini özetleyen genel analiz bültenini yayımladı.",
-        "why_it_matters": "Spesifik bir şirket veya veri detayı içermeyen genel bir günlük bülten başlığıdır.",
-        "impact": "neutral",
-        "impact_score": 15,
-        "confidence": 70,
-        "timeframe": "immediate",
-        "affected_assets": [],
-        "category": "market",
-        "market": "US",
-        "action_note": "Ayrıntı içermeyen genel akış başlığı olduğundan doğrudan aksiyon gerektirmez.",
-        "alert": false
-      }
-    },
-    {
-      "source": "SEC",
-      "feed_category": "us_regulation",
-      "title": "SEC Appoints Steven D. Laughton to Second Term on PCAOB",
-      "description": "The Securities and Exchange Commission today announced the appointment of Steven D. Laughton to a second term as a Board Member of the Public Company Accounting Oversight Board (PCAOB). Mr. Laughton joined the Board on Feb. 10, 2026, filling the…",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
-      "published_at": "2026-12-11T16:18:00+00:00",
-      "id": "e80f21c5a2ca80b1e660c10cf4b5aa1de58eb9218928104a672fada79de33656",
-      "analysis": {
-        "title": "SEC, PCAOB Yönetim Kurulu Üyesi Laughton'ı İkinci Dönem İçin Atadı",
-        "summary": "SEC, Halka Açık Şirketler Muhasebe Gözetim Kurulu (PCAOB) yönetim kurulu üyeliğine Steven D. Laughton'ın ikinci dönem için yeniden atandığını duyurdu.",
-        "why_it_matters": "Kurumsal denetim standartlarını denetleyen organda yönetim devamlılığı sağlayan idari bir atamadır.",
-        "impact": "neutral",
-        "impact_score": 10,
-        "confidence": 95,
-        "timeframe": "immediate",
-        "affected_assets": [],
-        "category": "regulation",
-        "market": "US",
-        "action_note": "Denetim ve muhasebe mevzuatı açısından bürokratik bir gelişme olup hisse fiyatlamalarını etkilemez.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Federal Reserve",
-      "feed_category": "macro",
-      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-      "description": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
-      "published_at": "2026-12-11T16:00:00+00:00",
-      "id": "0a82cc59f42bc87cd5bee579299a5f1f524cb237cd504717f15d67fd72e871b1",
-      "analysis": {
-        "title": "Fed'den Üç Bölgesel Bankanın Eski Çalışanlarına Yaptırım",
-        "summary": "Federal Rezerv Kurulu, BancFirst, Bank of Hawaii ve Frost Bank'ın eski çalışanları hakkında icra takibi ve yaptırım kararları aldığını açıkladı.",
-        "why_it_matters": "Yaptırımlar kurumsal değil bireysel düzeyde olsa da bölgesel bankalardaki iç denetim ve uyum süreçlerine yönelik regülasyon baskısının sürdüğünü göstermektedir.",
-        "impact": "neutral",
-        "impact_score": 15,
-        "confidence": 85,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "BANF",
-          "BOH",
-          "CFR"
-        ],
-        "category": "regulation",
-        "market": "US",
-        "action_note": "Banka operasyonları üzerinde doğrudan bir mali yükümlülük oluşturmadığından hisse etkisi sınırlı kalabilir, rutin uyum haberleri kapsamında izlenebilir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News US Markets",
-      "feed_category": "us",
-      "title": "Earnings Calendar and Analysis for This Week (December 14-18) - Kiplinger",
-      "description": "Earnings Calendar and Analysis for This Week (December 14-18) &nbsp;&nbsp; Kiplinger",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT2JlZjF1QU9yZTBqNVJ4aXJUUjVFMDA4SWxPdEVienI3d2dFcFF4Z3BVNE40LWxmOHV1REljUVFaSFY3X2FrQm1xV2NMYWY3SHRoOFdhMXc2ZWFyZGtYTGV3Ul9lY1htRExZOFpMLXJGRWVRSWU1dTBUcjVSc0lEckdXTEhkck45Ujh3",
-      "published_at": "2026-12-11T15:59:01+00:00",
-      "id": "e95c8271ea0599db32d8afc8ccba59b30150dfc365b1408244092a25e5631d96",
-      "analysis": {
-        "title": "Haftalık ABD Bilanço Takvimi ve Piyasa Analizi",
-        "summary": "Kiplinger, 14-18 Aralık haftasına ilişkin ABD hisse senedi piyasalarında açıklanacak şirket bilançolarının takvimini ve analizini yayımladı.",
-        "why_it_matters": "Şirket finansal sonuçları hisse bazlı oynaklığı artırabilir ve ilgili sektörlerin kârlılık eğilimleri hakkında yatırımcılara güncel görünüm sunar.",
-        "impact": "neutral",
-        "impact_score": 20,
-        "confidence": 75,
-        "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "earnings",
-        "market": "US",
-        "action_note": "Hafta boyunca finansal sonuçlarını açıklayacak majör şirketlerin bilanço ve ileriye dönük beklenti açıklamaları takip edilmelidir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "SEC",
-      "feed_category": "us_regulation",
-      "title": "SEC Publishes Staff Report on Capital-Raising Dynamics",
-      "description": "The Securities and Exchange Commission’s&nbsp;Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its&nbsp;2026 staff report that serves as a comprehensive and data-rich resource on capital-raising…",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
-      "published_at": "2026-12-11T15:20:46+00:00",
-      "id": "6daec47580dc755e6b27a4db9aa50a174ac5b6dcd1c18ce170cf8aaf23f0d0cd",
-      "analysis": {
-        "title": "SEC Sermaye Piyasaları Raporunu Kongre'ye Sundu",
-        "summary": "SEC Küçük İşletmeler Sermaye Oluşumu Ofisi, sermaye artırımı dinamiklerini ve veri trendlerini içeren 2026 personel raporunu yayımlayarak Kongre'ye iletti.",
-        "why_it_matters": "Küçük işletmelerin ve halka arzların sermayeye erişim dinamiklerini ele alan rapor, gelecekteki regülasyon ve piyasa reformu tartışmalarına zemin hazırlayabilir.",
-        "impact": "neutral",
-        "impact_score": 25,
-        "confidence": 80,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "regulation",
-        "market": "US",
-        "action_note": "Doğrudan bir kural değişikliği içermediğinden piyasalara anlık etkisi düşüktür; sermaye piyasası regülasyonlarındaki uzun vadeli eğilimler izlenebilir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "BLS",
-      "feed_category": "macro",
-      "title": "Major Economic Indicators Latest Numbers",
-      "description": "Consumer Price Index (CPI): -0.1% in Nov 2026 News Release Historical Data Unemployment Rate: 4.0% in Nov 2026 News Release Historical Data Payroll Employment: -6,000(p) in Nov 2026 News Release Historical Data Average Hourly Earnings: +$0.08(p) in Nov 2026 News Release Historical Data Producer Price Index - Final Demand: +0.3%(p) in Oct 2026 News Release Historical Data Employment Cost Index (ECI): +0.8% in 3rd Qtr of 2026 News Release Historical Data Productivity: +4.9%(r) in 3rd Qtr of 2026 News Release Historical Data U.S. Import Price Index: +1.1% in Oct 2026 News Release Historical Data U.S. Export Price Index: +1.1% in Oct 2026 News Release Historical Data p - preliminary",
-      "url": "https://www.bls.gov/bls",
-      "published_at": "2026-12-11T15:01:02+00:00",
-      "id": "5fa1e1afd9212fc6d66efef333a636f459b9f939051cfd66db70d14159b35ef4",
-      "analysis": {
-        "title": "ABD Temel Ekonomik Göstergeleri Açıklandı: TÜFE ve İstihdam Verileri",
-        "summary": "ABD Çalışma İstatistikleri Bürosu Kasım ayı verilerini duyurdu; TÜFE aylık %-0,1 gerilerken, işsizlik oranı %4,0 ve tarım dışı istihdam -6.000 olarak kaydedildi.",
-        "why_it_matters": "Enflasyondaki eksi veri ile istihdamdaki daralma Fed'in para politikası rotasında güvercin adımlar atma ihtimalini güçlendirebilecek önemli makro sinyallerdir.",
-        "impact": "mixed",
-        "impact_score": 75,
-        "confidence": 95,
-        "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "macro",
-        "market": "MACRO",
-        "action_note": "İstihdamdaki daralma resesyon endişelerini tetikleyebilirken, zayıflayan enflasyon faiz indirimi beklentilerini artırabilir; piyasaların tahvil ve endeks tepkileri izlenmelidir.",
-        "alert": true
-      }
-    },
-    {
-      "source": "Google News US Markets",
-      "feed_category": "us",
-      "title": "US Stocks Mixed; Costco Earnings Top Views - Benzinga",
-      "description": "US Stocks Mixed; Costco Earnings Top Views &nbsp;&nbsp; Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWXk0Q1dpV0RkSWQ3YWRNSm9mYVVGZVFKQ2NoQnV1WWtmaGZHNkRHM29DWnFBblpGOV9tdlg5YTgyd0dITVFuT0dBbE5LenozZ3hvZ0xjLXZENnlVUnFydF9KUzRxWU1CVlN3QWMzdTMtaU11VEx6TGtGanBSR2MtRTBTaDNfazIzR09WY2RaRFNkYTlucmtjY0VYZlVmQ0xzbmNVMUZxdw",
-      "published_at": "2026-12-11T14:41:49+00:00",
-      "id": "ef2e60b0ad46450e90fa5c78ddfd431921942c2de45012ae3905740c6bf4b494",
-      "analysis": {
-        "title": "ABD Piyasaları Karışık Seyretti; Costco Bilançosu Beklentileri Aştı",
-        "summary": "ABD hisse senedi endeksleri güne karışık bir seyirle devam ederken, Costco açıkladığı finansal sonuçlarda analist beklentilerini geride bıraktı.",
-        "why_it_matters": "Perakende devinin güçlü gelen finansal sonuçları tüketici harcamalarının dirençli kaldığına işaret ederken hisse performansını destekleyebilir.",
-        "impact": "positive",
-        "impact_score": 55,
-        "confidence": 90,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "COST"
-        ],
-        "category": "earnings",
-        "market": "US",
-        "action_note": "COST hisselerinin bilanço sonrası fiyat hareketleri ve perakende sektörüne yansımaları takip edilmelidir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News US Markets",
-      "feed_category": "us",
-      "title": "US Stock Market Outlook: Can Earnings Offset a Higher-for-Longer Rate Path? - kalkine.ca",
-      "description": "US Stock Market Outlook: Can Earnings Offset a Higher-for-Longer Rate Path? &nbsp;&nbsp; kalkine.ca",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONkM3d1BDSUVmM1g1UWtjOXM1cmtFdXRZRlpRUFphWVFqY0wtNUlOVDc1TWVNaFVySEpnaUxkUDc3QUNRa2JfNXZ4dm1zRUtZeWswalVkeTBzd1RscXpXeFNMbUhERnlEUVBSU2xNNmdmWkF1b1VsYmVyN1hoeUd5SWNzZ0xobHZlcFhaUVBQZlBTdW5rano5bmp6OE9OWkcwaXN6cUlTWVRySVZYbjFZ",
-      "published_at": "2026-12-11T14:34:00+00:00",
-      "id": "a0c5f88fa0985e344a22f8759b42c0faf608ba8ab203efc0587916f86d493e47",
-      "analysis": {
-        "title": "ABD Borsalarında Kârlılıklar Yüksek Faiz Ortamını Dengeleyebilir mi?",
-        "summary": "Piyasa analizi, şirket kazançlarının uzun süre yüksek kalması beklenen faiz ortamının borsa üzerindeki baskısını dengeleyip dengeleyemeyeceğini değerlendiriyor.",
-        "why_it_matters": "Yüksek faizlerin değerlemeler üzerindeki baskısını aşmak için şirketlerin operasyonel kârlılıklarını ve kâr marjlarını koruyup koruyamayacağı piyasa yönü için kritiktir.",
-        "impact": "unclear",
-        "impact_score": 40,
-        "confidence": 70,
-        "timeframe": "medium_term",
-        "affected_assets": [],
-        "category": "market",
-        "market": "US",
-        "action_note": "Geniş piyasa endeksleri ve faize duyarlı büyüme odaklı sektörlerin genel kâr büyüme performansı izlenmelidir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News US Markets",
-      "feed_category": "us",
-      "title": "Can the U.S. stock market withstand another two Fed rate hikes? UBS weighs in - Yahoo Finance",
-      "description": "Can the U.S. stock market withstand another two Fed rate hikes? UBS weighs in &nbsp;&nbsp; Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZzA5NGhBT29DM0xiMG5fOWZYRnIwSGV5aFpTckNLWldRWTBvdk0xN3NlYVFDcEFIY1c0emtzWGtldmFKblVKWF9fVjFlbU9qeDBrdlFUSnRTcXhicmhJcGVFRUlZZ05UM2FFZDFRaTltcTA4RUE4Zk0wY0V2VWdVa3Q0S1ZjNEI1RkV4X3NuOVVPc2N1amdfUHhEaVhidw",
-      "published_at": "2026-12-11T11:12:15+00:00",
-      "id": "542781533fa9574c40a8012c91f0841f630665198dff216c63cdc61312423997",
-      "analysis": {
-        "title": "UBS'ten Fed Faiz Artırımı ve Borsa Değerlendirmesi",
-        "summary": "UBS analistleri, ABD hisse senedi piyasasının olası iki ilave Fed faiz artışına karşı dayanıklılığını değerlendiren bir analiz yayımladı.",
-        "why_it_matters": "Piyasa aktörlerinin ilave faiz artışı senaryolarına yönelik risk iştahını ve kurumsal beklentilerini yansıtarak hisse değerlemeleri üzerinde belirleyici olabilir.",
-        "impact": "unclear",
-        "impact_score": 45,
-        "confidence": 75,
-        "timeframe": "medium_term",
-        "affected_assets": [],
-        "category": "macro",
-        "market": "US",
-        "action_note": "Fed faiz beklentilerindeki değişimlerin riskli varlıklar ve özellikle teknoloji hisseleri üzerindeki baskısı takip edilmelidir.",
-        "alert": false
-      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-13T09:07:44.010252+00:00",
+  "updated_at": "2026-12-13T09:11:15.995107+00:00",
   "last_run": {
     "fetched": 43,
-    "new": 23,
-    "analyzed": 23,
-    "alerts_sent": 2,
+    "new": 0,
+    "analyzed": 0,
+    "alerts_sent": 0,
     "feed_errors": [],
     "feed_diagnostics": {
       "sources": [
@@ -1237,7 +978,7 @@
         {
           "source": "Google News US Companies",
           "category": "us",
-          "fetched": 92,
+          "fetched": 88,
           "status": "ok"
         },
         {
@@ -1282,7 +1023,9 @@
           "fresh": 4,
           "selected": 4
         }
-      }
+      },
+      "duplicate_headlines_removed": 0
     }
-  }
+  },
+  "seen_titles": []
 }
