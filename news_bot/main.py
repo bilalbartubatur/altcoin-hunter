@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import hashlib
+import difflib
+import unicodedata
 import json
 import os
 import re
@@ -81,6 +83,45 @@ def canonical_url(url: str) -> str:
         return url.strip()
 
 
+def normalize_title(value: str) -> str:
+    value = unicodedata.normalize("NFKD", clean_text(value).lower())
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    value = re.sub(r"\\b(son dakika|breaking|guncelleme|update|watch)\\b", " ", value)
+    value = re.sub(r"[^a-z0-9]+", " ", value)
+    return re.sub(r"\\s+", " ", value).strip()
+
+
+def title_fingerprint(title: str) -> str:
+    normalized = normalize_title(title)
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest() if normalized else ""
+
+
+def same_story(left: str, right: str) -> bool:
+    a, b = normalize_title(left), normalize_title(right)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 28:
+        return False
+    similarity = difflib.SequenceMatcher(None, a, b).ratio()
+    words_a, words_b = set(a.split()), set(b.split())
+    overlap = len(words_a & words_b) / max(1, len(words_a | words_b))
+    return similarity >= 0.90 or (similarity >= 0.84 and overlap >= 0.78)
+
+
+def deduplicate_articles(articles: list[dict[str, Any]], known_titles: list[str] | None = None) -> list[dict[str, Any]]:
+    kept: list[dict[str, Any]] = []
+    titles = list(known_titles or [])
+    for article in sorted(articles, key=lambda x: x.get("published_at", ""), reverse=True):
+        title = article.get("title", "")
+        if any(same_story(title, old) for old in titles[-3000:]):
+            continue
+        kept.append(article)
+        titles.append(title)
+    return kept
+
+
 def article_id(article: dict[str, Any]) -> str:
     basis = canonical_url(article.get("url", "")) or (article.get("source", "") + "|" + article.get("title", ""))
     return hashlib.sha256(basis.encode("utf-8")).hexdigest()
@@ -154,12 +195,13 @@ def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str], d
 
 def load_state() -> dict[str, Any]:
     if not STATE_PATH.exists():
-        return {"seen_ids": [], "recent_analysis": [], "last_digest_date": ""}
+        return {"seen_ids": [], "seen_titles": [], "recent_analysis": [], "last_digest_date": ""}
     try:
         data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise ValueError("state root is not an object")
         data.setdefault("seen_ids", [])
+        data.setdefault("seen_titles", [])
         data.setdefault("recent_analysis", [])
         data.setdefault("last_digest_date", "")
         return data
@@ -331,7 +373,10 @@ def run() -> None:
     seen = set(state["seen_ids"])
     with httpx.Client(timeout=httpx.Timeout(60.0, connect=15.0), follow_redirects=True) as client:
         articles, feed_errors, feed_diagnostics = fetch_news(client)
-        unseen = [article for article in articles if article["id"] not in seen]
+        known_titles = [str(x) for x in state.get("seen_titles", [])]
+        deduped_articles = deduplicate_articles(articles, known_titles)
+        unseen = [article for article in deduped_articles if article["id"] not in seen]
+        feed_diagnostics["duplicate_headlines_removed"] = len(articles) - len(deduped_articles)
         analyses = analyze_in_batches(unseen, gemini_key, client) if unseen else []
         alerts = sorted(
             [item for item in analyses if item["analysis"]["alert"] and item["analysis"]["impact_score"] >= ALERT_THRESHOLD],
@@ -356,6 +401,9 @@ def run() -> None:
 
         state["recent_analysis"] = recent
         state["seen_ids"] = list(dict.fromkeys(state["seen_ids"] + [item["id"] for item in analyses]))[-3000:]
+        state["seen_titles"] = list(dict.fromkeys(
+            state.get("seen_titles", []) + [item.get("title", "") for item in analyses]
+        ))[-3000:]
         state["updated_at"] = now.isoformat()
         state["last_run"] = {
             "fetched": len(articles), "new": len(unseen), "analyzed": len(analyses),
