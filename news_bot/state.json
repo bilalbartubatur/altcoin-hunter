@@ -74,7 +74,23 @@
     "5fa1e1afd9212fc6d66efef333a636f459b9f939051cfd66db70d14159b35ef4",
     "ef2e60b0ad46450e90fa5c78ddfd431921942c2de45012ae3905740c6bf4b494",
     "a0c5f88fa0985e344a22f8759b42c0faf608ba8ab203efc0587916f86d493e47",
-    "542781533fa9574c40a8012c91f0841f630665198dff216c63cdc61312423997"
+    "542781533fa9574c40a8012c91f0841f630665198dff216c63cdc61312423997",
+    "9c6209f73df5f1c165c9871267a694da1be2f6a75896854ccccc752d7efb8876",
+    "df917a99af4248ffea5f4ae9263c265d2b124af4960dbe51740a74734802aee5",
+    "fca2b804f8b0edafa663e731773b8c29b988761b488e218cdebd7b3501992af0",
+    "72b0c542cd09298c57f58087849a0fa9f74e5830776c55d1dabf715e1b0484bb",
+    "1d53e63ffac9df6f502d6881ad6b22cf2928a6859f6dc9d89b3e6c31f449f46c",
+    "0dde0f0d588a3112c3c59928bd8098f03a105e80d43a972dbd786e354792e6cf",
+    "17e14684d9db9988cec3a02685760079997b4269730acbd550618a6c3d054c8c",
+    "d0bef15523fe00e7afc3bedc0b71c49c164a32d980d604b011d11ad04c7ca920",
+    "378bb940e4224e7f98d01128d91b74ec388544c34e672c947fa260318a029693",
+    "e68b02b0f0f45180645a2b60f7a779d968ffef05aad1ca8ae2c311b9750ea0aa",
+    "b8b2ac84b403fab519c4dc7cccd9f4d7b8bf0188ba540bce635cfd0aef76ccdc",
+    "634a2b7e13bf42e63350ffbc0e0e219c2dc8eb5cb14c4cf2d2b02ee12a665a39",
+    "d3e6a20fc6bfd658913793a39cf8830476b19201fa2b751e119cfb47f8ac228e",
+    "1a9eaebff2412a1c4939481bc1a55af24e7e2a5c5870aed1c86f2c8ac5a7b909",
+    "68928fa69464a5864c79cf5f4e8268914df3b3a9b8baaaaec3de064ad497e6d6",
+    "8ae1cbe0628c34bc0ab712fe1313e48aa2e399324f8d18b88f907cb2770aa334"
   ],
   "recent_analysis": [
     {
@@ -573,79 +589,6 @@
       }
     },
     {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Haftanın En Çok Kazandıran Hisseleri: MANAS, SARAE, DSTKF Öne Çıktı - Finans Hattı",
-      "description": "Haftanın En Çok Kazandıran Hisseleri: MANAS, SARAE, DSTKF Öne Çıktı &nbsp;&nbsp; Finans Hattı",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPWk1oUkdDU2FZZWp3VFZnckhTRFpnbno5VmxzTHBNaGk2b1hMUEoxRUliUGY1RnUyczdjR1lzeE9XTlBzcjUwWmUxZDhVZE9MVlhPSWhncVZaNlpZOGgwTGVEeXppbHQ5XzVaaFZncGZLOVo2VDg4OTZyQlVxOW5WVTRMcFNSdlprdXc",
-      "published_at": "2026-12-12T10:38:16+00:00",
-      "id": "466e0a5c19a3303ede14889a6c775b837734e1fd95ee075e015d8b8db1659eb5",
-      "analysis": {
-        "title": "Borsada Haftanın En Çok Kazandıran Hisseleri Açıklandı",
-        "summary": "Borsa İstanbul'da geride kalan haftada MANAS, SARAE ve DSTKF payları en yüksek getiri sağlayan hisseler arasında öne çıktı.",
-        "why_it_matters": "Haftalık prim liderleri kısa vadeli piyasa momentumunu ve spekülatif likidite akışının yöneldiği yan tahtaları göstermektedir.",
-        "impact": "positive",
-        "impact_score": 40,
-        "confidence": 85,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "MANAS",
-          "SARAE",
-          "DSTKF"
-        ],
-        "category": "market",
-        "market": "BIST",
-        "action_note": "Hızlı yükseliş gösteren hisselerde volatilite artabileceğinden kar realizasyonu riskleri göz önünde bulundurulmalıdır.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Borsa İstanbul'da gelecek hafta 5 şirket temettü dağıtacak - Borsa Gundem",
-      "description": "Borsa İstanbul'da gelecek hafta 5 şirket temettü dağıtacak &nbsp;&nbsp; Borsa Gundem",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOT1djc2tOTUhfNXJuRExlVUVZdEQyRzJLYnhyTHQ5SHp6ajJyNndES081VER3cEE1VlBXWk83cERvNm1zdjlUVUFYd1ZpOWYzYlVnejE2TVhSa0QzbEc4LWIxRUE4aWh6aEhBNlBxUkRZS3REWmRxWXNwUTRHNVc3OXMyZmloMFQyZDFzbkNxZUlndw",
-      "published_at": "2026-12-12T10:30:00+00:00",
-      "id": "655a21be15d5df557159c9b7591e5fa2c12c04dc926ee992000d985530143784",
-      "analysis": {
-        "title": "Borsa İstanbul'da 5 Şirket Gelecek Hafta Temettü Dağıtacak",
-        "summary": "Borsa İstanbul'da işlem gören beş şirketin gelecek hafta ortaklarına kar payı dağıtımı gerçekleştireceği bildirildi.",
-        "why_it_matters": "Temettü ödemeleri hisse fiyatlarında hak kullanım düzeltmelerine ve yatırımcılara serbest nakit girişi sağlayarak piyasada likiditeye katkıda bulunur.",
-        "impact": "positive",
-        "impact_score": 45,
-        "confidence": 80,
-        "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "company",
-        "market": "BIST",
-        "action_note": "Temettü verecek şirketlerin hak kullanım tarihlerindeki fiyat düzeltmeleri ve temettü verimleri takip edilmelidir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Altın, döviz ve borsada son durum! En çok değer kaybeden hisse - Bigpara",
-      "description": "Altın, döviz ve borsada son durum! En çok değer kaybeden hisse &nbsp;&nbsp; Bigpara",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQejBRUENILVJCNXhnYjFwV3F2Qms5eGJsWnNyb2tBNUU1Tkh4OGJmMUFnQy1oalA4R2VyWTFDcWRYdkdqLUFURjRmNHJXZzZDQmR0S1NJQVVuXzVmb005aUVGdTQ2bzBRMUZ0V1U1Yjlqc2RYZGdEdFBQaGk1ZW1udDBKbUgxX0U3UkEyTWlBWWxHRzVJY3Fybm1ndGRtbHRPYUtoaGdGblRvSUpvZmR3VXA5anI4X2lKR0JWMzdwTUVYUlNieGx4VFRjVQ",
-      "published_at": "2026-12-12T09:13:01+00:00",
-      "id": "725b03b182d6278d62ee3bcb9977c7f56891fc4034e29b28bbd56dade2c8f733",
-      "analysis": {
-        "title": "Finansal Piyasalarda Son Durum ve En Çok Düşen Hisseler",
-        "summary": "Altın, döviz ve borsa piyasalarındaki son gelişmeler özetlenirken Borsa İstanbul'da en fazla değer kaybı yaşayan hisseler sıralandı.",
-        "why_it_matters": "Varlık sınıfları arasındaki sermaye akışları ve piyasa genelindeki satış baskısı yatırımcı risk iştahını yansıtmaktadır.",
-        "impact": "neutral",
-        "impact_score": 30,
-        "confidence": 70,
-        "timeframe": "immediate",
-        "affected_assets": [],
-        "category": "market",
-        "market": "BIST",
-        "action_note": "Döviz ve altın tarafındaki hareketlerin BIST endeks performansı üzerindeki korelasyonu incelenmelidir.",
-        "alert": false
-      }
-    },
-    {
       "source": "Yahoo Finance US Watchlist",
       "feed_category": "us",
       "title": "Is the S&P 500 Heading Into a Bear Market? Bank of America's 10-Point Checklist Weighs In",
@@ -939,16 +882,424 @@
         "action_note": "BE hissesinde SpaceX kaynaklı resmi sipariş veya anlaşma duyuruları ile değerleme seviyeleri takip edilmelidir.",
         "alert": true
       }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Anthropic's Dario Amodei says $348B titans Jensen Huang and Mark Zuckerberg don't truly understand AI",
+      "description": "Anthropic's Dario Amodei says $348B tech titans, Jensen Huang and Mark Zuckerberg, don't truly understand the advanced behaviors of AI.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/anthropics-dario-amodei-says-348b-180000878.html",
+      "published_at": "2026-12-13T18:00:00+00:00",
+      "id": "8ae1cbe0628c34bc0ab712fe1313e48aa2e399324f8d18b88f907cb2770aa334",
+      "analysis": {
+        "title": "Anthropic CEO'sundan Huang ve Zuckerberg'e Yapay Zeka Eleştirisi",
+        "summary": "Anthropic CEO'su Dario Amodei, Jensen Huang ve Mark Zuckerberg'in yapay zekanın ileri düzey davranışlarını tam olarak anlamadığını iddia etti.",
+        "why_it_matters": "Yapay zeka ekosistemindeki liderler arasındaki vizyon ayrılıkları ve tartışmalar, sektör dinamikleri ve teknoloji geliştirme yaklaşımlarını etkileyebilir.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "NVDA",
+          "META"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Açıklamalar fikir ayrılıklarını yansıtsa da şirketlerin operasyonel ve finansal görünümüne doğrudan etkisi sınırlı kalabilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Opinion: Alphabet Will “Do a Much Better Job to Monetize,” per Michael Nathanson. Meta Holders, Take Note",
+      "description": "Key TakeawaysAlphabet (GOOG) could have an advantage over OpenAI in monetizing AI search, according to MoffettNathanson co-founder Michael Nathanson. Meta Platforms (META) grew third-quarter revenue by 26%, but shrinking operating margins highlight the financial pressure of its AI investments.",
+      "url": "https://www.tikr.com/blog/opinion-alphabet-will-do-a-much-better-job-to-monetize-per-michael-nathanson-meta-holders-take-note",
+      "published_at": "2026-12-13T17:52:45+00:00",
+      "id": "1d53e63ffac9df6f502d6881ad6b22cf2928a6859f6dc9d89b3e6c31f449f46c",
+      "analysis": {
+        "title": "Alphabet'in Yapay Zeka Gelirleştirme Avantajı ve Meta'nın Marj Baskısı",
+        "summary": "MoffettNathanson analisti Michael Nathanson, Alphabet'in yapay zeka aramasında OpenAI'ye kıyasla daha iyi gelir yaratabileceğini belirtirken, Meta'nın güçlü ciro büyümesine rağmen yapay zeka harcamaları nedeniyle faaliyet marjlarında daralma yaşadığına dikkat çekti.",
+        "why_it_matters": "Büyük teknoloji şirketlerinde yapay zeka sermaye harcamalarının (CapEx) kârlılık üzerindeki baskısı ve bu yatırımların ne kadar hızla nakde dönüşeceği yatırımcıların ana odağında yer alıyor.",
+        "impact": "mixed",
+        "impact_score": 65,
+        "confidence": 90,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "GOOG",
+          "GOOGL",
+          "META"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Alphabet'in arama tabanlı yapay zeka gelirleşmesi ve Meta'nın faaliyet marjlarındaki düşüş trendi bilanço dönemlerinde izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "Yatırım Fonları En Çok Hangi Hisseleri Aldı? Detaylı Liste - Finans Hattı",
+      "description": "Yatırım Fonları En Çok Hangi Hisseleri Aldı? Detaylı Liste &nbsp;&nbsp; Finans Hattı",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPNEEwTmIxbDl5ZXl4S1Q3QXc3OXllMzlGQXJmX2FPQWktZUd5OFJhTUF1QUR5Uy0xNFdreXNPWWlobV9nemF3NkNFTl9QWGM2aklib0RKLWc4X0RpdlE3bTYxYVRyZ3psTE9rQ1hFX0ZsdjBnekVHS2x3YTM5TGtYeWgySzd3SUF6NEE",
+      "published_at": "2026-12-13T17:52:42+00:00",
+      "id": "17e14684d9db9988cec3a02685760079997b4269730acbd550618a6c3d054c8c",
+      "analysis": {
+        "title": "Yatırım Fonlarının BIST'te En Çok Tercih Ettiği Hisseler Açıklandı",
+        "summary": "Yatırım fonlarının portföylerinde en çok ağırlık verdiği ve alım yaptığı Borsa İstanbul hisselerine dair detaylı liste paylaşıldı.",
+        "why_it_matters": "Kurumsal yerli fonların portföy tercihleri, ilgili hisselerde likidite ve talep akışını anlamak açısından gösterge niteliğindedir.",
+        "impact": "neutral",
+        "impact_score": 40,
+        "confidence": 70,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "BIST",
+        "action_note": "Haber metninde spesifik şirket kodları verilmediğinden fon dağılım raporları detaylı incelenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Elon Musk puts Apple, Google and Microsoft under a new spotlight",
+      "description": "A growing concern has prompted an unusual response from Silicon Valley.",
+      "url": "https://www.thestreet.com/technology/elon-musk-puts-apple-google-and-microsoft-under-a-new-spotlight",
+      "published_at": "2026-12-13T17:47:00+00:00",
+      "id": "d3e6a20fc6bfd658913793a39cf8830476b19201fa2b751e119cfb47f8ac228e",
+      "analysis": {
+        "title": "Elon Musk'tan Apple, Google ve Microsoft'a Yeni Odak",
+        "summary": "Elon Musk'ın Apple, Google ve Microsoft'u hedef alan değerlendirmeleri Silikon Vadisi genelinde dikkat çeken bir tartışma yarattı.",
+        "why_it_matters": "Teknoloji devleri arasındaki rekabet ve regülasyon baskıları şirket stratejileri üzerinde baskı yaratabilir.",
+        "impact": "unclear",
+        "impact_score": 45,
+        "confidence": 60,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "AAPL",
+          "GOOGL",
+          "MSFT"
+        ],
+        "category": "other",
+        "market": "US",
+        "action_note": "Haberde somut aksiyon detayları netleşene kadar piyasa etkisi spekülatif olarak izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Pinterest Slides After Wells Fargo Downgrade as ChatGPT Ads Double to $2 Billion",
+      "description": "Key TakeawaysWells Fargo cut Pinterest to Equal Weight and trimmed its target to $22, warning that ChatGPT advertising will pull ad budgets away in 2027. ChatGPT ads went from $1 billion to $2 billion in annual recurring revenue in about 2.",
+      "url": "https://www.tikr.com/blog/pinterest-slides-after-wells-fargo-downgrade-as-chatgpt-ads-double-to-2-billion",
+      "published_at": "2026-12-13T17:44:49+00:00",
+      "id": "fca2b804f8b0edafa663e731773b8c29b988761b488e218cdebd7b3501992af0",
+      "analysis": {
+        "title": "Wells Fargo Pinterest'in Notunu Düşürdü; ChatGPT Reklam Gelirleri 2 Milyar Dolara Ulaştı",
+        "summary": "Wells Fargo, ChatGPT'nin reklam gelirlerinin 2 milyar dolara hızla yükselerek 2027'de dijital reklam bütçelerinden pay çalacağı gerekçesiyle Pinterest'in notunu 'Equal Weight'e çekip hedef fiyatını 22 dolara indirdi.",
+        "why_it_matters": "Üretken yapay zeka platformlarının reklam pazarından hızlı pay alması, geleneksel sosyal medya ve görsel arama platformlarının gelir modellerini doğrudan tehdit ediyor.",
+        "impact": "negative",
+        "impact_score": 75,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "PINS"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Pinterest hisselerinde analist not indirimi ve yapay zeka reklam rekabeti nedeniyle baskı sürebilir.",
+        "alert": true
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Companies Delivered “10x or Even 50x Savings in the Cost per Token,” Says Microsoft’s AI CEO. Azure’s Margins Should Follow",
+      "description": "Key TakeawaysMicrosoft AI CEO Mustafa Suleyman said companies in Microsoft’s custom model program, including Toyota and Alaska Airlines, cut their cost per token 10x to 50x by tailoring Microsoft’s models. Specialized models also cost Microsoft less to run, and while it’s short of capacity, it can sell the GPUs they free up.",
+      "url": "https://www.tikr.com/blog/companies-delivered-10x-or-even-50x-savings-in-the-cost-per-token-says-microsofts-ai-ceo-azures-margins-should-follow",
+      "published_at": "2026-12-13T17:35:35+00:00",
+      "id": "d0bef15523fe00e7afc3bedc0b71c49c164a32d980d604b011d11ad04c7ca920",
+      "analysis": {
+        "title": "Microsoft AI: Özelleştirilmiş Modeller Token Başına Maliyeti 10 ila 50 Kat Düşürdü",
+        "summary": "Microsoft AI CEO'su Mustafa Suleyman, kurumsal müşterilerin özel yapay zeka modelleriyle maliyetleri 10x-50x oranında azalttığını, bunun Azure marjlarına pozitif yansıyacağını ve GPU kapasitesini rahatlatacağını belirtti.",
+        "why_it_matters": "Yapay zeka çıkarım (inference) maliyetlerinin düşmesi ve Azure marjlarının iyileşmesi, Microsoft'un bulut kârlılığını orta ve uzun vadede destekleyebilir.",
+        "impact": "positive",
+        "impact_score": 70,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "MSFT"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Azure marjları ve yapay zeka altyapı maliyetlerindeki düşüşün finansal tablolara yansıması izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Better Dividend Stock for Retirees: Lowe’s vs. CVS",
+      "description": "Key TakeawaysCVS Health yields 3. 3% and Lowe’s yields 2.",
+      "url": "https://www.tikr.com/blog/better-dividend-stock-for-retirees-lowes-vs-cvs",
+      "published_at": "2026-12-13T17:35:24+00:00",
+      "id": "72b0c542cd09298c57f58087849a0fa9f74e5830776c55d1dabf715e1b0484bb",
+      "analysis": {
+        "title": "Temettü Yatırımcıları İçin Karşılaştırma: Lowe's ve CVS",
+        "summary": "Emeklilik ve temettü odaklı yatırımcılar için CVS Health (%3,3 getiri) ve Lowe's temettü verimliliği ve güvenilirliği açısından karşılaştırıldı.",
+        "why_it_matters": "Savunmacı ve temettü odaklı portföyler için getiri ve nakit akışı istikrarı önem taşır.",
+        "impact": "neutral",
+        "impact_score": 25,
+        "confidence": 80,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "CVS",
+          "LOW"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Temettü yatırımcıları nakit akışı ve ödeme sürdürülebilirliğini şirket bilançoları üzerinden takip edebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Opinion: AI Borrowers Will Pay “11%, 12%, 13%, 14%, 15%,” per Chamath Palihapitiya. CoreWeave’s Bonds Already Do",
+      "description": "Key TakeawaysChamath Palihapitiya expects AI borrowers to pay 11% to 15% for new money, and their bonds to trade at yields of 19% to 22%. CoreWeave’s 9.",
+      "url": "https://www.tikr.com/blog/opinion-ai-borrowers-will-pay-11-12-13-14-15-per-chamath-palihapitiya-coreweaves-bonds-already-do",
+      "published_at": "2026-12-13T17:20:59+00:00",
+      "id": "68928fa69464a5864c79cf5f4e8268914df3b3a9b8baaaaec3de064ad497e6d6",
+      "analysis": {
+        "title": "Palihapitiya: Yapay Zeka Borçlanıcıları %11-15 Faiz Ödeyecek",
+        "summary": "Chamath Palihapitiya, yapay zeka altyapısı kuran borçlanıcıların yeni fonlama için %11-15 oranında faiz ödemek zorunda kalacağını ve CoreWeave gibi şirketlerin tahvillerinin yüksek getirilerle işlem gördüğünü belirtti.",
+        "why_it_matters": "Yüksek sermaye harcamaları gerektiren yapay zeka şirketlerinin borçlanma maliyetlerinin artması, finansman risklerini ve kârlılık beklentilerini olumsuz etkileyebilir.",
+        "impact": "negative",
+        "impact_score": 60,
+        "confidence": 75,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Yapay zeka borçlanma maliyetleri ve veri merkezi operatörlerinin tahvil getirileri yakından izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "If You Bought Jim Cramer’s Picks 1 Year Ago Today, Here’s What You’d Have",
+      "description": "Jim Cramer used his December 9, 2025, episode of Mad Money to make a familiar point about investing. He said shareholders can miss some of the biggest gains in individual stocks if they let bad headlines talk them out of owning those companies. That same night, he defended two longtime favorites, praised a turnaround in […]",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/bought-jim-cramer-picks-1-172055805.html",
+      "published_at": "2026-12-13T17:20:55+00:00",
+      "id": "b8b2ac84b403fab519c4dc7cccd9f4d7b8bf0188ba540bce635cfd0aef76ccdc",
+      "analysis": {
+        "title": "Jim Cramer'ın Geçmiş Önerilerinin Performans Değerlendirmesi",
+        "summary": "CNBC sunucusu Jim Cramer'ın bir yıl önceki hisse önerilerinin güncel getirileri analiz edilerek bireysel hisse seçiminin risk ve getirileri ele alındı.",
+        "why_it_matters": "Medya hisse tavsiyelerinin performans geçmişi perakende yatırımcı davranışları üzerinde etkili olabilir.",
+        "impact": "neutral",
+        "impact_score": 15,
+        "confidence": 70,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "other",
+        "market": "US",
+        "action_note": "Yatırımcıların bireysel tavsiyeler yerine temel analiz rasyolarını baz alması önerilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "“92% of the Earnings Growth” Comes Through 20 Names, per Rick Rieder. Nvidia Carries the Index; Microsoft Pays",
+      "description": "Key TakeawaysBlackRock’s Rick Rieder said on Bloomberg Surveillance that 92% of the stock market’s earnings growth comes through 20 companies. Nvidia’s adjusted net income rose $33.",
+      "url": "https://www.tikr.com/blog/92-of-the-earnings-growth-comes-through-20-names-per-rick-rieder-nvidia-carries-the-index-microsoft-pays",
+      "published_at": "2026-12-13T17:20:49+00:00",
+      "id": "378bb940e4224e7f98d01128d91b74ec388544c34e672c947fa260318a029693",
+      "analysis": {
+        "title": "BlackRock: Borsa Kâr Büyümesinin %92'si Sadece 20 Şirketten Geliyor",
+        "summary": "BlackRock'tan Rick Rieder, hisse senedi piyasasındaki kâr büyümesinin %92'sinin aralarında Nvidia ve Microsoft'un bulunduğu 20 şirketten kaynaklandığını belirtti.",
+        "why_it_matters": "Piyasa rallisinin ve kârlılık artışının dar bir şirket grubunda yoğunlaşması (market breadth zayıflığı), endekslerin genele yayılma gücü ve kırılganlığı açısından kritik bir risk göstergesidir.",
+        "impact": "mixed",
+        "impact_score": 65,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "NVDA",
+          "MSFT"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Piyasa konsantrasyonu yüksek seyrederken eşit ağırlıklı endekslerin performansı takip edilebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "The 3 Best Healthcare Stocks to Own if the AI Bubble Keeps Deflating",
+      "description": "Healthcare companies tend to be valued at higher multiples, but they can sometimes be more resilient, too.",
+      "url": "https://www.fool.com/investing/2026/12/13/best-healthcare-stocks-own-if-ai-bubble-keeps-deflating-lly-abbv-vrtx",
+      "published_at": "2026-12-13T17:20:01+00:00",
+      "id": "634a2b7e13bf42e63350ffbc0e0e219c2dc8eb5cb14c4cf2d2b02ee12a665a39",
+      "analysis": {
+        "title": "Yapay Zeka Balonu Sönerse Öne Çıkabilecek Sağlık Hisseleri",
+        "summary": "Teknoloji ve yapay zeka rallisinde olası bir geri çekilme durumunda savunmacı yapısıyla Eli Lilly, AbbVie ve Vertex gibi sağlık hisselerinin dayanıklı kalabileceği değerlendiriliyor.",
+        "why_it_matters": "Sektör rotasyonlarında büyüme hisselerinden değer ve defansif sağlık hisselerine geçiş piyasa hareketlerini yönlendirebilir.",
+        "impact": "positive",
+        "impact_score": 50,
+        "confidence": 75,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "LLY",
+          "ABBV",
+          "VRTX"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Makro dalgalanma dönemlerinde defansif sektör rotasyonu adımları gözlemlenebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Procter & Gamble Hit a 52-Week High in December. Is It Still a Buy?",
+      "description": "The consumer staples giant is still a dependable defensive stock.",
+      "url": "https://www.fool.com/investing/2026/12/13/procter-and-gamble-hit-a-52-week-high-in-december-is-it-still-a-buy",
+      "published_at": "2026-12-13T17:20:01+00:00",
+      "id": "0dde0f0d588a3112c3c59928bd8098f03a105e80d43a972dbd786e354792e6cf",
+      "analysis": {
+        "title": "Procter & Gamble 52 Haftanın Zirvesini Gördü",
+        "summary": "Tüketim ürünleri devi Procter & Gamble hisseleri, savunmacı özelliklerinin talebi desteklemesiyle 52 haftanın en yüksek seviyesine ulaştı.",
+        "why_it_matters": "Defansif hisselerdeki zirve seviyeleri, yatırımcıların piyasa belirsizliklerine karşı güvenli liman arayışında olduğunu gösterir.",
+        "impact": "positive",
+        "impact_score": 45,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "PG"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Zirve seviyeler sonrası çarpan değerlemeleri ve tüketici talebi trendleri takip edilmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Lowe's and Walmart just fixed one of the worst parts of appliance shopping for consumers",
+      "description": "Nobody wants a 250-pound fridge left in their driveway.",
+      "url": "https://www.thestreet.com/retail/lowes-and-walmart-just-fixed-one-of-the-worst-parts-of-appliance-shopping-for-consumers",
+      "published_at": "2026-12-13T17:17:00+00:00",
+      "id": "df917a99af4248ffea5f4ae9263c265d2b124af4960dbe51740a74734802aee5",
+      "analysis": {
+        "title": "Lowe's ve Walmart'tan Beyaz Eşya Teslimatında İyileştirme",
+        "summary": "Lowe's ve Walmart, büyük beyaz eşya alışverişlerinde tüketicilerin en çok şikayet ettiği teslimat süreçlerinde iyileştirmeye gitti.",
+        "why_it_matters": "Müşteri deneyimini artırmaya yönelik lojistik geliştirmeler pazar payı kazanımına ve satışlara katkı sağlayabilir.",
+        "impact": "positive",
+        "impact_score": 35,
+        "confidence": 80,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "LOW",
+          "WMT"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Operasyonel iyileştirmenin perakende satış hacimleri üzerindeki etkisi izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Sandisk’s CEO Reports “1,700% Year-Over-Year Growth” in Data Center. Memory Peak? Not Here",
+      "description": "Key TakeawaysSandisk (SNDK) CEO David Goeckeler reported 1,700% year-over-year data center growth, even as Wall Street warns that memory prices could peak within a year. Micron Technology (MU) generated $18 billion in quarterly Core Data Center revenue, while Seagate Technology (STX) and Western Digital (WDC) reported total revenue growth of 61% and 55%, respectively.",
+      "url": "https://www.tikr.com/blog/sandisks-ceo-reports-1700-year-over-year-growth-in-data-center-memory-peak-not-here",
+      "published_at": "2026-12-13T17:10:56+00:00",
+      "id": "e68b02b0f0f45180645a2b60f7a779d968ffef05aad1ca8ae2c311b9750ea0aa",
+      "analysis": {
+        "title": "Sandisk Veri Merkezinde %1.700 Büyüme Bildirdi: Bellek Döngüsü Sürüyor",
+        "summary": "Sandisk CEO'su veri merkezinde yıllık %1.700 büyüme açıklarken, Micron 18 milyar dolarlık çeyreklik veri merkezi geliri bildirdi; Seagate ve Western Digital de güçlü gelir artışları kaydetti.",
+        "why_it_matters": "Wall Street'in bellek fiyatlarının zirveye yaklaşmış olabileceği uyarılarına karşın, veri merkezi talebinin depolama ve bellek üreticilerinde rekor büyümeyi sürdürmesi yarı iletken döngüsü için güçlü bir sinyaldir.",
+        "impact": "positive",
+        "impact_score": 80,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "SNDK",
+          "MU",
+          "STX",
+          "WDC"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Veri merkezi talebi güçlü kalırken bellek üreticilerinin marj trendleri ve çip fiyatlamaları yakından izlenmelidir.",
+        "alert": true
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Amazon.com (AMZN) Eyes 2027 AI Gadgets While Pushing Back On New AI Rules",
+      "description": "Amazon.com (NasdaqGS:AMZN) plans to launch a line of portable AI gadgets in 2027 as a new hardware push. The retailer is joining other large US tech groups in lobbying against potential new US rules on open-weight AI models. Management is positioning these planned AI devices alongside Amazon's wider artificial intelligence services and consumer electronics efforts. Both the 2027 portable AI devices plan and Amazon's push on open-weight AI rules deserve weighing against the rest of our work...",
+      "url": "https://finance.yahoo.com/technology/ai/articles/amazon-com-amzn-eyes-2027-170925808.html",
+      "published_at": "2026-12-13T17:09:25+00:00",
+      "id": "1a9eaebff2412a1c4939481bc1a55af24e7e2a5c5870aed1c86f2c8ac5a7b909",
+      "analysis": {
+        "title": "Amazon 2027 İçin Yapay Zeka Cihazları Planlıyor, Regülasyonlara Karşı Lobi Yapıyor",
+        "summary": "Amazon, 2027'de taşınabilir yapay zeka cihazları serisi piyasaya sürmeyi planlarken, açık kaynak yapay zeka modellerine yönelik yeni ABD regülasyonlarına karşı teknoloji şirketleriyle birlikte lobi yürütüyor.",
+        "why_it_matters": "Tüketici donanımı alanındaki yapay zeka adımları ve açık kaynak modellerine ilişkin yasal düzenlemeler şirketin uzun vadeli büyüme stratejisini doğrudan etkileyebilir.",
+        "impact": "mixed",
+        "impact_score": 60,
+        "confidence": 85,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "AMZN"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Açık kaynak yapay zeka regülasyonlarındaki gelişmeler ve şirketin tüketici elektroniği yatırımları izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Lawmakers Target Trump’s Equity Stakes. USA Rare Earth Has $1.6 Billion Riding on One",
+      "description": "Key TakeawaysBoth versions of this year’s defense bill would stop the Pentagon’s new Economic Defense Coordination Unit from taking equity stakes until the Pentagon reports to Congress on its existing investments. USA Rare Earth’s funding plan rests on a Commerce Department package of $277 million in federal funding and a loan of up to $1.",
+      "url": "https://www.tikr.com/blog/lawmakers-target-trumps-equity-stakes-usa-rare-earth-has-1-6-billion-riding-on-one",
+      "published_at": "2026-12-13T17:05:36+00:00",
+      "id": "9c6209f73df5f1c165c9871267a694da1be2f6a75896854ccccc752d7efb8876",
+      "analysis": {
+        "title": "ABD Kongresi Pentagon'un Şirket Hissesi Edinmesini Kısıtlıyor",
+        "summary": "Savunma yetkilendirme tasarısı, Pentagon'un şirketlerde hisse payı edinmesini kısıtlarken; bu durum 1,6 milyar dolarlık finansman planı federal desteklere dayanan USA Rare Earth gibi şirketleri etkileyebilir.",
+        "why_it_matters": "Kritik mineraller ve tedarik zinciri projelerine yönelik devlet teşvikleri ile kamu ortaklığı planlarının Kongre denetimine takılması finansman risklerini artırabilir.",
+        "impact": "negative",
+        "impact_score": 65,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Kritik mineral ve nadir toprak elementi şirketlerinin kamu destekli borç ve hisse finansmanı adımları takip edilmelidir.",
+        "alert": false
+      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-13T09:11:15.995107+00:00",
+  "updated_at": "2026-12-13T18:09:33.285438+00:00",
   "last_run": {
     "fetched": 43,
-    "new": 0,
-    "analyzed": 0,
-    "alerts_sent": 0,
+    "new": 33,
+    "analyzed": 16,
+    "alerts_sent": 2,
     "feed_errors": [],
+    "analysis_errors": [
+      "Gemini batch 2: ReadTimeout: The read operation timed out"
+    ],
     "feed_diagnostics": {
       "sources": [
         {
@@ -978,13 +1329,13 @@
         {
           "source": "Google News US Companies",
           "category": "us",
-          "fetched": 88,
+          "fetched": 94,
           "status": "ok"
         },
         {
           "source": "Yahoo Finance US Watchlist",
           "category": "us",
-          "fetched": 19,
+          "fetched": 20,
           "status": "ok"
         },
         {
@@ -1008,24 +1359,42 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 9,
-          "selected": 9
+          "fresh": 14,
+          "selected": 14
         },
         "us": {
           "fresh": 28,
           "selected": 28
         },
         "macro": {
-          "fresh": 2,
-          "selected": 2
+          "fresh": 0,
+          "selected": 0
         },
         "us_regulation": {
-          "fresh": 4,
-          "selected": 4
+          "fresh": 1,
+          "selected": 1
         }
       },
       "duplicate_headlines_removed": 0
     }
   },
-  "seen_titles": []
+  "seen_titles": [
+    "Anthropic's Dario Amodei says $348B titans Jensen Huang and Mark Zuckerberg don't truly understand AI",
+    "Opinion: Alphabet Will “Do a Much Better Job to Monetize,” per Michael Nathanson. Meta Holders, Take Note",
+    "Yatırım Fonları En Çok Hangi Hisseleri Aldı? Detaylı Liste - Finans Hattı",
+    "Elon Musk puts Apple, Google and Microsoft under a new spotlight",
+    "Pinterest Slides After Wells Fargo Downgrade as ChatGPT Ads Double to $2 Billion",
+    "Companies Delivered “10x or Even 50x Savings in the Cost per Token,” Says Microsoft’s AI CEO. Azure’s Margins Should Follow",
+    "Better Dividend Stock for Retirees: Lowe’s vs. CVS",
+    "Opinion: AI Borrowers Will Pay “11%, 12%, 13%, 14%, 15%,” per Chamath Palihapitiya. CoreWeave’s Bonds Already Do",
+    "If You Bought Jim Cramer’s Picks 1 Year Ago Today, Here’s What You’d Have",
+    "“92% of the Earnings Growth” Comes Through 20 Names, per Rick Rieder. Nvidia Carries the Index; Microsoft Pays",
+    "The 3 Best Healthcare Stocks to Own if the AI Bubble Keeps Deflating",
+    "Procter & Gamble Hit a 52-Week High in December. Is It Still a Buy?",
+    "Lowe's and Walmart just fixed one of the worst parts of appliance shopping for consumers",
+    "Sandisk’s CEO Reports “1,700% Year-Over-Year Growth” in Data Center. Memory Peak? Not Here",
+    "Amazon.com (AMZN) Eyes 2027 AI Gadgets While Pushing Back On New AI Rules",
+    "Lawmakers Target Trump’s Equity Stakes. USA Rare Earth Has $1.6 Billion Riding on One"
+  ],
+  "run_count": 1
 }
