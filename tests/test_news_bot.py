@@ -81,3 +81,25 @@ def test_previously_seen_headline_is_not_reprocessed():
 
 def test_title_fingerprint_is_stable_for_punctuation():
     assert title_fingerprint("Company X: Earnings rise!") == title_fingerprint("Company X Earnings rise")
+
+
+
+def test_format_status_reports_market_counts_and_no_alert():
+    from news_bot.main import format_status
+
+    message = format_status({
+        "new": 0,
+        "analyzed": 0,
+        "alerts_sent": 0,
+        "feed_errors": [],
+        "feed_diagnostics": {"category_counts": {
+            "bist": {"fresh": 9},
+            "us": {"fresh": 28},
+            "macro": {"fresh": 2},
+            "us_regulation": {"fresh": 4},
+        }},
+    }, 4)
+    assert "BIST: 9" in message
+    assert "ABD: 28" in message
+    assert "Yeni: 0" in message
+    assert "eşik üstü yeni alarm bulunmadı" in message
