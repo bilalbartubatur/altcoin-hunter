@@ -83,23 +83,23 @@ def test_title_fingerprint_is_stable_for_punctuation():
     assert title_fingerprint("Company X: Earnings rise!") == title_fingerprint("Company X Earnings rise")
 
 
+def test_gemini_batch_failure_is_reported_without_crashing(monkeypatch):
+    import httpx
+    from news_bot.main import analyze_in_batches
 
-def test_format_status_reports_market_counts_and_no_alert():
-    from news_bot.main import format_status
+    def fail_batch(*args, **kwargs):
+        request = httpx.Request("POST", "https://example.test")
+        response = httpx.Response(429, request=request)
+        raise httpx.HTTPStatusError("rate limited", request=request, response=response)
 
-    message = format_status({
-        "new": 0,
-        "analyzed": 0,
-        "alerts_sent": 0,
-        "feed_errors": [],
-        "feed_diagnostics": {"category_counts": {
-            "bist": {"fresh": 9},
-            "us": {"fresh": 28},
-            "macro": {"fresh": 2},
-            "us_regulation": {"fresh": 4},
-        }},
-    }, 4)
-    assert "BIST: 9" in message
-    assert "ABD: 28" in message
-    assert "Yeni: 0" in message
-    assert "eşik üstü yeni alarm bulunmadı" in message
+    monkeypatch.setattr("news_bot.main.analyze_with_gemini", fail_batch)
+    analyzed, errors = analyze_in_batches([{"id": "one"}], "key", None)
+    assert analyzed == []
+    assert len(errors) == 1
+    assert "429" in errors[0]
+
+
+def test_status_and_digest_messages_are_removed():
+    from news_bot import main
+    assert not hasattr(main, "format_status")
+    assert not hasattr(main, "build_digest")
