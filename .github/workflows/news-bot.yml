@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   schedule:
     # Stagger away from the top of the hour; GitHub may delay scheduled jobs.
-    - cron: '7,22,37,52 * * * *'
+    - cron: '7,37 * * * *'
 permissions:
   contents: write
 concurrency:
