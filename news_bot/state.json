@@ -20,512 +20,807 @@
     "bec7ef08ca2fbba27975e4a04cc8014d79fc113baede616ec2adf8b672f8e75c",
     "c1699cba8d6900ce939a56d1348aefec5419bca3fecd775666cf4d1bc3392d06",
     "cdc5d252a8a836280f7bf9e08b83319806699fa670ed8425a9a7bbe3411d0ace",
-    "a90b4712b5e381925c04d78b4fc3b4dd16687de5f73eae413d52a0677ed05879"
+    "a90b4712b5e381925c04d78b4fc3b4dd16687de5f73eae413d52a0677ed05879",
+    "d585caa75bf32d720b392f4b9e63ef1401209ff1f58eb3a2690bce69d87b6742",
+    "f78da5c427be85fee5f3b9200b8a41420328b293e5bbe799b6773cc33a1b2831",
+    "924e8387a48d963171386cb9730ad78aec7b563e689288f17831759384da748e",
+    "cade543d4c73f90a422ddc7ece7d204d14227d9617c08d342592bd5a47582538",
+    "98060f9416bfd271dd4fe79bc64dc4bdd06c2e37f772f3abbeb313fc8a6b64db",
+    "e3c36298b50d11ad028dc619608427f1f095f5763d2b0c1829eb6524711c2efc",
+    "6e2a1c4510866032410b6c8b8d65e11e0c49a6567bbe2708d3888fe6d170c3ab",
+    "657958db922ebdf1408dc0abaea0e16dea42039bb33d2d0398615e0cc0830d4f",
+    "ecdd4299512105d8e6b7e83ef95ac6c2b3b6c350ab4f367ea5b464c72b34f65e",
+    "01e88bc21f2044c6ac44bcf606cda80557533f6e1dc0c35f9236d533b93203e1",
+    "45041490d624824fe0df9d8af077c138715eae138dd7d160b06b2771a4bd695e",
+    "0adc1705dc835a4f5009744cbd368731c1a8ad3e60635a4f2825576cd1e457f9",
+    "cd0fd53c1aee4bf135063f139873bf06855cfe5f8d6142a4004f0852687d04b7",
+    "d7a3e3c66a6ac3394d472190d464ea9fb1593b7f8c178832ed9a33ce6887b5de",
+    "319db40968141d8d1c22071a8258f3e1a880116f1b7e963dc63f8309a2b75804",
+    "3789ec11580d08ab80720be9ad002131b35d958bf9862efb997b97542eab579d",
+    "e4fd0f07b5fcd3834345925f93205771540c4796b7c1f8406a55ab4b01e03dec",
+    "11e48c28626dc8f739b28e726564c315d6cafcfda4892ca8299cb68735b4ba92",
+    "b9cf50ae747b0e92162266d75f562b8223199af107b09b8be827dd153de9cb78",
+    "b32105b4c314b9abbc8ed55426bb2f4df447788e1f20b0b234d3b70d6cc13e01",
+    "466e0a5c19a3303ede14889a6c775b837734e1fd95ee075e015d8b8db1659eb5",
+    "655a21be15d5df557159c9b7591e5fa2c12c04dc926ee992000d985530143784",
+    "725b03b182d6278d62ee3bcb9977c7f56891fc4034e29b28bbd56dade2c8f733",
+    "350c0604446e65a7e21dd91cb9d35a8a1b643c936eb29d6ec942fdf27b07d5c6",
+    "c86f7d83ddb1ed2b26e93068aaf28e71cc1d07aa59e89792050f8391101579c3",
+    "198733c5dd6d6809ecc2a5af4511fcf52a145427c14b9ebce847b31da32edd9c",
+    "365c4c49651fdd3a57d06ec7098da85fac6a168e4d527d5c8198a4ec39ad2d48",
+    "788a309426c46ca96e2698dec60574786c839d47ccd5bb7fd403213e960002fb",
+    "29cf3b8edb51f2cc3d3ab79b063ddc57c4659c9f5e5f93316459a8ea90ef9f50",
+    "c03278aea1f9b28a67f60d5b4a3d3dead05f339c14d402d70f4e892e57c41ddf",
+    "29d885f32cab9ccd8f1121dbcd86ee2fcfce3de335cb3a1e1c0ba098f098689f"
   ],
   "recent_analysis": [
     {
-      "source": "Cointelegraph",
-      "feed_category": "crypto",
-      "title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
-      "description": "The protocol asked for 90% of the stolen funds within 48 hours after an attacker manipulated hyloSOL pricing and hit its earn pool.",
-      "url": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit",
-      "published_at": "2026-12-13T07:07:00+00:00",
-      "id": "4ab5c3039cbcaa967394705eb3393f0907816a11dd37e7b45ac17f2852675883",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "AI Capex Is “Running Into a Lot of Its Own Frications,” per a CNBC Guest. Nvidia Sells Into It",
+      "description": "Key TakeawaysNvidia (NVDA) generated nearly 93% of its latest quarterly revenue from data centers, leaving it particularly exposed to AI infrastructure spending. Microsoft (MSFT) increased annual capital spending nearly fivefold in four years, whileMeta Platforms (META) increased spending 87% in 2025.",
+      "url": "https://www.tikr.com/blog/ai-capex-is-running-into-a-lot-of-its-own-frications-per-a-cnbc-guest-nvidia-sells-into-it",
+      "published_at": "2026-12-13T08:36:04+00:00",
+      "id": "d585caa75bf32d720b392f4b9e63ef1401209ff1f58eb3a2690bce69d87b6742",
       "analysis": {
-        "title": "Hylo, 9,86 Milyon Dolarlık İstismar Sonrası %10 Ödül Teklif Etti",
-        "summary": "Solana tabanlı Hylo protokolü, hyloSOL fiyat manipülasyonuyla getiri havuzunun hedef alınması sonucu çalınan 9,86 milyon dolarlık fonun %90'ının 48 saat içinde iadesi karşılığında %10 beyaz şapkalı ödülü teklif etti.",
-        "why_it_matters": "DeFi protokollerindeki fiyat manipülasyonu açıkları ve fon kurtarma süreçleri, Solana ekosistemindeki likidite ve güvenlik algısını doğrudan etkilemektedir.",
-        "impact": "negative",
-        "impact_score": 62,
-        "confidence": 95,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "SOL"
-        ],
-        "category": "security",
-        "action_note": "Hylo protokolünün 48 saatlik süre zarfında fon iadesi alıp alamayacağı ve ilgili havuzların güvenlik güncellemeleri izlenmeli.",
-        "alert": true
-      }
-    },
-    {
-      "source": "The Block",
-      "feed_category": "crypto",
-      "title": "Bitcoin cryptographer says moving to new signature cryptography ‘has to be Bitcoin’s top priority’",
-      "description": "",
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046",
-      "published_at": "2026-12-12T21:12:07+00:00",
-      "id": "37ce207b31c0f96694f005092a0e9f1b1537f55f465fa00183d78680032e40a9",
-      "analysis": {
-        "title": "Bitcoin Kriptografı Yeni İmza Kriptografisine Geçişin Öncelik Olması Gerektiğini Belirtti",
-        "summary": "Bir Bitcoin kriptografı, ağın yeni imza kriptografisine geçiş yapmasının Bitcoin'in en temel önceliği olması gerektiğini ifade etti.",
-        "why_it_matters": "Ağın uzun vadeli güvenliği ve olası kriptografik risklere karşı direnci, Bitcoin'in temel mimarisi için kritik bir tartışma konusudur.",
-        "impact": "neutral",
-        "impact_score": 45,
-        "confidence": 80,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "BTC"
-        ],
-        "category": "protocol",
-        "action_note": "Bitcoin geliştirici topluluğundaki imza şeması güncellemelerine yönelik teknik tartışmalar ve BIP önerileri takip edilmeli.",
-        "alert": false
-      }
-    },
-    {
-      "source": "The Block",
-      "feed_category": "crypto",
-      "title": "Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow, despite Friday losses",
-      "description": "",
-      "url": "https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042",
-      "published_at": "2026-12-12T19:01:02+00:00",
-      "id": "34ddec6afda95b440be76935d3adc414d538b08f65cbdf0060f8daefaa0e0663",
-      "analysis": {
-        "title": "Bitcoin ETF'leri Altı Haftalık Çıkış Serisini 571 Milyon Dolarlık Girişle Sonlandırdı",
-        "summary": "Cuma günkü kayıplara rağmen spot Bitcoin ETF'leri haftalık 571 milyon dolarlık net giriş kaydederek altı haftadır süren kesintisiz çıkış serisini kırdı.",
-        "why_it_matters": "Kurumsal yatırımcıların ETF'ler aracılığıyla yeniden net alıcı konumuna geçmesi, piyasa genelindeki likidite ve talep görünümünü olumlu yönde destekler.",
-        "impact": "positive",
-        "impact_score": 74,
-        "confidence": 95,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "BTC"
-        ],
-        "category": "ETF",
-        "action_note": "Haftalık net giriş trendinin kalıcı olup olmadığını teyit etmek için önümüzdeki haftanın günlük ETF fon akışları izlenmeli.",
-        "alert": false
-      }
-    },
-    {
-      "source": "CoinDesk",
-      "feed_category": "crypto",
-      "title": "Bitcoin staking pioneer Babylon sees deposits plunge 92% in 17 days as Kraken exits",
-      "description": "",
-      "url": "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits",
-      "published_at": "2026-12-12T18:55:27+00:00",
-      "id": "ba117c4fdb409399e5a998ecff27e51d5d66ef6e08a668db27f59e89666f49b7",
-      "analysis": {
-        "title": "Kraken'ın Ayrılmasıyla Babylon'un Bitcoin Stake Mevduatları %92 Düştü",
-        "summary": "Bitcoin stake protokolü Babylon, kripto para borsası Kraken'ın ekosistemden çıkış yapmasıyla birlikte son 17 günde mevduatlarında %92 oranında sert bir düşüş yaşadı.",
-        "why_it_matters": "Büyük bir kurumsal ortağın çekilmesi, Bitcoin staking ekosistemindeki kilitli toplam değer (TVL) ve protokolün sürdürülebilirliği açısından güven kaybına yol açabilir.",
-        "impact": "negative",
-        "impact_score": 68,
-        "confidence": 90,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "BTC"
-        ],
-        "category": "protocol",
-        "action_note": "Babylon protokolündeki TVL değişimleri ve diğer kurumsal ortakların stake pozisyonlarını koruyup korumadığı kontrol edilmeli.",
-        "alert": true
-      }
-    },
-    {
-      "source": "CoinDesk",
-      "feed_category": "crypto",
-      "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error",
-      "description": "",
-      "url": "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error",
-      "published_at": "2026-12-12T17:43:48+00:00",
-      "id": "b0605348e1342c6a731ce385bf2fbb9968086de73bd6fa2167ebfd5bfdfd7158",
-      "analysis": {
-        "title": "Bitcoin Madencisi Hatalı Transfer Sonucu 1,1 Milyon Dolarlık BTC Elde Etti",
-        "summary": "Açık bir transfer hatası sonucunda yanlış adrese/işleme yönlendirilen yaklaşık 1,1 milyon dolar değerindeki Bitcoin bir madenci tarafından toplandı.",
-        "why_it_matters": "Büyük miktarlı transfer hataları kullanıcı güvenliği risklerini vurgularken madenci işlem ücreti veya geri dönüş mekanizmaları tartışmalarını yeniden gündeme getirebilir.",
-        "impact": "neutral",
-        "impact_score": 38,
-        "confidence": 85,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "BTC"
-        ],
-        "category": "crypto",
-        "action_note": "Madencinin fonları iade edip etmeyeceğine yönelik zincir üstü hareketler takip edilebilir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "CoinDesk",
-      "feed_category": "crypto",
-      "title": "DeFi protocol collected $2.68 million in fees as a hack wiped out $9.9 million in its deposits",
-      "description": "",
-      "url": "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits",
-      "published_at": "2026-12-12T17:16:39+00:00",
-      "id": "d745298b6c53eb8b35c21d9915d83fedead7f2420e1c8028073edabf7cc4baea",
-      "analysis": {
-        "title": "DeFi Protokolü 9,9 Milyon Dolarlık Saldırı Sırasında 2,68 Milyon Dolar Ücret Topladı",
-        "summary": "Bir DeFi protokolü, 9,9 milyon dolarlık mevduatın silindiği bir siber saldırı sürecinde 2,68 milyon dolar tutarında işlem ücreti tahsil etti.",
-        "why_it_matters": "Protokol mimarisinde saldırı anındaki aşırı hacimden kaynaklanan yüksek komisyon birikimi, istismarın mekanizması ve protokol teşvik yapıları açısından dikkat çekmektedir.",
-        "impact": "negative",
-        "impact_score": 58,
-        "confidence": 85,
-        "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "security",
-        "action_note": "Toplanan ücretlerin mağdur olan kullanıcıların zararlarını tazmin etmek için kullanılıp kullanılmayacağı incelenmeli.",
-        "alert": false
-      }
-    },
-    {
-      "source": "CoinDesk",
-      "feed_category": "crypto",
-      "title": "Australian crypto app Bamboo freezes withdrawals, leaving $18.5 million of customer funds in limbo",
-      "description": "",
-      "url": "https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo",
-      "published_at": "2026-12-12T16:55:48+00:00",
-      "id": "38db87aa01df386040a377e6bed4a9a6a05b57ee7771cca25043ce1f86aa006e",
-      "analysis": {
-        "title": "Avustralyalı Kripto Uygulaması Bamboo Çekimleri Durdurdu, 18,5 Milyon Dolar Askıda",
-        "summary": "Avustralya merkezli mikro yatırım uygulaması Bamboo, para çekme işlemlerini dondurarak 18,5 milyon dolarlık müşteri fonunu belirsizlik içinde bıraktı.",
-        "why_it_matters": "Müşteri fonlarının dondurulması yerel düzenleyicilerin baskısını artırabilir ve merkezi saklama hizmeti sunan platformlara yönelik güveni zedeleyebilir.",
-        "impact": "negative",
-        "impact_score": 64,
-        "confidence": 90,
-        "timeframe": "immediate",
-        "affected_assets": [],
-        "category": "exchange",
-        "action_note": "Şirketin iflas sürecine girip girmeyeceği ve yerel regülatörlerin (ASIC) atacağı adımlar izlenmeli.",
-        "alert": true
-      }
-    },
-    {
-      "source": "The Block",
-      "feed_category": "crypto",
-      "title": "‘gg no re’: Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds",
-      "description": "",
-      "url": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033",
-      "published_at": "2026-12-12T16:12:33+00:00",
-      "id": "4b7e0b15fe78104451cf30a34b369c75afdc46052f066cef7fd874e0b8831a82",
-      "analysis": {
-        "title": "Hacker, Solana Protokolü Hylo'dan 12 Saniyede 5,2 Milyon Dolar Çaldı",
-        "summary": "Bir saldırgan, Solana ekosisteminde yer alan Hylo protokolünü hedef alarak yalnızca 12 saniye içinde 5,2 milyon dolar değerinde fon ele geçirdi.",
-        "why_it_matters": "Saldırının hızı ve boyutu, Solana ağındaki likidite havuzlarının ani fiyat manipülasyonlarına ve flaş işlem açıklarına karşı hassasiyetini gözler önüne sermektedir.",
-        "impact": "negative",
-        "impact_score": 60,
-        "confidence": 90,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "SOL"
-        ],
-        "category": "security",
-        "action_note": "Hylo ile entegre çalışan diğer Solana DeFi protokollerindeki potansiyel bulaşma riski ve likidite çıkışları gözlemlenmeli.",
-        "alert": true
-      }
-    },
-    {
-      "source": "Decrypt",
-      "feed_category": "crypto",
-      "title": "How AI Is Hunting Bugs in Crypto Code and Cryptography",
-      "description": "AI models are finding bugs in crypto code and cryptography, a boon for auditors that could also help attackers find weaknesses first.",
-      "url": "https://decrypt.co/resources/how-ai-is-hunting-bugs-in-crypto-code-and-cryptography",
-      "published_at": "2026-12-12T15:01:03+00:00",
-      "id": "1f0e104b5c89d33079a5d0510728a187ad2b14a4eb9a2577ac837bee6451f12a",
-      "analysis": {
-        "title": "Yapay Zeka Kripto Kodlarındaki Açıkları Avlıyor",
-        "summary": "Yapay zeka modelleri, kripto para kodları ve kriptografideki güvenlik açıklarını tespit etmek için kullanılıyor. Bu durum denetçiler için fayda sağlarken, saldırganların açıkları daha önce bulma riskini de beraberinde getiriyor.",
-        "why_it_matters": "Akıllı sözleşme ve protokol güvenliğinde yapay zekanın iki ucu keskin bir kılıç olarak benimsenmesi, güvenlik süreçlerini hızlandırabilir ancak exploit risklerini de artırabilir.",
+        "title": "Yapay Zeka Harcamalarında Sürtünmeler ve Nvidia'nın Gelir Riski",
+        "summary": "Nvidia son çeyrek gelirinin yaklaşık %93'ünü veri merkezlerinden elde ederken, Microsoft ve Meta gibi devlerin yapay zeka harcamalarında sürtünmeler yaşanabileceği belirtiliyor.",
+        "why_it_matters": "Büyük teknoloji şirketlerinin yapay zeka altyapı yatırımlarındaki yavaşlama veya engeller, gelirinin büyük bölümünü veri merkezlerinden sağlayan Nvidia üzerinde doğrudan baskı oluşturabilir.",
         "impact": "mixed",
-        "impact_score": 60,
-        "confidence": 85,
+        "impact_score": 65,
+        "confidence": 80,
         "timeframe": "medium_term",
         "affected_assets": [
-          "MARKET"
+          "NVDA",
+          "MSFT",
+          "META"
         ],
-        "category": "security",
-        "action_note": "Yapay zeka tabanlı denetim araçlarının sektördeki güvenlik standartlarını ve protokol açıklarını nasıl etkilediği izlenmeli.",
+        "category": "sector",
+        "market": "US",
+        "action_note": "Büyük teknoloji şirketlerinin yapay zeka sermaye harcamaları (capex) revizyonları ve Nvidia'nın veri merkezi gelir büyümesi izlenmeli.",
         "alert": false
       }
     },
     {
-      "source": "Bitcoin Magazine",
-      "feed_category": "crypto",
-      "title": "Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose",
-      "description": "&#9654; Bitcoin Magazine Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose The core developers' post-quantum design includes a \"tripwire\" that could switch off elliptic curve spending. This post Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "url": "https://bitcoinmagazine.com/videos/shinobi-bitcoins-post-quantum-tripwire-design-coercive-users-must-be-free-to-choose",
-      "published_at": "2026-12-12T15:00:16+00:00",
-      "id": "cc639a28076ea30a9f01d56e910a35776e7138b6f21aede1e9644f4b62765b1a",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "NVDA, AMD, AVGO Stocks In Focus As US Closes 3 China AI Chip Loopholes — IO Fund Flags Key Risks",
+      "description": "Analysts at IO Fund noted that these new rules could create additional compliance hurdles for Nvidia, AMD and other companies selling advanced computing chips.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nvda-amd-avgo-stocks-in-focus-us-closes-3-china-ai-chip-loopholes/cN5tKjAR9zM",
+      "published_at": "2026-12-13T08:30:50+00:00",
+      "id": "f78da5c427be85fee5f3b9200b8a41420328b293e5bbe799b6773cc33a1b2831",
       "analysis": {
-        "title": "Bitcoin Kuantum Sonrası Koruma Tasarımına Eleştiri",
-        "summary": "Bitcoin çekirdek geliştiricilerinin kuantum tehditlerine karşı eliptik eğri harcamalarını durdurabilecek 'tripwire' tasarımına, Shinobi tarafından zorlayıcı olduğu gerekçesiyle karşı çıkıldı. Tasarımın kullanıcılara tercih hakkı tanıması gerektiği savunuluyor.",
-        "why_it_matters": "Bitcoin'in kuantum bilgisayarlara karşı uzun vadeli direnci konusundaki protokol değişiklikleri ve yönetişim tartışmaları ağın gelecekteki güvenliğini doğrudan ilgilendirir.",
+        "title": "ABD'nin Çin Çip Kısıtlamaları NVDA, AMD ve AVGO İçin Risk Yaratıyor",
+        "summary": "ABD'nin Çin'e yönelik yapay zeka çip ihracatındaki üç boşluğu kapatması, Nvidia, AMD ve Broadcom gibi çip üreticileri için yeni uyumluluk engelleri doğuruyor.",
+        "why_it_matters": "İhracat kısıtlamalarının sıkılaştırılması, ABD yarı iletken devlerinin dünyanın en büyük pazarlarından biri olan Çin'e gelişmiş bilgi işlem çipleri satışını zorlaştırarak gelir kaybı riski oluşturabilir.",
+        "impact": "negative",
+        "impact_score": 75,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "NVDA",
+          "AMD",
+          "AVGO"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Yeni ihracat kurallarının şirketlerin Çin kaynaklı cirolarına olası etkisi ve geleceğe dönük rehberlikleri takip edilmeli.",
+        "alert": true
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "“For Every Nvidia, You Have a Broadcom,” per Stephanie Link. Broadcom Holders Get the Steadier Half of AI",
+      "description": "Key TakeawaysBroadcom (AVGO) reported fourth-quarter revenue of $35. 4 billion, up 97%, while AI semiconductor revenue surged 245%.",
+      "url": "https://www.tikr.com/blog/for-every-nvidia-you-have-a-broadcom-per-stephanie-link-broadcom-holders-get-the-steadier-half-of-ai",
+      "published_at": "2026-12-13T07:52:02+00:00",
+      "id": "924e8387a48d963171386cb9730ad78aec7b563e689288f17831759384da748e",
+      "analysis": {
+        "title": "Broadcom 4. Çeyrekte Güçlü Büyüme Kaydetti",
+        "summary": "Broadcom, dördüncü çeyrek gelirlerinin %97 artarak 35,4 milyar dolara ulaştığını ve yapay zeka yarı iletken gelirlerinin %245 yükseldiğini açıkladı.",
+        "why_it_matters": "Yapay zeka donanımı pazarında Broadcom'un sergilediği yüksek büyüme, şirketin Nvidia'ya kıyasla daha istikrarlı bir yapay zeka yatırımı alternatifi olarak görülmesini destekliyor.",
+        "impact": "positive",
+        "impact_score": 70,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "AVGO",
+          "NVDA"
+        ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Broadcom'un yapay zeka çipleri ve ağ donanımı segmentindeki sipariş ivmesi izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027?",
+      "description": "These tech stocks have all been in the spotlight recently.",
+      "url": "https://www.fool.com/investing/2026/12/13/spacex-anthropic-or-nvidia-which-is-the-best-artificial-intelligence-ai-stock-to-buy-for-2027",
+      "published_at": "2026-12-13T07:47:01+00:00",
+      "id": "cade543d4c73f90a422ddc7ece7d204d14227d9617c08d342592bd5a47582538",
+      "analysis": {
+        "title": "Yapay Zeka Hisseleri Arasında Gelecek Beklentileri",
+        "summary": "Yapay zeka alanında öne çıkan Nvidia, SpaceX ve Anthropic gibi şirketler yatırımcıların 2027 projeksiyonlarında kıyaslanıyor.",
+        "why_it_matters": "Yapay zeka ekosistemindeki halka açık ve özel devlerin pazar konumu, uzun vadeli sermaye akımlarının yönünü belirleyebilir.",
         "impact": "neutral",
-        "impact_score": 55,
-        "confidence": 80,
+        "impact_score": 25,
+        "confidence": 70,
         "timeframe": "long_term",
         "affected_assets": [
-          "BTC"
-        ],
-        "category": "protocol",
-        "action_note": "Bitcoin çekirdek protokolündeki kuantum sonrası şifreleme ve güncelleme tartışmaları teknik düzeyde takip edilmeli.",
-        "alert": false
-      }
-    },
-    {
-      "source": "CoinDesk",
-      "feed_category": "crypto",
-      "title": "A 'Darwinian market' is coming, and Fed is the reason",
-      "description": "",
-      "url": "https://www.coindesk.com/opinion/2026/12/12/a-darwinian-market-is-coming-and-fed-is-the-reason",
-      "published_at": "2026-12-12T15:00:00+00:00",
-      "id": "be74ffa64da17c2721c18409762d9616b213bee8216b79a5d312965a80e32f1b",
-      "analysis": {
-        "title": "Fed Kaynaklı 'Darwinist Piyasa' Uyarısı",
-        "summary": "Yayımlanan bir görüş yazısında, Fed'in politikaları nedeniyle piyasalarda yalnızca güçlü olanın hayatta kalacağı Darwinist bir döneme girildiği öne sürülüyor.",
-        "why_it_matters": "Fed'in para politikaları likidite koşullarını belirleyerek riskli varlıklar ile zayıf projelerin elenmesine yol açabilir.",
-        "impact": "unclear",
-        "impact_score": 50,
-        "confidence": 65,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "MARKET"
-        ],
-        "category": "macro",
-        "action_note": "Fed faiz patikası ve makroekonomik likidite göstergeleri kripto piyasaları üzerindeki baskı açısından incelenmeli.",
-        "alert": false
-      }
-    },
-    {
-      "source": "CoinDesk",
-      "feed_category": "crypto",
-      "title": "Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide",
-      "description": "",
-      "url": "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide",
-      "published_at": "2026-12-12T13:38:00+00:00",
-      "id": "7796255494384171bddd89eac7df3fa04e71c938a40199c6042033e914242690",
-      "analysis": {
-        "title": "Bitcoin Dokuz Haftalık Düşüşün Ardından 48.000 Dolara Toparlandı",
-        "summary": "Bitcoin, dokuz haftalık aralıksız düşüş serisini sonlandırmaya yaklaşarak 48.000 dolar seviyesine doğru bir toparlanma gerçekleştirdi.",
-        "why_it_matters": "Uzun süreli düşüş serisinin kırılması, piyasa duyarlılığında kısa vadeli bir rahatlama rallisine işaret edebilir.",
-        "impact": "positive",
-        "impact_score": 65,
-        "confidence": 90,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "BTC"
-        ],
-        "category": "crypto",
-        "action_note": "48.000 dolar direncinin üzerinde haftalık kapanış olup olmadığı teknik açıdan izlenmeli.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Cointelegraph",
-      "feed_category": "crypto",
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "published_at": "2026-12-12T13:19:00+00:00",
-      "id": "458fdcffb7b7b6a296418457927b742cb8094814715ed6148bd855a589886b72",
-      "analysis": {
-        "title": "Kripto Piyasasında Günlük Gelişmeler Özeti",
-        "summary": "Cointelegraph, Bitcoin fiyatı, blokzincir, DeFi, Web3 ve regülasyonlara ilişkin günün öne çıkan gelişmelerini içeren genel bir bülten yayımladı.",
-        "why_it_matters": "Rutin günlük piyasa akışını özetlemektedir, spesifik bir piyasa hareketi veya kritik gelişme barındırmamaktadır.",
-        "impact": "neutral",
-        "impact_score": 15,
-        "confidence": 95,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "MARKET"
+          "NVDA"
         ],
         "category": "other",
-        "action_note": "Rutin haber bülteni; doğrudan aksiyon gerektirmez.",
+        "market": "US",
+        "action_note": "Genel değerlendirme yazısı; doğrudan hisse fiyatlaması üzerinde acil bir etkisi beklenmemektedir.",
         "alert": false
       }
     },
     {
-      "source": "Cointelegraph",
-      "feed_category": "crypto",
-      "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
-      "description": "Crypto comes with mathematical proofs and guarantees that fiat currencies can’t provide, he said.",
-      "url": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai",
-      "published_at": "2026-12-12T12:02:00+00:00",
-      "id": "07ec827dff0c21fd3803ce5b58b82a9fdde54ef897c4d889230d195a2035b609",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "The Obesity Drug Race Isn't a 2-Horse Race Anymore. Meet 3 Underdogs Worth Watching.",
+      "description": "One large cap pharma company and two lesser-known pharma companies have late-stage drug candidates that could challenge Eli Lilly and Novo Nordisk in the weight-loss drug market.",
+      "url": "https://www.fool.com/investing/2026/12/13/the-obesity-drug-race-isnt-a-2-horse-race-anymore-meet-3-underdogs-worth-watching",
+      "published_at": "2026-12-13T07:20:02+00:00",
+      "id": "98060f9416bfd271dd4fe79bc64dc4bdd06c2e37f772f3abbeb313fc8a6b64db",
       "analysis": {
-        "title": "Coinbase CEO'su: Kripto, Yapay Zekanın Tercih Ettiği Para Birimi Olacak",
-        "summary": "Coinbase CEO'su Brian Armstrong, kripto paraların sunduğu matematiksel kanıtlar ve garantiler sayesinde yapay zekanın tercih edeceği para birimi haline geleceğini belirtti.",
-        "why_it_matters": "Yapay zeka ajanlarının otonom işlemlerinde kripto paraların kullanılması, uzun vadeli benimseme ve işlem hacmi için güçlü bir katalizör olabilir.",
-        "impact": "positive",
-        "impact_score": 60,
-        "confidence": 85,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "MARKET"
-        ],
-        "category": "crypto",
-        "action_note": "Yapay zeka ajanları ile blokzincir ödeme entegrasyonlarına dair altyapı projeleri izlenebilir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Cointelegraph",
-      "feed_category": "crypto",
-      "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
-      "description": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored.",
-      "url": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report",
-      "published_at": "2026-12-12T09:13:00+00:00",
-      "id": "c204a499d244404d5fac6daeda66bba109ab7bc1922fc6cc1a57506afa93d60c",
-      "analysis": {
-        "title": "Scaramucci: Bitcoin Fiyatı 30.000 Doların Alt Seviyelerine İnebilir",
-        "summary": "Anthony Scaramucci, Bitcoin fiyatının 30.000 doların alt bandına kadar gerileyebileceğini belirtti; raporda ayrıca kuantum ve yapay zeka sonrası yükseltmelerin araştırıldığına değinildi.",
-        "why_it_matters": "Tanınmış piyasa figürlerinin sert düşüş tahminleri, yatırımcı duyarlılığı ve satış baskısı üzerinde psikolojik etki yaratabilir.",
-        "impact": "negative",
+        "title": "Obezite İlacı Pazarında Yeni Rakipler Güçleniyor",
+        "summary": "Klinik çalışmalarında son aşamaya gelen yeni ilaç adayları, kilo verme pazarında hakimiyet kuran Eli Lilly ve Novo Nordisk'in rekabet baskısıyla karşılaşabileceğine işaret ediyor.",
+        "why_it_matters": "İkili tekel görünümündeki obezite ilacı pazarında yeni oyuncuların belirmesi, pazar payı dağılımını ve uzun vadeli kâr marjlarını etkileyebilir.",
+        "impact": "mixed",
         "impact_score": 55,
         "confidence": 75,
-        "timeframe": "short_term",
+        "timeframe": "medium_term",
         "affected_assets": [
-          "BTC"
+          "LLY",
+          "NVO"
         ],
-        "category": "crypto",
-        "action_note": "Aşağı yönlü fiyat projeksiyonları eşliğinde destek seviyeleri ve zincir üstü veriler temkinli izlenmeli.",
+        "category": "sector",
+        "market": "US",
+        "action_note": "Eli Lilly ve Novo Nordisk'in pazar payı eğilimleri ile rakip klinik faz sonuçları takip edilmeli.",
         "alert": false
       }
     },
     {
-      "source": "Cointelegraph",
-      "feed_category": "crypto",
-      "title": "ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says",
-      "description": "Board looking at architecture that allows changing the cryptography algorithms frequently and easily.",
-      "url": "https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says",
-      "published_at": "2026-12-12T06:44:00+00:00",
-      "id": "3443a9d6183961ac74ce56c916a2c501e4a8ca9d232e8f9d42cb5f118f5507d3",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Daily Mail owner takes stakes in TikTok and SpaceX",
+      "description": "The billionaire owner of the Daily Mail has taken stakes in Elon Musk’s SpaceX and the Chinese tech giant behind TikTok.",
+      "url": "https://uk.finance.yahoo.com/news/daily-mail-owner-takes-stakes-070000064.html",
+      "published_at": "2026-12-13T07:00:00+00:00",
+      "id": "e3c36298b50d11ad028dc619608427f1f095f5763d2b0c1829eb6524711c2efc",
       "analysis": {
-        "title": "ECB Dijital Euro İçin 'Kripto-Çeviklik' Altyapısını Değerlendiriyor",
-        "summary": "Avrupa Merkez Bankası (ECB), kriptografi algoritmalarının sık ve kolay bir şekilde değiştirilmesine olanak tanıyan 'kripto-çevik' bir dijital euro mimarisini değerlendiriyor.",
-        "why_it_matters": "Merkez bankası dijital para birimlerinin (CBDC) kuantum ve siber tehditlere karşı güncellenebilir yapıda tasarlanması, gelecekteki finansal altyapı standartlarını belirleyebilir.",
+        "title": "Daily Mail Sahibi TikTok ve SpaceX'e Yatırım Yaptı",
+        "summary": "Daily Mail'in milyarder sahibi, Elon Musk'ın SpaceX şirketi ve TikTok'un ana şirketine ortaklık yatırımı gerçekleştirdi.",
+        "why_it_matters": "Özel sermaye piyasalarında büyük ölçekli teknoloji şirketlerine yönelik kurumsal ve aile ofisi ilgisinin devam ettiğini göstermektedir.",
         "impact": "neutral",
-        "impact_score": 45,
+        "impact_score": 20,
         "confidence": 85,
-        "timeframe": "long_term",
+        "timeframe": "medium_term",
         "affected_assets": [],
-        "category": "regulation",
-        "action_note": "ECB'nin dijital euro teknik mimarisi ve kriptografik standartlara ilişkin resmi yayınları izlenmeli.",
+        "category": "company",
+        "market": "US",
+        "action_note": "Halka açık doğrudan bir hisse etkilenmediğinden piyasa geneli açısından izleme gerektirmez.",
         "alert": false
       }
     },
     {
-      "source": "The Block",
-      "feed_category": "crypto",
-      "title": "Ledger confirms Bitcoin app flaw, BitGo CEO on a Satoshi coin dump, and more",
-      "description": "",
-      "url": "https://www.theblock.co/newsletters/the-daily/2026-12-12-ledger-confirms-bitcoin-app-flaw-bitgo-ceo-a-satoshi-coin-dump-more-crypto-news-455016",
-      "published_at": "2026-12-12T05:40:00+00:00",
-      "id": "99d69aae4c6dea33481f999438aa8171ad151e5d54c1ff54d00eaa46f83716fc",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "TSLA Stock Has Tumbled Over 22% This Year — Gary Black Sees It Falling Further: Here's Why",
+      "description": "Black, who exited his Tesla position in May 2025, outlined a revised $342 price target for Tesla shares and identified $285 as a potential re-entry point for investors.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/tsla-stock-fall-over-22-ytd-2026-gary-black-sees-tesla-shares-falling-further/cN5tXBFR9zF",
+      "published_at": "2026-12-13T05:51:44+00:00",
+      "id": "6e2a1c4510866032410b6c8b8d65e11e0c49a6567bbe2708d3888fe6d170c3ab",
       "analysis": {
-        "title": "Ledger Bitcoin Uygulamasındaki Güvenlik Açığını Doğruladı",
-        "summary": "Ledger, Bitcoin uygulamasında bir güvenlik açığı olduğunu teyit ederken bültende BitGo CEO'sunun olası bir Satoshi cüzdanı satışına dair yorumlarına da yer verildi. Açığın kapsamı ve etkilerine dair teknik detaylar donanım cüzdanı kullanıcılarının odağında.",
-        "why_it_matters": "Donanım cüzdanlarındaki güvenlik açıkları, bireysel ve kurumsal saklama güvenliğini doğrudan tehdit ederek piyasada güven kaybı yaratabilir.",
+        "title": "Tesla'da Yıllık Kayıp %22'yi Aştı, Düşüş Beklentisi Sürüyor",
+        "summary": "Tesla hisselerinin bu yıl %22'den fazla düşmesinin ardından Gary Black, hedef fiyatını 342 dolara revize ederek 285 doları potansiyel yeni giriş seviyesi olarak işaret etti.",
+        "why_it_matters": "Tanınmış analistlerin aşağı yönlü hedef fiyat revizyonları ve düşüş uyarısı, Tesla hisselerindeki satış baskısını artırabilir.",
         "impact": "negative",
-        "impact_score": 65,
-        "confidence": 75,
+        "impact_score": 60,
+        "confidence": 80,
         "timeframe": "short_term",
         "affected_assets": [
-          "BTC"
+          "TSLA"
         ],
-        "category": "security",
-        "action_note": "Ledger cihazı ve Bitcoin uygulaması güncellemeleri resmi kanallardan kontrol edilmelidir.",
+        "category": "company",
+        "market": "US",
+        "action_note": "Tesla hisselerinde belirtilen 285 dolar seviyesi ve kısa vadeli teknik destekler yakından izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "An NSA Warning Just Rattled Crypto. 2 Cybersecurity Stocks Poised to Profit From the Fear Heading Into 2027",
+      "description": "Palo Alto and Cloudflare are already addressing emerging threats.",
+      "url": "https://www.fool.com/investing/2026/12/13/an-nsa-warning-just-rattled-crypto-2-cybersecurity-stocks-poised-to-profit-from-the-fear-heading-into-2027",
+      "published_at": "2026-12-13T05:20:02+00:00",
+      "id": "657958db922ebdf1408dc0abaea0e16dea42039bb33d2d0398615e0cc0830d4f",
+      "analysis": {
+        "title": "NSA Uyarısı Sonrası Siber Güvenlik Hisseleri Öne Çıkıyor",
+        "summary": "NSA'nın son uyarılarının ardından Palo Alto Networks ve Cloudflare, artan dijital tehdit ortamında talebin güçlenmesiyle öne çıkan şirketler arasında gösteriliyor.",
+        "why_it_matters": "Resmi güvenlik kurumlarının uyarıları, kurumsal düzeyde siber güvenlik bütçelerinin artırılmasını ve ilgili hisselere olan talebin canlı kalmasını sağlayabilir.",
+        "impact": "positive",
+        "impact_score": 55,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "PANW",
+          "NET"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "PANW ve NET hisselerinin abonelik büyümesi ve kurumsal siber güvenlik harcamalarındaki eğilim takip edilmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Elon Musk’s Tesla Nears Major Europe Breakthrough as EU Prepares Crucial FSD Vote Next Week: German Transport Minister Reportedly Expects Decision in Coming Days",
+      "description": "Quick Read Tesla could be nearing a major European milestone, with EU officials expected to vote on approval of its Full Self-Driving technology on Dec. 15. Germany’s transport minister reportedly said a decision could come within days, while Tesla’s November...",
+      "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-tesla-nears-major-033004600.html",
+      "published_at": "2026-12-13T03:30:04+00:00",
+      "id": "ecdd4299512105d8e6b7e83ef95ac6c2b3b6c350ab4f367ea5b464c72b34f65e",
+      "analysis": {
+        "title": "Tesla'nın FSD Teknolojisi İçin AB'de Kritik Oylama Yaklaşıyor",
+        "summary": "Avrupa Birliği yetkililerinin Tesla'nın Tam Otonom Sürüş (FSD) teknolojisinin onayını 15 Aralık'ta oylaması bekleniyor. Almanya Ulaştırma Bakanı kararın birkaç gün içinde çıkabileceğini belirtti.",
+        "why_it_matters": "Avrupa pazarında FSD onayının alınması, Tesla'nın yazılım gelirlerini ve bölgedeki pazar payını önemli ölçüde artırma potansiyeline sahiptir.",
+        "impact": "positive",
+        "impact_score": 78,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "TSLA"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "15 Aralık civarında AB'den çıkacak resmi düzenleyici kararlar ve FSD onay sürecine dair açıklamalar izlenmeli.",
         "alert": true
       }
     },
     {
-      "source": "CoinDesk",
-      "feed_category": "crypto",
-      "title": "After AI ate the seed funding, crypto venture faces 2027 reckoning",
-      "description": "",
-      "url": "https://www.coindesk.com/business/2026/12/11/after-ai-ate-the-seed-funding-crypto-venture-faces-2027-reckoning",
-      "published_at": "2026-12-11T23:38:01+00:00",
-      "id": "bec7ef08ca2fbba27975e4a04cc8014d79fc113baede616ec2adf8b672f8e75c",
+      "source": "Google News KAP",
+      "feed_category": "bist",
+      "title": "- KAP",
+      "description": "&nbsp;&nbsp; KAP",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBxSUZQU2xxTlZ4Z0ttMndkQmN6a3poMFE1V3lvTlJ1NzlXRUF2Vk5zUGd5ZnBfbnNZQlZWbURNSFJUWWVzQ3U2Ulp1YUxfeS1nbG9iVw",
+      "published_at": "2026-12-13T03:22:13+00:00",
+      "id": "01e88bc21f2044c6ac44bcf606cda80557533f6e1dc0c35f9236d533b93203e1",
       "analysis": {
-        "title": "Yapay Zeka Fonları Çekerken Kripto Girişim Sermayesi Zorlanıyor",
-        "summary": "Tohum yatırımların önemli ölçüde yapay zeka sektörüne kaymasının ardından kripto girişim sermayesi sektörünün ilerleyen dönemde bir hesaplaşmayla karşılaşabileceği belirtiliyor. Sermaye akışındaki bu daralma kripto ekosistemindeki yeni girişimlerin finansmanını kısıtlayabilir.",
-        "why_it_matters": "Erken aşama girişim sermayesi fonlamasının azalması, kripto projelerinin inovasyon hızını ve ekosisteme yeni likidite girişini olumsuz etkileyebilir.",
-        "impact": "negative",
-        "impact_score": 50,
-        "confidence": 70,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "ALTCOINS"
-        ],
-        "category": "crypto",
-        "action_note": "Risk sermayesi yatırımlarındaki sektörler arası kayma ve yeni proje finansman trendleri takip edilmelidir.",
+        "title": "KAP Bildirimi (Detaysız)",
+        "summary": "İçeriğinde başlık ve açıklama detayı bulunmayan bir Kamuyu Aydınlatma Platformu bildirimi yayımlandı.",
+        "why_it_matters": "Herhangi bir şirket veya konu detayı içermediğinden piyasa üzerinde somut bir etkisi değerlendirilememektedir.",
+        "impact": "neutral",
+        "impact_score": 0,
+        "confidence": 95,
+        "timeframe": "immediate",
+        "affected_assets": [],
+        "category": "other",
+        "market": "BIST",
+        "action_note": "İlgili KAP bildiriminin detaylı içeriği resmi kaynaklardan teyit edilmelidir.",
         "alert": false
       }
     },
     {
-      "source": "Cointelegraph",
-      "feed_category": "crypto",
-      "title": "US lawmaker moves to block CFTC’s prediction market framework",
-      "description": "Rep. Dina Titus is seeking to overturn the CFTC’s entire event contracts rule, arguing that it undermines state and tribal authority over sports betting.",
-      "url": "https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule",
-      "published_at": "2026-12-11T21:52:25+00:00",
-      "id": "c1699cba8d6900ce939a56d1348aefec5419bca3fecd775666cf4d1bc3392d06",
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "These 4 Stocks Have Risen Since the Sell-Off Began. Here's What They Have in Common.",
+      "description": "One of them closed at its lowest price of the year on the day the market peaked.",
+      "url": "https://www.fool.com/investing/2026/12/12/these-4-stocks-have-risen-since-the-sell-off-began-here-s-what-they-have-in-common",
+      "published_at": "2026-12-13T03:12:02+00:00",
+      "id": "45041490d624824fe0df9d8af077c138715eae138dd7d160b06b2771a4bd695e",
       "analysis": {
-        "title": "ABD'li Vekil CFTC'nin Tahmin Piyasası Kuralını Engellemek İstiyor",
-        "summary": "Temsilci Dina Titus, spor bahisleri üzerinde eyalet ve yerel yönetimlerin yetkilerini zayıflattığı gerekçesiyle CFTC'nin olay sözleşmeleri kuralını yürürlükten kaldırmak için harekete geçti. Girişim, düzenlenmiş tahmin piyasası çerçevesine karşı yasal bir itiraz niteliği taşıyor.",
-        "why_it_matters": "Tahmin piyasalarına yönelik yasal kısıtlamalar, hem merkeziyetsiz hem de CFTC denetimli türev sözleşmelerin operasyonel sınırlarını daraltabilir.",
+        "title": "ABD Piyasalarındaki Satış Dalgasına Rağmen Yükselen Hisseler",
+        "summary": "Genel piyasa satış dalgasına rağmen pozitif ayrışan dört hissenin ortak özellikleri ve zirve sonrası performansları ele alınıyor.",
+        "why_it_matters": "Piyasa genelinden pozitif ayrışan hisselerin dinamikleri, defansif veya sektörel güç arayan yatırımcılar için gösterge niteliğindedir.",
+        "impact": "neutral",
+        "impact_score": 25,
+        "confidence": 70,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "US",
+        "action_note": "Piyasa düzeltmelerinde direnç gösteren hisselerin değerleme ve temel rasyoları incelenebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "5 urgent governance challenges AI must answer",
+      "description": "Investing.com -- Artificial intelligence development is increasingly outpacing existing governance frameworks, presenting five interconnected challenges that could shape the industry’s growth and investment outlook, according to Deutsche Bank.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/5-urgent-governance-challenges-ai-030446701.html",
+      "published_at": "2026-12-13T03:04:46+00:00",
+      "id": "0adc1705dc835a4f5009744cbd368731c1a8ad3e60635a4f2825576cd1e457f9",
+      "analysis": {
+        "title": "Deutsche Bank: Yapay Zekada 5 Acil Yönetişim Sorunu",
+        "summary": "Deutsche Bank tarafından yayımlanan analize göre, yapay zeka alanındaki hızlı gelişim mevcut yasal ve kurumsal yönetişim çerçevelerini aşarak sektörün büyümesini ve yatırım görünümünü şekillendirebilecek riskler barındırıyor.",
+        "why_it_matters": "Yapay zeka regülasyonları ve yönetişim standartları, büyük teknoloji şirketlerinin maliyet yapılarını ve ürün dağıtım hızlarını doğrudan etkileyebilir.",
+        "impact": "neutral",
+        "impact_score": 40,
+        "confidence": 75,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Yapay zeka sektörüne yönelik potansiyel regülasyon ve uyumluluk gereksinimleri takip edilmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Broadcom CEO Expects AI Customers to Outgrow Its Financial 'Crutches'",
+      "description": "Quick Read Broadcom beat fourth-quarter revenue and earnings estimates, issued stronger-than-expected first-quarter guidance and raised its fiscal 2027 AI revenue forecast by $10 billion to $125 billion. AI semiconductor revenue surged 245% year over year to $22.3 billion, while CEO...",
+      "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-ceo-expects-ai-customers-023005871.html",
+      "published_at": "2026-12-13T02:30:05+00:00",
+      "id": "cd0fd53c1aee4bf135063f139873bf06855cfe5f8d6142a4004f0852687d04b7",
+      "analysis": {
+        "title": "Broadcom Beklentileri Aştı, AI Gelir Tahminini Artırdı",
+        "summary": "Broadcom 4. çeyrek finansal sonuçlarında beklentileri aşarken 1. çeyrek için güçlü rehberlik paylaştı; ayrıca 2027 mali yılı AI gelir tahminini 10 milyar dolar artırarak 125 milyar dolara yükseltti. Şirketin yapay zeka yarı iletken gelirleri yıllık bazda %245 artış gösterdi.",
+        "why_it_matters": "Yapay zeka çipi gelirlerindeki üç haneli büyüme ve uzun vadeli tahmin artışı, donanım talebinin gücünü ve şirketin bu pazardaki pazar payını teyit ediyor.",
+        "impact": "positive",
+        "impact_score": 85,
+        "confidence": 92,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "AVGO"
+        ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Yükseltilen 2027 AI hedefleri ve 1. çeyrek operasyonel marj gerçekleşmeleri yakından izlenmeli.",
+        "alert": true
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Dan Ives says Jensen Huang's time at Nvidia may be running out",
+      "description": "Wall Street’s loudest Nvidia bull just named his AI winners for 2027. The company he calls the linchpin of the boom isn’t on the list.",
+      "url": "https://www.thestreet.com/investing/dan-ives-says-jensen-huangs-time-at-nvidia-may-be-running-out",
+      "published_at": "2026-12-13T02:03:00+00:00",
+      "id": "d7a3e3c66a6ac3394d472190d464ea9fb1593b7f8c178832ed9a33ce6887b5de",
+      "analysis": {
+        "title": "Dan Ives'tan Nvidia ve Jensen Huang Değerlendirmesi",
+        "summary": "Wedbush analisti Dan Ives, 2027 yapay zeka kazananları listesini açıklarken daha önce yapay zeka patlamasının temel taşı olarak nitelediği Nvidia'yı listeye dahil etmedi.",
+        "why_it_matters": "Wall Street'in önde gelen teknoloji analistlerinden birinin Nvidia konusundaki temkinli duruşu, hisse üzerindeki yatırımcı duyarlılığını baskılayabilir.",
+        "impact": "negative",
+        "impact_score": 55,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "NVDA"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Analist notları ve büyük fonların Nvidia pozisyonlarındaki olası rotasyonlar takip edilmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Tesla and SpaceX Already Work Together. Does the Failed Merger Really Matter?",
+      "description": "The failed Tesla-SpaceX deal mostly costs Elon Musk a shortcut to more control -- not Tesla investors their access to SpaceX.",
+      "url": "https://www.fool.com/investing/2026/12/12/tesla-and-spacex-already-work-together-does-the-failed-merger-really-matter",
+      "published_at": "2026-12-13T01:20:02+00:00",
+      "id": "319db40968141d8d1c22071a8258f3e1a880116f1b7e963dc63f8309a2b75804",
+      "analysis": {
+        "title": "Tesla ve SpaceX Birleşme Tartışmaları ve Mevcut İş Birliği",
+        "summary": "Haber analizinde, gerçekleşmeyen Tesla-SpaceX birleşmesinin Tesla hissedarlarının SpaceX teknolojilerine erişimini engellemediği, ancak Elon Musk için kontrol artırma fırsatının kaçtığı belirtiliyor.",
+        "why_it_matters": "İki şirket arasındaki organik iş birliğinin sürmesi operasyonel devamlılığı sağlarken, birleşme spekülasyonlarının sonlanması kurumsal yönetim belirsizliğini azaltır.",
+        "impact": "neutral",
+        "impact_score": 35,
+        "confidence": 75,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "TSLA"
+        ],
+        "category": "merger",
+        "market": "US",
+        "action_note": "Tesla ve SpaceX arasındaki ticari sözleşmeler ve ortak teknoloji geliştirme süreçleri incelenebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "What Is Broadcom (AVGO) Really Building With Its New AI Chip Partnership?",
+      "description": "Broadcom (NasdaqGS:AVGO) is working on an undisclosed AI chip partnership that industry sources link to SpaceX's xAI project. The semiconductor supplier is reported to be engaged with xAI on potential custom accelerators tailored to the lab's model training needs. Management has been supporting early-stage AI customers such as Anthropic while indicating an expectation of future stand-alone financial footing for these partners. The emerging Broadcom and xAI chip collaboration matters...",
+      "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-really-building-ai-011011585.html",
+      "published_at": "2026-12-13T01:10:11+00:00",
+      "id": "3789ec11580d08ab80720be9ad002131b35d958bf9862efb997b97542eab579d",
+      "analysis": {
+        "title": "Broadcom ve xAI Özel Yapay Zeka Çipi Ortaklığı İddiası",
+        "summary": "Sektör kaynaklarına göre Broadcom, Elon Musk'ın xAI projesi için özel yapay zeka hızlandırıcıları geliştirmek üzere görüşmeler yürütüyor. Şirket yönetimi ayrıca Anthropic gibi erken aşama yapay zeka ortaklarını desteklediğini belirtiyor.",
+        "why_it_matters": "xAI gibi büyük bir yapay zeka laboratuvarı ile yapılabilecek özel ASIC/çip ortaklığı, Broadcom'un özel silikon (custom silicon) segmentindeki gelirlerini ciddi oranda büyütebilir.",
+        "impact": "positive",
+        "impact_score": 72,
+        "confidence": 70,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "AVGO"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "xAI ile resmi bir tedarik veya ortaklık anlaşması duyurulup duyurulmayacağı takip edilmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Bitcoin's Bear Market Could Bottom Between $18,930 and $31,550 if History Repeats",
+      "description": "The leading cryptocurrency's latest crash could have further to fall, which makes sizing a stake more important than timing it.",
+      "url": "https://www.fool.com/investing/2026/12/12/bitcoin-bear-market-could-bottom-between-usd18-930-and-usd31-550-if-history-repeats",
+      "published_at": "2026-12-13T01:05:43+00:00",
+      "id": "e4fd0f07b5fcd3834345925f93205771540c4796b7c1f8406a55ab4b01e03dec",
+      "analysis": {
+        "title": "Bitcoin Ayı Piyasası Analizi ve Dip Beklentileri",
+        "summary": "Tarihsel döngülere dayanan analizde Bitcoin'in ayı piyasasında 18.930 ile 31.550 dolar aralığında dip yapabileceği belirtiliyor. Kripto piyasasındaki geri çekilmede pozisyon büyüklüğünün zamanlamadan daha kritik olduğu vurgulanıyor.",
+        "why_it_matters": "Kripto varlıklardaki olası sert düşüşler genel risk iştahını ve teknoloji/büyüme hisselerine yönelik likidite eğilimlerini dolaylı olarak etkileyebilir.",
+        "impact": "neutral",
+        "impact_score": 20,
+        "confidence": 60,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "other",
+        "market": "MACRO",
+        "action_note": "Kripto piyasasındaki volatilite doğrudan hisse senedi önerisi teşkil etmez; risk iştahı göstergesi olarak izlenebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Musk: AI Has Been in “Recursive Self-Improvement for a While.” That Keeps Nvidia’s Biggest Customers Spending",
+      "description": "Key TakeawaysElon Musk told Tim Pool that AI has been improving itself for a while, and that each cycle now comes faster. A faster loop means more training experiments, and more demand for Nvidia’s chips.",
+      "url": "https://www.tikr.com/blog/musk-ai-has-been-in-recursive-self-improvement-for-a-while-that-keeps-nvidias-biggest-customers-spending",
+      "published_at": "2026-12-13T00:50:30+00:00",
+      "id": "11e48c28626dc8f739b28e726564c315d6cafcfda4892ca8299cb68735b4ba92",
+      "analysis": {
+        "title": "Musk'tan Yapay Zeka Çip Talebini Destekleyen Açıklama",
+        "summary": "Elon Musk, yapay zekanın özyinelemeli biçimde kendini geliştirdiğini ve döngülerin hızlandığını belirterek bu durumun Nvidia çiplerine olan talebi canlı tutacağını ifade etti.",
+        "why_it_matters": "Büyük teknoloji şirketlerinin yapay zeka altyapı harcamalarını sürdürmesi, yarı iletken sektörünün ve özellikle Nvidia'nın gelir büyümesini destekleyen önemli bir unsurdur.",
+        "impact": "positive",
+        "impact_score": 65,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "NVDA"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Yapay zeka harcamaları ve veri merkezi çip talebine dair sipariş trendleri Nvidia finansalları açısından izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "How Much Enterprise Products Stock Would It Take to Become a Millionaire?",
+      "description": "Enterprise Products Partners has had an annual total return of 11.45% over the past decade.",
+      "url": "https://www.fool.com/investing/2026/12/12/how-much-enterprise-products-stock-would-it-take-to-become-a-millionaire",
+      "published_at": "2026-12-13T00:50:01+00:00",
+      "id": "b9cf50ae747b0e92162266d75f562b8223199af107b09b8be827dd153de9cb78",
+      "analysis": {
+        "title": "Enterprise Products Partners İçin Uzun Vadeli Getiri Analizi",
+        "summary": "Haberde enerji altyapı şirketi Enterprise Products Partners'ın son 10 yılda yıllık ortalama yüzde 11,45 toplam getiri sağladığı aktarılıyor.",
+        "why_it_matters": "Enerji taşımacılığı ve depolama sektöründe düzenli temettü ödeyen MLP yapısındaki şirketlerin uzun vadeli bileşik getiri potansiyelini değerlendiren bir analizdir.",
+        "impact": "neutral",
+        "impact_score": 25,
+        "confidence": 85,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "EPD"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Şirketin nakit akışı ve dağıtılabilir kar payı oranları uzun vadeli gelir odaklı portföyler için takip edilebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "BIST 100: Zirveden En Çok Düşen Hisseler Listesi (2026) - Finans Hattı",
+      "description": "BIST 100: Zirveden En Çok Düşen Hisseler Listesi (2026) &nbsp;&nbsp; Finans Hattı",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3b2hpUWd3aDg4WFZSTDVqNVV1NGtqWVRyN2ROTzJuMlg4NjBUYVc5OWpoUXlKVXYxcm91YWpQeDZzcjFIaUpSY3BRNTd4TjIwa3RqQnpiX1FCbEVabWZzTnRqSTFiVGc1LXhBZE4tQjB2RHUyeXJJdm9GbHJ3VVE",
+      "published_at": "2026-12-12T19:08:12+00:00",
+      "id": "b32105b4c314b9abbc8ed55426bb2f4df447788e1f20b0b234d3b70d6cc13e01",
+      "analysis": {
+        "title": "BIST 100 Zirveden En Çok Gerileyen Hisseler Listelendi",
+        "summary": "2026 yılı verilerine göre BIST 100 endeksinde zirve seviyelerinden en yüksek oranda düşüş yaşayan hisselerin performansı mercek altına alındı.",
+        "why_it_matters": "Zirvelerinden önemli ölçüde uzaklaşan hisseler tepki alımları veya değerleme fırsatları açısından yatırımcıların radarına girebilir.",
+        "impact": "neutral",
+        "impact_score": 35,
+        "confidence": 75,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "BIST",
+        "action_note": "Hisselerdeki düşüşlerin kalıcı temel bozulmadan mı yoksa konjonktürel baskıdan mı kaynaklandığı ayrıştırılmalıdır.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "Haftanın En Çok Kazandıran Hisseleri: MANAS, SARAE, DSTKF Öne Çıktı - Finans Hattı",
+      "description": "Haftanın En Çok Kazandıran Hisseleri: MANAS, SARAE, DSTKF Öne Çıktı &nbsp;&nbsp; Finans Hattı",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPWk1oUkdDU2FZZWp3VFZnckhTRFpnbno5VmxzTHBNaGk2b1hMUEoxRUliUGY1RnUyczdjR1lzeE9XTlBzcjUwWmUxZDhVZE9MVlhPSWhncVZaNlpZOGgwTGVEeXppbHQ5XzVaaFZncGZLOVo2VDg4OTZyQlVxOW5WVTRMcFNSdlprdXc",
+      "published_at": "2026-12-12T10:38:16+00:00",
+      "id": "466e0a5c19a3303ede14889a6c775b837734e1fd95ee075e015d8b8db1659eb5",
+      "analysis": {
+        "title": "Borsada Haftanın En Çok Kazandıran Hisseleri Açıklandı",
+        "summary": "Borsa İstanbul'da geride kalan haftada MANAS, SARAE ve DSTKF payları en yüksek getiri sağlayan hisseler arasında öne çıktı.",
+        "why_it_matters": "Haftalık prim liderleri kısa vadeli piyasa momentumunu ve spekülatif likidite akışının yöneldiği yan tahtaları göstermektedir.",
+        "impact": "positive",
+        "impact_score": 40,
+        "confidence": 85,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "MANAS",
+          "SARAE",
+          "DSTKF"
+        ],
+        "category": "market",
+        "market": "BIST",
+        "action_note": "Hızlı yükseliş gösteren hisselerde volatilite artabileceğinden kar realizasyonu riskleri göz önünde bulundurulmalıdır.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "Borsa İstanbul'da gelecek hafta 5 şirket temettü dağıtacak - Borsa Gundem",
+      "description": "Borsa İstanbul'da gelecek hafta 5 şirket temettü dağıtacak &nbsp;&nbsp; Borsa Gundem",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOT1djc2tOTUhfNXJuRExlVUVZdEQyRzJLYnhyTHQ5SHp6ajJyNndES081VER3cEE1VlBXWk83cERvNm1zdjlUVUFYd1ZpOWYzYlVnejE2TVhSa0QzbEc4LWIxRUE4aWh6aEhBNlBxUkRZS3REWmRxWXNwUTRHNVc3OXMyZmloMFQyZDFzbkNxZUlndw",
+      "published_at": "2026-12-12T10:30:00+00:00",
+      "id": "655a21be15d5df557159c9b7591e5fa2c12c04dc926ee992000d985530143784",
+      "analysis": {
+        "title": "Borsa İstanbul'da 5 Şirket Gelecek Hafta Temettü Dağıtacak",
+        "summary": "Borsa İstanbul'da işlem gören beş şirketin gelecek hafta ortaklarına kar payı dağıtımı gerçekleştireceği bildirildi.",
+        "why_it_matters": "Temettü ödemeleri hisse fiyatlarında hak kullanım düzeltmelerine ve yatırımcılara serbest nakit girişi sağlayarak piyasada likiditeye katkıda bulunur.",
+        "impact": "positive",
+        "impact_score": 45,
+        "confidence": 80,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "company",
+        "market": "BIST",
+        "action_note": "Temettü verecek şirketlerin hak kullanım tarihlerindeki fiyat düzeltmeleri ve temettü verimleri takip edilmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "Altın, döviz ve borsada son durum! En çok değer kaybeden hisse - Bigpara",
+      "description": "Altın, döviz ve borsada son durum! En çok değer kaybeden hisse &nbsp;&nbsp; Bigpara",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQejBRUENILVJCNXhnYjFwV3F2Qms5eGJsWnNyb2tBNUU1Tkh4OGJmMUFnQy1oalA4R2VyWTFDcWRYdkdqLUFURjRmNHJXZzZDQmR0S1NJQVVuXzVmb005aUVGdTQ2bzBRMUZ0V1U1Yjlqc2RYZGdEdFBQaGk1ZW1udDBKbUgxX0U3UkEyTWlBWWxHRzVJY3Fybm1ndGRtbHRPYUtoaGdGblRvSUpvZmR3VXA5anI4X2lKR0JWMzdwTUVYUlNieGx4VFRjVQ",
+      "published_at": "2026-12-12T09:13:01+00:00",
+      "id": "725b03b182d6278d62ee3bcb9977c7f56891fc4034e29b28bbd56dade2c8f733",
+      "analysis": {
+        "title": "Finansal Piyasalarda Son Durum ve En Çok Düşen Hisseler",
+        "summary": "Altın, döviz ve borsa piyasalarındaki son gelişmeler özetlenirken Borsa İstanbul'da en fazla değer kaybı yaşayan hisseler sıralandı.",
+        "why_it_matters": "Varlık sınıfları arasındaki sermaye akışları ve piyasa genelindeki satış baskısı yatırımcı risk iştahını yansıtmaktadır.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 70,
+        "timeframe": "immediate",
+        "affected_assets": [],
+        "category": "market",
+        "market": "BIST",
+        "action_note": "Döviz ve altın tarafındaki hareketlerin BIST endeks performansı üzerindeki korelasyonu incelenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "Borsada bu hafta en çok artan 3 hisse - Platin Dergisi",
+      "description": "Borsada bu hafta en çok artan 3 hisse &nbsp;&nbsp; Platin Dergisi",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNd0FUXzVGSm53NjFGcm03b0trVHY2VWZ2ZHFKMU12WUJXS1RNMmtzT0x4T0dVWlNjR2ZRRXZRaERSLUJfSmxlUjZrVGhtekpYTThISGNUUnlqTTB4d3hDNDlfRlN2YmI3T0Y5LW85VExCZnF3a0Y1YnJxLUZVZEJaUlFyRUtnLUk",
+      "published_at": "2026-12-12T08:15:44+00:00",
+      "id": "350c0604446e65a7e21dd91cb9d35a8a1b643c936eb29d6ec942fdf27b07d5c6",
+      "analysis": {
+        "title": "Borsada Haftanın En Yüksek Prim Yapan Üç Hissesi",
+        "summary": "Borsa İstanbul'da haftalık periyotta yatırımcısına en çok kazandıran ilk 3 hisse senedinin performansı değerlendirildi.",
+        "why_it_matters": "Haftalık performans liderleri piyasadaki sektörel veya şirket bazlı pozitif ayrışmaları anlamak açısından göstergedir.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 70,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "BIST",
+        "action_note": "Sert prim yapan hisselerde hacim ve işlem dinamiklerinin devamlılığı izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "Borsa İstanbul'da geride kalan haftanın öne çıkan hisseleri! - Borsa Gundem",
+      "description": "Borsa İstanbul'da geride kalan haftanın öne çıkan hisseleri! &nbsp;&nbsp; Borsa Gundem",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNT1llRjVJbmhxWDU4c1hCNXFFa0k0bVE2c1pCd3Fmb0kyenNfRDVISktLVVhyZGZIUWp2N2l3Vmg2MXJCZldJSEd6MGt2aExOVklDOEFTVmFlU01TRW9rUXNxTnVNbE4weDFtMnUxd2JZVjhhVHN1TnFoMHhIUDdzeTNZMkpmamlnbXZ0R0dMRnVPalU",
+      "published_at": "2026-12-12T07:00:00+00:00",
+      "id": "c86f7d83ddb1ed2b26e93068aaf28e71cc1d07aa59e89792050f8391101579c3",
+      "analysis": {
+        "title": "BIST'te Haftanın Öne Çıkan Hisseleri",
+        "summary": "Borsa İstanbul'da geride kalan işlem haftasında en çok dikkat çeken ve öne çıkan hisseler değerlendirildi. Detaylı hisse listesi veya oranlar başlıkta yer almamaktadır.",
+        "why_it_matters": "Haftalık performans özetleri, yatırımcıların piyasa trendlerini ve sektör rotasyonlarını anlamasına yardımcı olur.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 70,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "BIST",
+        "action_note": "BIST genelindeki sektörel ve hisse bazlı ayrışmalar takip edilmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "Borsada haftanın kazanç şampiyonu Tofaş oldu: İki hissede çift haneli kayıp - Ekonomim",
+      "description": "Borsada haftanın kazanç şampiyonu Tofaş oldu: İki hissede çift haneli kayıp &nbsp;&nbsp; Ekonomim",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQaHRsSEhDcUQwVVZVc1IxazAyTjFjNGt6M1RiV3RpbjBmcGVORlVseVY4bFJGY2liQThDT18xajNCYjZXU1BMMGVJSjVXbVNxN3ZoNE5ZRG90dkxfOWl0SjNMZVRsNDBZVFhUOXp1MTFIR3VMNEFPUGtKdUg4RkV5MWZCNW53RHFvY2FIclpxdExSVkRQQkhXNHJ2cVlreVZXc1lsUXE4NnNEWnU4WGxPcGlWOGJCbEw2aHlkZmtudVc3Q2VYRVpBTHg2VUh1NEI3",
+      "published_at": "2026-12-12T06:50:00+00:00",
+      "id": "198733c5dd6d6809ecc2a5af4511fcf52a145427c14b9ebce847b31da32edd9c",
+      "analysis": {
+        "title": "Borsada Haftanın Şampiyonu Tofaş Oldu",
+        "summary": "Borsa İstanbul'da haftanın en çok kazandıran hissesi Tofaş olurken, iki hissede ise çift haneli kayıplar görüldü.",
+        "why_it_matters": "Hisse bazlı sert yükseliş ve düşüşler, şirket ve sektör dinamiklerinin endeksten ayrıştığını gösterir.",
+        "impact": "positive",
+        "impact_score": 65,
+        "confidence": 90,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "TOASO"
+        ],
+        "category": "company",
+        "market": "BIST",
+        "action_note": "TOASO hissesindeki güçlü momentumun devamı ve çift haneli düşen hisselerdeki tepki alımları izlenebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "Son halka arz hisselerinde haftalık tablo: Arz sonrası yalnızca 2 hisse kazandırdı - Borsa Gundem",
+      "description": "Son halka arz hisselerinde haftalık tablo: Arz sonrası yalnızca 2 hisse kazandırdı &nbsp;&nbsp; Borsa Gundem",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQd3FldnRPZDB4V3I0M3JldkhzWlp4QVo2Szc1eUNhT0dWMmV0UEZLb0FmS1VfbnluMkJhNnN4MzZPSjhrV3VOekl4SG5WYXUtUWxvYXhydEtqUmtoOGR1bGFMWVF1N0x5RUp4RmlqYXBON0pRMTRoV2k5ZjZTa21zbVlRRC1oekt5U3ZlZHFDQVNmN0JvcGpEU3NKekh1R2RoMVEzSmFTeFhjc1dnYjRQazVB",
+      "published_at": "2026-12-12T06:15:00+00:00",
+      "id": "365c4c49651fdd3a57d06ec7098da85fac6a168e4d527d5c8198a4ec39ad2d48",
+      "analysis": {
+        "title": "Son Halka Arzlarda Zayıf Haftalık Performans",
+        "summary": "Son dönemde halka arz edilen hisseler arasında halka arz sonrasında yalnızca 2 hissenin haftalık bazda kazanç sağladığı bildirildi.",
+        "why_it_matters": "Halka arz piyasasındaki ivme kaybı, yerli yatırımcı iştahının zayıfladığına ve seçici davranıldığına işaret eder.",
         "impact": "negative",
         "impact_score": 55,
         "confidence": 85,
-        "timeframe": "medium_term",
+        "timeframe": "short_term",
         "affected_assets": [],
-        "category": "regulation",
-        "action_note": "Kongre'deki yasa tasarısının ilerleyişi ve tahmin piyasası platformlarına olası yansımaları izlenmelidir.",
+        "category": "market",
+        "market": "BIST",
+        "action_note": "Yeni halka arzlarda iskonto oranları ve açılış sonrası likidite performansı temkinli izlenmelidir.",
         "alert": false
       }
     },
     {
-      "source": "Cointelegraph",
-      "feed_category": "crypto",
-      "title": "Mesh expands into Brazil with Aurex acquisition, tapping Pix payment network",
-      "description": "The US crypto payments provider is seeking regulatory approval in Brazil to facilitate cross-border transfers and merchant payments.",
-      "url": "https://cointelegraph.com/news/mesh-brazil-aurex-acquisition-pix-payment-network",
-      "published_at": "2026-12-11T21:32:38+00:00",
-      "id": "cdc5d252a8a836280f7bf9e08b83319806699fa670ed8425a9a7bbe3411d0ace",
+      "source": "Google News US Markets",
+      "feed_category": "us",
+      "title": "S&P 500 Earnings Set to Grow 15% in 2027 - Coinpedia",
+      "description": "S&P 500 Earnings Set to Grow 15% in 2027 &nbsp;&nbsp; Coinpedia",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaWhNWi1wNDNfY3czbmszcENKa0czMEpoUkpROGhqWU1xQ2JLcWZEWFhVMnBxT25IMUpyLXdZSFhiajF4akROLTdlR25Wdk9maVhVTzZCMWp5MURzNFJCa1REUkljX0NoanFtVlVud2pwX0U1M0lkWUkxSWF0ODhMWWtJN3BXd9IBiwFBVV95cUxOM2lTX25Wd0g3U1hGdW11OGhiWHFhQ2RhS2xMRlE0bXprRVN2YnpVX19OU01GdEYzbWttLTZIT2lPckJaQW9JMDBOcndJSUpEMS1VbV81cVlZa3JIRDlZcDN0UzNKVTlLZHJUbGJEOXVXWVRQR1puMERlbllOaFcweVZOLWxkLUx6X3Jn",
+      "published_at": "2026-12-12T01:39:49+00:00",
+      "id": "788a309426c46ca96e2698dec60574786c839d47ccd5bb7fd403213e960002fb",
       "analysis": {
-        "title": "Mesh, Aurex Satın Alımıyla Brezilya ve Pix Ağına Genişliyor",
-        "summary": "ABD merkezli kripto ödeme sağlayıcısı Mesh, Aurex'i satın alarak Brezilya'nın Pix ödeme ağına erişim sağlamayı hedefliyor. Şirket, sınır ötesi transferler ve üye iş yeri ödemeleri için yerel regülatör onayını bekliyor.",
-        "why_it_matters": "Brezilya'nın geniş kullanıcı tabanına sahip Pix sistemiyle entegrasyon, kripto para tabanlı ödemelerin benimsenmesini ve sınır ötesi kullanımını hızlandırabilir.",
+        "title": "S&P 500 Kârlarının 2027'de %15 Büyümesi Bekleniyor",
+        "summary": "S&P 500 şirketlerinin toplam kârlılığının 2027 yılında %15 oranında büyüme kaydedeceği öngörülüyor.",
+        "why_it_matters": "Uzun vadeli güçlü kâr beklentileri, ABD hisse senedi piyasalarında değerlemeleri ve kurumsal yatırımcı güvenini destekler.",
         "impact": "positive",
-        "impact_score": 50,
-        "confidence": 85,
-        "timeframe": "medium_term",
-        "affected_assets": [],
-        "category": "crypto",
-        "action_note": "Brezilya regülatöründen gelecek lisans onayı ve kripto-itibari para entegrasyonunun genişlemesi izlenmelidir.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Bitcoin Magazine",
-      "feed_category": "crypto",
-      "title": "Keith McCullough: “The Mother of All Bubbles” Meets a Fed Policy Mistake",
-      "description": "&#9654; Bitcoin Magazine Keith McCullough: “The Mother of All Bubbles” Meets a Fed Policy Mistake The Fed hiked again, and Keith McCullough calls it a classic rear-view policy mistake. This post Keith McCullough: “The Mother of All Bubbles” Meets a Fed Policy Mistake first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "url": "https://bitcoinmagazine.com/videos/keith-mccullough-the-mother-of-all-bubbles-meets-a-fed-policy-mistake",
-      "published_at": "2026-12-11T21:19:38+00:00",
-      "id": "a90b4712b5e381925c04d78b4fc3b4dd16687de5f73eae413d52a0677ed05879",
-      "analysis": {
-        "title": "Keith McCullough'dan Fed'e Politika Hatası ve Balon Uyarısı",
-        "summary": "Hedgeye CEO'su Keith McCullough, Fed'in faiz artış kararını geçmişe odaklı klasik bir politika hatası olarak nitelendirdi. McCullough, bu durumun finansal piyasalardaki büyük balonları patlatma riski taşıdığını öne sürdü.",
-        "why_it_matters": "Merkez bankasının sıkılaşma adımlarının ve faiz artışlarının devam etmesi, kripto gibi riskli varlık sınıfları üzerindeki likidite baskısını artırabilir.",
-        "impact": "negative",
         "impact_score": 60,
         "confidence": 70,
-        "timeframe": "medium_term",
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Geniş piyasa endekslerine yönelik orta/uzun vadeli büyüme tahminleri ve makro revizyonlar izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News US Markets",
+      "feed_category": "us",
+      "title": "Wall St Week Ahead Investors seek balm in tech earnings after bruising week - Reuters",
+      "description": "Wall St Week Ahead Investors seek balm in tech earnings after bruising week &nbsp;&nbsp; Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWE9yZUZMTXhTYVVnY2lrZ01lNlNGY2RmeXpKWm15aFE1TEdaT0dPLVdfTzRKQlJOTE5OTTV5dVlFRGRuNmRPTGg4SlVUcVUxYjc0Uk5OYUpzZUE2Um1NcjZWZDVxYV9RR01OWDBWY3RzeTZfLVhxeWg4dHYxWTFlcmZOa2djUnFyZUs5S3hsWEQ5WS1WWHN6YUoycm9jNDFmd3pseDV6VEVaRDFlOEFJelhWZ1g",
+      "published_at": "2026-12-11T23:26:44+00:00",
+      "id": "29cf3b8edb51f2cc3d3ab79b063ddc57c4659c9f5e5f93316459a8ea90ef9f50",
+      "analysis": {
+        "title": "Wall Street Teknoloji Bilançolarına Odaklandı",
+        "summary": "Zorlu bir haftanın ardından Wall Street yatırımcıları, kayıpları telafi etmek için önümüzdeki hafta açıklanacak teknoloji sektörü bilançolarına odaklandı.",
+        "why_it_matters": "Büyük teknoloji şirketlerinin bilançoları, genel ABD piyasa duyarlılığı ve endekslerin yönü açısından belirleyici rol oynar.",
+        "impact": "mixed",
+        "impact_score": 65,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Önümüzdeki hafta açıklanacak teknoloji bilançoları ve şirketlerin ileriye dönük beklentileri yakından takip edilmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Google News US Markets",
+      "feed_category": "us",
+      "title": "Stock Market Today, Dec. 11: American Airlines Soars Nearly 10% as Oil Hits a Four-Month Low - Yahoo Finance",
+      "description": "Stock Market Today, Dec. 11: American Airlines Soars Nearly 10% as Oil Hits a Four-Month Low &nbsp;&nbsp; Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRTNvYUliSVFOTUNZd1VWTFVtdGhEZXRiUjVkeXpodkl2UXE3WWVWeVlicDNtOTNfTW05Q25zUUVsandkZ053N1pHV0xVOVV0cERfeThweGhNMmM5c185dzJyWUJsLTNmdlZJVTNxRWwzVGRvOVNWajNNNU5FaVMwOUJNcTJiSHNRNFRfczVDU3lwbkdG",
+      "published_at": "2026-12-11T22:36:53+00:00",
+      "id": "c03278aea1f9b28a67f60d5b4a3d3dead05f339c14d402d70f4e892e57c41ddf",
+      "analysis": {
+        "title": "Petrolün Düşüşüyle American Airlines %10 Yükseldi",
+        "summary": "Petrol fiyatlarının son dört ayın en düşük seviyesine gerilemesiyle birlikte American Airlines hisseleri yaklaşık %10 değer kazandı.",
+        "why_it_matters": "Düşen petrol fiyatları havayolu şirketlerinin en büyük maliyet kalemini hafifleterek kâr marjlarını doğrudan iyileştirir.",
+        "impact": "positive",
+        "impact_score": 75,
+        "confidence": 95,
+        "timeframe": "immediate",
         "affected_assets": [
-          "BTC",
-          "MARKET"
+          "AAL"
         ],
-        "category": "macro",
-        "action_note": "Fed'in faiz patikası ve makroekonomik likidite göstergeleri kripto piyasası risk iştahı açısından takip edilmelidir.",
+        "category": "company",
+        "market": "US",
+        "action_note": "Petrol fiyatlarındaki seyrin AAL ve diğer havacılık hisselerinin kâr marjlarına etkisi izlenmelidir.",
+        "alert": true
+      }
+    },
+    {
+      "source": "Google News US Markets",
+      "feed_category": "us",
+      "title": "US Stock Market Today: Nasdaq Jumps 1% as Nvidia and Broadcom Rally, Dow Falls - Stocks Down Under",
+      "description": "US Stock Market Today: Nasdaq Jumps 1% as Nvidia and Broadcom Rally, Dow Falls &nbsp;&nbsp; Stocks Down Under",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPQkZqWXFhZmhjSnB1SkFVYi1pVUcybm9Pa3FMX0ZjSGFWU2RBNW9EVExFWjE3QXlGSzZqZG1YaTlCY2Nmd2JfSUFoWXhvT1ZlMjlaNWdmaG0zQUt3N3ZDWXZrRkpkdC1vajZuYldWTDdDVm4wVHBDaHhkSTJNcXZoaA",
+      "published_at": "2026-12-11T22:16:16+00:00",
+      "id": "29d885f32cab9ccd8f1121dbcd86ee2fcfce3de335cb3a1e1c0ba098f098689f",
+      "analysis": {
+        "title": "Nvidia ve Broadcom Rallisiyle Nasdaq Yükseldi",
+        "summary": "Nvidia ve Broadcom hisselerindeki güçlü yükselişin öncülüğünde Nasdaq %1 prim yaparken, Dow Jones endeksi günü düşüşle tamamladı.",
+        "why_it_matters": "Yarı iletken sektöründeki güçlü talep teknoloji hisselerini yukarı taşırken, geleneksel sektörlerden teknolojiye doğru bir rotasyon olduğunu gösterir.",
+        "impact": "positive",
+        "impact_score": 70,
+        "confidence": 95,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "NVDA",
+          "AVGO"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Yarı iletken sektöründeki güçlü seyrin sürdürülebilirliği ve endeksler arası ayrışma takip edilmelidir.",
         "alert": false
       }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-13T08:48:27.368123+00:00",
+  "updated_at": "2026-12-13T08:59:17.860670+00:00",
   "last_run": {
-    "fetched": 21,
-    "new": 21,
-    "analyzed": 21,
-    "alerts_sent": 2,
+    "fetched": 31,
+    "new": 31,
+    "analyzed": 31,
+    "alerts_sent": 4,
     "feed_errors": []
   }
 }
