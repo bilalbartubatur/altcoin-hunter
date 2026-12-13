@@ -86,9 +86,9 @@ def canonical_url(url: str) -> str:
 def normalize_title(value: str) -> str:
     value = unicodedata.normalize("NFKD", clean_text(value).lower())
     value = "".join(ch for ch in value if not unicodedata.combining(ch))
-    value = re.sub(r"\\b(son dakika|breaking|guncelleme|update|watch)\\b", " ", value)
+    value = re.sub(r"\b(son dakika|breaking|guncelleme|update|watch)\b", " ", value)
     value = re.sub(r"[^a-z0-9]+", " ", value)
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def title_fingerprint(title: str) -> str:
