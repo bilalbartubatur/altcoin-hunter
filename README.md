@@ -1,39 +1,45 @@
-# ALTCOIN HUNTER — Crypto & Macro News Intelligence
+# EQUITY NEWS INTELLIGENCE — BIST + US Stocks
 
-ALTCOIN HUNTER is now a **news intelligence and Telegram alert bot**. The old technical scanner and paper-trading code remain as legacy research code; the scheduled scanner is disabled. No exchange connection, wallet, order placement, or automated trading is used.
+This repository's active scheduled workflow is a **BIST and US stock-market news intelligence bot**. It collects public headlines, asks Google Gemini to analyze their likely relevance, and sends important developments to Telegram. It does not connect to a broker or place trades.
 
-## What it does
+## Coverage
 
-1. Collects public RSS headlines from crypto publications and official macro/regulatory sources.
-2. Deduplicates stories using canonical URLs and hashes.
-3. Sends new headlines to Google Gemini for Turkish-language analysis.
-4. Separates reported facts from interpretation and scores market impact and confidence.
-5. Sends Telegram alerts for important developments and a daily digest at 07:00 UTC (10:00 Türkiye time).
-6. Stores deduplication and recent-analysis state in `news_bot/state.json`.
+- **Borsa İstanbul:** broad BIST headlines, KAP-related news search, and Yahoo Finance headlines for a default watchlist including THYAO, ASELS, TUPRS, BIMAS, KCHOL, AKBNK, GARAN, ISCTR, EREGL, SAHOL, SISE, TTKOM, FROTO, TCELL, SASA, ASTOR, PGSUS, ENKAI, MGROS and PETKM.
+- **United States:** broad NYSE/Nasdaq market and company headlines, plus Yahoo Finance headlines for AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO, AMD, PLTR, JPM, LLY, WMT, ORCL and NFLX.
+- **Macro and regulation:** Federal Reserve, US Bureau of Labor Statistics and SEC press releases.
 
-Coverage includes Bitcoin, Ethereum, major altcoins, crypto markets, exchange and protocol developments, security incidents, regulation, ETF developments when covered by feeds, Federal Reserve communications, US labor/inflation releases and SEC announcements.
+The bot labels each analysis as BIST, US, BOTH or MACRO where the model can identify the market, and lists affected tickers only when supported by the headline/description.
 
-## Required GitHub Actions Secrets
+## How it works
 
-Add these under **Repository → Settings → Secrets and variables → Actions → New repository secret**:
+1. Fetch RSS headlines published within the recent 36-hour window.
+2. Deduplicate by canonical article URL.
+3. Analyze new stories in batches with Gemini in Turkish.
+4. Score impact and confidence; do not treat the score as a probability or price forecast.
+5. Send Telegram alerts only when Gemini sets `alert=true` and impact score is at least 65.
+6. Send a daily digest and persist deduplication state in `news_bot/state.json`.
+
+The workflow runs every 30 minutes. GitHub may delay scheduled runs.
+
+## Required GitHub Actions secrets
+
+Under **Repository → Settings → Secrets and variables → Actions → New repository secret**, configure:
 
 - `GEMINI_API_KEY`
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_CHAT_ID`
 
-Do not paste keys into source files, commits, issues, or chat. If a key was previously exposed, revoke it and create a replacement before adding it as a secret.
+Never place keys in source code, commits, issues, or chat. Revoke and replace any key previously exposed.
 
 ## Optional Actions variables
 
 - `GEMINI_MODEL` — default: `gemini-3.8-flash`
-- `MAX_FEED_ITEMS` — default: `35`
+- `MAX_FEED_ITEMS` — default: `80`
 - `MAX_ALERTS_PER_RUN` — default: `5`
 - `ALERT_THRESHOLD` — default: `65`
 - `DIGEST_HOUR_UTC` — default: `7`
 
-The scheduled workflow runs every 30 minutes. GitHub may delay scheduled jobs. The daily digest runs when a scheduled execution lands in the configured UTC hour.
-
-## Run locally
+## Test locally
 
 Python 3.11+:
 
@@ -43,16 +49,15 @@ pytest -q
 GEMINI_API_KEY=... TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... python -m news_bot.main
 ```
 
-## Important limitations
+## Limitations
 
-- RSS availability, publication timestamps and feed coverage depend on each publisher.
-- RSS headlines are not a complete market-data feed and do not guarantee that every event is captured.
-- Gemini output is an analytical interpretation, not independent verification or a trading signal.
-- Impact scores are qualitative model assessments, not statistically calibrated probabilities.
-- A positive/negative label does not predict price direction with certainty.
-- Telegram alerts are sent only when the model marks a story as an alert and its impact score meets the configured threshold.
-- This project does not place trades or provide investment advice.
+- RSS/search coverage is not a complete feed of every BIST or US-listed company.
+- KAP's official real-time data distribution API is a separately contracted service; this project currently discovers KAP-related public headlines through search/RSS, not that licensed API.
+- Yahoo Finance symbol feeds are a watchlist, not the entire US or BIST market.
+- Headlines may omit important context. Gemini's output is an interpretation, not independent verification, a calibrated probability, or a trading signal.
+- Positive/negative labels do not guarantee price direction.
+- No orders are placed and no investment advice is provided.
 
-## Legacy code
+## Legacy research code
 
-The previous scanner, paper portfolio, dashboard and historical backtest code are retained for reference. Their automatic scheduled scanner workflow has been disabled so it does not compete with the news bot.
+Previous scanner, paper portfolio, dashboard and backtest code remains in the repository for reference. Its scheduled scanner workflow is disabled.
