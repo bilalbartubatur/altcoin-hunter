@@ -1,5 +1,531 @@
 {
-  "seen_ids": [],
-  "recent_analysis": [],
-  "last_digest_date": ""
+  "seen_ids": [
+    "4ab5c3039cbcaa967394705eb3393f0907816a11dd37e7b45ac17f2852675883",
+    "37ce207b31c0f96694f005092a0e9f1b1537f55f465fa00183d78680032e40a9",
+    "34ddec6afda95b440be76935d3adc414d538b08f65cbdf0060f8daefaa0e0663",
+    "ba117c4fdb409399e5a998ecff27e51d5d66ef6e08a668db27f59e89666f49b7",
+    "b0605348e1342c6a731ce385bf2fbb9968086de73bd6fa2167ebfd5bfdfd7158",
+    "d745298b6c53eb8b35c21d9915d83fedead7f2420e1c8028073edabf7cc4baea",
+    "38db87aa01df386040a377e6bed4a9a6a05b57ee7771cca25043ce1f86aa006e",
+    "4b7e0b15fe78104451cf30a34b369c75afdc46052f066cef7fd874e0b8831a82",
+    "1f0e104b5c89d33079a5d0510728a187ad2b14a4eb9a2577ac837bee6451f12a",
+    "cc639a28076ea30a9f01d56e910a35776e7138b6f21aede1e9644f4b62765b1a",
+    "be74ffa64da17c2721c18409762d9616b213bee8216b79a5d312965a80e32f1b",
+    "7796255494384171bddd89eac7df3fa04e71c938a40199c6042033e914242690",
+    "458fdcffb7b7b6a296418457927b742cb8094814715ed6148bd855a589886b72",
+    "07ec827dff0c21fd3803ce5b58b82a9fdde54ef897c4d889230d195a2035b609",
+    "c204a499d244404d5fac6daeda66bba109ab7bc1922fc6cc1a57506afa93d60c",
+    "3443a9d6183961ac74ce56c916a2c501e4a8ca9d232e8f9d42cb5f118f5507d3",
+    "99d69aae4c6dea33481f999438aa8171ad151e5d54c1ff54d00eaa46f83716fc",
+    "bec7ef08ca2fbba27975e4a04cc8014d79fc113baede616ec2adf8b672f8e75c",
+    "c1699cba8d6900ce939a56d1348aefec5419bca3fecd775666cf4d1bc3392d06",
+    "cdc5d252a8a836280f7bf9e08b83319806699fa670ed8425a9a7bbe3411d0ace",
+    "a90b4712b5e381925c04d78b4fc3b4dd16687de5f73eae413d52a0677ed05879"
+  ],
+  "recent_analysis": [
+    {
+      "source": "Cointelegraph",
+      "feed_category": "crypto",
+      "title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
+      "description": "The protocol asked for 90% of the stolen funds within 48 hours after an attacker manipulated hyloSOL pricing and hit its earn pool.",
+      "url": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit",
+      "published_at": "2026-12-13T07:07:00+00:00",
+      "id": "4ab5c3039cbcaa967394705eb3393f0907816a11dd37e7b45ac17f2852675883",
+      "analysis": {
+        "title": "Hylo, 9,86 Milyon Dolarlık İstismar Sonrası %10 Ödül Teklif Etti",
+        "summary": "Solana tabanlı Hylo protokolü, hyloSOL fiyat manipülasyonuyla getiri havuzunun hedef alınması sonucu çalınan 9,86 milyon dolarlık fonun %90'ının 48 saat içinde iadesi karşılığında %10 beyaz şapkalı ödülü teklif etti.",
+        "why_it_matters": "DeFi protokollerindeki fiyat manipülasyonu açıkları ve fon kurtarma süreçleri, Solana ekosistemindeki likidite ve güvenlik algısını doğrudan etkilemektedir.",
+        "impact": "negative",
+        "impact_score": 62,
+        "confidence": 95,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "SOL"
+        ],
+        "category": "security",
+        "action_note": "Hylo protokolünün 48 saatlik süre zarfında fon iadesi alıp alamayacağı ve ilgili havuzların güvenlik güncellemeleri izlenmeli.",
+        "alert": true
+      }
+    },
+    {
+      "source": "The Block",
+      "feed_category": "crypto",
+      "title": "Bitcoin cryptographer says moving to new signature cryptography ‘has to be Bitcoin’s top priority’",
+      "description": "",
+      "url": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046",
+      "published_at": "2026-12-12T21:12:07+00:00",
+      "id": "37ce207b31c0f96694f005092a0e9f1b1537f55f465fa00183d78680032e40a9",
+      "analysis": {
+        "title": "Bitcoin Kriptografı Yeni İmza Kriptografisine Geçişin Öncelik Olması Gerektiğini Belirtti",
+        "summary": "Bir Bitcoin kriptografı, ağın yeni imza kriptografisine geçiş yapmasının Bitcoin'in en temel önceliği olması gerektiğini ifade etti.",
+        "why_it_matters": "Ağın uzun vadeli güvenliği ve olası kriptografik risklere karşı direnci, Bitcoin'in temel mimarisi için kritik bir tartışma konusudur.",
+        "impact": "neutral",
+        "impact_score": 45,
+        "confidence": 80,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "BTC"
+        ],
+        "category": "protocol",
+        "action_note": "Bitcoin geliştirici topluluğundaki imza şeması güncellemelerine yönelik teknik tartışmalar ve BIP önerileri takip edilmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "The Block",
+      "feed_category": "crypto",
+      "title": "Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow, despite Friday losses",
+      "description": "",
+      "url": "https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042",
+      "published_at": "2026-12-12T19:01:02+00:00",
+      "id": "34ddec6afda95b440be76935d3adc414d538b08f65cbdf0060f8daefaa0e0663",
+      "analysis": {
+        "title": "Bitcoin ETF'leri Altı Haftalık Çıkış Serisini 571 Milyon Dolarlık Girişle Sonlandırdı",
+        "summary": "Cuma günkü kayıplara rağmen spot Bitcoin ETF'leri haftalık 571 milyon dolarlık net giriş kaydederek altı haftadır süren kesintisiz çıkış serisini kırdı.",
+        "why_it_matters": "Kurumsal yatırımcıların ETF'ler aracılığıyla yeniden net alıcı konumuna geçmesi, piyasa genelindeki likidite ve talep görünümünü olumlu yönde destekler.",
+        "impact": "positive",
+        "impact_score": 74,
+        "confidence": 95,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "BTC"
+        ],
+        "category": "ETF",
+        "action_note": "Haftalık net giriş trendinin kalıcı olup olmadığını teyit etmek için önümüzdeki haftanın günlük ETF fon akışları izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "CoinDesk",
+      "feed_category": "crypto",
+      "title": "Bitcoin staking pioneer Babylon sees deposits plunge 92% in 17 days as Kraken exits",
+      "description": "",
+      "url": "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits",
+      "published_at": "2026-12-12T18:55:27+00:00",
+      "id": "ba117c4fdb409399e5a998ecff27e51d5d66ef6e08a668db27f59e89666f49b7",
+      "analysis": {
+        "title": "Kraken'ın Ayrılmasıyla Babylon'un Bitcoin Stake Mevduatları %92 Düştü",
+        "summary": "Bitcoin stake protokolü Babylon, kripto para borsası Kraken'ın ekosistemden çıkış yapmasıyla birlikte son 17 günde mevduatlarında %92 oranında sert bir düşüş yaşadı.",
+        "why_it_matters": "Büyük bir kurumsal ortağın çekilmesi, Bitcoin staking ekosistemindeki kilitli toplam değer (TVL) ve protokolün sürdürülebilirliği açısından güven kaybına yol açabilir.",
+        "impact": "negative",
+        "impact_score": 68,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "BTC"
+        ],
+        "category": "protocol",
+        "action_note": "Babylon protokolündeki TVL değişimleri ve diğer kurumsal ortakların stake pozisyonlarını koruyup korumadığı kontrol edilmeli.",
+        "alert": true
+      }
+    },
+    {
+      "source": "CoinDesk",
+      "feed_category": "crypto",
+      "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error",
+      "description": "",
+      "url": "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error",
+      "published_at": "2026-12-12T17:43:48+00:00",
+      "id": "b0605348e1342c6a731ce385bf2fbb9968086de73bd6fa2167ebfd5bfdfd7158",
+      "analysis": {
+        "title": "Bitcoin Madencisi Hatalı Transfer Sonucu 1,1 Milyon Dolarlık BTC Elde Etti",
+        "summary": "Açık bir transfer hatası sonucunda yanlış adrese/işleme yönlendirilen yaklaşık 1,1 milyon dolar değerindeki Bitcoin bir madenci tarafından toplandı.",
+        "why_it_matters": "Büyük miktarlı transfer hataları kullanıcı güvenliği risklerini vurgularken madenci işlem ücreti veya geri dönüş mekanizmaları tartışmalarını yeniden gündeme getirebilir.",
+        "impact": "neutral",
+        "impact_score": 38,
+        "confidence": 85,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "BTC"
+        ],
+        "category": "crypto",
+        "action_note": "Madencinin fonları iade edip etmeyeceğine yönelik zincir üstü hareketler takip edilebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "CoinDesk",
+      "feed_category": "crypto",
+      "title": "DeFi protocol collected $2.68 million in fees as a hack wiped out $9.9 million in its deposits",
+      "description": "",
+      "url": "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits",
+      "published_at": "2026-12-12T17:16:39+00:00",
+      "id": "d745298b6c53eb8b35c21d9915d83fedead7f2420e1c8028073edabf7cc4baea",
+      "analysis": {
+        "title": "DeFi Protokolü 9,9 Milyon Dolarlık Saldırı Sırasında 2,68 Milyon Dolar Ücret Topladı",
+        "summary": "Bir DeFi protokolü, 9,9 milyon dolarlık mevduatın silindiği bir siber saldırı sürecinde 2,68 milyon dolar tutarında işlem ücreti tahsil etti.",
+        "why_it_matters": "Protokol mimarisinde saldırı anındaki aşırı hacimden kaynaklanan yüksek komisyon birikimi, istismarın mekanizması ve protokol teşvik yapıları açısından dikkat çekmektedir.",
+        "impact": "negative",
+        "impact_score": 58,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "security",
+        "action_note": "Toplanan ücretlerin mağdur olan kullanıcıların zararlarını tazmin etmek için kullanılıp kullanılmayacağı incelenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "CoinDesk",
+      "feed_category": "crypto",
+      "title": "Australian crypto app Bamboo freezes withdrawals, leaving $18.5 million of customer funds in limbo",
+      "description": "",
+      "url": "https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo",
+      "published_at": "2026-12-12T16:55:48+00:00",
+      "id": "38db87aa01df386040a377e6bed4a9a6a05b57ee7771cca25043ce1f86aa006e",
+      "analysis": {
+        "title": "Avustralyalı Kripto Uygulaması Bamboo Çekimleri Durdurdu, 18,5 Milyon Dolar Askıda",
+        "summary": "Avustralya merkezli mikro yatırım uygulaması Bamboo, para çekme işlemlerini dondurarak 18,5 milyon dolarlık müşteri fonunu belirsizlik içinde bıraktı.",
+        "why_it_matters": "Müşteri fonlarının dondurulması yerel düzenleyicilerin baskısını artırabilir ve merkezi saklama hizmeti sunan platformlara yönelik güveni zedeleyebilir.",
+        "impact": "negative",
+        "impact_score": 64,
+        "confidence": 90,
+        "timeframe": "immediate",
+        "affected_assets": [],
+        "category": "exchange",
+        "action_note": "Şirketin iflas sürecine girip girmeyeceği ve yerel regülatörlerin (ASIC) atacağı adımlar izlenmeli.",
+        "alert": true
+      }
+    },
+    {
+      "source": "The Block",
+      "feed_category": "crypto",
+      "title": "‘gg no re’: Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds",
+      "description": "",
+      "url": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033",
+      "published_at": "2026-12-12T16:12:33+00:00",
+      "id": "4b7e0b15fe78104451cf30a34b369c75afdc46052f066cef7fd874e0b8831a82",
+      "analysis": {
+        "title": "Hacker, Solana Protokolü Hylo'dan 12 Saniyede 5,2 Milyon Dolar Çaldı",
+        "summary": "Bir saldırgan, Solana ekosisteminde yer alan Hylo protokolünü hedef alarak yalnızca 12 saniye içinde 5,2 milyon dolar değerinde fon ele geçirdi.",
+        "why_it_matters": "Saldırının hızı ve boyutu, Solana ağındaki likidite havuzlarının ani fiyat manipülasyonlarına ve flaş işlem açıklarına karşı hassasiyetini gözler önüne sermektedir.",
+        "impact": "negative",
+        "impact_score": 60,
+        "confidence": 90,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "SOL"
+        ],
+        "category": "security",
+        "action_note": "Hylo ile entegre çalışan diğer Solana DeFi protokollerindeki potansiyel bulaşma riski ve likidite çıkışları gözlemlenmeli.",
+        "alert": true
+      }
+    },
+    {
+      "source": "Decrypt",
+      "feed_category": "crypto",
+      "title": "How AI Is Hunting Bugs in Crypto Code and Cryptography",
+      "description": "AI models are finding bugs in crypto code and cryptography, a boon for auditors that could also help attackers find weaknesses first.",
+      "url": "https://decrypt.co/resources/how-ai-is-hunting-bugs-in-crypto-code-and-cryptography",
+      "published_at": "2026-12-12T15:01:03+00:00",
+      "id": "1f0e104b5c89d33079a5d0510728a187ad2b14a4eb9a2577ac837bee6451f12a",
+      "analysis": {
+        "title": "Yapay Zeka Kripto Kodlarındaki Açıkları Avlıyor",
+        "summary": "Yapay zeka modelleri, kripto para kodları ve kriptografideki güvenlik açıklarını tespit etmek için kullanılıyor. Bu durum denetçiler için fayda sağlarken, saldırganların açıkları daha önce bulma riskini de beraberinde getiriyor.",
+        "why_it_matters": "Akıllı sözleşme ve protokol güvenliğinde yapay zekanın iki ucu keskin bir kılıç olarak benimsenmesi, güvenlik süreçlerini hızlandırabilir ancak exploit risklerini de artırabilir.",
+        "impact": "mixed",
+        "impact_score": 60,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "MARKET"
+        ],
+        "category": "security",
+        "action_note": "Yapay zeka tabanlı denetim araçlarının sektördeki güvenlik standartlarını ve protokol açıklarını nasıl etkilediği izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Bitcoin Magazine",
+      "feed_category": "crypto",
+      "title": "Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose",
+      "description": "&#9654; Bitcoin Magazine Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose The core developers' post-quantum design includes a \"tripwire\" that could switch off elliptic curve spending. This post Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/shinobi-bitcoins-post-quantum-tripwire-design-coercive-users-must-be-free-to-choose",
+      "published_at": "2026-12-12T15:00:16+00:00",
+      "id": "cc639a28076ea30a9f01d56e910a35776e7138b6f21aede1e9644f4b62765b1a",
+      "analysis": {
+        "title": "Bitcoin Kuantum Sonrası Koruma Tasarımına Eleştiri",
+        "summary": "Bitcoin çekirdek geliştiricilerinin kuantum tehditlerine karşı eliptik eğri harcamalarını durdurabilecek 'tripwire' tasarımına, Shinobi tarafından zorlayıcı olduğu gerekçesiyle karşı çıkıldı. Tasarımın kullanıcılara tercih hakkı tanıması gerektiği savunuluyor.",
+        "why_it_matters": "Bitcoin'in kuantum bilgisayarlara karşı uzun vadeli direnci konusundaki protokol değişiklikleri ve yönetişim tartışmaları ağın gelecekteki güvenliğini doğrudan ilgilendirir.",
+        "impact": "neutral",
+        "impact_score": 55,
+        "confidence": 80,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "BTC"
+        ],
+        "category": "protocol",
+        "action_note": "Bitcoin çekirdek protokolündeki kuantum sonrası şifreleme ve güncelleme tartışmaları teknik düzeyde takip edilmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "CoinDesk",
+      "feed_category": "crypto",
+      "title": "A 'Darwinian market' is coming, and Fed is the reason",
+      "description": "",
+      "url": "https://www.coindesk.com/opinion/2026/12/12/a-darwinian-market-is-coming-and-fed-is-the-reason",
+      "published_at": "2026-12-12T15:00:00+00:00",
+      "id": "be74ffa64da17c2721c18409762d9616b213bee8216b79a5d312965a80e32f1b",
+      "analysis": {
+        "title": "Fed Kaynaklı 'Darwinist Piyasa' Uyarısı",
+        "summary": "Yayımlanan bir görüş yazısında, Fed'in politikaları nedeniyle piyasalarda yalnızca güçlü olanın hayatta kalacağı Darwinist bir döneme girildiği öne sürülüyor.",
+        "why_it_matters": "Fed'in para politikaları likidite koşullarını belirleyerek riskli varlıklar ile zayıf projelerin elenmesine yol açabilir.",
+        "impact": "unclear",
+        "impact_score": 50,
+        "confidence": 65,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "MARKET"
+        ],
+        "category": "macro",
+        "action_note": "Fed faiz patikası ve makroekonomik likidite göstergeleri kripto piyasaları üzerindeki baskı açısından incelenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "CoinDesk",
+      "feed_category": "crypto",
+      "title": "Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide",
+      "description": "",
+      "url": "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide",
+      "published_at": "2026-12-12T13:38:00+00:00",
+      "id": "7796255494384171bddd89eac7df3fa04e71c938a40199c6042033e914242690",
+      "analysis": {
+        "title": "Bitcoin Dokuz Haftalık Düşüşün Ardından 48.000 Dolara Toparlandı",
+        "summary": "Bitcoin, dokuz haftalık aralıksız düşüş serisini sonlandırmaya yaklaşarak 48.000 dolar seviyesine doğru bir toparlanma gerçekleştirdi.",
+        "why_it_matters": "Uzun süreli düşüş serisinin kırılması, piyasa duyarlılığında kısa vadeli bir rahatlama rallisine işaret edebilir.",
+        "impact": "positive",
+        "impact_score": 65,
+        "confidence": 90,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "BTC"
+        ],
+        "category": "crypto",
+        "action_note": "48.000 dolar direncinin üzerinde haftalık kapanış olup olmadığı teknik açıdan izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Cointelegraph",
+      "feed_category": "crypto",
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "published_at": "2026-12-12T13:19:00+00:00",
+      "id": "458fdcffb7b7b6a296418457927b742cb8094814715ed6148bd855a589886b72",
+      "analysis": {
+        "title": "Kripto Piyasasında Günlük Gelişmeler Özeti",
+        "summary": "Cointelegraph, Bitcoin fiyatı, blokzincir, DeFi, Web3 ve regülasyonlara ilişkin günün öne çıkan gelişmelerini içeren genel bir bülten yayımladı.",
+        "why_it_matters": "Rutin günlük piyasa akışını özetlemektedir, spesifik bir piyasa hareketi veya kritik gelişme barındırmamaktadır.",
+        "impact": "neutral",
+        "impact_score": 15,
+        "confidence": 95,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "MARKET"
+        ],
+        "category": "other",
+        "action_note": "Rutin haber bülteni; doğrudan aksiyon gerektirmez.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Cointelegraph",
+      "feed_category": "crypto",
+      "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
+      "description": "Crypto comes with mathematical proofs and guarantees that fiat currencies can’t provide, he said.",
+      "url": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai",
+      "published_at": "2026-12-12T12:02:00+00:00",
+      "id": "07ec827dff0c21fd3803ce5b58b82a9fdde54ef897c4d889230d195a2035b609",
+      "analysis": {
+        "title": "Coinbase CEO'su: Kripto, Yapay Zekanın Tercih Ettiği Para Birimi Olacak",
+        "summary": "Coinbase CEO'su Brian Armstrong, kripto paraların sunduğu matematiksel kanıtlar ve garantiler sayesinde yapay zekanın tercih edeceği para birimi haline geleceğini belirtti.",
+        "why_it_matters": "Yapay zeka ajanlarının otonom işlemlerinde kripto paraların kullanılması, uzun vadeli benimseme ve işlem hacmi için güçlü bir katalizör olabilir.",
+        "impact": "positive",
+        "impact_score": 60,
+        "confidence": 85,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "MARKET"
+        ],
+        "category": "crypto",
+        "action_note": "Yapay zeka ajanları ile blokzincir ödeme entegrasyonlarına dair altyapı projeleri izlenebilir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Cointelegraph",
+      "feed_category": "crypto",
+      "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+      "description": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored.",
+      "url": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report",
+      "published_at": "2026-12-12T09:13:00+00:00",
+      "id": "c204a499d244404d5fac6daeda66bba109ab7bc1922fc6cc1a57506afa93d60c",
+      "analysis": {
+        "title": "Scaramucci: Bitcoin Fiyatı 30.000 Doların Alt Seviyelerine İnebilir",
+        "summary": "Anthony Scaramucci, Bitcoin fiyatının 30.000 doların alt bandına kadar gerileyebileceğini belirtti; raporda ayrıca kuantum ve yapay zeka sonrası yükseltmelerin araştırıldığına değinildi.",
+        "why_it_matters": "Tanınmış piyasa figürlerinin sert düşüş tahminleri, yatırımcı duyarlılığı ve satış baskısı üzerinde psikolojik etki yaratabilir.",
+        "impact": "negative",
+        "impact_score": 55,
+        "confidence": 75,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "BTC"
+        ],
+        "category": "crypto",
+        "action_note": "Aşağı yönlü fiyat projeksiyonları eşliğinde destek seviyeleri ve zincir üstü veriler temkinli izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Cointelegraph",
+      "feed_category": "crypto",
+      "title": "ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says",
+      "description": "Board looking at architecture that allows changing the cryptography algorithms frequently and easily.",
+      "url": "https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says",
+      "published_at": "2026-12-12T06:44:00+00:00",
+      "id": "3443a9d6183961ac74ce56c916a2c501e4a8ca9d232e8f9d42cb5f118f5507d3",
+      "analysis": {
+        "title": "ECB Dijital Euro İçin 'Kripto-Çeviklik' Altyapısını Değerlendiriyor",
+        "summary": "Avrupa Merkez Bankası (ECB), kriptografi algoritmalarının sık ve kolay bir şekilde değiştirilmesine olanak tanıyan 'kripto-çevik' bir dijital euro mimarisini değerlendiriyor.",
+        "why_it_matters": "Merkez bankası dijital para birimlerinin (CBDC) kuantum ve siber tehditlere karşı güncellenebilir yapıda tasarlanması, gelecekteki finansal altyapı standartlarını belirleyebilir.",
+        "impact": "neutral",
+        "impact_score": 45,
+        "confidence": 85,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "regulation",
+        "action_note": "ECB'nin dijital euro teknik mimarisi ve kriptografik standartlara ilişkin resmi yayınları izlenmeli.",
+        "alert": false
+      }
+    },
+    {
+      "source": "The Block",
+      "feed_category": "crypto",
+      "title": "Ledger confirms Bitcoin app flaw, BitGo CEO on a Satoshi coin dump, and more",
+      "description": "",
+      "url": "https://www.theblock.co/newsletters/the-daily/2026-12-12-ledger-confirms-bitcoin-app-flaw-bitgo-ceo-a-satoshi-coin-dump-more-crypto-news-455016",
+      "published_at": "2026-12-12T05:40:00+00:00",
+      "id": "99d69aae4c6dea33481f999438aa8171ad151e5d54c1ff54d00eaa46f83716fc",
+      "analysis": {
+        "title": "Ledger Bitcoin Uygulamasındaki Güvenlik Açığını Doğruladı",
+        "summary": "Ledger, Bitcoin uygulamasında bir güvenlik açığı olduğunu teyit ederken bültende BitGo CEO'sunun olası bir Satoshi cüzdanı satışına dair yorumlarına da yer verildi. Açığın kapsamı ve etkilerine dair teknik detaylar donanım cüzdanı kullanıcılarının odağında.",
+        "why_it_matters": "Donanım cüzdanlarındaki güvenlik açıkları, bireysel ve kurumsal saklama güvenliğini doğrudan tehdit ederek piyasada güven kaybı yaratabilir.",
+        "impact": "negative",
+        "impact_score": 65,
+        "confidence": 75,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "BTC"
+        ],
+        "category": "security",
+        "action_note": "Ledger cihazı ve Bitcoin uygulaması güncellemeleri resmi kanallardan kontrol edilmelidir.",
+        "alert": true
+      }
+    },
+    {
+      "source": "CoinDesk",
+      "feed_category": "crypto",
+      "title": "After AI ate the seed funding, crypto venture faces 2027 reckoning",
+      "description": "",
+      "url": "https://www.coindesk.com/business/2026/12/11/after-ai-ate-the-seed-funding-crypto-venture-faces-2027-reckoning",
+      "published_at": "2026-12-11T23:38:01+00:00",
+      "id": "bec7ef08ca2fbba27975e4a04cc8014d79fc113baede616ec2adf8b672f8e75c",
+      "analysis": {
+        "title": "Yapay Zeka Fonları Çekerken Kripto Girişim Sermayesi Zorlanıyor",
+        "summary": "Tohum yatırımların önemli ölçüde yapay zeka sektörüne kaymasının ardından kripto girişim sermayesi sektörünün ilerleyen dönemde bir hesaplaşmayla karşılaşabileceği belirtiliyor. Sermaye akışındaki bu daralma kripto ekosistemindeki yeni girişimlerin finansmanını kısıtlayabilir.",
+        "why_it_matters": "Erken aşama girişim sermayesi fonlamasının azalması, kripto projelerinin inovasyon hızını ve ekosisteme yeni likidite girişini olumsuz etkileyebilir.",
+        "impact": "negative",
+        "impact_score": 50,
+        "confidence": 70,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "ALTCOINS"
+        ],
+        "category": "crypto",
+        "action_note": "Risk sermayesi yatırımlarındaki sektörler arası kayma ve yeni proje finansman trendleri takip edilmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Cointelegraph",
+      "feed_category": "crypto",
+      "title": "US lawmaker moves to block CFTC’s prediction market framework",
+      "description": "Rep. Dina Titus is seeking to overturn the CFTC’s entire event contracts rule, arguing that it undermines state and tribal authority over sports betting.",
+      "url": "https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule",
+      "published_at": "2026-12-11T21:52:25+00:00",
+      "id": "c1699cba8d6900ce939a56d1348aefec5419bca3fecd775666cf4d1bc3392d06",
+      "analysis": {
+        "title": "ABD'li Vekil CFTC'nin Tahmin Piyasası Kuralını Engellemek İstiyor",
+        "summary": "Temsilci Dina Titus, spor bahisleri üzerinde eyalet ve yerel yönetimlerin yetkilerini zayıflattığı gerekçesiyle CFTC'nin olay sözleşmeleri kuralını yürürlükten kaldırmak için harekete geçti. Girişim, düzenlenmiş tahmin piyasası çerçevesine karşı yasal bir itiraz niteliği taşıyor.",
+        "why_it_matters": "Tahmin piyasalarına yönelik yasal kısıtlamalar, hem merkeziyetsiz hem de CFTC denetimli türev sözleşmelerin operasyonel sınırlarını daraltabilir.",
+        "impact": "negative",
+        "impact_score": 55,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "regulation",
+        "action_note": "Kongre'deki yasa tasarısının ilerleyişi ve tahmin piyasası platformlarına olası yansımaları izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Cointelegraph",
+      "feed_category": "crypto",
+      "title": "Mesh expands into Brazil with Aurex acquisition, tapping Pix payment network",
+      "description": "The US crypto payments provider is seeking regulatory approval in Brazil to facilitate cross-border transfers and merchant payments.",
+      "url": "https://cointelegraph.com/news/mesh-brazil-aurex-acquisition-pix-payment-network",
+      "published_at": "2026-12-11T21:32:38+00:00",
+      "id": "cdc5d252a8a836280f7bf9e08b83319806699fa670ed8425a9a7bbe3411d0ace",
+      "analysis": {
+        "title": "Mesh, Aurex Satın Alımıyla Brezilya ve Pix Ağına Genişliyor",
+        "summary": "ABD merkezli kripto ödeme sağlayıcısı Mesh, Aurex'i satın alarak Brezilya'nın Pix ödeme ağına erişim sağlamayı hedefliyor. Şirket, sınır ötesi transferler ve üye iş yeri ödemeleri için yerel regülatör onayını bekliyor.",
+        "why_it_matters": "Brezilya'nın geniş kullanıcı tabanına sahip Pix sistemiyle entegrasyon, kripto para tabanlı ödemelerin benimsenmesini ve sınır ötesi kullanımını hızlandırabilir.",
+        "impact": "positive",
+        "impact_score": 50,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "crypto",
+        "action_note": "Brezilya regülatöründen gelecek lisans onayı ve kripto-itibari para entegrasyonunun genişlemesi izlenmelidir.",
+        "alert": false
+      }
+    },
+    {
+      "source": "Bitcoin Magazine",
+      "feed_category": "crypto",
+      "title": "Keith McCullough: “The Mother of All Bubbles” Meets a Fed Policy Mistake",
+      "description": "&#9654; Bitcoin Magazine Keith McCullough: “The Mother of All Bubbles” Meets a Fed Policy Mistake The Fed hiked again, and Keith McCullough calls it a classic rear-view policy mistake. This post Keith McCullough: “The Mother of All Bubbles” Meets a Fed Policy Mistake first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/keith-mccullough-the-mother-of-all-bubbles-meets-a-fed-policy-mistake",
+      "published_at": "2026-12-11T21:19:38+00:00",
+      "id": "a90b4712b5e381925c04d78b4fc3b4dd16687de5f73eae413d52a0677ed05879",
+      "analysis": {
+        "title": "Keith McCullough'dan Fed'e Politika Hatası ve Balon Uyarısı",
+        "summary": "Hedgeye CEO'su Keith McCullough, Fed'in faiz artış kararını geçmişe odaklı klasik bir politika hatası olarak nitelendirdi. McCullough, bu durumun finansal piyasalardaki büyük balonları patlatma riski taşıdığını öne sürdü.",
+        "why_it_matters": "Merkez bankasının sıkılaşma adımlarının ve faiz artışlarının devam etmesi, kripto gibi riskli varlık sınıfları üzerindeki likidite baskısını artırabilir.",
+        "impact": "negative",
+        "impact_score": 60,
+        "confidence": 70,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "BTC",
+          "MARKET"
+        ],
+        "category": "macro",
+        "action_note": "Fed'in faiz patikası ve makroekonomik likidite göstergeleri kripto piyasası risk iştahı açısından takip edilmelidir.",
+        "alert": false
+      }
+    }
+  ],
+  "last_digest_date": "",
+  "updated_at": "2026-12-13T08:48:27.368123+00:00",
+  "last_run": {
+    "fetched": 21,
+    "new": 21,
+    "analyzed": 21,
+    "alerts_sent": 2,
+    "feed_errors": []
+  }
 }
