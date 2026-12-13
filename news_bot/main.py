@@ -21,7 +21,6 @@ MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "180"))
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN", "5"))
 ALERT_THRESHOLD = int(os.getenv("ALERT_THRESHOLD", "65"))
-DIGEST_HOUR_UTC = int(os.getenv("DIGEST_HOUR_UTC", "7"))
 STATUS_INTERVAL_RUNS = max(1, int(os.getenv("STATUS_INTERVAL_RUNS", "4")) )
 
 FEEDS = [
@@ -306,7 +305,7 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
 
 def analyze_in_batches(articles: list[dict[str, Any]], api_key: str, client: httpx.Client) -> list[dict[str, Any]]:
     analyzed: list[dict[str, Any]] = []
-    for offset in range(0, len(articles), 8):
+    for offset in range(0, len(articles), 16):
         analyzed.extend(analyze_with_gemini(articles[offset:offset + 8], api_key, client))
     return analyzed
 
