@@ -16,7 +16,7 @@ import httpx
 
 STATE_PATH = Path(__file__).with_name("state.json")
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "80"))
+MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "180"))
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN", "5"))
 ALERT_THRESHOLD = int(os.getenv("ALERT_THRESHOLD", "65"))
 DIGEST_HOUR_UTC = int(os.getenv("DIGEST_HOUR_UTC", "7"))
@@ -24,10 +24,10 @@ DIGEST_HOUR_UTC = int(os.getenv("DIGEST_HOUR_UTC", "7"))
 FEEDS = [
     ("Google News BIST", "bist", "https://news.google.com/rss/search?q=BIST%20OR%20%22Borsa%20%C4%B0stanbul%22%20OR%20BIST100%20hisse&hl=tr&gl=TR&ceid=TR:tr"),
     ("Google News KAP", "bist", "https://news.google.com/rss/search?q=site%3Akap.org.tr%20bildirim%20OR%20bilan%C3%A7o%20OR%20temett%C3%BC&hl=tr&gl=TR&ceid=TR:tr"),
-    ("Yahoo Finance BIST Watchlist", "bist", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=THYAO.IS,ASELS.IS,TUPRS.IS,BIMAS.IS,KCHOL.IS,AKBNK.IS,GARAN.IS,ISCTR.IS,EREGL.IS,SAHOL.IS,SISE.IS,TTKOM.IS,FROTO.IS,TCELL.IS,SASA.IS,ASTOR.IS,PGSUS.IS,ENKAI.IS,MGROS.IS,PETKM.IS&region=TR&lang=tr-TR"),
+    ("Yahoo Finance BIST Watchlist", "bist", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=THYAO.IS,ASELS.IS,TUPRS.IS,BIMAS.IS,KCHOL.IS,AKBNK.IS,GARAN.IS,ISCTR.IS,EREGL.IS,SAHOL.IS,SISE.IS,TTKOM.IS,FROTO.IS,TCELL.IS,SASA.IS,ASTOR.IS,PGSUS.IS,ENKAI.IS,MGROS.IS,PETKM.IS,TOASO.IS,ARCLK.IS,KOZAL.IS,KOZAA.IS,DOAS.IS,OYAKC.IS,HEKTS.IS,ALARK.IS,CCOLA.IS,ULKER.IS,ENJSA.IS,AEFES.IS,HALKB.IS,VAKBN.IS,TSKB.IS,TURSG.IS,ANSGR.IS,MPARK.IS,GENIL.IS,MIATK.IS,KONTR.IS,CWENE.IS,EUPWR.IS,YEOTK.IS,GESAN.IS,KLSER.IS,QUAGR.IS,CIMSA.IS,AKSEN.IS,ZOREN.IS,KRDMD.IS,BRISA.IS,TAVHL.IS,LOGO.IS,DOHOL.IS,GUBRF.IS,OTKAR.IS,VESTL.IS,VESBE.IS,PENTA.IS,TRGYO.IS,ISGYO.IS,EKGYO.IS,AGHOL.IS,SOKM.IS,TABGD.IS&region=TR&lang=tr-TR"),
     ("Google News US Markets", "us", "https://news.google.com/rss/search?q=US%20stocks%20market%20earnings%20NYSE%20Nasdaq&hl=en-US&gl=US&ceid=US:en"),
     ("Google News US Companies", "us", "https://news.google.com/rss/search?q=US%20company%20earnings%20guidance%20merger%20acquisition%20stocks&hl=en-US&gl=US&ceid=US:en"),
-    ("Yahoo Finance US Watchlist", "us", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA,AVGO,AMD,PLTR,JPM,LLY,WMT,ORCL,NFLX&region=US&lang=en-US"),
+    ("Yahoo Finance US Watchlist", "us", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA,AVGO,AMD,PLTR,JPM,LLY,WMT,ORCL,NFLX,BRK-B,COST,XOM,CVX,ABBV,UNH,PG,KO,PEP,CRM,ADBE,CSCO,IBM,QCOM,TXN,INTC,MU,AMAT,LRCX,KLAC,NOW,INTU,PANW,CRWD,SNPS,CDNS,CAT,GE,BA,HON,RTX,LMT,GS,BAC,MS,C,V,MA,AXP,DIS,HD,LOW,MCD,NKE,TMO,ISRG,MRK,PFE,AMGN,COIN,HOOD,SOFI,RBLX,UBER,ABNB,SHOP,ARM,SMCI,MSTR,TGT,UPS,FDX&region=US&lang=en-US"),
     ("Federal Reserve", "macro", "https://www.federalreserve.gov/feeds/press_all.xml"),
     ("BLS", "macro", "https://www.bls.gov/feed/bls_latest.rss"),
     ("SEC", "us_regulation", "https://www.sec.gov/news/pressreleases.rss"),
@@ -118,18 +118,22 @@ def parse_feed(xml_text: str, source: str, category: str) -> list[dict[str, Any]
     return output
 
 
-def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str]]:
+def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str], dict[str, Any]]:
     gathered = []
     errors = []
+    diagnostics = {"sources": [], "category_counts": {}}
     for source, category, url in FEEDS:
         try:
             response = client.get(url, headers={"User-Agent": USER_AGENT})
             response.raise_for_status()
-            gathered.extend(parse_feed(response.text, source, category))
+            parsed = parse_feed(response.text, source, category)
+            gathered.extend(parsed)
+            diagnostics["sources"].append({"source": source, "category": category, "fetched": len(parsed), "status": "ok"})
         except Exception as exc:
             errors.append(f"{source}: {type(exc).__name__}: {exc}")
+            diagnostics["sources"].append({"source": source, "category": category, "fetched": 0, "status": "error", "error": str(exc)[:240]})
     unique = {item["id"]: item for item in gathered}
-    cutoff = utc_now() - timedelta(hours=36)
+    cutoff = utc_now() - timedelta(hours=48)
     fresh = []
     for item in unique.values():
         try:
@@ -138,7 +142,14 @@ def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str]]:
         except ValueError:
             fresh.append(item)
     fresh.sort(key=lambda item: item["published_at"], reverse=True)
-    return fresh[:MAX_FEED_ITEMS], errors
+    limits = {"bist": 72, "us": 72, "macro": 27, "us_regulation": 9}
+    selected = []
+    for category, limit in limits.items():
+        bucket = [x for x in fresh if x["feed_category"] == category]
+        diagnostics["category_counts"][category] = {"fresh": len(bucket), "selected": min(len(bucket), limit)}
+        selected.extend(bucket[:limit])
+    selected.sort(key=lambda item: item["published_at"], reverse=True)
+    return selected[:MAX_FEED_ITEMS], errors, diagnostics
 
 
 def load_state() -> dict[str, Any]:
@@ -319,7 +330,7 @@ def run() -> None:
     state = load_state()
     seen = set(state["seen_ids"])
     with httpx.Client(timeout=httpx.Timeout(60.0, connect=15.0), follow_redirects=True) as client:
-        articles, feed_errors = fetch_news(client)
+        articles, feed_errors, feed_diagnostics = fetch_news(client)
         unseen = [article for article in articles if article["id"] not in seen]
         analyses = analyze_in_batches(unseen, gemini_key, client) if unseen else []
         alerts = sorted(
@@ -349,9 +360,11 @@ def run() -> None:
         state["last_run"] = {
             "fetched": len(articles), "new": len(unseen), "analyzed": len(analyses),
             "alerts_sent": len(alerts), "feed_errors": feed_errors[:12],
+            "feed_diagnostics": feed_diagnostics,
         }
         save_state(state)
-        print(json.dumps(state["last_run"], ensure_ascii=False))
+        print("NEWS_BOT_RUN=" + json.dumps(state["last_run"], ensure_ascii=False))
+        print("SOURCE_DIAGNOSTICS=" + json.dumps(feed_diagnostics, ensure_ascii=False))
         if feed_errors:
             print("FEED_WARNINGS=" + json.dumps(feed_errors, ensure_ascii=False))
 
