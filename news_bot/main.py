@@ -16,22 +16,23 @@ import httpx
 
 STATE_PATH = Path(__file__).with_name("state.json")
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "35"))
+MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "80"))
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN", "5"))
 ALERT_THRESHOLD = int(os.getenv("ALERT_THRESHOLD", "65"))
 DIGEST_HOUR_UTC = int(os.getenv("DIGEST_HOUR_UTC", "7"))
 
 FEEDS = [
-    ("CoinDesk", "crypto", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
-    ("Cointelegraph", "crypto", "https://cointelegraph.com/rss"),
-    ("Decrypt", "crypto", "https://decrypt.co/feed"),
-    ("Bitcoin Magazine", "crypto", "https://bitcoinmagazine.com/.rss/full/"),
-    ("The Block", "crypto", "https://www.theblock.co/rss.xml"),
+    ("Google News BIST", "bist", "https://news.google.com/rss/search?q=BIST%20OR%20%22Borsa%20%C4%B0stanbul%22%20OR%20BIST100%20hisse&hl=tr&gl=TR&ceid=TR:tr"),
+    ("Google News KAP", "bist", "https://news.google.com/rss/search?q=site%3Akap.org.tr%20bildirim%20OR%20bilan%C3%A7o%20OR%20temett%C3%BC&hl=tr&gl=TR&ceid=TR:tr"),
+    ("Yahoo Finance BIST Watchlist", "bist", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=THYAO.IS,ASELS.IS,TUPRS.IS,BIMAS.IS,KCHOL.IS,AKBNK.IS,GARAN.IS,ISCTR.IS,EREGL.IS,SAHOL.IS,SISE.IS,TTKOM.IS,FROTO.IS,TCELL.IS,SASA.IS,ASTOR.IS,PGSUS.IS,ENKAI.IS,MGROS.IS,PETKM.IS&region=TR&lang=tr-TR"),
+    ("Google News US Markets", "us", "https://news.google.com/rss/search?q=US%20stocks%20market%20earnings%20NYSE%20Nasdaq&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News US Companies", "us", "https://news.google.com/rss/search?q=US%20company%20earnings%20guidance%20merger%20acquisition%20stocks&hl=en-US&gl=US&ceid=US:en"),
+    ("Yahoo Finance US Watchlist", "us", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA,AVGO,AMD,PLTR,JPM,LLY,WMT,ORCL,NFLX&region=US&lang=en-US"),
     ("Federal Reserve", "macro", "https://www.federalreserve.gov/feeds/press_all.xml"),
     ("BLS", "macro", "https://www.bls.gov/feed/bls_latest.rss"),
-    ("SEC", "regulation", "https://www.sec.gov/news/pressreleases.rss"),
+    ("SEC", "us_regulation", "https://www.sec.gov/news/pressreleases.rss"),
 ]
-USER_AGENT = "AltcoinHunterNewsBot/1.0"
+USER_AGENT = "EquityNewsIntelligenceBot/1.0"
 
 
 def utc_now() -> datetime:
@@ -175,13 +176,13 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
     if not articles:
         return []
     prompt = (
-        "Sen deneyimli bir kripto ve makroekonomi haber analistisin. Haberleri TÜRKÇE analiz et. "
+        "Sen BIST ve ABD hisse senedi piyasalarında uzman bir finansal haber analistisin. Haberleri TÜRKÇE analiz et. Kripto varlıkları analiz etme; Borsa İstanbul, NYSE/Nasdaq hisseleri ve bu piyasaları etkileyen makro gelişmelere odaklan. "
         "Yalnızca verilen başlık/açıklamaya dayan; ayrıntı uydurma. Her haber için id alanını aynen geri ver. "
         "Her item alanları: id, title (kısa Türkçe başlık), summary (1-2 tarafsız cümle), "
         "why_it_matters, impact (positive/negative/mixed/neutral/unclear), impact_score (0-100; "
         "etkinin büyüklüğü, yön değil), confidence (0-100), timeframe (immediate/short_term/medium_term/long_term), "
-        "affected_assets (BTC, ETH, SOL, ALTCOINS, MARKET gibi; kanıt yoksa []), category "
-        "(crypto/macro/regulation/security/exchange/ETF/protocol/other), action_note (yatırım tavsiyesi olmayan "
+        "affected_assets (BIST ve ABD hisse kodları; kanıt yoksa []), market (BIST/US/BOTH/MACRO), category "
+        "(company/earnings/guidance/merger/regulation/macro/sector/market/other), action_note (yatırım tavsiyesi olmayan "
         "takip notu), alert (true/false). Söylentiyi gerçek gibi sunma; yön belirsizse unclear kullan. "
         "Yalnızca JSON döndür: {\"items\":[...]}. Haberler: "
         + json.dumps(articles, ensure_ascii=False)
@@ -257,7 +258,7 @@ def format_alert(item: dict[str, Any]) -> str:
     analysis = item["analysis"]
     assets = ", ".join(analysis["affected_assets"]) or "Belirtilmedi"
     return (
-        "ALTCOIN HUNTER | ÖNEMLİ HABER\n\n"
+        "BIST + ABD BORSA HABERİ | ÖNEMLİ GELİŞME\n\n"
         + analysis["title"] + "\n"
         + f"Etki: {analysis['impact'].upper()} | Skor: {analysis['impact_score']}/100 | Güven: {analysis['confidence']}/100\n"
         + f"Varlıklar: {assets}\nVade: {analysis['timeframe']} | Kategori: {analysis['category']}\n\n"
@@ -293,7 +294,7 @@ def build_digest(items: list[dict[str, Any]]) -> str:
         x.get("analysis", {}).get("impact_score", 0),
         x.get("analysis", {}).get("confidence", 0),
     ), reverse=True)[:12]
-    lines = ["ALTCOIN HUNTER | GÜNLÜK PİYASA ÖZETİ", "Son 24 saatte öne çıkan gelişmeler:"]
+    lines = ["BIST + ABD HİSSELERİ | GÜNLÜK PİYASA ÖZETİ", "Son 24 saatte öne çıkan gelişmeler:"]
     for item in ranked:
         analysis = item["analysis"]
         assets = ", ".join(analysis.get("affected_assets", [])) or "Genel piyasa"
