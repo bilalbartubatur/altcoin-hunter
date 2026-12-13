@@ -331,7 +331,11 @@ def run() -> None:
             send_telegram(format_alert(item), telegram_token, telegram_chat_id, client)
 
         now = utc_now()
-        recent = [item for item in state["recent_analysis"] if is_recent(item.get("published_at", ""), now - timedelta(hours=24))]
+        recent = [
+            item for item in state["recent_analysis"]
+            if item.get("feed_category") in {"bist", "us", "macro", "us_regulation"}
+            and is_recent(item.get("published_at", ""), now - timedelta(hours=24))
+        ]
         recent.extend(analyses)
         recent = recent[-100:]
         digest_date = now.date().isoformat()
