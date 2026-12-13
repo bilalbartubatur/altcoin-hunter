@@ -1,4 +1,4 @@
-from news_bot.main import article_id, canonical_url, extract_json, parse_feed
+from news_bot.main import FEEDS, article_id, canonical_url, extract_json, parse_feed
 
 
 def test_parse_rss_item():
@@ -35,3 +35,12 @@ def test_url_canonicalization_and_id_stability():
 def test_extract_json():
     parsed = extract_json('prefix {"items":[{"title":"test"}]} suffix')
     assert len(parsed["items"]) == 1
+
+
+
+def test_news_feeds_cover_bist_and_us_without_crypto_feeds():
+    categories = {category for _, category, _ in FEEDS}
+    assert "bist" in categories
+    assert "us" in categories
+    assert "macro" in categories
+    assert "crypto" not in categories
