@@ -41,7 +41,7 @@ def utc_now() -> datetime:
 def clean_text(value: str | None) -> str:
     if not value:
         return ""
-    return re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", " ", value)).strip()
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", value)).strip()
 
 
 def parse_datetime(value: str | None) -> str:
@@ -315,7 +315,7 @@ def run() -> None:
             state["last_digest_date"] = digest_date
 
         state["recent_analysis"] = recent
-        state["seen_ids"] = list(dict.fromkeys(state["seen_ids"] + [item["id"] for item in unseen]))[-3000:]
+        state["seen_ids"] = list(dict.fromkeys(state["seen_ids"] + [item["id"] for item in analyses]))[-3000:]
         state["updated_at"] = now.isoformat()
         state["last_run"] = {
             "fetched": len(articles), "new": len(unseen), "analyzed": len(analyses),
