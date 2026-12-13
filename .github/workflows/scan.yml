@@ -1,74 +1,10 @@
-name: Altcoin Hunter Scan
+name: Legacy Altcoin Scanner (manual only)
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scanner/**'
-      - 'trading_bot/**'
-      - 'config/**'
-      - 'requirements.txt'
-      - 'tests/**'
-      - 'web/**'
-      - 'docs/**'
-      - 'README.md'
-      - '.github/workflows/scan.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '*/15 * * * *'
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-concurrency:
-  group: scan-and-publish
-  cancel-in-progress: false
+  contents: read
 jobs:
-  scan:
+  legacy-scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment:
-      name: github-pages
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-      - run: pip install -r requirements.txt
-      - name: Run automated tests
-        run: pytest -q
-      - name: Run market scanner
-        run: python -m scanner.main
-      - name: Persist scan and paper data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/altcoin-hunter-output
-          cp web/latest.json web/history.json web/paper.json /tmp/altcoin-hunter-output/
-          # Scheduled/manual runs can queue on an older event SHA. Rebase generated
-          # data onto the latest main without overwriting newer scanner source files.
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard origin/main
-            cp /tmp/altcoin-hunter-output/latest.json /tmp/altcoin-hunter-output/history.json /tmp/altcoin-hunter-output/paper.json web/
-            git add web/latest.json web/history.json web/paper.json
-            if git diff --cached --quiet; then
-              echo "No generated data changes."
-              break
-            fi
-            git commit -m "[skip ci] Update scanner and paper data"
-            if git push; then
-              break
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "Could not publish generated data after 3 attempts."
-              exit 1
-            fi
-            sleep 2
-          done
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: web
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - run: echo "The scheduled scanner has been replaced by the Altcoin Hunter News Bot workflow."
