@@ -179,11 +179,13 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
         "Sen BIST ve ABD hisse senedi piyasalarında uzman bir finansal haber analistisin. Haberleri TÜRKÇE analiz et. Kripto varlıkları analiz etme; Borsa İstanbul, NYSE/Nasdaq hisseleri ve bu piyasaları etkileyen makro gelişmelere odaklan. "
         "Yalnızca verilen başlık/açıklamaya dayan; ayrıntı uydurma. Her haber için id alanını aynen geri ver. "
         "Her item alanları: id, title (kısa Türkçe başlık), summary (1-2 tarafsız cümle), "
-        "why_it_matters, impact (positive/negative/mixed/neutral/unclear), impact_score (0-100; "
-        "etkinin büyüklüğü, yön değil), confidence (0-100), timeframe (immediate/short_term/medium_term/long_term), "
-        "affected_assets (BIST ve ABD hisse kodları; kanıt yoksa []), market (BIST/US/BOTH/MACRO), category "
-        "(company/earnings/guidance/merger/regulation/macro/sector/market/other), action_note (yatırım tavsiyesi olmayan "
-        "takip notu), alert (true/false). Söylentiyi gerçek gibi sunma; yön belirsizse unclear kullan. "
+        "why_it_matters, market (BIST/US/BOTH/MACRO), affected_symbols (kanıt varsa hisse kodları, yoksa []), "
+        "impact (positive/negative/mixed/neutral/unclear), impact_score (0-100; etkinin büyüklüğü, yön değil), "
+        "confidence (0-100), timeframe (immediate/short_term/medium_term/long_term), "
+        "category (company/earnings/guidance/merger/regulation/macro/sector/market/other), "
+        "action_note (yatırım tavsiyesi olmayan takip notu), alert (true/false). "
+        "Kripto haberlerini bildirim adayı yapma. BIST şirketlerini mümkünse BIST koduyla, ABD şirketlerini ticker ile yaz. "
+        "Söylentiyi gerçek gibi sunma; yön belirsizse unclear kullan. "
         "Yalnızca JSON döndür: {\"items\":[...]}. Haberler: "
         + json.dumps(articles, ensure_ascii=False)
     )
@@ -225,7 +227,7 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
             confidence = max(0, min(100, int(item.get("confidence", 0))))
         except (TypeError, ValueError):
             score, confidence = 0, 0
-        assets = item.get("affected_assets", [])
+        assets = item.get("affected_symbols", item.get("affected_assets", []))
         if not isinstance(assets, list):
             assets = []
         output.append({
@@ -240,6 +242,7 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
                 "timeframe": str(item.get("timeframe", "unclear")),
                 "affected_assets": [str(x).upper()[:20] for x in assets[:8]],
                 "category": str(item.get("category", original["feed_category"])),
+                "market": str(item.get("market", "BIST" if original["feed_category"] == "bist" else "US" if original["feed_category"] == "us_regulation" else "MACRO" if original["feed_category"] == "macro" else "US")).upper(),
                 "action_note": clean_text(str(item.get("action_note", "")))[:400],
                 "alert": bool(item.get("alert", False)),
             },
@@ -261,7 +264,7 @@ def format_alert(item: dict[str, Any]) -> str:
         "BIST + ABD BORSA HABERİ | ÖNEMLİ GELİŞME\n\n"
         + analysis["title"] + "\n"
         + f"Etki: {analysis['impact'].upper()} | Skor: {analysis['impact_score']}/100 | Güven: {analysis['confidence']}/100\n"
-        + f"Varlıklar: {assets}\nVade: {analysis['timeframe']} | Kategori: {analysis['category']}\n\n"
+        + f"Piyasa: {analysis.get('market', 'BIST/ABD')} | Hisseler: {assets}\nVade: {analysis['timeframe']} | Kategori: {analysis['category']}\n\n"
         + f"Özet: {analysis['summary']}\n\nNeden önemli: {analysis['why_it_matters']}\n\n"
         + f"Takip: {analysis['action_note']}\n\nKaynak: {item['source']}\n{item['url']}"
     )
@@ -300,7 +303,7 @@ def build_digest(items: list[dict[str, Any]]) -> str:
         assets = ", ".join(analysis.get("affected_assets", [])) or "Genel piyasa"
         lines.append(
             f"\n• {analysis.get('title', item['title'])}\n"
-            f"  {analysis.get('impact', 'unclear').upper()} | Etki {analysis.get('impact_score', 0)}/100 | {assets}\n"
+            f"  {analysis.get('market', 'BIST/ABD')} | {analysis.get('impact', 'unclear').upper()} | Etki {analysis.get('impact_score', 0)}/100 | {assets}\n"
             f"  {analysis.get('summary', '')}\n  {item['url']}"
         )
     lines.append("\nHaber analizi; al/sat sinyali veya yatırım tavsiyesi değildir.")
