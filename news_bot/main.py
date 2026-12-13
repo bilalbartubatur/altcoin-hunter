@@ -1,0 +1,335 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlsplit, urlunsplit
+import xml.etree.ElementTree as ET
+
+import httpx
+
+STATE_PATH = Path(__file__).with_name("state.json")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "35"))
+MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN", "5"))
+ALERT_THRESHOLD = int(os.getenv("ALERT_THRESHOLD", "65"))
+DIGEST_HOUR_UTC = int(os.getenv("DIGEST_HOUR_UTC", "7"))
+
+FEEDS = [
+    ("CoinDesk", "crypto", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
+    ("Cointelegraph", "crypto", "https://cointelegraph.com/rss"),
+    ("Decrypt", "crypto", "https://decrypt.co/feed"),
+    ("Bitcoin Magazine", "crypto", "https://bitcoinmagazine.com/.rss/full/"),
+    ("The Block", "crypto", "https://www.theblock.co/rss.xml"),
+    ("Federal Reserve", "macro", "https://www.federalreserve.gov/feeds/press_all.xml"),
+    ("BLS", "macro", "https://www.bls.gov/feed/bls_latest.rss"),
+    ("SEC", "regulation", "https://www.sec.gov/news/pressreleases.rss"),
+]
+USER_AGENT = "AltcoinHunterNewsBot/1.0"
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def clean_text(value: str | None) -> str:
+    if not value:
+        return ""
+    return re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", " ", value)).strip()
+
+
+def parse_datetime(value: str | None) -> str:
+    if not value:
+        return utc_now().isoformat()
+    try:
+        parsed = parsedate_to_datetime(value)
+    except (TypeError, ValueError, OverflowError):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return utc_now().isoformat()
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).isoformat()
+
+
+def local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def child_text(element: ET.Element, names: set[str]) -> str:
+    for child in list(element):
+        if local_name(child.tag) in names:
+            return clean_text(" ".join(child.itertext()))
+    return ""
+
+
+def canonical_url(url: str) -> str:
+    try:
+        parts = urlsplit(url.strip())
+        if not parts.scheme or not parts.netloc:
+            return url.strip()
+        return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), parts.path.rstrip("/"), "", ""))
+    except ValueError:
+        return url.strip()
+
+
+def article_id(article: dict[str, Any]) -> str:
+    basis = canonical_url(article.get("url", "")) or (article.get("source", "") + "|" + article.get("title", ""))
+    return hashlib.sha256(basis.encode("utf-8")).hexdigest()
+
+
+def parse_feed(xml_text: str, source: str, category: str) -> list[dict[str, Any]]:
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return []
+    entries = [node for node in root.iter() if local_name(node.tag) in {"item", "entry"}]
+    output = []
+    for entry in entries:
+        title = child_text(entry, {"title"})
+        link = ""
+        for child in list(entry):
+            if local_name(child.tag) == "link":
+                link = child.attrib.get("href", "") or clean_text(" ".join(child.itertext()))
+                if link:
+                    break
+        summary = child_text(entry, {"description", "summary", "content", "encoded"})
+        published = child_text(entry, {"pubdate", "published", "updated", "date"})
+        if not title or not link:
+            continue
+        item = {
+            "source": source,
+            "feed_category": category,
+            "title": title[:350],
+            "description": summary[:1200],
+            "url": canonical_url(link),
+            "published_at": parse_datetime(published),
+        }
+        item["id"] = article_id(item)
+        output.append(item)
+    return output
+
+
+def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str]]:
+    gathered = []
+    errors = []
+    for source, category, url in FEEDS:
+        try:
+            response = client.get(url, headers={"User-Agent": USER_AGENT})
+            response.raise_for_status()
+            gathered.extend(parse_feed(response.text, source, category))
+        except Exception as exc:
+            errors.append(f"{source}: {type(exc).__name__}: {exc}")
+    unique = {item["id"]: item for item in gathered}
+    cutoff = utc_now() - timedelta(hours=36)
+    fresh = []
+    for item in unique.values():
+        try:
+            if datetime.fromisoformat(item["published_at"]) >= cutoff:
+                fresh.append(item)
+        except ValueError:
+            fresh.append(item)
+    fresh.sort(key=lambda item: item["published_at"], reverse=True)
+    return fresh[:MAX_FEED_ITEMS], errors
+
+
+def load_state() -> dict[str, Any]:
+    if not STATE_PATH.exists():
+        return {"seen_ids": [], "recent_analysis": [], "last_digest_date": ""}
+    try:
+        data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("state root is not an object")
+        data.setdefault("seen_ids", [])
+        data.setdefault("recent_analysis", [])
+        data.setdefault("last_digest_date", "")
+        return data
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        raise RuntimeError("news_bot/state.json is unreadable; inspect it before resetting state") from exc
+
+
+def save_state(state: dict[str, Any]) -> None:
+    temporary = STATE_PATH.with_suffix(".tmp")
+    temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary.replace(STATE_PATH)
+
+
+def extract_json(response_text: str) -> dict[str, Any]:
+    start, end = response_text.find("{"), response_text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("Gemini response did not contain JSON")
+    result = json.loads(response_text[start:end + 1])
+    if not isinstance(result, dict) or not isinstance(result.get("items"), list):
+        raise ValueError("Gemini JSON must contain an items array")
+    return result
+
+
+def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: httpx.Client) -> list[dict[str, Any]]:
+    if not articles:
+        return []
+    prompt = (
+        "Sen deneyimli bir kripto ve makroekonomi haber analistisin. Haberleri TÜRKÇE analiz et. "
+        "Yalnızca verilen başlık/açıklamaya dayan; ayrıntı uydurma. Her haber için id alanını aynen geri ver. "
+        "Her item alanları: id, title (kısa Türkçe başlık), summary (1-2 tarafsız cümle), "
+        "why_it_matters, impact (positive/negative/mixed/neutral/unclear), impact_score (0-100; "
+        "etkinin büyüklüğü, yön değil), confidence (0-100), timeframe (immediate/short_term/medium_term/long_term), "
+        "affected_assets (BTC, ETH, SOL, ALTCOINS, MARKET gibi; kanıt yoksa []), category "
+        "(crypto/macro/regulation/security/exchange/ETF/protocol/other), action_note (yatırım tavsiyesi olmayan "
+        "takip notu), alert (true/false). Söylentiyi gerçek gibi sunma; yön belirsizse unclear kullan. "
+        "Yalnızca JSON döndür: {\"items\":[...]}. Haberler: "
+        + json.dumps(articles, ensure_ascii=False)
+    )
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    response = client.post(
+        endpoint,
+        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+        json={
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
+        },
+    )
+    response.raise_for_status()
+    payload = response.json()
+    response_text = payload["candidates"][0]["content"]["parts"][0]["text"]
+    parsed = extract_json(response_text)
+    originals = {article["id"]: article for article in articles}
+    output = []
+    for item in parsed["items"]:
+        if not isinstance(item, dict) or str(item.get("id", "")) not in originals:
+            continue
+        original = originals[str(item["id"])]
+        try:
+            score = max(0, min(100, int(item.get("impact_score", 0))))
+            confidence = max(0, min(100, int(item.get("confidence", 0))))
+        except (TypeError, ValueError):
+            score, confidence = 0, 0
+        assets = item.get("affected_assets", [])
+        if not isinstance(assets, list):
+            assets = []
+        output.append({
+            **original,
+            "analysis": {
+                "title": clean_text(str(item.get("title", original["title"])))[:220],
+                "summary": clean_text(str(item.get("summary", "")))[:650],
+                "why_it_matters": clean_text(str(item.get("why_it_matters", "")))[:650],
+                "impact": str(item.get("impact", "unclear")).lower(),
+                "impact_score": score,
+                "confidence": confidence,
+                "timeframe": str(item.get("timeframe", "unclear")),
+                "affected_assets": [str(x).upper()[:20] for x in assets[:8]],
+                "category": str(item.get("category", original["feed_category"])),
+                "action_note": clean_text(str(item.get("action_note", "")))[:400],
+                "alert": bool(item.get("alert", False)),
+            },
+        })
+    return output
+
+
+def format_alert(item: dict[str, Any]) -> str:
+    analysis = item["analysis"]
+    assets = ", ".join(analysis["affected_assets"]) or "Belirtilmedi"
+    return (
+        "ALTCOIN HUNTER | ÖNEMLİ HABER\n\n"
+        + analysis["title"] + "\n"
+        + f"Etki: {analysis['impact'].upper()} | Skor: {analysis['impact_score']}/100 | Güven: {analysis['confidence']}/100\n"
+        + f"Varlıklar: {assets}\nVade: {analysis['timeframe']} | Kategori: {analysis['category']}\n\n"
+        + f"Özet: {analysis['summary']}\n\nNeden önemli: {analysis['why_it_matters']}\n\n"
+        + f"Takip: {analysis['action_note']}\n\nKaynak: {item['source']}\n{item['url']}"
+    )
+
+
+def send_telegram(message: str, token: str, chat_id: str, client: httpx.Client) -> None:
+    endpoint = f"https://api.telegram.org/bot{token}/sendMessage"
+    for offset in range(0, len(message), 3800):
+        response = client.post(endpoint, json={
+            "chat_id": chat_id, "text": message[offset:offset + 3800],
+            "disable_web_page_preview": True,
+        })
+        response.raise_for_status()
+        if not response.json().get("ok"):
+            raise RuntimeError("Telegram API rejected the message")
+
+
+def is_recent(value: str, cutoff: datetime) -> bool:
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed >= cutoff
+    except (TypeError, ValueError):
+        return False
+
+
+def build_digest(items: list[dict[str, Any]]) -> str:
+    ranked = sorted(items, key=lambda x: (
+        x.get("analysis", {}).get("impact_score", 0),
+        x.get("analysis", {}).get("confidence", 0),
+    ), reverse=True)[:12]
+    lines = ["ALTCOIN HUNTER | GÜNLÜK PİYASA ÖZETİ", "Son 24 saatte öne çıkan gelişmeler:"]
+    for item in ranked:
+        analysis = item["analysis"]
+        assets = ", ".join(analysis.get("affected_assets", [])) or "Genel piyasa"
+        lines.append(
+            f"\n• {analysis.get('title', item['title'])}\n"
+            f"  {analysis.get('impact', 'unclear').upper()} | Etki {analysis.get('impact_score', 0)}/100 | {assets}\n"
+            f"  {analysis.get('summary', '')}\n  {item['url']}"
+        )
+    lines.append("\nHaber analizi; al/sat sinyali veya yatırım tavsiyesi değildir.")
+    return "\n".join(lines)
+
+
+def run() -> None:
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    telegram_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    telegram_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not gemini_key or not telegram_token or not telegram_chat_id:
+        raise RuntimeError("GEMINI_API_KEY, TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are required")
+    state = load_state()
+    seen = set(state["seen_ids"])
+    with httpx.Client(timeout=httpx.Timeout(25.0, connect=10.0), follow_redirects=True) as client:
+        articles, feed_errors = fetch_news(client)
+        unseen = [article for article in articles if article["id"] not in seen]
+        analyses = analyze_with_gemini(unseen, gemini_key, client) if unseen else []
+        alerts = sorted(
+            [item for item in analyses if item["analysis"]["alert"] and item["analysis"]["impact_score"] >= ALERT_THRESHOLD],
+            key=lambda item: item["analysis"]["impact_score"],
+            reverse=True,
+        )[:MAX_ALERTS_PER_RUN]
+        for item in alerts:
+            send_telegram(format_alert(item), telegram_token, telegram_chat_id, client)
+
+        now = utc_now()
+        recent = [item for item in state["recent_analysis"] if is_recent(item.get("published_at", ""), now - timedelta(hours=24))]
+        recent.extend(analyses)
+        recent = recent[-100:]
+        digest_date = now.date().isoformat()
+        if now.hour == DIGEST_HOUR_UTC and state.get("last_digest_date") != digest_date and recent:
+            send_telegram(build_digest(recent), telegram_token, telegram_chat_id, client)
+            state["last_digest_date"] = digest_date
+
+        state["recent_analysis"] = recent
+        state["seen_ids"] = list(dict.fromkeys(state["seen_ids"] + [item["id"] for item in unseen]))[-3000:]
+        state["updated_at"] = now.isoformat()
+        state["last_run"] = {
+            "fetched": len(articles), "new": len(unseen), "analyzed": len(analyses),
+            "alerts_sent": len(alerts), "feed_errors": feed_errors[:12],
+        }
+        save_state(state)
+        print(json.dumps(state["last_run"], ensure_ascii=False))
+        if feed_errors:
+            print("FEED_WARNINGS=" + json.dumps(feed_errors, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    try:
+        run()
+    except Exception as exc:
+        print(f"NEWS_BOT_FAILED: {type(exc).__name__}: {exc}", file=sys.stderr)
+        raise
