@@ -219,13 +219,32 @@ def enrich_analyst_articles(articles: list[dict[str, Any]], client: httpx.Client
     return articles
 
 
+def get_feed_response(client: httpx.Client, url: str) -> httpx.Response:
+    """Fetch a feed with bounded backoff for Google News rate limits."""
+    import time
+
+    is_google_news = "news.google.com" in url
+    for attempt in range(3 if is_google_news else 1):
+        response = client.get(
+            url,
+            headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"},
+            timeout=httpx.Timeout(20.0, connect=8.0),
+        )
+        if response.status_code == 429 and is_google_news and attempt < 2:
+            time.sleep(5 * (attempt + 1))
+            continue
+        response.raise_for_status()
+        return response
+    raise RuntimeError("Feed request exhausted retry attempts")
+
+
 def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str], dict[str, Any]]:
     gathered = []
     errors = []
     diagnostics = {"sources": [], "category_counts": {}}
     for source, category, url in FEEDS:
         try:
-            response = client.get(url, headers={"User-Agent": USER_AGENT}, timeout=httpx.Timeout(20.0, connect=8.0))
+            response = get_feed_response(client, url)
             response.raise_for_status()
             parsed = parse_feed(response.text, source, category)
             gathered.extend(parsed)
