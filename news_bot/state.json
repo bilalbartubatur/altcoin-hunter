@@ -2224,14 +2224,16 @@
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-14T11:28:15.464362+00:00",
+  "updated_at": "2026-12-14T13:01:35.561375+00:00",
   "last_run": {
-    "fetched": 39,
-    "new": 2,
-    "analyzed": 2,
-    "alerts_sent": 1,
+    "fetched": 47,
+    "new": 31,
+    "analyzed": 0,
+    "alerts_sent": 0,
     "feed_errors": [],
-    "analysis_errors": [],
+    "analysis_errors": [
+      "Gemini batch 1: ReadTimeout: The read operation timed out"
+    ],
     "feed_diagnostics": {
       "sources": [
         {
@@ -2255,7 +2257,7 @@
         {
           "source": "Google News BIST Analyst Reports",
           "category": "analyst_bist",
-          "fetched": 61,
+          "fetched": 62,
           "status": "ok"
         },
         {
@@ -2267,7 +2269,7 @@
         {
           "source": "BIST Public Target Price Updates",
           "category": "analyst_bist",
-          "fetched": 72,
+          "fetched": 71,
           "status": "ok"
         },
         {
@@ -2285,7 +2287,7 @@
         {
           "source": "Google News US Analyst Actions",
           "category": "analyst_us",
-          "fetched": 100,
+          "fetched": 96,
           "status": "ok"
         },
         {
@@ -2309,7 +2311,7 @@
         {
           "source": "Google News US Companies",
           "category": "us",
-          "fetched": 91,
+          "fetched": 94,
           "status": "ok"
         },
         {
@@ -2339,8 +2341,8 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 11,
-          "selected": 11
+          "fresh": 10,
+          "selected": 10
         },
         "us": {
           "fresh": 25,
@@ -2351,8 +2353,8 @@
           "selected": 2
         },
         "analyst_us": {
-          "fresh": 1,
-          "selected": 1
+          "fresh": 10,
+          "selected": 10
         },
         "macro": {
           "fresh": 0,
@@ -2363,7 +2365,13 @@
           "selected": 0
         }
       },
-      "duplicate_headlines_removed": 36
+      "duplicate_headlines_removed": 15
+    },
+    "analyst_profile_stats": {
+      "symbols_checked": 0,
+      "profiles_found": 0,
+      "provider_records": 0,
+      "midas_reports": 0
     }
   },
   "seen_titles": [
@@ -2438,5 +2446,6 @@
     "Stocks start week firmer on tech boost",
     "Trade Officials Probe Battery Imports. Tesla’s Megapack Business Has a Big Problem"
   ],
-  "run_count": 8
+  "run_count": 9,
+  "analyst_profiles": {}
 }
