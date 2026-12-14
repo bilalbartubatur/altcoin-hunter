@@ -282,7 +282,7 @@ def test_alert_format_includes_action_view_and_analyst_summary():
     message = format_alert(item)
     assert "MODEL GÖRÜŞÜ: AL" in message
     assert "ANALİST RAPORU / TAVSİYESİ" in message
-    assert "Hedef fiyat: 450" in message
+    assert "Yeni hedef fiyat: 450" in message
     assert "Midas notunda" in message
 
 
