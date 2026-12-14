@@ -284,3 +284,35 @@ def test_alert_format_includes_action_view_and_analyst_summary():
     assert "ANALİST RAPORU / TAVSİYESİ" in message
     assert "Hedef fiyat: 450" in message
     assert "Midas notunda" in message
+
+
+def test_same_stock_analyst_report_is_attached_to_news_alert():
+    from news_bot.main import attach_matching_analyst_reports
+
+    news = {
+        "id": "news-1",
+        "feed_category": "bist",
+        "analysis": {
+            "affected_assets": ["THYAO"],
+            "analyst_summary": "Rapor bulunamadı.",
+            "analyst_data": {},
+        },
+    }
+    report = {
+        "id": "report-1",
+        "feed_category": "analyst_bist",
+        "published_at": "2026-12-14T09:00:00+00:00",
+        "title": "THYAO hedef fiyat raporu",
+        "url": "https://example.com/thy-report",
+        "analysis": {
+            "affected_assets": ["THYAO"],
+            "title": "THYAO için hedef fiyat güncellendi",
+            "summary": "Kurum hedef fiyatını yükseltti.",
+            "analyst_summary": "12 aylık hedef fiyat yukarı çekildi.",
+            "analyst_data": {"firm": "Örnek Yatırım", "target_price": 450},
+        },
+    }
+    result = attach_matching_analyst_reports([news], [report])
+    assert "THYAO için hedef fiyat güncellendi" in result[0]["analysis"]["analyst_summary"]
+    assert "https://example.com/thy-report" in result[0]["analysis"]["analyst_summary"]
+    assert result[0]["analysis"]["analyst_data"]["firm"] == "Örnek Yatırım"
