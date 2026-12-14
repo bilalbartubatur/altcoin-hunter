@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 
 import httpx
 
@@ -29,6 +30,8 @@ FEEDS = [
     ("Google News BIST Analyst Reports", "analyst_bist", "https://news.google.com/rss/search?q=BIST%20hisse%20hedef%20fiyat%20analist%20raporu%20arac%C4%B1%20kurum&hl=tr&gl=TR&ceid=TR:tr"),
     ("BIST Broker Research Reports", "analyst_bist", "https://news.google.com/rss/search?q=(site%3Aisyatirim.com.tr%20OR%20site%3Aakyatirim.com.tr%20OR%20site%3Agarantibbvayatirim.com.tr%20OR%20site%3Agedik.com)%20(hisse%20raporu%20OR%20hedef%20fiyat%20OR%20model%20portf%C3%B6y)&hl=tr&gl=TR&ceid=TR:tr"),
     ("BIST Public Target Price Updates", "analyst_bist", "https://news.google.com/rss/search?q=BIST%20hedef%20fiyat%20g%C3%BCncelleme%20OR%20arac%C4%B1%20kurum%20%C5%9Firket%20raporu%20OR%20model%20portf%C3%B6y&hl=tr&gl=TR&ceid=TR:tr"),
+    ("Midas Analist Notları", "analyst_bist", "https://news.google.com/rss/search?q=site%3Agetmidas.com%2Fmidas-kulaklari%2Fanalist-notlari%20hisse%20OR%20sektor%20OR%20hedef%20fiyat&hl=tr&gl=TR&ceid=TR:tr"),
+    ("Midas Analist Tavsiyeleri ve Hedef Fiyatlar", "analyst_bist", "https://news.google.com/rss/search?q=site%3Agetmidas.com%2Fmidas-kulaklari%2Fbultenler%2Fanalist-tavsiyeleri-hedef-fiyat-tahminleri%20hedef%20fiyat%20analist&hl=tr&gl=TR&ceid=TR:tr"),
     ("Google News US Analyst Actions", "analyst_us", "https://news.google.com/rss/search?q=US%20stocks%20analyst%20price%20target%20upgrade%20downgrade%20rating&hl=en-US&gl=US&ceid=US:en"),
     ("US Free Analyst Rating Pages", "analyst_us", "https://news.google.com/rss/search?q=(site%3Astockanalysis.com%20OR%20site%3Amarketbeat.com%20OR%20site%3Ayahoo.com%2Ffinance)%20analyst%20rating%20price%20target%20upgrade%20downgrade&hl=en-US&gl=US&ceid=US:en"),
     ("US Analyst Estimate Revisions", "analyst_us", "https://news.google.com/rss/search?q=US%20stocks%20analyst%20EPS%20estimate%20revision%20revenue%20forecast%20consensus&hl=en-US&gl=US&ceid=US:en"),
@@ -162,6 +165,58 @@ def parse_feed(xml_text: str, source: str, category: str) -> list[dict[str, Any]
         item["id"] = article_id(item)
         output.append(item)
     return output
+
+
+class ArticleTextParser(HTMLParser):
+    """Extract readable article headings and paragraphs without external dependencies."""
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.capture_depth = 0
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in {"script", "style", "noscript", "svg"}:
+            self.skip_depth += 1
+        elif not self.skip_depth and tag in {"article", "main", "p", "h1", "h2", "h3", "li"}:
+            self.capture_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in {"script", "style", "noscript", "svg"} and self.skip_depth:
+            self.skip_depth -= 1
+        elif not self.skip_depth and tag in {"article", "main", "p", "h1", "h2", "h3", "li"} and self.capture_depth:
+            self.capture_depth -= 1
+            self.parts.append(" ")
+
+    def handle_data(self, data: str) -> None:
+        if self.capture_depth and not self.skip_depth:
+            value = clean_text(data)
+            if value:
+                self.parts.append(value)
+
+
+def enrich_analyst_articles(articles: list[dict[str, Any]], client: httpx.Client, limit: int = 28) -> list[dict[str, Any]]:
+    """Fetch full public report/article text for a bounded number of analyst items."""
+    candidates = [a for a in articles if a.get("feed_category") in {"analyst_bist", "analyst_us"}][:limit]
+    for article in candidates:
+        try:
+            response = client.get(
+                article["url"],
+                headers={"User-Agent": USER_AGENT},
+                timeout=httpx.Timeout(18.0, connect=8.0),
+            )
+            response.raise_for_status()
+            parser = ArticleTextParser()
+            parser.feed(response.text[:1_500_000])
+            body = clean_text(" ".join(parser.parts))
+            if len(body) >= 250:
+                article["description"] = (article.get("description", "") + "\n\nRAPOR/HABER METNİ: " + body[:6500])[:7800]
+                article["full_text_fetched"] = True
+            else:
+                article["full_text_fetched"] = False
+        except Exception:
+            article["full_text_fetched"] = False
+    return articles
 
 
 def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str], dict[str, Any]]:
