@@ -453,7 +453,7 @@ def format_alert(item: dict[str, Any]) -> str:
     analyst = analysis.get("analyst_data") or {}
     labels = [
         ("firm", "Kurum"), ("action", "Aksiyon"), ("rating", "Tavsiye"),
-        ("target_price", "Hedef fiyat"), ("previous_target_price", "Önceki hedef fiyat"),
+        ("target_price", "Yeni hedef fiyat"), ("previous_target_price", "Önceki hedef fiyat"),
         ("currency", "Para birimi"), ("horizon", "Hedef vade"), ("analyst_count", "Analist sayısı"),
     ]
     analyst_lines = [f"• {label}: {analyst[key]}" for key, label in labels if analyst.get(key) is not None]
@@ -472,7 +472,7 @@ def format_alert(item: dict[str, Any]) -> str:
         f"MODEL GÖRÜŞÜ: {recommendation}\n"
         f"Gerekçe: {analysis.get('recommendation_reason', '')}\n"
         f"Vade: {analysis.get('recommendation_horizon', analysis.get('timeframe', 'belirsiz'))} | Güven: {analysis.get('recommendation_confidence', analysis['confidence'])}/100\n\n"
-        f"ANALİST RAPORU / TAVSİYESİ\n{analysis.get('analyst_summary', 'Güncel doğrulanabilir rapor bulunamadı.')}\n"
+        f"ANALİST RAPORU / TAVSİYESİ (ANALİST DETAYI)\n{analysis.get('analyst_summary', 'Güncel doğrulanabilir rapor bulunamadı.')}\n"
         f"{analyst_section}\n\n"
         f"TAKİP EDİLECEK NOKTA\n{analysis['action_note']}\n\n"
         f"KAYNAK: {item['source']}\n"
