@@ -335,3 +335,100 @@ def test_google_news_feed_retries_rate_limit(monkeypatch):
     response = get_feed_response(Client(), "https://news.google.com/rss")
     assert response.status_code == 200
     assert responses == []
+
+
+def test_bist_analyst_profile_reads_public_consensus_and_broker_rating():
+    from news_bot.analyst_data import fetch_analyst_profile
+
+    class Response:
+        def __init__(self, text):
+            self.text = text
+        def raise_for_status(self):
+            return None
+
+    class Client:
+        def get(self, url, **kwargs):
+            if "borsahedef.app" in url:
+                return Response("""
+                    <main><h1>THYAO hedef fiyat</h1>
+                    Konsensüs hedef ₺450,61
+                    Kurum sayısı 48
+                    En yüksek hedef ₺585,00
+                    En düşük hedef ₺300,00
+                    39 tanesi Al, 7 tanesi Tut, 0 tanesi Sat
+                    Son güncelleme 10.12.2026
+                    </main>
+                """)
+            if "isyatirim.com.tr" in url:
+                return Response("""
+                    <table><tr><td>THYAO</td><td>AL</td><td>420,00</td>
+                    <td>25,0</td><td>11.12.2026</td></tr></table>
+                """)
+            if "getmidas.com" in url:
+                return Response("<html><main>THYAO araştırma notu</main></html>")
+            raise AssertionError(url)
+
+    profile = fetch_analyst_profile(Client(), "THYAO", "BIST")
+    assert profile is not None
+    consensus = next(x for x in profile["providers"] if x["provider"] == "Borsa Hedef")
+    assert consensus["target_price"] == 450.61
+    assert consensus["analyst_count"] == 48
+    assert consensus["buy_count"] == 39
+    broker = next(x for x in profile["providers"] if x["provider"] == "İş Yatırım")
+    assert broker["rating"] == "AL"
+    assert broker["target_price"] == 420.0
+
+
+def test_us_analyst_profile_reads_marketbeat_consensus():
+    from news_bot.analyst_data import fetch_analyst_profile
+
+    class Response:
+        text = """
+            <h1>Tesla Forecast</h1>
+            Consensus Rating Hold
+            Based on 41 Analyst Ratings
+            Sell 3 Hold 17 Buy 21
+            Consensus Price Target $423.54
+        """
+        def raise_for_status(self):
+            return None
+
+    class Client:
+        def get(self, url, **kwargs):
+            if "marketbeat.com" not in url:
+                raise AssertionError(url)
+            return Response()
+
+    profile = fetch_analyst_profile(Client(), "TSLA", "US")
+    assert profile is not None
+    consensus = profile["providers"][0]
+    assert consensus["consensus_rating"] == "Hold"
+    assert consensus["target_price"] == 423.54
+    assert consensus["analyst_count"] == 41
+    assert consensus["buy_count"] == 21
+    assert consensus["hold_count"] == 17
+    assert consensus["sell_count"] == 3
+
+
+def test_analyst_profile_formatter_shows_source_and_consensus():
+    from news_bot.analyst_data import format_analyst_profile
+
+    rendered = format_analyst_profile({
+        "symbol": "TSLA",
+        "providers": [{
+            "provider": "MarketBeat",
+            "consensus_rating": "Hold",
+            "target_price": 423.54,
+            "currency": "USD",
+            "analyst_count": 41,
+            "buy_count": 21,
+            "hold_count": 17,
+            "sell_count": 3,
+            "url": "https://example.com/tsla",
+        }],
+        "reports": [],
+    })
+    assert "Hold" in rendered
+    assert "423.54 USD" in rendered
+    assert "AL/TUT/SAT 21/17/3" in rendered
+    assert "https://example.com/tsla" in rendered
