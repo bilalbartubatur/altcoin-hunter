@@ -1897,117 +1897,36 @@
           "analyst_count": null
         }
       }
-    },
-    {
-      "source": "BIST Public Target Price Updates",
-      "feed_category": "analyst_bist",
-      "title": "13 Hisse İçin Hedef Fiyat Güncellendi: THYAO, ASELS, FROTO Ve KCHOL Listede - Finans Hattı",
-      "description": "13 Hisse İçin Hedef Fiyat Güncellendi: THYAO, ASELS, FROTO Ve KCHOL Listede &nbsp;&nbsp; Finans Hattı",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR0Q4c2VvVV96dldjbEp4QTNQWldVd2hwQWowNEJud1BwTFFERnpNUWpGV3BqTTZMRS0zZjAzX0pDb2U4b2IxcDc3cXR3dUstbnNKRlpNaHYzelVRbDFaWW1SOTB4eGxkM2Y0T0hfbjAtamJmUGpTNWpBMUo5WU9IYmlxM2VNeFh1SjRJcG5oMFQ0b1JndGYyc1RYeEt2Zw",
-      "published_at": "2026-12-13T10:08:09+00:00",
-      "id": "ca74f171cccf47072e38aeae2bbb3a21571d3b228dedb70aa2301d1421383161",
-      "full_text_fetched": false,
-      "analysis": {
-        "title": "13 BIST Hissesi İçin Hedef Fiyat Güncellemeleri",
-        "summary": "THYAO, ASELS, FROTO ve KCHOL'ün de aralarında bulunduğu 13 Borsa İstanbul hissesi için hedef fiyat güncellemesi yapıldığı bildirildi.",
-        "why_it_matters": "Önde gelen sanayi ve havacılık hisselerindeki hedef fiyat değişiklikleri ilgili şirketlerin piyasa değerlemelerini etkileyebilir.",
-        "impact": "unclear",
-        "impact_score": 40,
-        "confidence": 50,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "THYAO",
-          "ASELS",
-          "FROTO",
-          "KCHOL"
-        ],
-        "category": "analyst_report",
-        "market": "BIST",
-        "action_note": "13 hisse için yayımlanan hedef fiyatların hangi kurumlarca verildiği ve yukarı/aşağı revizyon dağılımı kontrol edilmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber 13 şirketi toplu liste halinde sunmakta olup hangi hisse için hangi hedef fiyat ve önerinin verildiği kaynak metinde belirtilmemiştir. Kalite kuralları gereği doğrulanabilir somut veri olmadan işlem yapılamaz.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Google News US Analyst Actions",
-      "feed_category": "analyst_us",
-      "title": "Notable analyst calls this week: Netflix, Target and Uber among key downgrades - TradingView",
-      "description": "Notable analyst calls this week: Netflix, Target and Uber among key downgrades &nbsp;&nbsp; TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNNTdpQUZ4TGswZkc0UkprR1BibXJKWWZ2cG9CUVQ4dm80U0RURXpiUVI4dWpxUGpzWHIwQ2IyNE0xbC1RXzJlRF9kNDZSMVN5NGRSSmR4dlVSQmRtQjdfWG54YmR0MElUbVh2UFBzbFl5ODJHNGtiMnFZNGoyLS1BODd6c0hueXkzWkFZdElWQ092THk0a0VQZ3VlV28xSFRvV1d0U3RzYXlobTkxSndpbXBMajgzOERsakNZcWxUc3ZiYlRIOUg2dmJJSXBPdmlTd0dmRlF3",
-      "published_at": "2026-12-12T15:05:29+00:00",
-      "id": "016fa1e77d60462647d28669e77d91ec37f2fb9affdc1ee4b732db4af67220f5",
-      "full_text_fetched": false,
-      "analysis": {
-        "title": "Netflix, Target ve Uber İçin Analist Notu İndirimleri",
-        "summary": "Haftalık analist değerlendirmelerinde Netflix, Target ve Uber hisselerinin tavsiyelerinde not indirimleri (downgrade) öne çıktı.",
-        "why_it_matters": "Kurumsal aracı kurumların not indirimleri ilgili şirketlerin kısa vadeli hisse performansları üzerinde baskı yaratabilir.",
-        "impact": "negative",
-        "impact_score": 60,
-        "confidence": 65,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "NFLX",
-          "TGT",
-          "UBER"
-        ],
-        "category": "rating_change",
-        "market": "US",
-        "action_note": "Not indirimini yapan kurumlar, indirilen yeni tavsiyeler ve hisse başı hedef fiyatlar doğrulanmalı.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber üç şirketi içeren haftalık bir derleme olup analist kurumunun adı ve spesifik gerekçeler metinde detaylandırılmamıştır. Bireysel hisse bazlı işlem öncesinde kurum raporunun teyidi gerekir.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 60,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": "downgrade",
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-14T11:23:23.687036+00:00",
+  "updated_at": "2026-12-14T11:24:18.690066+00:00",
   "last_run": {
-    "fetched": 37,
-    "new": 30,
-    "analyzed": 30,
-    "alerts_sent": 3,
-    "feed_errors": [],
+    "fetched": 29,
+    "new": 0,
+    "analyzed": 0,
+    "alerts_sent": 0,
+    "feed_errors": [
+      "Google News BIST: HTTPStatusError: Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=BIST%20OR%20%22Borsa%20%C4%B0stanbul%22%20OR%20BIST100%20hisse&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+      "Google News KAP: HTTPStatusError: Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=site%3Akap.org.tr%20bildirim%20OR%20bilan%C3%A7o%20OR%20temett%C3%BC&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+      "BIST Public Target Price Updates: HTTPStatusError: Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=BIST%20hedef%20fiyat%20g%C3%BCncelleme%20OR%20arac%C4%B1%20kurum%20%C5%9Firket%20raporu%20OR%20model%20portf%C3%B6y&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+    ],
     "analysis_errors": [],
     "feed_diagnostics": {
       "sources": [
         {
           "source": "Google News BIST",
           "category": "bist",
-          "fetched": 100,
-          "status": "ok"
+          "fetched": 0,
+          "status": "error",
+          "error": "Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=BIST%20OR%20%22Borsa%20%C4%B0stanbul%22%20OR%20BIST100%20hisse&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/docs/W"
         },
         {
           "source": "Google News KAP",
           "category": "bist",
-          "fetched": 100,
-          "status": "ok"
+          "fetched": 0,
+          "status": "error",
+          "error": "Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=site%3Akap.org.tr%20bildirim%20OR%20bilan%C3%A7o%20OR%20temett%C3%BC&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/"
         },
         {
           "source": "Yahoo Finance BIST Watchlist",
@@ -2018,7 +1937,7 @@
         {
           "source": "Google News BIST Analyst Reports",
           "category": "analyst_bist",
-          "fetched": 61,
+          "fetched": 62,
           "status": "ok"
         },
         {
@@ -2030,8 +1949,9 @@
         {
           "source": "BIST Public Target Price Updates",
           "category": "analyst_bist",
-          "fetched": 72,
-          "status": "ok"
+          "fetched": 0,
+          "status": "error",
+          "error": "Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=BIST%20hedef%20fiyat%20g%C3%BCncelleme%20OR%20arac%C4%B1%20kurum%20%C5%9Firket%20raporu%20OR%20model%20portf%C3%B6y&hl=tr&gl=TR&ceid=TR:tr'\nFor more informat"
         },
         {
           "source": "Midas Analist Notları",
@@ -2072,7 +1992,7 @@
         {
           "source": "Google News US Companies",
           "category": "us",
-          "fetched": 90,
+          "fetched": 92,
           "status": "ok"
         },
         {
@@ -2102,12 +2022,12 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 10,
-          "selected": 10
+          "fresh": 1,
+          "selected": 1
         },
         "us": {
-          "fresh": 24,
-          "selected": 24
+          "fresh": 25,
+          "selected": 25
         },
         "analyst_bist": {
           "fresh": 2,
@@ -2126,7 +2046,7 @@
           "selected": 0
         }
       },
-      "duplicate_headlines_removed": 6
+      "duplicate_headlines_removed": 29
     }
   },
   "seen_titles": [
@@ -2193,5 +2113,5 @@
     "13 Hisse İçin Hedef Fiyat Güncellendi: THYAO, ASELS, FROTO Ve KCHOL Listede - Finans Hattı",
     "Notable analyst calls this week: Netflix, Target and Uber among key downgrades - TradingView"
   ],
-  "run_count": 5
+  "run_count": 6
 }
