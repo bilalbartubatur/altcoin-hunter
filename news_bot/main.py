@@ -224,14 +224,14 @@ def get_feed_response(client: httpx.Client, url: str) -> httpx.Response:
     import time
 
     is_google_news = "news.google.com" in url
-    for attempt in range(3 if is_google_news else 1):
+    for attempt in range(2 if is_google_news else 1):
         response = client.get(
             url,
             headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"},
-            timeout=httpx.Timeout(20.0, connect=8.0),
+            timeout=httpx.Timeout(12.0, connect=5.0),
         )
-        if response.status_code == 429 and is_google_news and attempt < 2:
-            time.sleep(5 * (attempt + 1))
+        if response.status_code == 429 and is_google_news and attempt < 1:
+            time.sleep(4)
             continue
         response.raise_for_status()
         return response
