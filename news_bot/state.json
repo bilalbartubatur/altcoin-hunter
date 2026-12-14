@@ -758,86 +758,13 @@
         "action_note": "Emeklilik fonlarının net alım yaptığı hisselerde kurumsal ilgi devamlılığı izlenmeli.",
         "alert": false
       }
-    },
-    {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Borsa İstanbul duyurdu: 12 hisseye tedbir kararı! İşte işlem kısıtlaması getirilen hisseler - Ekonomim",
-      "description": "Borsa İstanbul duyurdu: 12 hisseye tedbir kararı! İşte işlem kısıtlaması getirilen hisseler &nbsp;&nbsp; Ekonomim",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQV1dkRnM3TzF4TW92bjIwOF9ocWE5WDFMU3RDeXh6OE5tTzRfZ0NUQjRONXZ0UGlvb09rOHVBQy14OXFrMTRuNWJMOHlaS2pmZm1FMVhTUERCbkNOZTFjdWJ5blEtUGF3MU4yTFc5eHNzQ2tnYlR2RnpsWGVNTnFnN1BCSkZRVDMzMzM4QzFLOHhXZWdjOTJPZ2lOSHVzWEdyWjRQbFdLZVFKX2pRTy1IRktTejA0ZEJOWXhiSjVROWR3QzdiUUZnSEV3a0RycE1JRUhQbm43aDdJdXZUUGFSOXpR",
-      "published_at": "2026-12-13T10:46:09+00:00",
-      "id": "7b5b7979b87d7e22804e75dd2a19755f204c5983cbf24b6cb43598fdd5f94753",
-      "analysis": {
-        "title": "Borsa İstanbul'dan 12 Hisseye Yeni İşlem Tedbirleri",
-        "summary": "Borsa İstanbul, volatilite bazlı tedbir sistemi kapsamında 12 hisseye yönelik çeşitli işlem kısıtlamaları getirdiğini duyurdu.",
-        "why_it_matters": "Kredili işlem yasağı ve brüt takas gibi kısıtlamalar, ilgili paylardaki spekülatif hareketleri ve likiditeyi sınırlandırabilir.",
-        "impact": "negative",
-        "impact_score": 60,
-        "confidence": 90,
-        "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "regulation",
-        "market": "BIST",
-        "action_note": "Kısıtlama getirilen hisselerde işlem hacmi ve fiyat oynaklığı takip edilmeli.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "21 Hisse Özel Emir İşlemi: TUPRS, ASELS, FROTO Öne Çıktı - Finans Hattı",
-      "description": "21 Hisse Özel Emir İşlemi: TUPRS, ASELS, FROTO Öne Çıktı &nbsp;&nbsp; Finans Hattı",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNaXZfdVEwYV9ySjYtUVdkQjB5X1BOMGtYN01SYlBmR3FMd1NyUEJ2LWNrOUliNXFZajVVeXpqYjVSTFJURnZCMkt6cDNJcElzcjV1UzdzMTVnOVIwRGFlUUI1SWhXXzkwRDVnaFJTdTltWWNzTGRfaXFGOVJjRnBnS1NnaVQ",
-      "published_at": "2026-12-13T10:37:42+00:00",
-      "id": "593c5d7f025473228dae0f2e215ed2c90b3e536931e8b3777a840320405ee309",
-      "analysis": {
-        "title": "21 Hissede Özel Emir İşlemi: TUPRS, ASELS ve FROTO Öne Çıktı",
-        "summary": "Borsa İstanbul'da gerçekleşen özel emir işlemlerinde Tüpraş, Aselsan ve Ford Otosan hisseleri yüksek hacimleriyle dikkat çekti.",
-        "why_it_matters": "Özel emir işlemleri büyük kurumsal veya blok yatırımcı el değiştirmelerine işaret edebilir ve tahta likiditesini yansıtır.",
-        "impact": "positive",
-        "impact_score": 55,
-        "confidence": 85,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "TUPRS",
-          "ASELS",
-          "FROTO"
-        ],
-        "category": "company",
-        "market": "BIST",
-        "action_note": "TUPRS, ASELS ve FROTO hisselerindeki blok işlemler sonrası takas dağılımı izlenmeli.",
-        "alert": false
-      }
-    },
-    {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Borsa İstanbul duyurdu: 12 hisseye tedbir geldi! Bir ay boyunca işlem kısıtlaması - CNBC-e",
-      "description": "Borsa İstanbul duyurdu: 12 hisseye tedbir geldi! Bir ay boyunca işlem kısıtlaması &nbsp;&nbsp; CNBC-e",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPN3hmWGJtWkVMUEFMd29faTdvU3V3cVdhaHlNS3FmOGdWYWhucm1qbjRKa2hDcDlpcjhtM1JCLUhsaFJfM1o2VTM5eEFzMUtsTGk5ZG54NDFCUXJWaFpMZXlzM2xTaklpYXdOU1paSThLOW9kSWo3T1dMWGkxaGJwaXF3SERwTkJSNjdYS19BQjB5Z3dxYzd3dHBzTmFXYVdJenA0SVZfaFFKcjFudXpOS25HcWs",
-      "published_at": "2026-12-13T10:19:56+00:00",
-      "id": "297b72bc737a3cf81bd063bcc027fff825560bbb3e967bfdc5ce1d37785d2af6",
-      "analysis": {
-        "title": "Borsa İstanbul'da 12 Hisseye Bir Ay Süreyle Kısıtlama",
-        "summary": "Borsa İstanbul tarafından alınan karar doğrultusunda 12 pay senedine bir ay süresince geçerli olacak işlem kısıtlaması getirildi.",
-        "why_it_matters": "Bir ay sürecek tedbirler piyasa katılımcılarının pozisyon alma esnekliğini azaltarak hacim daralmasına yol açabilir.",
-        "impact": "negative",
-        "impact_score": 60,
-        "confidence": 90,
-        "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "regulation",
-        "market": "BIST",
-        "action_note": "Kısıtlamaların yürürlüğe girdiği tarihten itibaren ilgili hisselerdeki derinlik seviyeleri takip edilmeli.",
-        "alert": false
-      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-14T10:06:00.339051+00:00",
+  "updated_at": "2026-12-14T10:58:44.228969+00:00",
   "last_run": {
-    "fetched": 35,
-    "new": 27,
+    "fetched": 37,
+    "new": 28,
     "analyzed": 0,
     "alerts_sent": 0,
     "feed_errors": [],
@@ -867,7 +794,7 @@
         {
           "source": "Google News BIST Analyst Reports",
           "category": "analyst_bist",
-          "fetched": 62,
+          "fetched": 61,
           "status": "ok"
         },
         {
@@ -897,7 +824,7 @@
         {
           "source": "US Analyst Estimate Revisions",
           "category": "analyst_us",
-          "fetched": 92,
+          "fetched": 91,
           "status": "ok"
         },
         {
@@ -909,13 +836,13 @@
         {
           "source": "Google News US Companies",
           "category": "us",
-          "fetched": 88,
+          "fetched": 89,
           "status": "ok"
         },
         {
           "source": "Yahoo Finance US Watchlist",
           "category": "us",
-          "fetched": 20,
+          "fetched": 19,
           "status": "ok"
         },
         {
@@ -939,8 +866,8 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 8,
-          "selected": 8
+          "fresh": 10,
+          "selected": 10
         },
         "us": {
           "fresh": 24,
@@ -963,7 +890,7 @@
           "selected": 0
         }
       },
-      "duplicate_headlines_removed": 7
+      "duplicate_headlines_removed": 8
     }
   },
   "seen_titles": [
@@ -1000,5 +927,5 @@
     "India's $814 billion stock market comeback faces fresh tests in 2027 - Business Standard",
     "US investors seek balm in tech earnings after rocky week | Gulf Times - Gulf Times"
   ],
-  "run_count": 3
+  "run_count": 4
 }
