@@ -384,11 +384,24 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
             assets = []
         analyst_data = normalize_analyst_data(item.get("analyst_data"))
         category = str(item.get("category", original["feed_category"]))
+        recommendation_confidence_raw = item.get("recommendation_confidence", confidence)
+        recommendation_confidence = (
+            max(0, min(100, int(recommendation_confidence_raw)))
+            if str(recommendation_confidence_raw).lstrip("-").isdigit() else confidence
+        )
+        recommendation = str(item.get("recommendation", "TUT")).upper()
+        if recommendation not in {"AL", "TUT", "SAT"}:
+            recommendation = "TUT"
+        if len(assets) != 1 or recommendation_confidence < 60:
+            recommendation = "TUT"
         alert = bool(item.get("alert", False))
         # Analyst-action alerts require a named brokerage, a named action and one clearly identified stock.
         # This blocks vague multi-stock weekly roundups from being presented as verified downgrades.
         if category in {"analyst_report", "rating_change", "target_price"}:
-            if not analyst_data.get("firm") or not analyst_data.get("action") or len(assets) != 1:
+            is_midas_research = str(original.get("source", "")).startswith("Midas ")
+            if len(assets) != 1 or (
+                not is_midas_research and (not analyst_data.get("firm") or not analyst_data.get("action"))
+            ):
                 alert = False
         output.append({
             **original,
@@ -404,10 +417,10 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
                 "category": category,
                 "market": str(item.get("market", "BIST" if original["feed_category"] in {"bist", "analyst_bist"} else "US" if original["feed_category"] in {"us", "analyst_us", "us_regulation"} else "MACRO" if original["feed_category"] == "macro" else "US")).upper(),
                 "action_note": clean_text(str(item.get("action_note", "")))[:400],
-                "recommendation": str(item.get("recommendation", "TUT")).upper() if str(item.get("recommendation", "TUT")).upper() in {"AL", "TUT", "SAT"} else "TUT",
+                "recommendation": recommendation,
                 "recommendation_reason": clean_text(str(item.get("recommendation_reason", "")))[:500],
                 "recommendation_horizon": clean_text(str(item.get("recommendation_horizon", item.get("timeframe", "belirsiz"))))[:50],
-                "recommendation_confidence": max(0, min(100, int(item.get("recommendation_confidence", confidence)))) if str(item.get("recommendation_confidence", confidence)).lstrip("-").isdigit() else confidence,
+                "recommendation_confidence": recommendation_confidence,
                 "analyst_summary": clean_text(str(item.get("analyst_summary", "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.")))[:700],
                 "alert": alert,
                 "analyst_data": analyst_data,
