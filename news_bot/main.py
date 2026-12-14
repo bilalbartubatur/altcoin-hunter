@@ -580,7 +580,7 @@ def format_alert(item: dict[str, Any]) -> str:
         f"MODEL GÖRÜŞÜ: {recommendation}\n"
         f"Gerekçe: {analysis.get('recommendation_reason', '')}\n"
         f"Vade: {analysis.get('recommendation_horizon', analysis.get('timeframe', 'belirsiz'))} | Güven: {analysis.get('recommendation_confidence', analysis['confidence'])}/100\n\n"
-        f"ANALİST RAPORU / HABERDEN AYRI TARAMA\n{analysis.get('analyst_summary', 'Haber metninde kurum raporu tespit edilmedi.')}\n"
+        f"ANALİST RAPORU / HABERDEN AYRI TARAMA (ANALİST DETAYI)\n{analysis.get('analyst_summary', 'Haber metninde kurum raporu tespit edilmedi.')}\n"
         f"{analyst_section}\n\n"
         f"AYRI ANALİST VERİSİ / KONSENSÜS\n{format_analyst_profile(analysis.get('analyst_profile', {'symbol': assets, 'providers': [], 'reports': []}))}\n\n"
         f"İZLENECEK NOKTA\n{analysis['action_note']}\n\n"
@@ -651,7 +651,12 @@ def run() -> None:
         analyses, analysis_errors = analyze_in_batches(analyst_enriched, gemini_key, client) if unseen else ([], [])
         analyst_context = list(state.get("recent_analysis", [])) + analyses
         analyses = attach_matching_analyst_reports(analyses, analyst_context)
-        analyst_profiles = collect_analyst_profiles(client, analyses, state)
+        profile_candidates = [
+            item for item in analyses
+            if item.get("analysis", {}).get("alert")
+            and item.get("analysis", {}).get("impact_score", 0) >= ALERT_THRESHOLD
+        ]
+        analyst_profiles = collect_analyst_profiles(client, profile_candidates, state)
         for item in analyses:
             symbols = item.get("analysis", {}).get("affected_assets", [])
             if len(symbols) == 1:
