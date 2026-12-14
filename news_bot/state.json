@@ -142,7 +142,9 @@
     "f6c28178a4e73d3ab9d2d374ff7a230820eca163c1753ac4c84579cde547b0c9",
     "7614da1954072a7da225a261709cdd4905499db4fd0f6f985d9fd9c074713150",
     "d359ce1a5746052ca7b1154b9c7feccc9233b807e36f85f562ffac1a51783879",
-    "d260475bd2fd838df25d959735f7c990d7f2c1d6ae62cd4040cd9e006ae9b46e"
+    "d260475bd2fd838df25d959735f7c990d7f2c1d6ae62cd4040cd9e006ae9b46e",
+    "0839246a1de2d512001f93d126f9ca8bc4f10f8c20e479334e5a24c50b9e379b",
+    "a22e3b1c1ee1ab9532ffe0bde3045b16f84a6c2955e9a5a5fa0058fb456671df"
   ],
   "recent_analysis": [
     {
@@ -2141,15 +2143,93 @@
           "analyst_count": null
         }
       }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Stocks start week firmer on tech boost",
+      "description": "Stock markets mostly rose on Monday as investors picked up technology stocks following last week's volatility, at the start of a week packed with central bank decisions. \"Markets are attempting a rebound at the start of the week, with...",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-024301271.html",
+      "published_at": "2026-12-14T11:21:24+00:00",
+      "id": "0839246a1de2d512001f93d126f9ca8bc4f10f8c20e479334e5a24c50b9e379b",
+      "analysis": {
+        "title": "Borsalar teknoloji hisseleri ve merkez bankası kararları öncesinde yükselişle başladı",
+        "summary": "Hisse senedi piyasaları, geçen haftaki dalgalanmanın ardından yatırımcıların teknoloji hisselerine yönelmesiyle haftaya genel olarak yükselişle başladı. Piyasa hareketleri, bu hafta açıklanacak kritik merkez bankası faiz kararları öncesinde toparlanma çabasını yansıtıyor.",
+        "why_it_matters": "Haber genel piyasa ve makro eğilimleri içermekte olup belirli bir şirket veya hisse senediyle doğrudan somut bir bağlantı kurulmamaktadır.",
+        "impact": "positive",
+        "impact_score": 40,
+        "confidence": 75,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "MACRO",
+        "action_note": "Hafta boyunca açıklanacak merkez bankası faiz kararları ve teknoloji sektörü endekslerinin performansı izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber belirli bir şirket odağında olmayıp genel piyasa duyarlılığını yansıtmaktadır. Makro faiz kararları öncesinde genel risk iştahını izlemek adına dengeli kalınmalıdır.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Trade Officials Probe Battery Imports. Tesla’s Megapack Business Has a Big Problem",
+      "description": "Key TakeawaysU. S. trade officials disclosed a national security investigation into battery imports on Dec.",
+      "url": "https://www.tikr.com/blog/trade-officials-probe-battery-imports-teslas-megapack-business-has-a-big-problem",
+      "published_at": "2026-12-14T11:12:47+00:00",
+      "id": "a22e3b1c1ee1ab9532ffe0bde3045b16f84a6c2955e9a5a5fa0058fb456671df",
+      "analysis": {
+        "title": "ABD'nin batarya ithalatı soruşturması Tesla'nın Megapack işini tehdit ediyor",
+        "summary": "ABD ticaret yetkilileri, batarya ithalatına yönelik ulusal güvenlik gerekçesiyle resmi bir soruşturma başlattı. Bu incelemenin Tesla'nın enerji depolama alanındaki Megapack faaliyetleri üzerinde olumsuz baskı oluşturabileceği belirtiliyor.",
+        "why_it_matters": "Tesla'nın enerji depolama birimi olan Megapack ürünlerinde ithal batarya hücrelerine olan bağımlılık, olası gümrük tarifeleri veya kısıtlamalar nedeniyle maliyet artışlarına ve tedarik zinciri aksamalarına yol açabilir.",
+        "impact": "negative",
+        "impact_score": 65,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "TSLA"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "ABD ticaret yetkililerinin batarya ithalatı soruşturmasına ilişkin açıklanacak bulgular ve olası tarife/kısıtlama kararları takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Tedarik zincirine yönelik yasal inceleme enerji segmenti marjları üzerinde potansiyel risk yaratmaktadır. Soruşturmanın kesin kapsamı ve olası ek vergi oranları netleşene kadar temkinli kalınmalıdır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-14T11:27:22.380720+00:00",
+  "updated_at": "2026-12-14T11:28:15.464362+00:00",
   "last_run": {
     "fetched": 39,
-    "new": 6,
-    "analyzed": 6,
-    "alerts_sent": 0,
+    "new": 2,
+    "analyzed": 2,
+    "alerts_sent": 1,
     "feed_errors": [],
     "analysis_errors": [],
     "feed_diagnostics": {
@@ -2175,7 +2255,7 @@
         {
           "source": "Google News BIST Analyst Reports",
           "category": "analyst_bist",
-          "fetched": 62,
+          "fetched": 61,
           "status": "ok"
         },
         {
@@ -2229,7 +2309,7 @@
         {
           "source": "Google News US Companies",
           "category": "us",
-          "fetched": 92,
+          "fetched": 91,
           "status": "ok"
         },
         {
@@ -2283,7 +2363,7 @@
           "selected": 0
         }
       },
-      "duplicate_headlines_removed": 32
+      "duplicate_headlines_removed": 36
     }
   },
   "seen_titles": [
@@ -2354,7 +2434,9 @@
     "Brown-Forman Fell 57%. Blame Weight-Loss Drugs?",
     "Is ExxonMobil Stock's Dividend Safe After Oil's Drop?",
     "Atlassian Makes $1.7 Billion. Why Is Its Stock Lagging?",
-    "BIST 100 ilk yarıda 11.000 puana yaklaştı - Borsa Gundem"
+    "BIST 100 ilk yarıda 11.000 puana yaklaştı - Borsa Gundem",
+    "Stocks start week firmer on tech boost",
+    "Trade Officials Probe Battery Imports. Tesla’s Megapack Business Has a Big Problem"
   ],
-  "run_count": 7
+  "run_count": 8
 }
