@@ -19,7 +19,7 @@ import httpx
 
 STATE_PATH = Path(__file__).with_name("state.json")
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "180"))
+MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "80"))
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN", "5"))
 ALERT_THRESHOLD = int(os.getenv("ALERT_THRESHOLD", "65"))
 
@@ -195,7 +195,7 @@ class ArticleTextParser(HTMLParser):
                 self.parts.append(value)
 
 
-def enrich_analyst_articles(articles: list[dict[str, Any]], client: httpx.Client, limit: int = 28) -> list[dict[str, Any]]:
+def enrich_analyst_articles(articles: list[dict[str, Any]], client: httpx.Client, limit: int = 10) -> list[dict[str, Any]]:
     """Fetch full public report/article text for a bounded number of analyst items."""
     candidates = [a for a in articles if a.get("feed_category") in {"analyst_bist", "analyst_us"}][:limit]
     for article in candidates:
@@ -203,7 +203,7 @@ def enrich_analyst_articles(articles: list[dict[str, Any]], client: httpx.Client
             response = client.get(
                 article["url"],
                 headers={"User-Agent": USER_AGENT},
-                timeout=httpx.Timeout(18.0, connect=8.0),
+                timeout=httpx.Timeout(9.0, connect=5.0),
             )
             response.raise_for_status()
             parser = ArticleTextParser()
@@ -225,7 +225,7 @@ def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str], d
     diagnostics = {"sources": [], "category_counts": {}}
     for source, category, url in FEEDS:
         try:
-            response = client.get(url, headers={"User-Agent": USER_AGENT})
+            response = client.get(url, headers={"User-Agent": USER_AGENT}, timeout=httpx.Timeout(20.0, connect=8.0))
             response.raise_for_status()
             parsed = parse_feed(response.text, source, category)
             gathered.extend(parsed)
@@ -323,8 +323,8 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
         "Sen BIST ve ABD hisse senedi piyasalarında uzman bir finansal haber analistisin. Haberleri TÜRKÇE analiz et. Kripto varlıkları analiz etme; Borsa İstanbul, NYSE/Nasdaq hisseleri ve bu piyasaları etkileyen makro gelişmelere odaklan. "
         "Yalnızca verilen başlık/açıklamaya dayan; kaynakta olmayan ayrıntı, gerekçe, kurum, hedef fiyat veya ticker uydurma. Her haber için id alanını aynen geri ver. "
         "ÖNEMLİ KALİTE KURALI: Birden fazla şirketi topluca anan haftalık özet/roundup haberini, tek tek şirketlerde doğrulanmış olay gibi sunma. "
-        "Analist haberinde tek bir şirkete ait somut not/öneri/hedef fiyat değişikliği yoksa alert=false. "
-        "Analist alert=true için kaynakta şirket + analist kurumu + yapılan işlem açıkça bulunmalı; affected_symbols tam olarak o şirket(ler)i göstermeli. "
+        "Aracı kurumun resmi rating/target-price aksiyonlarında alert=true için şirket + kurum + açık aksiyon bulunmalı. Midas Analist Notları gibi şirket araştırmalarında kurum tavsiyesi şart değildir; tek hisseye özgü, somut ve yatırım açısından önemli analiz varsa alert=true olabilir. "
+        "Birden fazla şirketi genel biçimde ele alan Midas yazılarını tek hisse olayı gibi gösterme. affected_symbols yalnızca kaynakta açıkça geçen hisseyi/hisseleri içermeli. "
         "Bir haberde 3 veya daha fazla ticker geçiyorsa ve her biri için ayrı, doğrulanabilir olay yoksa alert=false. "
         "Kurum, aksiyon, öneri, hedef fiyat, önceki hedef fiyat, para birimi, vade ve analist sayısını SADECE kaynak metinde açıkça varsa çıkar; yoksa null bırak. "
         "Özet, haberde gerçekten ne olduğunu söylemeli; neden önemli kısmı şirketin işi/finansalları/sektörüyle somut bağlantı kurmalı. "
@@ -352,7 +352,7 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
                     "contents": [{"parts": [{"text": prompt}]}],
                     "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
                 },
-                timeout=httpx.Timeout(100.0, connect=15.0),
+                timeout=httpx.Timeout(75.0, connect=12.0),
             )
             response.raise_for_status()
             break
@@ -434,7 +434,7 @@ def analyze_in_batches(
 ) -> tuple[list[dict[str, Any]], list[str]]:
     analyzed: list[dict[str, Any]] = []
     errors: list[str] = []
-    batch_size = 16
+    batch_size = 20
     for offset in range(0, len(articles), batch_size):
         batch = articles[offset:offset + batch_size]
         try:
@@ -569,7 +569,7 @@ def run() -> None:
         raise RuntimeError("GEMINI_API_KEY, TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are required")
     state = load_state()
     seen = set(state["seen_ids"])
-    with httpx.Client(timeout=httpx.Timeout(60.0, connect=15.0), follow_redirects=True) as client:
+    with httpx.Client(timeout=httpx.Timeout(20.0, connect=8.0), follow_redirects=True) as client:
         articles, feed_errors, feed_diagnostics = fetch_news(client)
         known_titles = [str(x) for x in state.get("seen_titles", [])]
         deduped_articles = deduplicate_articles(articles, known_titles)
