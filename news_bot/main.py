@@ -580,7 +580,7 @@ def format_alert(item: dict[str, Any]) -> str:
         f"MODEL GÖRÜŞÜ: {recommendation}\n"
         f"Gerekçe: {analysis.get('recommendation_reason', '')}\n"
         f"Vade: {analysis.get('recommendation_horizon', analysis.get('timeframe', 'belirsiz'))} | Güven: {analysis.get('recommendation_confidence', analysis['confidence'])}/100\n\n"
-        f"ANALİST RAPORU / HABERDEN AYRI TARAMA (ANALİST DETAYI)\n{analysis.get('analyst_summary', 'Haber metninde kurum raporu tespit edilmedi.')}\n"
+        f"ANALİST RAPORU / TAVSİYESİ — HABERDEN AYRI TARAMA (ANALİST DETAYI)\n{analysis.get('analyst_summary', 'Haber metninde kurum raporu tespit edilmedi.')}\n"
         f"{analyst_section}\n\n"
         f"AYRI ANALİST VERİSİ / KONSENSÜS\n{format_analyst_profile(analysis.get('analyst_profile', {'symbol': assets, 'providers': [], 'reports': []}))}\n\n"
         f"İZLENECEK NOKTA\n{analysis['action_note']}\n\n"
