@@ -27,7 +27,11 @@ FEEDS = [
     ("Google News KAP", "bist", "https://news.google.com/rss/search?q=site%3Akap.org.tr%20bildirim%20OR%20bilan%C3%A7o%20OR%20temett%C3%BC&hl=tr&gl=TR&ceid=TR:tr"),
     ("Yahoo Finance BIST Watchlist", "bist", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=THYAO.IS,ASELS.IS,TUPRS.IS,BIMAS.IS,KCHOL.IS,AKBNK.IS,GARAN.IS,ISCTR.IS,EREGL.IS,SAHOL.IS,SISE.IS,TTKOM.IS,FROTO.IS,TCELL.IS,SASA.IS,ASTOR.IS,PGSUS.IS,ENKAI.IS,MGROS.IS,PETKM.IS,TOASO.IS,ARCLK.IS,KOZAL.IS,KOZAA.IS,DOAS.IS,OYAKC.IS,HEKTS.IS,ALARK.IS,CCOLA.IS,ULKER.IS,ENJSA.IS,AEFES.IS,HALKB.IS,VAKBN.IS,TSKB.IS,TURSG.IS,ANSGR.IS,MPARK.IS,GENIL.IS,MIATK.IS,KONTR.IS,CWENE.IS,EUPWR.IS,YEOTK.IS,GESAN.IS,KLSER.IS,QUAGR.IS,CIMSA.IS,AKSEN.IS,ZOREN.IS,KRDMD.IS,BRISA.IS,TAVHL.IS,LOGO.IS,DOHOL.IS,GUBRF.IS,OTKAR.IS,VESTL.IS,VESBE.IS,PENTA.IS,TRGYO.IS,ISGYO.IS,EKGYO.IS,AGHOL.IS,SOKM.IS,TABGD.IS&region=TR&lang=tr-TR"),
     ("Google News BIST Analyst Reports", "analyst_bist", "https://news.google.com/rss/search?q=BIST%20hisse%20hedef%20fiyat%20analist%20raporu%20arac%C4%B1%20kurum&hl=tr&gl=TR&ceid=TR:tr"),
+    ("BIST Broker Research Reports", "analyst_bist", "https://news.google.com/rss/search?q=(site%3Aisyatirim.com.tr%20OR%20site%3Aakyatirim.com.tr%20OR%20site%3Agarantibbvayatirim.com.tr%20OR%20site%3Agedik.com)%20(hisse%20raporu%20OR%20hedef%20fiyat%20OR%20model%20portf%C3%B6y)&hl=tr&gl=TR&ceid=TR:tr"),
+    ("BIST Public Target Price Updates", "analyst_bist", "https://news.google.com/rss/search?q=BIST%20hedef%20fiyat%20g%C3%BCncelleme%20OR%20arac%C4%B1%20kurum%20%C5%9Firket%20raporu%20OR%20model%20portf%C3%B6y&hl=tr&gl=TR&ceid=TR:tr"),
     ("Google News US Analyst Actions", "analyst_us", "https://news.google.com/rss/search?q=US%20stocks%20analyst%20price%20target%20upgrade%20downgrade%20rating&hl=en-US&gl=US&ceid=US:en"),
+    ("US Free Analyst Rating Pages", "analyst_us", "https://news.google.com/rss/search?q=(site%3Astockanalysis.com%20OR%20site%3Amarketbeat.com%20OR%20site%3Ayahoo.com%2Ffinance)%20analyst%20rating%20price%20target%20upgrade%20downgrade&hl=en-US&gl=US&ceid=US:en"),
+    ("US Analyst Estimate Revisions", "analyst_us", "https://news.google.com/rss/search?q=US%20stocks%20analyst%20EPS%20estimate%20revision%20revenue%20forecast%20consensus&hl=en-US&gl=US&ceid=US:en"),
     ("Google News US Markets", "us", "https://news.google.com/rss/search?q=US%20stocks%20market%20earnings%20NYSE%20Nasdaq&hl=en-US&gl=US&ceid=US:en"),
     ("Google News US Companies", "us", "https://news.google.com/rss/search?q=US%20company%20earnings%20guidance%20merger%20acquisition%20stocks&hl=en-US&gl=US&ceid=US:en"),
     ("Yahoo Finance US Watchlist", "us", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA,AVGO,AMD,PLTR,JPM,LLY,WMT,ORCL,NFLX,BRK-B,COST,XOM,CVX,ABBV,UNH,PG,KO,PEP,CRM,ADBE,CSCO,IBM,QCOM,TXN,INTC,MU,AMAT,LRCX,KLAC,NOW,INTU,PANW,CRWD,SNPS,CDNS,CAT,GE,BA,HON,RTX,LMT,GS,BAC,MS,C,V,MA,AXP,DIS,HD,LOW,MCD,NKE,TMO,ISRG,MRK,PFE,AMGN,COIN,HOOD,SOFI,RBLX,UBER,ABNB,SHOP,ARM,SMCI,MSTR,TGT,UPS,FDX&region=US&lang=en-US"),
@@ -184,7 +188,7 @@ def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str], d
         except ValueError:
             fresh.append(item)
     fresh.sort(key=lambda item: item["published_at"], reverse=True)
-    limits = {"bist": 62, "us": 62, "analyst_bist": 18, "analyst_us": 18, "macro": 12, "us_regulation": 8}
+    limits = {"bist": 55, "us": 55, "analyst_bist": 30, "analyst_us": 30, "macro": 8, "us_regulation": 2}
     selected = []
     for category, limit in limits.items():
         bucket = [x for x in fresh if x["feed_category"] == category]
