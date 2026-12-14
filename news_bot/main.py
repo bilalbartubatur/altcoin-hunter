@@ -269,7 +269,7 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
         "why_it_matters, market (BIST/US/BOTH/MACRO), affected_symbols (kanıt varsa hisse kodları, yoksa []), "
         "impact (positive/negative/mixed/neutral/unclear), impact_score (0-100; etkinin büyüklüğü, yön değil), "
         "confidence (0-100), timeframe (immediate/short_term/medium_term/long_term), "
-        "category (company/earnings/guidance/merger/regulation/macro/sector/market/other), "
+        "category (company/earnings/guidance/merger/regulation/macro/sector/market/analyst_report/rating_change/target_price/other), "
         "action_note (yatırım tavsiyesi olmayan takip notu), alert (true/false), analyst_data (object: firm, action, rating, target_price, previous_target_price, currency, horizon, analyst_count; bilinmeyen alanlar null). "
         "Kripto haberlerini bildirim adayı yapma. BIST şirketlerini mümkünse BIST koduyla, ABD şirketlerini ticker ile yaz. "
         "Söylentiyi gerçek gibi sunma; yön belirsizse unclear kullan. "
