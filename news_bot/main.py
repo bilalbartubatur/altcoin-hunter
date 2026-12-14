@@ -271,7 +271,11 @@ def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str], d
         diagnostics["category_counts"][category] = {"fresh": len(bucket), "selected": min(len(bucket), limit)}
         selected.extend(bucket[:limit])
     selected.sort(key=lambda item: item["published_at"], reverse=True)
-    return selected[:MAX_FEED_ITEMS], errors, diagnostics
+    # Reserve feed capacity for analyst reports so market-news volume cannot crowd them out.
+    analyst_items = [x for x in selected if x["feed_category"] in {"analyst_bist", "analyst_us"}]
+    other_items = [x for x in selected if x["feed_category"] not in {"analyst_bist", "analyst_us"}]
+    prioritized = analyst_items + other_items
+    return prioritized[:MAX_FEED_ITEMS], errors, diagnostics
 
 
 def load_state() -> dict[str, Any]:
