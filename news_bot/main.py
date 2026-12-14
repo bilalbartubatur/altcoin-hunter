@@ -573,6 +573,46 @@ def collect_analyst_profiles(
     return profiles
 
 
+def format_analyst_report_alert(item: dict[str, Any]) -> str:
+    """Format a source-backed analyst report without requiring Gemini analysis."""
+    market = "BIST" if item.get("feed_category") == "analyst_bist" else "ABD"
+    summary = clean_text(item.get("description", ""))[:2200]
+    if not summary:
+        summary = "Kaynak akışında rapor başlığı ve bağlantısı bulundu; yayın sayfasından ayrıntıları inceleyin."
+    return (
+        f"ANALİST RAPORU | {market}\\n"
+        f"{item.get('title', 'Analist raporu')}\\n\\n"
+        f"KAYNAK: {item.get('source', 'Belirtilmedi')}\\n"
+        f"YAYIN: {item.get('published_at', 'Tarih belirtilmedi')}\\n\\n"
+        f"RAPOR ÖZETİ / KAYNAK AÇIKLAMASI\\n{summary}\\n\\n"
+        f"RAPOR LİNKİ: {item.get('url', '')}\\n"
+        "Not: Bu bildirim kaynak akışındaki rapor duyurusudur. İçerikte açıkça yazmayan AL/TUT/SAT veya hedef fiyat bilgisi eklenmemiştir."
+    )
+
+
+def send_independent_analyst_reports(
+    articles: list[dict[str, Any]], state: dict[str, Any],
+    token: str, chat_id: str, client: httpx.Client,
+) -> int:
+    """Send analyst-report RSS items independently of news analysis and Gemini."""
+    seen = set(state.get("seen_analyst_report_ids", []))
+    candidates = [
+        item for item in articles
+        if item.get("feed_category") in {"analyst_bist", "analyst_us"}
+        and item.get("id") not in seen
+    ]
+    candidates.sort(key=lambda item: item.get("published_at", ""), reverse=True)
+    sent_ids = []
+    for item in candidates[:5]:
+        send_telegram(format_analyst_report_alert(item), token, chat_id, client)
+        sent_ids.append(item["id"])
+    if sent_ids:
+        state["seen_analyst_report_ids"] = list(dict.fromkeys(
+            list(state.get("seen_analyst_report_ids", [])) + sent_ids
+        ))[-2000:]
+    return len(sent_ids)
+
+
 def format_alert(item: dict[str, Any]) -> str:
     analysis = item["analysis"]
     assets = ", ".join(analysis["affected_assets"]) or "Belirtilmedi"
@@ -661,6 +701,11 @@ def run() -> None:
     seen = set(state["seen_ids"])
     with httpx.Client(timeout=httpx.Timeout(20.0, connect=8.0), follow_redirects=True) as client:
         articles, feed_errors, feed_diagnostics = fetch_news(client)
+        # Analyst reports are delivered directly from their source feeds; this path
+        # does not call Gemini and does not wait for a qualifying news alert.
+        analyst_reports_sent = send_independent_analyst_reports(
+            articles, state, telegram_token, telegram_chat_id, client
+        )
         known_titles = [str(x) for x in state.get("seen_titles", [])]
         deduped_articles = deduplicate_articles(articles, known_titles)
         unseen = [article for article in deduped_articles if article["id"] not in seen]
@@ -723,7 +768,8 @@ def run() -> None:
         state["run_count"] = run_count
         last_run = {
             "fetched": len(articles), "new": len(unseen), "analyzed": len(analyses),
-            "alerts_sent": len(alerts), "feed_errors": feed_errors[:12],
+            "alerts_sent": len(alerts), "analyst_reports_sent": analyst_reports_sent,
+            "feed_errors": feed_errors[:12],
             "analysis_errors": analysis_errors[:12],
             "feed_diagnostics": feed_diagnostics,
             "analyst_profile_stats": {
