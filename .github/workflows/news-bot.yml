@@ -10,8 +10,8 @@ on:
       - 'README.md'
   workflow_dispatch:
   schedule:
-    # Stagger away from the top of the hour; GitHub may delay scheduled jobs.
-    - cron: '7,37 * * * *'
+    # Run twice per hour. GitHub Actions evaluates schedules in UTC.
+    - cron: '*/30 * * * *'
 permissions:
   contents: write
 concurrency:
