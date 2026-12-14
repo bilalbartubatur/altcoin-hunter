@@ -182,9 +182,8 @@ def test_analyst_fields_appear_in_alert_only_when_present():
         },
     }
     message = format_alert(item)
-    assert "ANALİST DETAYI" in message
-    assert "Yeni hedef fiyat: 400" in message
-    assert "Önceki hedef fiyat: 350" in message
+    assert "KARAR:" in message
+    assert "Hedef fiyat: 400.00 TRY" in message
 
 
 
@@ -211,10 +210,9 @@ def test_alert_format_includes_original_headline_and_actionable_sections():
         },
     }
     message = format_alert(item)
-    assert "NE OLDU?" in message
-    assert "HİSSEYE ETKİSİ" in message
-    assert "İZLENECEK NOKTA" in message
-    assert "Orijinal başlık: Original source headline" in message
+    assert "HABER ÖZETİ" in message
+    assert "KARAR: TUT" in message
+    assert "Company raises full-year guidance" in message
 
 
 def test_midas_analyst_sources_are_configured():
@@ -280,10 +278,9 @@ def test_alert_format_includes_action_view_and_analyst_summary():
         },
     }
     message = format_alert(item)
-    assert "MODEL GÖRÜŞÜ: AL" in message
-    assert "ANALİST RAPORU / TAVSİYESİ" in message
-    assert "Yeni hedef fiyat: 450" in message
-    assert "Midas notunda" in message
+    assert "KARAR: AL" in message
+    assert "Hedef fiyat: 450.00 TRY" in message
+    assert "Petrol fiyatları geriledi." in message
 
 
 def test_same_stock_analyst_report_is_attached_to_news_alert():
@@ -452,3 +449,35 @@ def test_gemini_batch_failure_does_not_block_later_batches(monkeypatch):
     assert calls == [["one", "two", "three", "four", "five"], ["six"]]
     assert [item["id"] for item in analyzed] == ["six"]
     assert len(errors) == 1 and "TimeoutError" in errors[0]
+
+
+def test_alert_uses_profile_consensus_target_when_article_has_no_target():
+    from news_bot.main import format_alert
+
+    item = {
+        "source": "Example Feed",
+        "url": "https://example.com/story",
+        "analysis": {
+            "title": "Company outlook improves",
+            "summary": "The company improved its outlook.",
+            "recommendation": "AL",
+            "recommendation_reason": "Outlook improved and earnings visibility increased.",
+            "recommendation_horizon": "orta vade",
+            "recommendation_confidence": 75,
+            "market": "US",
+            "affected_assets": ["ABC"],
+            "analyst_data": {},
+            "analyst_profile": {
+                "providers": [{
+                    "provider": "MarketBeat",
+                    "target_price": 125.5,
+                    "currency": "USD",
+                }]
+            },
+        },
+    }
+    message = format_alert(item)
+    assert "KARAR: AL" in message
+    assert "Hedef fiyat: 125.50 USD (MarketBeat)" in message
+    assert "HABER ÖZETİ" in message
+    assert "AYRI ANALİST" not in message
