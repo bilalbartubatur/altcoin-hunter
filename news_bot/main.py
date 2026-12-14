@@ -447,6 +447,43 @@ def analyze_in_batches(
     return analyzed, errors
 
 
+def attach_matching_analyst_reports(
+    items: list[dict[str, Any]], context_items: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Attach the freshest same-ticker analyst item to each company-news alert."""
+    reports = [
+        x for x in context_items
+        if x.get("feed_category") in {"analyst_bist", "analyst_us"}
+        and x.get("analysis", {}).get("affected_assets")
+    ]
+    reports.sort(key=lambda x: x.get("published_at", ""), reverse=True)
+    for item in items:
+        if item.get("feed_category") in {"analyst_bist", "analyst_us"}:
+            continue
+        analysis = item.get("analysis", {})
+        symbols = set(analysis.get("affected_assets", []))
+        if len(symbols) != 1:
+            continue
+        matches = [
+            report for report in reports
+            if report.get("id") != item.get("id")
+            and symbols.intersection(report.get("analysis", {}).get("affected_assets", []))
+        ]
+        if not matches:
+            continue
+        report = matches[0]
+        report_analysis = report.get("analysis", {})
+        report_data = report_analysis.get("analyst_data", {})
+        report_summary = report_analysis.get("analyst_summary") or report_analysis.get("summary", "")
+        analysis["analyst_summary"] = (
+            f"{report_analysis.get('title', report.get('title', 'Analist raporu'))}: "
+            f"{report_summary} Kaynak: {report.get('url', '')}"
+        )[:700]
+        if not analysis.get("analyst_data") or not any(analysis["analyst_data"].values()):
+            analysis["analyst_data"] = report_data
+    return items
+
+
 def format_alert(item: dict[str, Any]) -> str:
     analysis = item["analysis"]
     assets = ", ".join(analysis["affected_assets"]) or "Belirtilmedi"
@@ -540,6 +577,8 @@ def run() -> None:
         feed_diagnostics["duplicate_headlines_removed"] = len(articles) - len(deduped_articles)
         analyst_enriched = enrich_analyst_articles(unseen, client)
         analyses, analysis_errors = analyze_in_batches(analyst_enriched, gemini_key, client) if unseen else ([], [])
+        analyst_context = list(state.get("recent_analysis", [])) + analyses
+        analyses = attach_matching_analyst_reports(analyses, analyst_context)
         alerts = sorted(
             [item for item in analyses if item["analysis"]["alert"] and item["analysis"]["impact_score"] >= ALERT_THRESHOLD],
             key=lambda item: item["analysis"]["impact_score"],
