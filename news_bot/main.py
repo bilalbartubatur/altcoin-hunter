@@ -26,6 +26,8 @@ FEEDS = [
     ("Google News BIST", "bist", "https://news.google.com/rss/search?q=BIST%20OR%20%22Borsa%20%C4%B0stanbul%22%20OR%20BIST100%20hisse&hl=tr&gl=TR&ceid=TR:tr"),
     ("Google News KAP", "bist", "https://news.google.com/rss/search?q=site%3Akap.org.tr%20bildirim%20OR%20bilan%C3%A7o%20OR%20temett%C3%BC&hl=tr&gl=TR&ceid=TR:tr"),
     ("Yahoo Finance BIST Watchlist", "bist", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=THYAO.IS,ASELS.IS,TUPRS.IS,BIMAS.IS,KCHOL.IS,AKBNK.IS,GARAN.IS,ISCTR.IS,EREGL.IS,SAHOL.IS,SISE.IS,TTKOM.IS,FROTO.IS,TCELL.IS,SASA.IS,ASTOR.IS,PGSUS.IS,ENKAI.IS,MGROS.IS,PETKM.IS,TOASO.IS,ARCLK.IS,KOZAL.IS,KOZAA.IS,DOAS.IS,OYAKC.IS,HEKTS.IS,ALARK.IS,CCOLA.IS,ULKER.IS,ENJSA.IS,AEFES.IS,HALKB.IS,VAKBN.IS,TSKB.IS,TURSG.IS,ANSGR.IS,MPARK.IS,GENIL.IS,MIATK.IS,KONTR.IS,CWENE.IS,EUPWR.IS,YEOTK.IS,GESAN.IS,KLSER.IS,QUAGR.IS,CIMSA.IS,AKSEN.IS,ZOREN.IS,KRDMD.IS,BRISA.IS,TAVHL.IS,LOGO.IS,DOHOL.IS,GUBRF.IS,OTKAR.IS,VESTL.IS,VESBE.IS,PENTA.IS,TRGYO.IS,ISGYO.IS,EKGYO.IS,AGHOL.IS,SOKM.IS,TABGD.IS&region=TR&lang=tr-TR"),
+    ("Google News BIST Analyst Reports", "analyst_bist", "https://news.google.com/rss/search?q=BIST%20hisse%20hedef%20fiyat%20analist%20raporu%20arac%C4%B1%20kurum&hl=tr&gl=TR&ceid=TR:tr"),
+    ("Google News US Analyst Actions", "analyst_us", "https://news.google.com/rss/search?q=US%20stocks%20analyst%20price%20target%20upgrade%20downgrade%20rating&hl=en-US&gl=US&ceid=US:en"),
     ("Google News US Markets", "us", "https://news.google.com/rss/search?q=US%20stocks%20market%20earnings%20NYSE%20Nasdaq&hl=en-US&gl=US&ceid=US:en"),
     ("Google News US Companies", "us", "https://news.google.com/rss/search?q=US%20company%20earnings%20guidance%20merger%20acquisition%20stocks&hl=en-US&gl=US&ceid=US:en"),
     ("Yahoo Finance US Watchlist", "us", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA,AVGO,AMD,PLTR,JPM,LLY,WMT,ORCL,NFLX,BRK-B,COST,XOM,CVX,ABBV,UNH,PG,KO,PEP,CRM,ADBE,CSCO,IBM,QCOM,TXN,INTC,MU,AMAT,LRCX,KLAC,NOW,INTU,PANW,CRWD,SNPS,CDNS,CAT,GE,BA,HON,RTX,LMT,GS,BAC,MS,C,V,MA,AXP,DIS,HD,LOW,MCD,NKE,TMO,ISRG,MRK,PFE,AMGN,COIN,HOOD,SOFI,RBLX,UBER,ABNB,SHOP,ARM,SMCI,MSTR,TGT,UPS,FDX&region=US&lang=en-US"),
@@ -182,7 +184,7 @@ def fetch_news(client: httpx.Client) -> tuple[list[dict[str, Any]], list[str], d
         except ValueError:
             fresh.append(item)
     fresh.sort(key=lambda item: item["published_at"], reverse=True)
-    limits = {"bist": 72, "us": 72, "macro": 27, "us_regulation": 9}
+    limits = {"bist": 62, "us": 62, "analyst_bist": 18, "analyst_us": 18, "macro": 12, "us_regulation": 8}
     selected = []
     for category, limit in limits.items():
         bucket = [x for x in fresh if x["feed_category"] == category]
@@ -224,18 +226,51 @@ def extract_json(response_text: str) -> dict[str, Any]:
     return result
 
 
+def normalize_analyst_data(value: Any) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        value = {}
+    def clean_optional(name: str, limit: int = 100) -> str | None:
+        raw = value.get(name)
+        if raw is None:
+            return None
+        result = clean_text(str(raw))[:limit]
+        return result or None
+    def number_optional(name: str) -> float | None:
+        raw = value.get(name)
+        if raw is None or raw == "":
+            return None
+        try:
+            number = float(str(raw).replace(",", "."))
+            return number if 0 < number < 1e12 else None
+        except (TypeError, ValueError):
+            return None
+    count = number_optional("analyst_count")
+    return {
+        "firm": clean_optional("firm"),
+        "action": clean_optional("action"),
+        "rating": clean_optional("rating"),
+        "target_price": number_optional("target_price"),
+        "previous_target_price": number_optional("previous_target_price"),
+        "currency": clean_optional("currency", 12),
+        "horizon": clean_optional("horizon"),
+        "analyst_count": int(count) if count is not None and count.is_integer() else None,
+    }
+
+
 def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: httpx.Client) -> list[dict[str, Any]]:
     if not articles:
         return []
     prompt = (
         "Sen BIST ve ABD hisse senedi piyasalarında uzman bir finansal haber analistisin. Haberleri TÜRKÇE analiz et. Kripto varlıkları analiz etme; Borsa İstanbul, NYSE/Nasdaq hisseleri ve bu piyasaları etkileyen makro gelişmelere odaklan. "
         "Yalnızca verilen başlık/açıklamaya dayan; ayrıntı uydurma. Her haber için id alanını aynen geri ver. "
+        "Analist raporlarında kurum adı, öneri, hedef fiyat, önceki hedef fiyat, para birimi, vade ve analist sayısını SADECE kaynak metinde açıkça varsa çıkar; yoksa null bırak. Hedef fiyatı kendin hesaplama. "
+        "Analist haberlerinde yalnızca yeni hedef fiyat, öneri değişimi veya tahmin revizyonu varsa alert=true ver; genel yorumları önemli gelişme sayma. "
         "Her item alanları: id, title (kısa Türkçe başlık), summary (1-2 tarafsız cümle), "
         "why_it_matters, market (BIST/US/BOTH/MACRO), affected_symbols (kanıt varsa hisse kodları, yoksa []), "
         "impact (positive/negative/mixed/neutral/unclear), impact_score (0-100; etkinin büyüklüğü, yön değil), "
         "confidence (0-100), timeframe (immediate/short_term/medium_term/long_term), "
         "category (company/earnings/guidance/merger/regulation/macro/sector/market/other), "
-        "action_note (yatırım tavsiyesi olmayan takip notu), alert (true/false). "
+        "action_note (yatırım tavsiyesi olmayan takip notu), alert (true/false), analyst_data (object: firm, action, rating, target_price, previous_target_price, currency, horizon, analyst_count; bilinmeyen alanlar null). "
         "Kripto haberlerini bildirim adayı yapma. BIST şirketlerini mümkünse BIST koduyla, ABD şirketlerini ticker ile yaz. "
         "Söylentiyi gerçek gibi sunma; yön belirsizse unclear kullan. "
         "Yalnızca JSON döndür: {\"items\":[...]}. Haberler: "
@@ -294,9 +329,10 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
                 "timeframe": str(item.get("timeframe", "unclear")),
                 "affected_assets": [str(x).upper()[:20] for x in assets[:8]],
                 "category": str(item.get("category", original["feed_category"])),
-                "market": str(item.get("market", "BIST" if original["feed_category"] == "bist" else "US" if original["feed_category"] == "us_regulation" else "MACRO" if original["feed_category"] == "macro" else "US")).upper(),
+                "market": str(item.get("market", "BIST" if original["feed_category"] in {"bist", "analyst_bist"} else "US" if original["feed_category"] in {"us", "analyst_us", "us_regulation"} else "MACRO" if original["feed_category"] == "macro" else "US")).upper(),
                 "action_note": clean_text(str(item.get("action_note", "")))[:400],
                 "alert": bool(item.get("alert", False)),
+                "analyst_data": normalize_analyst_data(item.get("analyst_data")),
             },
         })
     return output
@@ -323,12 +359,17 @@ def analyze_in_batches(
 def format_alert(item: dict[str, Any]) -> str:
     analysis = item["analysis"]
     assets = ", ".join(analysis["affected_assets"]) or "Belirtilmedi"
+    analyst = analysis.get("analyst_data") or {}
+    labels = [("firm", "Kurum"), ("action", "Değişiklik"), ("rating", "Öneri"), ("target_price", "Yeni hedef"), ("previous_target_price", "Önceki hedef"), ("currency", "Para birimi"), ("horizon", "Vade"), ("analyst_count", "Analist sayısı")]
+    analyst_lines = [f"{label}: {analyst[key]}" for key, label in labels if analyst.get(key) is not None]
+    analyst_section = ("\nAnalist verisi (kaynakta yayımlandığı şekliyle):\n" + "\n".join(analyst_lines) + "\n") if analyst_lines else ""
     return (
         "BIST + ABD BORSA HABERİ | ÖNEMLİ GELİŞME\n\n"
         + analysis["title"] + "\n"
         + f"Etki: {analysis['impact'].upper()} | Skor: {analysis['impact_score']}/100 | Güven: {analysis['confidence']}/100\n"
         + f"Piyasa: {analysis.get('market', 'BIST/ABD')} | Hisseler: {assets}\nVade: {analysis['timeframe']} | Kategori: {analysis['category']}\n\n"
-        + f"Özet: {analysis['summary']}\n\nNeden önemli: {analysis['why_it_matters']}\n\n"
+        + f"Özet: {analysis['summary']}\n\nNeden önemli: {analysis['why_it_matters']}\n"
+        + analyst_section + "\n"
         + f"Takip: {analysis['action_note']}\n\nKaynak: {item['source']}\n{item['url']}"
     )
 
@@ -402,7 +443,7 @@ def run() -> None:
         run_count = int(state.get("run_count", 0)) + 1
         recent = [
             item for item in state.get("recent_analysis", [])
-            if item.get("feed_category") in {"bist", "us", "macro", "us_regulation"}
+            if item.get("feed_category") in {"bist", "us", "analyst_bist", "analyst_us", "macro", "us_regulation"}
             and is_recent(item.get("published_at", ""), now - timedelta(hours=24))
         ]
         recent.extend(analyses)
