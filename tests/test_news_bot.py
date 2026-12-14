@@ -103,3 +103,76 @@ def test_status_and_digest_messages_are_removed():
     from news_bot import main
     assert not hasattr(main, "format_status")
     assert not hasattr(main, "build_digest")
+
+
+def test_analyst_feeds_cover_both_markets():
+    categories = {category for _, category, _ in FEEDS}
+    assert {"analyst_bist", "analyst_us"}.issubset(categories)
+
+
+def test_analyst_data_is_only_numeric_when_source_value_is_valid():
+    from news_bot.main import normalize_analyst_data
+
+    parsed = normalize_analyst_data({
+        "firm": "Example Securities",
+        "action": "target raised",
+        "rating": "Buy",
+        "target_price": "125.50",
+        "previous_target_price": "110",
+        "currency": "USD",
+        "horizon": "12 months",
+        "analyst_count": "17",
+    })
+    assert parsed["firm"] == "Example Securities"
+    assert parsed["target_price"] == 125.5
+    assert parsed["previous_target_price"] == 110
+    assert parsed["analyst_count"] == 17
+
+
+def test_analyst_data_rejects_invalid_or_missing_numbers():
+    from news_bot.main import normalize_analyst_data
+
+    parsed = normalize_analyst_data({
+        "target_price": "unknown",
+        "previous_target_price": -10,
+        "analyst_count": "many",
+    })
+    assert parsed["target_price"] is None
+    assert parsed["previous_target_price"] is None
+    assert parsed["analyst_count"] is None
+
+
+def test_analyst_fields_appear_in_alert_only_when_present():
+    from news_bot.main import format_alert
+
+    item = {
+        "source": "Analyst RSS",
+        "url": "https://example.com/report",
+        "analysis": {
+            "title": "Example target price raised",
+            "impact": "positive",
+            "impact_score": 70,
+            "confidence": 80,
+            "market": "BIST",
+            "timeframe": "short_term",
+            "category": "analyst_report",
+            "affected_assets": ["THYAO"],
+            "summary": "Summary",
+            "why_it_matters": "Why",
+            "action_note": "Track next update",
+            "analyst_data": {
+                "firm": "Example Yatırım",
+                "action": "Hedef fiyat artırıldı",
+                "rating": "Al",
+                "target_price": 400,
+                "previous_target_price": 350,
+                "currency": "TRY",
+                "horizon": "12 ay",
+                "analyst_count": None,
+            },
+        },
+    }
+    message = format_alert(item)
+    assert "Analist verisi" in message
+    assert "Yeni hedef: 400" in message
+    assert "Önceki hedef: 350" in message
