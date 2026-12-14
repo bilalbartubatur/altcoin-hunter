@@ -136,7 +136,13 @@
     "99b3263b88a3f1bc6cf530775fef50786a0292040c913aa388e7fee0985de741",
     "28053e09b4d9e28389154bcd38df42fa1345e830c1d595ac6d00f88a859bfbf1",
     "7ae806c43ae72a2feacf27f216b112b7ac6f3c623c02bca388b443216118f133",
-    "881a4c9217b276c6f19ce9b506419d18b4ac01c8cecd4a5a781869687c05b87a"
+    "881a4c9217b276c6f19ce9b506419d18b4ac01c8cecd4a5a781869687c05b87a",
+    "b34fb3cd1ba9918d0e9c209377e5d78c3b83b01406a09ef328154032efbef127",
+    "5b1a0b52da3d12db7e6a14427f4b6dda31282702dd1060d8a40b29f34335ae07",
+    "f6c28178a4e73d3ab9d2d374ff7a230820eca163c1753ac4c84579cde547b0c9",
+    "7614da1954072a7da225a261709cdd4905499db4fd0f6f985d9fd9c074713150",
+    "d359ce1a5746052ca7b1154b9c7feccc9233b807e36f85f562ffac1a51783879",
+    "d260475bd2fd838df25d959735f7c990d7f2c1d6ae62cd4040cd9e006ae9b46e"
   ],
   "recent_analysis": [
     {
@@ -1897,36 +1903,268 @@
           "analyst_count": null
         }
       }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Morgan Stanley’s top strategist says the market correction has ‘run its course,’ but other experts aren’t convinced",
+      "description": "Here’s what investors should consider before making their next move.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-top-strategist-says-111500401.html",
+      "published_at": "2026-12-14T11:15:00+00:00",
+      "id": "f6c28178a4e73d3ab9d2d374ff7a230820eca163c1753ac4c84579cde547b0c9",
+      "analysis": {
+        "title": "Morgan Stanley Stratejistine Göre Piyasa Düzeltmesi Sona Erdi",
+        "summary": "Morgan Stanley baş stratejisti piyasadaki düzeltme sürecinin tamamlandığını belirtirken, diğer piyasa uzmanları bu görüşe temkinli yaklaşıyor. Yatırımcıların yeni pozisyon almadan önce mevcut makro dinamikleri değerlendirmesi gerektiği ifade ediliyor.",
+        "why_it_matters": "ABD borsa genelindeki düzeltme dalgasının sona erip ermediğine dair önde gelen kurumlardan gelen çelişkili görüşler, genel risk iştahını ve endeks bazlı fon akışlarını doğrudan etkiler.",
+        "impact": "mixed",
+        "impact_score": 60,
+        "confidence": 70,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "macro",
+        "market": "MACRO",
+        "action_note": "ABD ana endekslerinde destek seviyelerinin korunup korunmadığı ve diğer büyük yatırım bankalarından gelecek makro analizler takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Morgan Stanley ve diğer piyasa uzmanları arasında düzeltmenin bitişine dair konsensüs bulunmamaktadır. Belirsizliğin sürdüğü ortamda temkinli kalıp piyasa teyidi beklenmelidir.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Haber Morgan Stanley baş stratejistinin görüşünü aktarmakla birlikte, metinde spesifik bir hedef fiyat veya tekil hisse analizi yer almamaktadır.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Morgan Stanley",
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Is Palantir Stock Really Safe As Tech Falls?",
+      "description": "If you own Palantir Technologies, the past month may look like proof that it can ride out the tech sell-off. The stock rose about 4% while the Nasdaq-100 fund lost about 7%. But that gain is a bounce back from a deeper fall. Palantir's record in past Nasdaq falls says that holding up early has never spared it a deeper fall.",
+      "url": "https://www.trefis.com/stock/pltr/articles/634561/is-palantir-stock-really-safe-as-tech-falls/2026-12-14",
+      "published_at": "2026-12-14T11:05:08+00:00",
+      "id": "d359ce1a5746052ca7b1154b9c7feccc9233b807e36f85f562ffac1a51783879",
+      "analysis": {
+        "title": "Teknoloji Satışlarında Palantir'in Direnci ve Riskleri Değerlendirildi",
+        "summary": "Palantir hisseleri son bir ayda Nasdaq-100 endeksi %7 gerilerken %4 yükselerek görece direnç gösterdi. Ancak geçmiş veriler, hissenin teknoloji satışlarının ilk evrelerindeki direncinin ilerleyen süreçte daha derin düşüşleri engellemediğini ortaya koyuyor.",
+        "why_it_matters": "Teknoloji sektöründeki genel satış dalgasında Palantir'in sergilediği görece güçlü performansın kalıcılığı ve değerleme çarpanlarının sürdürülebilirliği sorgulanmaktadır.",
+        "impact": "mixed",
+        "impact_score": 55,
+        "confidence": 80,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "PLTR"
+        ],
+        "category": "analyst_report",
+        "market": "US",
+        "action_note": "Teknoloji endekslerindeki oynaklık sürerken PLTR hissesinin göreceli güç göstergeleri ve hacimli satış baskısı izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Hisse kısa vadede endekse karşı dirençli kalsa da geçmiş düşüş döngülerindeki sert değer kayıpları temkinli olmayı gerektiriyor. Genel sektör trendindeki zayıflık Palantir üzerinde gecikmeli satış baskısı oluşturabilir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Trefis analizinde geçmiş piyasa döngüleri incelenmiş, resmi bir aracı kurum tavsiyesi veya hedef fiyat değişikliği belirtilmemiştir.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Trefis",
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Brown-Forman Fell 57%. Blame Weight-Loss Drugs?",
+      "description": "For questions about this article or underlying research, email help@trefis.com.",
+      "url": "https://www.trefis.com/stock/bf-b/articles/631714/brown-forman-fell-57-blame-weight-loss-drugs/2026-12-14",
+      "published_at": "2026-12-14T11:05:08+00:00",
+      "id": "5b1a0b52da3d12db7e6a14427f4b6dda31282702dd1060d8a40b29f34335ae07",
+      "analysis": {
+        "title": "Brown-Forman Hisselerindeki %57'lik Düşüş ve Olası Nedenler",
+        "summary": "Brown-Forman hisseleri zirvesinden bu yana yaklaşık %57 değer kaybederken, analiz bu düşüşün zayıflama ilaçlarının (kilo verme tedavileri) alkol tüketimi üzerindeki potansiyel etkileriyle bağlantısını sorguluyor.",
+        "why_it_matters": "GLP-1 sınıfı zayıflama ilaçlarının alkol tüketim alışkanlıklarını azaltabileceği endişesi, alkollü içecek sektöründeki uzun vadeli hacim büyümesini ve kârlılığı baskılayabilir.",
+        "impact": "negative",
+        "impact_score": 65,
+        "confidence": 75,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "BF-B"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Şirketin çeyreklik satış hacimleri ve tüketici talebindeki yapısal değişimlere ilişkin yönetim açıklamaları takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Hissedeki sert düşüş değerleme açısından fırsat yaratabilecek olsa da zayıflama ilaçlarının tüketim trendlerine etkisi belirsizliğini korumaktadır. Operasyonel toparlanma işaretleri görülmeden yeni pozisyon açmak risklidir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Metin Trefis tarafından kaleme alınmış bir sektör sorgulaması olup yeni bir aracı kurum hedef fiyatı veya derecelendirme içermemektedir.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Trefis",
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Is ExxonMobil Stock's Dividend Safe After Oil's Drop?",
+      "description": "Exxon Mobil stock fell about 5% on Friday, Dec 11, to $152.54. On the same day, a fund that tracks oil futures dropped about 5.5%. Exxon's shares follow oil because its cash does, so if you own the stock for the dividend, the question is whether that cash still pays the bills at lower oil prices. It still covers the dividend with room to spare. The part that sits right at the edge is the company's $20 billion yearly buyback.",
+      "url": "https://www.trefis.com/stock/xom/articles/634557/is-exxonmobil-stock-s-dividend-safe-after-oil-s-drop/2026-12-14",
+      "published_at": "2026-12-14T11:05:08+00:00",
+      "id": "d260475bd2fd838df25d959735f7c990d7f2c1d6ae62cd4040cd9e006ae9b46e",
+      "analysis": {
+        "title": "Petrol Fiyatlarındaki Düşüş Sonrası ExxonMobil Temettü Güvenliği",
+        "summary": "ExxonMobil hissesi petrol vadeli işlemlerindeki gerilemeye paralel olarak 152,54 dolara geriledi. Analize göre şirketin nakit akışı mevcut seviyelerde temettü ödemelerini karşılamaya yetiyor ancak yıllık 20 milyar dolarlık hisse geri alım programı sınırda kalabilir.",
+        "why_it_matters": "Petrol fiyatlarındaki düşüş enerji devi Exxon'un serbest nakit akışını etkilerken, temettünün korunması ve geri alımların sürdürülebilirliği yatırımcı getirisi açısından kritik önem taşır.",
+        "impact": "mixed",
+        "impact_score": 60,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "XOM"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Petrol fiyatlarındaki seyir ile şirketin 20 milyar dolarlık hisse geri alım programının devamına ilişkin çeyreklik açıklamalar izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirketin nakit üretimi temettüyü korumaya yetecek güçte olmakla birlikte petrol fiyatlarındaki gerileme hisse geri alımlarını sınırlayabilir. Düşen emtia fiyatları kısa vadeli yukarı yönlü potansiyeli baskılamaktadır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Trefis analizine göre temettü dağıtımı güvende kalmaya devam etmekte, ancak 20 milyar dolarlık hisse geri alım hedefi petrol fiyatına duyarlı bulunmaktadır. Doğrulanabilir başka bir aracı kurum raporu kaynakta yer almamaktadır.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Trefis",
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Atlassian Makes $1.7 Billion. Why Is Its Stock Lagging?",
+      "description": "Atlassian, the company behind the Jira and Confluence work software, brought in about $6.9 billion of sales over the twelve months to September and turned about $1.7 billion of it into free cash flow. Its shareholders have little to show for that. Counting dividends, the stock lost about 65% over the past five years, while the S&P 500 gained about 67.",
+      "url": "https://www.trefis.com/stock/team/articles/634552/atlassian-makes-1-7-billion-why-is-its-stock-lagging/2026-12-14",
+      "published_at": "2026-12-14T11:02:58+00:00",
+      "id": "b34fb3cd1ba9918d0e9c209377e5d78c3b83b01406a09ef328154032efbef127",
+      "analysis": {
+        "title": "Atlassian 1,7 Milyar Dolar Nakit Akışına Rağmen Endeksin Gerisinde",
+        "summary": "Jira ve Confluence üreticisi Atlassian, son 12 ayda 6,9 milyar dolar gelir ve 1,7 milyar dolar serbest nakit akışı üretmesine rağmen hisse performansı son beş yılda %65 düşüş gösterdi. Aynı dönemde S&P 500 yaklaşık %67 yükseliş kaydetti.",
+        "why_it_matters": "Güçlü nakit üretimine rağmen hissenin endekse göre belirgin şekilde negatif ayrışması, büyüme beklentileri ile değerleme çarpanları arasındaki kopukluğa işaret etmektedir.",
+        "impact": "mixed",
+        "impact_score": 55,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "TEAM"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Şirketin serbest nakit akışındaki büyüme oranı ve bulut gelirlerindeki net artış ivmesi çeyreklik bilançolardan takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirket 1,7 milyar dolarlık güçlü serbest nakit akışı sağlasa da son beş yıldaki %65'lik değer kaybı piyasanın büyüme modeline temkinli baktığını göstermektedir. Gelir büyümesinde yeniden ivmelenme görülmeden kalıcı toparlanma zor olabilir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Trefis makalesinde şirketin gelir ve serbest nakit akışı verileri değerlendirilmiş, herhangi bir kurumun yeni hedef fiyat veya tavsiyesi verilmemiştir.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Trefis",
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Google News BIST",
+      "feed_category": "bist",
+      "title": "BIST 100 ilk yarıda 11.000 puana yaklaştı - Borsa Gundem",
+      "description": "BIST 100 ilk yarıda 11.000 puana yaklaştı &nbsp;&nbsp; Borsa Gundem",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5mSXRQNjRYUkhOOUJfQUliZDVNZmc4RUhNU25FMEFLWVdwaEhDZUdVTkgydVA5cVhPd00ydmpoYlhFQk9OdFgyZG5GLS1udEJNSk5fX1d4YmhoTmhCMGVMMEdjbFAzQ1h5NlJUcVdOXzlmR2xhTWQzRHNadw",
+      "published_at": "2026-12-14T10:34:00+00:00",
+      "id": "7614da1954072a7da225a261709cdd4905499db4fd0f6f985d9fd9c074713150",
+      "analysis": {
+        "title": "BIST 100 Günün İlk Yarısında 11.000 Puan Seviyesine Yaklaştı",
+        "summary": "Borsa İstanbul'da BIST 100 endeksi günün ilk yarısında yukarı yönlü hareket sergileyerek 11.000 puan psikolojik sınırına yaklaştı.",
+        "why_it_matters": "11.000 puan eşiği endeks için kritik bir psikolojik ve teknik direnç noktası olup, bu seviyenin aşılması yurt içi piyasalarda yeni alım iştahını tetikleyebilir.",
+        "impact": "positive",
+        "impact_score": 50,
+        "confidence": 75,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "XU100"
+        ],
+        "category": "market",
+        "market": "BIST",
+        "action_note": "Günün ikinci yarısında işlem hacmi ve 11.000 direncinin aşılıp aşılamayacağı takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Endeksin kritik 11.000 direnç seviyesine yaklaşması pozitif bir momentum gösterse de direncin hacimli kırıldığı teyit edilmelidir. Mevcut seviyelerde dirençten gelebilecek kâr satışlarına karşı temkinli yaklaşım korunmalıdır.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu piyasa gelişmesi için metinde doğrulanabilir güncel analist raporu veya hedef seviye analizi bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-14T11:24:18.690066+00:00",
+  "updated_at": "2026-12-14T11:27:22.380720+00:00",
   "last_run": {
-    "fetched": 29,
-    "new": 0,
-    "analyzed": 0,
+    "fetched": 39,
+    "new": 6,
+    "analyzed": 6,
     "alerts_sent": 0,
-    "feed_errors": [
-      "Google News BIST: HTTPStatusError: Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=BIST%20OR%20%22Borsa%20%C4%B0stanbul%22%20OR%20BIST100%20hisse&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
-      "Google News KAP: HTTPStatusError: Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=site%3Akap.org.tr%20bildirim%20OR%20bilan%C3%A7o%20OR%20temett%C3%BC&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
-      "BIST Public Target Price Updates: HTTPStatusError: Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=BIST%20hedef%20fiyat%20g%C3%BCncelleme%20OR%20arac%C4%B1%20kurum%20%C5%9Firket%20raporu%20OR%20model%20portf%C3%B6y&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
-    ],
+    "feed_errors": [],
     "analysis_errors": [],
     "feed_diagnostics": {
       "sources": [
         {
           "source": "Google News BIST",
           "category": "bist",
-          "fetched": 0,
-          "status": "error",
-          "error": "Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=BIST%20OR%20%22Borsa%20%C4%B0stanbul%22%20OR%20BIST100%20hisse&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/docs/W"
+          "fetched": 100,
+          "status": "ok"
         },
         {
           "source": "Google News KAP",
           "category": "bist",
-          "fetched": 0,
-          "status": "error",
-          "error": "Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=site%3Akap.org.tr%20bildirim%20OR%20bilan%C3%A7o%20OR%20temett%C3%BC&hl=tr&gl=TR&ceid=TR:tr'\nFor more information check: https://developer.mozilla.org/en-US/"
+          "fetched": 100,
+          "status": "ok"
         },
         {
           "source": "Yahoo Finance BIST Watchlist",
@@ -1949,9 +2187,8 @@
         {
           "source": "BIST Public Target Price Updates",
           "category": "analyst_bist",
-          "fetched": 0,
-          "status": "error",
-          "error": "Client error '429 Too Many Requests' for url 'https://news.google.com/rss/search?q=BIST%20hedef%20fiyat%20g%C3%BCncelleme%20OR%20arac%C4%B1%20kurum%20%C5%9Firket%20raporu%20OR%20model%20portf%C3%B6y&hl=tr&gl=TR&ceid=TR:tr'\nFor more informat"
+          "fetched": 72,
+          "status": "ok"
         },
         {
           "source": "Midas Analist Notları",
@@ -2022,8 +2259,8 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 1,
-          "selected": 1
+          "fresh": 11,
+          "selected": 11
         },
         "us": {
           "fresh": 25,
@@ -2046,7 +2283,7 @@
           "selected": 0
         }
       },
-      "duplicate_headlines_removed": 29
+      "duplicate_headlines_removed": 32
     }
   },
   "seen_titles": [
@@ -2111,7 +2348,13 @@
     "[Good Morning Stock Market] AI Earnings, G20 Summit... KOSPI to Rebound Within Trading Range? - 아시아경제",
     "Istanbul-listed Vakifbank rolls syndicated loan, introduces Chinese yuan tranche",
     "13 Hisse İçin Hedef Fiyat Güncellendi: THYAO, ASELS, FROTO Ve KCHOL Listede - Finans Hattı",
-    "Notable analyst calls this week: Netflix, Target and Uber among key downgrades - TradingView"
+    "Notable analyst calls this week: Netflix, Target and Uber among key downgrades - TradingView",
+    "Morgan Stanley’s top strategist says the market correction has ‘run its course,’ but other experts aren’t convinced",
+    "Is Palantir Stock Really Safe As Tech Falls?",
+    "Brown-Forman Fell 57%. Blame Weight-Loss Drugs?",
+    "Is ExxonMobil Stock's Dividend Safe After Oil's Drop?",
+    "Atlassian Makes $1.7 Billion. Why Is Its Stock Lagging?",
+    "BIST 100 ilk yarıda 11.000 puana yaklaştı - Borsa Gundem"
   ],
-  "run_count": 6
+  "run_count": 7
 }
