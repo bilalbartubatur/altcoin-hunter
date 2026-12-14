@@ -110,6 +110,15 @@ def test_analyst_feeds_cover_both_markets():
     assert {"analyst_bist", "analyst_us"}.issubset(categories)
 
 
+
+def test_free_public_analyst_sources_are_configured():
+    names = {name for name, _, _ in FEEDS}
+    assert "BIST Broker Research Reports" in names
+    assert "BIST Public Target Price Updates" in names
+    assert "US Free Analyst Rating Pages" in names
+    assert "US Analyst Estimate Revisions" in names
+
+
 def test_analyst_data_is_only_numeric_when_source_value_is_valid():
     from news_bot.main import normalize_analyst_data
 
