@@ -362,30 +362,45 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
         "Yalnızca JSON döndür: {\"items\":[...]}. Haberler: "
         + json.dumps(articles, ensure_ascii=False)
     )
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    # Try alternate Flash endpoints when the configured model is overloaded or rate-limited.
+    # 429/503 on one model must not silently prevent all news analysis.
+    models = list(dict.fromkeys([MODEL, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]))
     response = None
-    for attempt in range(3):
-        try:
-            response = client.post(
-                endpoint,
-                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-                json={
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
-                },
-                timeout=httpx.Timeout(55.0, connect=12.0),
-            )
-            response.raise_for_status()
+    last_error = None
+    import time
+    for model in models:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for attempt in range(2):
+            try:
+                candidate = client.post(
+                    endpoint,
+                    headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
+                    },
+                    timeout=httpx.Timeout(55.0, connect=12.0),
+                )
+                candidate.raise_for_status()
+                response = candidate
+                break
+            except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError) as exc:
+                last_error = exc
+                if isinstance(exc, httpx.HTTPStatusError):
+                    code = exc.response.status_code
+                    if code < 500 and code != 429:
+                        raise
+                    # Quota/rate-limit is model-specific in many projects: switch model immediately.
+                    if code == 429:
+                        break
+                if attempt == 0 and not (isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 429):
+                    time.sleep(2)
+        if response is not None:
             break
-        except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError) as exc:
-            if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code < 500 and exc.response.status_code != 429:
-                raise
-            if attempt == 2:
-                raise
-            import time
-            time.sleep(2 ** attempt)
     if response is None:
-        raise RuntimeError("Gemini request failed after retries")
+        if last_error:
+            raise last_error
+        raise RuntimeError("Gemini primary and fallback models failed")
     payload = response.json()
     response_text = payload["candidates"][0]["content"]["parts"][0]["text"]
     parsed = extract_json(response_text)
@@ -457,6 +472,8 @@ def analyze_in_batches(
     errors: list[str] = []
     # Small requests avoid Gemini read timeouts on large mixed-market prompts.
     batch_size = 5
+    # Avoid exhausting free-tier daily quotas in a single scheduled run.
+    articles = articles[:15]
     for offset in range(0, len(articles), batch_size):
         batch = articles[offset:offset + batch_size]
         try:
@@ -673,6 +690,19 @@ def run() -> None:
             send_telegram(format_alert(item), telegram_token, telegram_chat_id, client)
 
         now = utc_now()
+        # If the AI provider blocks every model, notify instead of failing silently.
+        if unseen and not analyses and analysis_errors:
+            last_notice = state.get("last_ai_error_notice", "")
+            notice_due = not is_recent(last_notice, now - timedelta(hours=6))
+            if notice_due:
+                send_telegram(
+                    "BOT DURUM UYARISI\nHaber kaynakları çalışıyor ancak Gemini analiz servisleri yanıt vermedi. "
+                    "Bu taramada haberler AL/TUT/SAT değerlendirmesinden geçirilemedi. "
+                    "Haberler kayıp olarak işaretlenmedi; sonraki taramada yeniden denenecek.\n"
+                    + "\n".join(analysis_errors[:3]),
+                    telegram_token, telegram_chat_id, client,
+                )
+                state["last_ai_error_notice"] = now.isoformat()
         run_count = int(state.get("run_count", 0)) + 1
         recent = [
             item for item in state.get("recent_analysis", [])
