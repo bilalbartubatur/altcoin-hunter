@@ -182,6 +182,36 @@ def test_analyst_fields_appear_in_alert_only_when_present():
         },
     }
     message = format_alert(item)
-    assert "Analist verisi" in message
-    assert "Yeni hedef: 400" in message
-    assert "Önceki hedef: 350" in message
+    assert "ANALİST DETAYI" in message
+    assert "Yeni hedef fiyat: 400" in message
+    assert "Önceki hedef fiyat: 350" in message
+
+
+
+def test_alert_format_includes_original_headline_and_actionable_sections():
+    from news_bot.main import format_alert
+
+    item = {
+        "source": "Example Feed",
+        "title": "Original source headline",
+        "url": "https://example.com/story",
+        "analysis": {
+            "title": "Company raises full-year guidance",
+            "impact": "positive",
+            "impact_score": 78,
+            "confidence": 88,
+            "market": "US",
+            "timeframe": "short_term",
+            "category": "guidance",
+            "affected_assets": ["ABC"],
+            "summary": "The company raised its full-year revenue guidance.",
+            "why_it_matters": "Higher guidance directly changes the company's expected revenue outlook.",
+            "action_note": "Check the next earnings release for whether the raised outlook is maintained.",
+            "analyst_data": {},
+        },
+    }
+    message = format_alert(item)
+    assert "NE OLDU?" in message
+    assert "HİSSEYE ETKİSİ" in message
+    assert "İZLENECEK NOKTA" in message
+    assert "Orijinal başlık: Original source headline" in message
