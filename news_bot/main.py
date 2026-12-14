@@ -17,6 +17,8 @@ from html.parser import HTMLParser
 
 import httpx
 
+from .analyst_data import fetch_analyst_profile, format_analyst_profile
+
 STATE_PATH = Path(__file__).with_name("state.json")
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 MAX_FEED_ITEMS = int(os.getenv("MAX_FEED_ITEMS", "80"))
@@ -503,6 +505,56 @@ def attach_matching_analyst_reports(
     return items
 
 
+
+def collect_analyst_profiles(
+    client: httpx.Client, items: list[dict[str, Any]], state: dict[str, Any]
+) -> dict[str, dict[str, Any]]:
+    """Independent symbol-level analyst scan with a six-hour cache."""
+    now = utc_now()
+    cache = state.setdefault("analyst_profiles", {})
+    profiles: dict[str, dict[str, Any]] = {}
+    requested: dict[str, str] = {}
+    for item in items:
+        analysis = item.get("analysis", {})
+        symbols = analysis.get("affected_assets", [])
+        market = str(analysis.get("market", "")).upper()
+        if len(symbols) != 1 or market not in {"BIST", "US"}:
+            continue
+        symbol = str(symbols[0]).upper()
+        if symbol.startswith("^") or symbol in {"XU100", "SPX", "NDX", "DJI"}:
+            continue
+        requested[symbol] = market
+
+    for symbol, market in requested.items():
+        cached = cache.get(symbol)
+        if isinstance(cached, dict) and cached.get("market") == market and is_recent(
+            cached.get("fetched_at", ""), now - timedelta(hours=6)
+        ):
+            profiles[symbol] = cached
+            continue
+        try:
+            profile = fetch_analyst_profile(client, symbol, market)
+        except Exception as exc:
+            profile = None
+            print(f"ANALYST_PROFILE_ERROR {symbol}: {type(exc).__name__}: {exc}")
+        if profile is None:
+            profile = {
+                "symbol": symbol, "market": market, "providers": [], "reports": [],
+                "status": "unavailable",
+            }
+        profile["fetched_at"] = now.isoformat()
+        cache[symbol] = profile
+        profiles[symbol] = profile
+
+    # Keep a bounded 30-day history/cache; latest snapshot per symbol wins.
+    cutoff = now - timedelta(days=30)
+    state["analyst_profiles"] = {
+        symbol: profile for symbol, profile in cache.items()
+        if isinstance(profile, dict) and is_recent(profile.get("fetched_at", ""), cutoff)
+    }
+    return profiles
+
+
 def format_alert(item: dict[str, Any]) -> str:
     analysis = item["analysis"]
     assets = ", ".join(analysis["affected_assets"]) or "Belirtilmedi"
@@ -528,8 +580,9 @@ def format_alert(item: dict[str, Any]) -> str:
         f"MODEL GÖRÜŞÜ: {recommendation}\n"
         f"Gerekçe: {analysis.get('recommendation_reason', '')}\n"
         f"Vade: {analysis.get('recommendation_horizon', analysis.get('timeframe', 'belirsiz'))} | Güven: {analysis.get('recommendation_confidence', analysis['confidence'])}/100\n\n"
-        f"ANALİST RAPORU / TAVSİYESİ (ANALİST DETAYI)\n{analysis.get('analyst_summary', 'Güncel doğrulanabilir rapor bulunamadı.')}\n"
+        f"ANALİST RAPORU / HABERDEN AYRI TARAMA\n{analysis.get('analyst_summary', 'Haber metninde kurum raporu tespit edilmedi.')}\n"
         f"{analyst_section}\n\n"
+        f"AYRI ANALİST VERİSİ / KONSENSÜS\n{format_analyst_profile(analysis.get('analyst_profile', {'symbol': assets, 'providers': [], 'reports': []}))}\n\n"
         f"İZLENECEK NOKTA\n{analysis['action_note']}\n\n"
         f"KAYNAK: {item['source']}\n"
         f"Orijinal başlık: {item.get('title', analysis['title'])}\n"
@@ -598,6 +651,13 @@ def run() -> None:
         analyses, analysis_errors = analyze_in_batches(analyst_enriched, gemini_key, client) if unseen else ([], [])
         analyst_context = list(state.get("recent_analysis", [])) + analyses
         analyses = attach_matching_analyst_reports(analyses, analyst_context)
+        analyst_profiles = collect_analyst_profiles(client, analyses, state)
+        for item in analyses:
+            symbols = item.get("analysis", {}).get("affected_assets", [])
+            if len(symbols) == 1:
+                profile = analyst_profiles.get(str(symbols[0]).upper())
+                if profile:
+                    item["analysis"]["analyst_profile"] = profile
         alerts = sorted(
             [item for item in analyses if item["analysis"]["alert"] and item["analysis"]["impact_score"] >= ALERT_THRESHOLD],
             key=lambda item: item["analysis"]["impact_score"],
