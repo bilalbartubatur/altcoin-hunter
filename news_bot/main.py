@@ -335,14 +335,34 @@ def format_alert(item: dict[str, Any]) -> str:
 
 def send_telegram(message: str, token: str, chat_id: str, client: httpx.Client) -> None:
     endpoint = f"https://api.telegram.org/bot{token}/sendMessage"
+    import time
+
     for offset in range(0, len(message), 3800):
-        response = client.post(endpoint, json={
+        payload = {
             "chat_id": chat_id, "text": message[offset:offset + 3800],
             "disable_web_page_preview": True,
-        })
-        response.raise_for_status()
-        if not response.json().get("ok"):
-            raise RuntimeError("Telegram API rejected the message")
+        }
+        for attempt in range(4):
+            try:
+                response = client.post(endpoint, json=payload, timeout=httpx.Timeout(30.0, connect=15.0))
+                response.raise_for_status()
+                result = response.json()
+                if not result.get("ok"):
+                    raise RuntimeError(f"Telegram API rejected the message: {result}")
+                break
+            except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError) as exc:
+                retryable = not isinstance(exc, httpx.HTTPStatusError) or (
+                    exc.response.status_code == 429 or exc.response.status_code >= 500
+                )
+                if not retryable or attempt == 3:
+                    raise
+                retry_after = 0
+                if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 429:
+                    try:
+                        retry_after = int(exc.response.json().get("parameters", {}).get("retry_after", 0))
+                    except (ValueError, TypeError):
+                        retry_after = 0
+                time.sleep(max(retry_after, 2 ** attempt))
 
 
 def is_recent(value: str, cutoff: datetime) -> bool:
