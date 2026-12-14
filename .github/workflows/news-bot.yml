@@ -16,7 +16,7 @@ permissions:
   contents: write
 concurrency:
   group: equity-news-bot
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   news:
     runs-on: ubuntu-latest
