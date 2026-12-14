@@ -432,3 +432,23 @@ def test_analyst_profile_formatter_shows_source_and_consensus():
     assert "423.54 USD" in rendered
     assert "AL/TUT/SAT 21/17/3" in rendered
     assert "https://example.com/tsla" in rendered
+
+
+def test_gemini_batch_failure_does_not_block_later_batches(monkeypatch):
+    from news_bot.main import analyze_in_batches
+
+    calls = []
+
+    def fake_analyze(batch, api_key, client):
+        calls.append([item["id"] for item in batch])
+        if batch[0]["id"] == "one":
+            raise TimeoutError("simulated Gemini timeout")
+        return [{"id": item["id"]} for item in batch]
+
+    monkeypatch.setattr("news_bot.main.analyze_with_gemini", fake_analyze)
+    articles = [{"id": str(i)} for i in ["one", "two", "three", "four", "five", "six"]]
+    analyzed, errors = analyze_in_batches(articles, "key", None)
+
+    assert calls == [["one", "two", "three", "four", "five"], ["six"]]
+    assert [item["id"] for item in analyzed] == ["six"]
+    assert len(errors) == 1 and "TimeoutError" in errors[0]
