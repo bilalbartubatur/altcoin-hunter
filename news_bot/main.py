@@ -373,7 +373,7 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
                     "contents": [{"parts": [{"text": prompt}]}],
                     "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
                 },
-                timeout=httpx.Timeout(75.0, connect=12.0),
+                timeout=httpx.Timeout(55.0, connect=12.0),
             )
             response.raise_for_status()
             break
@@ -455,7 +455,8 @@ def analyze_in_batches(
 ) -> tuple[list[dict[str, Any]], list[str]]:
     analyzed: list[dict[str, Any]] = []
     errors: list[str] = []
-    batch_size = 20
+    # Small requests avoid Gemini read timeouts on large mixed-market prompts.
+    batch_size = 5
     for offset in range(0, len(articles), batch_size):
         batch = articles[offset:offset + batch_size]
         try:
@@ -463,8 +464,8 @@ def analyze_in_batches(
         except Exception as exc:
             status = f" HTTP {exc.response.status_code}" if isinstance(exc, httpx.HTTPStatusError) else ""
             errors.append(f"Gemini batch {offset // batch_size + 1}:{status} {type(exc).__name__}: {exc}")
-            # Stop after a quota failure; unprocessed stories remain unseen and retry next scan.
-            break
+            # Keep processing later batches; failed stories remain unseen and retry next scan.
+            continue
     return analyzed, errors
 
 
