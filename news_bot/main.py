@@ -695,6 +695,12 @@ def run() -> None:
             "alerts_sent": len(alerts), "feed_errors": feed_errors[:12],
             "analysis_errors": analysis_errors[:12],
             "feed_diagnostics": feed_diagnostics,
+            "analyst_profile_stats": {
+                "symbols_checked": len(analyst_profiles),
+                "profiles_found": sum(1 for profile in analyst_profiles.values() if profile.get("providers") or profile.get("reports")),
+                "provider_records": sum(len(profile.get("providers", [])) for profile in analyst_profiles.values()),
+                "midas_reports": sum(len(profile.get("reports", [])) for profile in analyst_profiles.values()),
+            },
         }
         state["last_run"] = last_run
         save_state(state)
