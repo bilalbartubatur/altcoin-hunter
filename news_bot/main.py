@@ -280,8 +280,8 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
         "impact (positive/negative/mixed/neutral/unclear), impact_score (0-100; etkinin büyüklüğü, yön değil), "
         "confidence (0-100; kaynak açıklığının güveni, tahmin kesinliği değil), timeframe (immediate/short_term/medium_term/long_term), "
         "category (company/earnings/guidance/merger/regulation/macro/sector/market/analyst_report/rating_change/target_price/other), "
-        "action_note (somut takip maddesi, yatırım tavsiyesi değil), alert (true/false), analyst_data (object: firm, action, rating, target_price, previous_target_price, currency, horizon, analyst_count; bilinmeyen alanlar null). "
-        "Kripto haberlerini bildirim adayı yapma. BIST şirketlerini BIST koduyla, ABD şirketlerini ticker ile yaz. "
+        "action_note (somut takip maddesi), recommendation (AL/TUT/SAT; haber ve erişilebilir analist raporlarının sentezine dayalı model görüşü; veri yetersizse TUT), recommendation_reason (iki somut cümle), recommendation_horizon (kısa/orta/uzun vade), recommendation_confidence (0-100), analyst_summary (erişilen analist raporlarının özeti; rapor bulunamadıysa açıkça belirt), alert (true/false), analyst_data (object: firm, action, rating, target_price, previous_target_price, currency, horizon, analyst_count; bilinmeyen alanlar null). "
+        "Analist raporunu haberden ayrı değerlendir: kaynakta kurum/tavsiye/hedef fiyat varsa yaz, yoksa uydurma. Midas Analist Notları şirket/sektör araştırması olabilir; bunu otomatik olarak aracı kurum AL/SAT tavsiyesi gibi gösterme. Hisse için erişilebilir rapor yoksa analyst_summary alanında Bu hisse için doğrulanabilir güncel analist raporu bulunamadı de. recommendation yalnızca modelin haber+rapor sentezidir; analist tavsiyesiyle karıştırma. Kripto haberlerini bildirim adayı yapma. BIST şirketlerini BIST koduyla, ABD şirketlerini ticker ile yaz. "
         "Söylentiyi gerçek gibi sunma; yön belirsizse unclear kullan. "
         "Yalnızca JSON döndür: {\"items\":[...]}. Haberler: "
         + json.dumps(articles, ensure_ascii=False)
@@ -349,6 +349,11 @@ def analyze_with_gemini(articles: list[dict[str, Any]], api_key: str, client: ht
                 "category": category,
                 "market": str(item.get("market", "BIST" if original["feed_category"] in {"bist", "analyst_bist"} else "US" if original["feed_category"] in {"us", "analyst_us", "us_regulation"} else "MACRO" if original["feed_category"] == "macro" else "US")).upper(),
                 "action_note": clean_text(str(item.get("action_note", "")))[:400],
+                "recommendation": str(item.get("recommendation", "TUT")).upper() if str(item.get("recommendation", "TUT")).upper() in {"AL", "TUT", "SAT"} else "TUT",
+                "recommendation_reason": clean_text(str(item.get("recommendation_reason", "")))[:500],
+                "recommendation_horizon": clean_text(str(item.get("recommendation_horizon", item.get("timeframe", "belirsiz"))))[:50],
+                "recommendation_confidence": max(0, min(100, int(item.get("recommendation_confidence", confidence)))) if str(item.get("recommendation_confidence", confidence)).lstrip("-").isdigit() else confidence,
+                "analyst_summary": clean_text(str(item.get("analyst_summary", "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.")))[:700],
                 "alert": alert,
                 "analyst_data": analyst_data,
             },
@@ -379,28 +384,33 @@ def format_alert(item: dict[str, Any]) -> str:
     assets = ", ".join(analysis["affected_assets"]) or "Belirtilmedi"
     analyst = analysis.get("analyst_data") or {}
     labels = [
-        ("firm", "Kurum"), ("action", "Aksiyon"), ("rating", "Yeni öneri"),
-        ("target_price", "Yeni hedef fiyat"), ("previous_target_price", "Önceki hedef fiyat"),
+        ("firm", "Kurum"), ("action", "Aksiyon"), ("rating", "Tavsiye"),
+        ("target_price", "Hedef fiyat"), ("previous_target_price", "Önceki hedef fiyat"),
         ("currency", "Para birimi"), ("horizon", "Hedef vade"), ("analyst_count", "Analist sayısı"),
     ]
     analyst_lines = [f"• {label}: {analyst[key]}" for key, label in labels if analyst.get(key) is not None]
-    analyst_section = "\n\nANALİST DETAYI\n" + "\n".join(analyst_lines) if analyst_lines else ""
+    analyst_section = "\n".join(analyst_lines) if analyst_lines else "Bu haberde doğrulanabilir kurum/hedef fiyat verisi çıkarılamadı."
     market = analysis.get("market", "BIST/ABD")
     impact = analysis["impact"].upper()
     category = analysis["category"].replace("_", " ").upper()
+    recommendation = analysis.get("recommendation", "TUT")
     return (
         f"📌 {market} | {category}\n"
         f"{analysis['title']}\n\n"
         f"HİSSE: {assets}\n"
-        f"YÖN: {impact}  |  ETKİ: {analysis['impact_score']}/100  |  KAYNAK GÜVENİ: {analysis['confidence']}/100\n"
-        f"ZAMAN: {analysis['timeframe']}\n\n"
-        f"NE OLDU?\n{analysis['summary']}\n\n"
-        f"HİSSEYE ETKİSİ\n{analysis['why_it_matters']}"
+        f"ETKİ: {impact} | ETKİ SKORU: {analysis['impact_score']}/100 | KAYNAK GÜVENİ: {analysis['confidence']}/100\n\n"
+        f"HABERİN ÖZETİ\n{analysis['summary']}\n\n"
+        f"HİSSEYE OLASI ETKİSİ\n{analysis['why_it_matters']}\n\n"
+        f"MODEL GÖRÜŞÜ: {recommendation}\n"
+        f"Gerekçe: {analysis.get('recommendation_reason', '')}\n"
+        f"Vade: {analysis.get('recommendation_horizon', analysis.get('timeframe', 'belirsiz'))} | Güven: {analysis.get('recommendation_confidence', analysis['confidence'])}/100\n\n"
+        f"ANALİST RAPORU / TAVSİYESİ\n{analysis.get('analyst_summary', 'Güncel doğrulanabilir rapor bulunamadı.')}\n"
         f"{analyst_section}\n\n"
-        f"İZLENECEK NOKTA\n{analysis['action_note']}\n\n"
+        f"TAKİP EDİLECEK NOKTA\n{analysis['action_note']}\n\n"
         f"KAYNAK: {item['source']}\n"
         f"Orijinal başlık: {item.get('title', analysis['title'])}\n"
-        f"{item['url']}"
+        f"Haber/rapor: {item['url']}\n"
+        f"Not: AL/TUT/SAT model değerlendirmesidir; aracı kurum tavsiyesi veya kesin getiri vaadi değildir."
     )
 
 
@@ -460,7 +470,8 @@ def run() -> None:
         deduped_articles = deduplicate_articles(articles, known_titles)
         unseen = [article for article in deduped_articles if article["id"] not in seen]
         feed_diagnostics["duplicate_headlines_removed"] = len(articles) - len(deduped_articles)
-        analyses, analysis_errors = analyze_in_batches(unseen, gemini_key, client) if unseen else ([], [])
+        analyst_enriched = enrich_analyst_articles(unseen, client)
+        analyses, analysis_errors = analyze_in_batches(analyst_enriched, gemini_key, client) if unseen else ([], [])
         alerts = sorted(
             [item for item in analyses if item["analysis"]["alert"] and item["analysis"]["impact_score"] >= ALERT_THRESHOLD],
             key=lambda item: item["analysis"]["impact_score"],
