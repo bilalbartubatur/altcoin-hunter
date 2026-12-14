@@ -2224,15 +2224,21 @@
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-14T13:01:35.561375+00:00",
+  "updated_at": "2026-12-14T13:56:38.523545+00:00",
   "last_run": {
-    "fetched": 47,
-    "new": 31,
+    "fetched": 50,
+    "new": 35,
     "analyzed": 0,
     "alerts_sent": 0,
     "feed_errors": [],
     "analysis_errors": [
-      "Gemini batch 1: ReadTimeout: The read operation timed out"
+      "Gemini batch 1: HTTP 503 HTTPStatusError: Server error '503 Service Unavailable' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+      "Gemini batch 2: HTTP 503 HTTPStatusError: Server error '503 Service Unavailable' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+      "Gemini batch 3: HTTP 429 HTTPStatusError: Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+      "Gemini batch 4: HTTP 429 HTTPStatusError: Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+      "Gemini batch 5: HTTP 429 HTTPStatusError: Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+      "Gemini batch 6: HTTP 429 HTTPStatusError: Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+      "Gemini batch 7: HTTP 429 HTTPStatusError: Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
     ],
     "feed_diagnostics": {
       "sources": [
@@ -2287,7 +2293,7 @@
         {
           "source": "Google News US Analyst Actions",
           "category": "analyst_us",
-          "fetched": 96,
+          "fetched": 95,
           "status": "ok"
         },
         {
@@ -2311,7 +2317,7 @@
         {
           "source": "Google News US Companies",
           "category": "us",
-          "fetched": 94,
+          "fetched": 96,
           "status": "ok"
         },
         {
@@ -2341,20 +2347,20 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 10,
-          "selected": 10
+          "fresh": 9,
+          "selected": 9
         },
         "us": {
-          "fresh": 25,
-          "selected": 25
+          "fresh": 28,
+          "selected": 28
         },
         "analyst_bist": {
           "fresh": 2,
           "selected": 2
         },
         "analyst_us": {
-          "fresh": 10,
-          "selected": 10
+          "fresh": 11,
+          "selected": 11
         },
         "macro": {
           "fresh": 0,
@@ -2365,7 +2371,7 @@
           "selected": 0
         }
       },
-      "duplicate_headlines_removed": 15
+      "duplicate_headlines_removed": 14
     },
     "analyst_profile_stats": {
       "symbols_checked": 0,
@@ -2446,6 +2452,6 @@
     "Stocks start week firmer on tech boost",
     "Trade Officials Probe Battery Imports. Tesla’s Megapack Business Has a Big Problem"
   ],
-  "run_count": 9,
+  "run_count": 10,
   "analyst_profiles": {}
 }
