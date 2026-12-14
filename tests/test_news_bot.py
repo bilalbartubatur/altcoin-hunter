@@ -316,3 +316,22 @@ def test_same_stock_analyst_report_is_attached_to_news_alert():
     assert "THYAO için hedef fiyat güncellendi" in result[0]["analysis"]["analyst_summary"]
     assert "https://example.com/thy-report" in result[0]["analysis"]["analyst_summary"]
     assert result[0]["analysis"]["analyst_data"]["firm"] == "Örnek Yatırım"
+
+
+def test_google_news_feed_retries_rate_limit(monkeypatch):
+    import httpx
+    from news_bot.main import get_feed_response
+
+    responses = [
+        httpx.Response(429, request=httpx.Request("GET", "https://news.google.com/rss")),
+        httpx.Response(200, text="<rss/>", request=httpx.Request("GET", "https://news.google.com/rss")),
+    ]
+
+    class Client:
+        def get(self, *args, **kwargs):
+            return responses.pop(0)
+
+    monkeypatch.setattr("time.sleep", lambda *_: None)
+    response = get_feed_response(Client(), "https://news.google.com/rss")
+    assert response.status_code == 200
+    assert responses == []
