@@ -399,7 +399,7 @@ def format_alert(item: dict[str, Any]) -> str:
         f"{analyst_section}\n\n"
         f"İZLENECEK NOKTA\n{analysis['action_note']}\n\n"
         f"KAYNAK: {item['source']}\n"
-        f"Orijinal başlık: {item['title']}\n"
+        f"Orijinal başlık: {item.get('title', analysis['title'])}\n"
         f"{item['url']}"
     )
 
