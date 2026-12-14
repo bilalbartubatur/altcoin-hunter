@@ -584,12 +584,12 @@ def format_analyst_report_alert(item: dict[str, Any]) -> str:
     if not summary:
         summary = "Kaynak akışında rapor başlığı ve bağlantısı bulundu; yayın sayfasından ayrıntıları inceleyin."
     return (
-        f"ANALİST RAPORU | {market}\\n"
-        f"{item.get('title', 'Analist raporu')}\\n\\n"
-        f"KAYNAK: {item.get('source', 'Belirtilmedi')}\\n"
-        f"YAYIN: {item.get('published_at', 'Tarih belirtilmedi')}\\n\\n"
-        f"RAPOR ÖZETİ / KAYNAK AÇIKLAMASI\\n{summary}\\n\\n"
-        f"RAPOR LİNKİ: {item.get('url', '')}\\n"
+        f"ANALİST RAPORU | {market}\n"
+        f"{item.get('title', 'Analist raporu')}\n\n"
+        f"KAYNAK: {item.get('source', 'Belirtilmedi')}\n"
+        f"YAYIN: {item.get('published_at', 'Tarih belirtilmedi')}\n\n"
+        f"RAPOR ÖZETİ / KAYNAK AÇIKLAMASI\n{summary}\n\n"
+        f"RAPOR LİNKİ: {item.get('url', '')}\n"
         "Not: Bu bildirim kaynak akışındaki rapor duyurusudur. İçerikte açıkça yazmayan AL/TUT/SAT veya hedef fiyat bilgisi eklenmemiştir."
     )
 
