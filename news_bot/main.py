@@ -618,38 +618,50 @@ def send_independent_analyst_reports(
 
 
 def format_alert(item: dict[str, Any]) -> str:
+    """Render one concise decision message with a source-backed target price."""
     analysis = item["analysis"]
-    assets = ", ".join(analysis["affected_assets"]) or "Belirtilmedi"
+    assets = ", ".join(analysis.get("affected_assets", [])) or "Hisse belirtilmedi"
     analyst = analysis.get("analyst_data") or {}
-    labels = [
-        ("firm", "Kurum"), ("action", "Aksiyon"), ("rating", "Tavsiye"),
-        ("target_price", "Yeni hedef fiyat"), ("previous_target_price", "Önceki hedef fiyat"),
-        ("currency", "Para birimi"), ("horizon", "Hedef vade"), ("analyst_count", "Analist sayısı"),
-    ]
-    analyst_lines = [f"• {label}: {analyst[key]}" for key, label in labels if analyst.get(key) is not None]
-    analyst_section = "\n".join(analyst_lines) if analyst_lines else "Bu haberde doğrulanabilir kurum/hedef fiyat verisi çıkarılamadı."
-    market = analysis.get("market", "BIST/ABD")
-    impact = analysis["impact"].upper()
-    category = analysis["category"].replace("_", " ").upper()
+    profile = analysis.get("analyst_profile") or {}
     recommendation = analysis.get("recommendation", "TUT")
+    market = analysis.get("market", "BIST/ABD")
+    currency = analyst.get("currency") or ("TRY" if market == "BIST" else "USD")
+    target = analyst.get("target_price")
+    target_source = analyst.get("firm") or analyst.get("action")
+
+    # If the article did not state a target, use a public analyst consensus
+    # only when the symbol-specific profile actually contains one.
+    if target is None:
+        providers = profile.get("providers", [])
+        consensus = next((p for p in providers if p.get("target_price") is not None), None)
+        if consensus:
+            target = consensus["target_price"]
+            currency = consensus.get("currency") or currency
+            target_source = consensus.get("provider", "Analist konsensüsü")
+
+    if target is None:
+        target_line = "Hedef fiyat: Güncel ve doğrulanabilir hedef bulunamadı"
+    else:
+        target_line = f"Hedef fiyat: {target:,.2f} {currency}"
+        if target_source:
+            target_line += f" ({target_source})"
+
+    reason = analysis.get("recommendation_reason") or analysis.get("why_it_matters") or ""
+    summary = analysis.get("summary") or "Kaynakta yeterli haber özeti bulunamadı."
+    horizon = analysis.get("recommendation_horizon") or analysis.get("timeframe") or "Belirtilmedi"
+    confidence = analysis.get("recommendation_confidence", analysis.get("confidence", 0))
+
     return (
-        f"📌 {market} | {category}\n"
-        f"{analysis['title']}\n\n"
-        f"HİSSE: {assets}\n"
-        f"ETKİ: {impact} | ETKİ SKORU: {analysis['impact_score']}/100 | KAYNAK GÜVENİ: {analysis['confidence']}/100\n\n"
-        f"NE OLDU?\n{analysis['summary']}\n\n"
-        f"HİSSEYE ETKİSİ\n{analysis['why_it_matters']}\n\n"
-        f"MODEL GÖRÜŞÜ: {recommendation}\n"
-        f"Gerekçe: {analysis.get('recommendation_reason', '')}\n"
-        f"Vade: {analysis.get('recommendation_horizon', analysis.get('timeframe', 'belirsiz'))} | Güven: {analysis.get('recommendation_confidence', analysis['confidence'])}/100\n\n"
-        f"ANALİST RAPORU / TAVSİYESİ — HABERDEN AYRI TARAMA (ANALİST DETAYI)\n{analysis.get('analyst_summary', 'Haber metninde kurum raporu tespit edilmedi.')}\n"
-        f"{analyst_section}\n\n"
-        f"AYRI ANALİST VERİSİ / KONSENSÜS\n{format_analyst_profile(analysis.get('analyst_profile', {'symbol': assets, 'providers': [], 'reports': []}))}\n\n"
-        f"İZLENECEK NOKTA\n{analysis['action_note']}\n\n"
-        f"KAYNAK: {item['source']}\n"
-        f"Orijinal başlık: {item.get('title', analysis['title'])}\n"
-        f"Haber/rapor: {item['url']}\n"
-        f"Not: AL/TUT/SAT model değerlendirmesidir; aracı kurum tavsiyesi veya kesin getiri vaadi değildir."
+        f"{market} | {assets}\n"
+        f"{analysis.get('title', item.get('title', 'Piyasa gelişmesi'))}\n\n"
+        f"HABER ÖZETİ\n{summary}\n\n"
+        f"KARAR: {recommendation}\n"
+        f"{target_line}\n"
+        f"Vade: {horizon} | Güven: {confidence}/100\n"
+        f"Gerekçe: {reason}\n\n"
+        f"Kaynak: {item.get('source', 'Belirtilmedi')}\n"
+        f"{item.get('url', '')}\n"
+        "Not: AL/TUT/SAT model değerlendirmesidir. Hedef fiyat yalnızca kaynakta yayımlanan analist verisinden alınır."
     )
 
 
@@ -705,11 +717,9 @@ def run() -> None:
     seen = set(state["seen_ids"])
     with httpx.Client(timeout=httpx.Timeout(20.0, connect=8.0), follow_redirects=True) as client:
         articles, feed_errors, feed_diagnostics = fetch_news(client)
-        # Analyst reports are delivered directly from their source feeds; this path
-        # does not call Gemini and does not wait for a qualifying news alert.
-        analyst_reports_sent = send_independent_analyst_reports(
-            articles, state, telegram_token, telegram_chat_id, client
-        )
+        # Analyst reports are analyzed and delivered in the same concise decision
+        # message as company news; do not send a separate raw RSS notification.
+        analyst_reports_sent = 0
         known_titles = [str(x) for x in state.get("seen_titles", [])]
         deduped_articles = deduplicate_articles(articles, known_titles)
         unseen = [article for article in deduped_articles if article["id"] not in seen]
