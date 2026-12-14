@@ -215,3 +215,72 @@ def test_alert_format_includes_original_headline_and_actionable_sections():
     assert "HİSSEYE ETKİSİ" in message
     assert "İZLENECEK NOKTA" in message
     assert "Orijinal başlık: Original source headline" in message
+
+
+def test_midas_analyst_sources_are_configured():
+    names = {name for name, _, _ in FEEDS}
+    assert "Midas Analist Notları" in names
+    assert "Midas Analist Tavsiyeleri ve Hedef Fiyatlar" in names
+
+
+def test_article_parser_extracts_article_paragraphs_and_ignores_scripts():
+    from news_bot.main import ArticleTextParser
+
+    parser = ArticleTextParser()
+    parser.feed("<html><script>fake stock advice</script><main><h1>THYAO report</h1><p>Revenue increased.</p></main></html>")
+    text = " ".join(parser.parts)
+    assert "THYAO report" in text
+    assert "Revenue increased." in text
+    assert "fake stock advice" not in text
+
+
+def test_analyst_enrichment_uses_bounded_full_text_fetch():
+    from news_bot.main import enrich_analyst_articles
+
+    class Response:
+        text = "<main><article><h1>Company research</h1><p>" + ("Detailed report content. " * 30) + "</p></article></main>"
+        def raise_for_status(self):
+            return None
+
+    class Client:
+        def get(self, *args, **kwargs):
+            return Response()
+
+    article = {"url": "https://example.com/report", "feed_category": "analyst_bist", "description": "RSS snippet"}
+    result = enrich_analyst_articles([article], Client())
+    assert result[0]["full_text_fetched"] is True
+    assert "RAPOR/HABER METNİ" in result[0]["description"]
+
+
+def test_alert_format_includes_action_view_and_analyst_summary():
+    from news_bot.main import format_alert
+
+    item = {
+        "source": "Midas Analist Notları",
+        "title": "Original report headline",
+        "url": "https://example.com/report",
+        "analysis": {
+            "title": "THYAO için görünüm",
+            "impact": "positive",
+            "impact_score": 76,
+            "confidence": 88,
+            "market": "BIST",
+            "timeframe": "short_term",
+            "category": "analyst_report",
+            "affected_assets": ["THYAO"],
+            "summary": "Petrol fiyatları geriledi.",
+            "why_it_matters": "Yakıt maliyeti düşüşü havayolunun giderlerini azaltabilir.",
+            "action_note": "Petrol fiyatlarının seyrini ve sonraki trafik verisini izle.",
+            "recommendation": "AL",
+            "recommendation_reason": "Maliyet görünümü olumlu; ancak talep ve kur riski izlenmeli.",
+            "recommendation_horizon": "orta vade",
+            "recommendation_confidence": 72,
+            "analyst_summary": "Midas notunda petrol fiyatlarının THYAO üzerindeki etkisi incelenmiş.",
+            "analyst_data": {"firm": "Örnek Yatırım", "action": "Hedef fiyat artırıldı", "rating": "AL", "target_price": 450},
+        },
+    }
+    message = format_alert(item)
+    assert "MODEL GÖRÜŞÜ: AL" in message
+    assert "ANALİST RAPORU / TAVSİYESİ" in message
+    assert "Hedef fiyat: 450" in message
+    assert "Midas notunda" in message
