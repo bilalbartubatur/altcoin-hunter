@@ -159,7 +159,22 @@
     "43088f68f457afc9cfa3c547eeccee94ea19c4d5e6698181df989e473f2540fa",
     "1f3c238be2b8774ff534826e12ceb5891d73f744a6e009cbd5241044a93a1777",
     "cd26cb4037f739d885867e0d6aaf42a5a105f231a1eb43b63b1ee57e88cd1983",
-    "eda560c7d709cc606ff04fc455b8a2061a37533f18ad76178f4123de6baef62e"
+    "eda560c7d709cc606ff04fc455b8a2061a37533f18ad76178f4123de6baef62e",
+    "e2e1c4c5a1ca75d2165538f82133fda1c8becda88b0fc7812726d930bcca614e",
+    "eed9e977d030c5e255a74973383f7896ca2c1b5ca79178290c4184522bb5b858",
+    "c63b1ac0c9310d154f2396abb5c0949fd670085697d6cb472a50c9d81e84f7f0",
+    "31672dbf5fded57713084803c0a00fae7fe15cd005daaf5feedff709cf289366",
+    "232228ba564961b55695120dde028a4f0c60f1acbd8d83f8f03bde3e3e12d506",
+    "0b507f3bf950ba8bbe6590c94a444a119fa8ce0a8abfa5418e36fc76af0b0478",
+    "512470abcb7ee75ec1ce3f81899b2420a0dc542de45a8dc323c1f016b44a6c0f",
+    "20917ed444a3510e55f6b4c7f7b5cbc122cfab9d65f6a9dcf3808e3441736cda",
+    "6bfb1759b35428f0abfc077e94913592e2906a0bd9e1dd595d5d45e7fde86e3d",
+    "70275888a84d1eddd83464ec0db79cac042cf4e6d6d016e4402253e80fea26a1",
+    "67641a4962ef06691bd79023fffc29905d4525d3ed2715b4f100c8b02d4878bd",
+    "a06615cac737536e1d1526d1f72d66dba0d1ebff33fbfd24ac7a65f1b5dddd2a",
+    "98c0ee78b62b6c2d69649967404c4553295b9e4e34668cf09259e566febc9be8",
+    "a15ff106057b1bcebb0e511e76d22a52fc8b6b1c5594d9273aaf5f42d766fd3b",
+    "5a6e1925122bd93f42ecd2d85fa57604d4d16c26d6192867f9a0f0b83c446dcc"
   ],
   "recent_analysis": [
     {
@@ -1150,88 +1165,6 @@
       }
     },
     {
-      "source": "Google News US Companies",
-      "feed_category": "us",
-      "title": "TSLA, GME, NVDA, AVGO, LULU: Why Retail Traders Couldn’t Take Their Eyes Off These Stocks Last Week - TradingView",
-      "description": "TSLA, GME, NVDA, AVGO, LULU: Why Retail Traders Couldn’t Take Their Eyes Off These Stocks Last Week &nbsp;&nbsp; TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPTFo4OGs0ZTdvVDcydndqQ0U2ZEZHRXRDU2hPeGxDbUl3bFB5VlB5dEtaUmVoem1qQXNySVp6VUM3MkRQUjNoNzJCTjgxcUN6V0hGRUV3b3dFVFo0Wjc1eWs4YlJoQnVCdVRQWWJkRlRoQ012VC1uN3N2NGY3LU93ak42SnJyZUN5T2V5NnMtSDlTR0V6YU5GNlM1VGJJUDJiNjJRNUtlQ0hpSU5BMkJ3VVJ5Q3NDLU8xQS1FMHlENldxd3lZRWVOdWR2X21DOEtVbGhpS3FPQ3p0azlEVEk3N0RncFFqOTBHYjBz",
-      "published_at": "2026-12-14T02:04:00+00:00",
-      "id": "117b32d3911216ba35337e2a79735475ac92e25a92f121546acfc639d4958dd5",
-      "analysis": {
-        "title": "Bireysel Yatırımcıların Odağındaki Popüler ABD Hisseleri",
-        "summary": "Geçtiğimiz hafta bireysel yatırımcı ilgisinin TSLA, GME, NVDA, AVGO ve LULU hisselerinde yoğunlaştığı aktarıldı.",
-        "why_it_matters": "Bireysel işlem hacminin yoğunlaşması bu hisselerde kısa vadeli volatiliteyi artırabilir ancak temel finansal göstergeleri değiştirmez.",
-        "impact": "neutral",
-        "impact_score": 35,
-        "confidence": 70,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "TSLA",
-          "GME",
-          "NVDA",
-          "AVGO",
-          "LULU"
-        ],
-        "category": "market",
-        "market": "US",
-        "action_note": "Listelenen hisselerdeki işlem hacimleri ve opsiyon piyasasındaki oynaklık oranları izlenmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Birden çok hissenin geçtiği bir haftalık ilgi özeti olup münferit şirket bazlı yeni bir operasyonel veya finansal gelişme bulunmamaktadır. Volatilite riskine karşı temkinli duruş korunmalıdır.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 60,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Google News US Markets",
-      "feed_category": "us",
-      "title": "[Good Morning Stock Market] AI Earnings, G20 Summit... KOSPI to Rebound Within Trading Range? - 아시아경제",
-      "description": "[Good Morning Stock Market] AI Earnings, G20 Summit... KOSPI to Rebound Within Trading Range? &nbsp;&nbsp; 아시아경제",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9XMW12VVJiMVhpM3pCYnJBaWY1dUMzVXZndEoyb2ljNTVKeDFNM2xxOFBjMXZyalhfSV9CdGhmSEpRZEZyN0pfX19ZX1JSa2dBVXU4V1dfZHIya3NjNmxCWUxpZnhVMHY3U0Vjc1lpNEotZw",
-      "published_at": "2026-12-13T23:26:57+00:00",
-      "id": "eb2bc10b93d306ee5ddfab88325040551f5a17e05d2a57924e7f509591bd359b",
-      "analysis": {
-        "title": "Kore Borsası KOSPI'de Zirve ve Bilanço Beklentileri",
-        "summary": "Yapay zeka finansalları ve G20 zirvesi öncesinde KOSPI endeksinin belirli bir bant aralığında tepki yükselişi arayışında olduğu belirtildi.",
-        "why_it_matters": "Asya piyasalarındaki teknoloji ağırlıklı hareketlilik küresel teknoloji sektörü ve yarı iletken tedarik zinciri hissiyatı üzerinde dolaylı etki yaratabilir.",
-        "impact": "neutral",
-        "impact_score": 30,
-        "confidence": 65,
-        "timeframe": "immediate",
-        "affected_assets": [],
-        "category": "market",
-        "market": "MACRO",
-        "action_note": "Küresel piyasaların G20 gündemi ve teknoloji kazanç raporlarına vereceği tepkiler izlenmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Gelişme doğrudan BIST veya ABD borsası şirketlerini kapsamamakta olup bölgesel Asya endeksi yorumudur. ABD veya BIST hisseleri için doğrudan pozisyon gerekçesi oluşturmamaktadır.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 60,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
       "source": "Yahoo Finance US Watchlist",
       "feed_category": "us",
       "title": "Morgan Stanley’s top strategist says the market correction has ‘run its course,’ but other experts aren’t convinced",
@@ -2152,15 +2085,675 @@
           "analyst_count": null
         }
       }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Coca-Cola Has Raised Its Dividend 64 Years in a Row. Here's Where I Think the Payout Will Be in 5 Years.",
+      "description": "The streak looks safe, but the size of the next five raises is what matters to anyone buying today.",
+      "url": "https://www.fool.com/investing/2026/12/14/coca-cola-has-raised-its-dividend-64-years-in-a-row-here-s-where-i-think-the-payout-will-be-in-5-years",
+      "published_at": "2026-12-15T03:33:01+00:00",
+      "id": "a15ff106057b1bcebb0e511e76d22a52fc8b6b1c5594d9273aaf5f42d766fd3b",
+      "analysis": {
+        "title": "Coca-Cola Temettü Artış Serisini 64 Yıla Çıkardı",
+        "summary": "Coca-Cola, temettü ödemelerini kesintisiz 64 yıldır artırmaya devam etmektedir. Yayınlanan analiz, önümüzdeki 5 yılda yapılacak temettü zamlarının büyüklüğünün yatırımcılar için belirleyici olacağını vurgulamaktadır.",
+        "why_it_matters": "Şirketin uzun vadeli temettü büyüme geçmişi nakit akışı istikrarını kanıtlasa da gelecek dönem temettü verimi ve büyüme hızı yatırımcı getirilerini doğrudan etkileyecektir.",
+        "impact": "positive",
+        "impact_score": 40,
+        "confidence": 90,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "KO"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Gelecek dönem temettü artış oranlarının ve temettü veriminin takip edilmesi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirketin 64 yıllık temettü artış geçmişi güçlü nakit akışını kanıtlamaktadır. Gelecek dönem büyüme oranları ve değerleme çarpanları izlenmelidir.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 80,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Boeing lands $19.5 billion aircraft deal, but there's a catch",
+      "description": "The American aircraft manufacturer has another reason for optimism heading into a pivotal year for its recovery.",
+      "url": "https://www.thestreet.com/investing/boeing-lands-19-5-billion-aircraft-deal-but-theres-a-catch",
+      "published_at": "2026-12-15T03:33:00+00:00",
+      "id": "c63b1ac0c9310d154f2396abb5c0949fd670085697d6cb472a50c9d81e84f7f0",
+      "analysis": {
+        "title": "Boeing 19,5 Milyar Dolarlık Uçak Anlaşması İmzaladı",
+        "summary": "ABD'li uçak üreticisi Boeing, toparlanma süreci için kritik bir döneme girerken 19,5 milyar dolar değerinde yeni bir uçak sipariş anlaşması sağladı. Metinde anlaşmaya dair bazı özel şartların ve çekincelerin de bulunduğu belirtilmektedir.",
+        "why_it_matters": "19,5 milyar dolarlık sipariş boyutu, Boeing'in sipariş defterini güçlendirerek toparlanma sürecine ve nakit akışına doğrudan katkı sağlama potansiyeline sahiptir.",
+        "impact": "mixed",
+        "impact_score": 75,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "BA"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Anlaşmanın şartları, teslimat takvimi ve bahsi geçen çekincelerin detaylarının takip edilmesi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "19,5 milyar dolarlık dev sipariş nakit akışı açısından olumlu olsa da detaylardaki kısıtlamalar operasyonel risk yaratabilir. Toparlanma sürecindeki teslimat performansı izlenmelidir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "BA",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Asia stocks fall as chipmakers slide, AI concerns outweigh Oracle beat",
+      "description": "Investing.com-- Asian share markets fell on Tuesday with semiconductor stocks leading declines, as persistent concerns over artificial intelligence valuations and spending weighed on investor sentiment, offsetting a positive earnings surprise from Oracle on Wall Street.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/asia-stocks-fall-chipmakers-slide-033148654.html",
+      "published_at": "2026-12-15T03:31:48+00:00",
+      "id": "232228ba564961b55695120dde028a4f0c60f1acbd8d83f8f03bde3e3e12d506",
+      "analysis": {
+        "title": "Asya Piyasalarında Çip Hisseleri Öncülüğünde Düşüş",
+        "summary": "Yapay zeka değerlemeleri ve harcamalarına yönelik endişelerin Oracle'ın olumlu bilanço sürprizini gölgelemesiyle Asya borsaları ve yarı iletken hisseleri geriledi.",
+        "why_it_matters": "Yapay zeka sektörüne yönelik değerleme ve harcama kaygıları küresel teknoloji ve yarı iletken hisseleri üzerinde genel bir satış baskısı oluşturmaktadır.",
+        "impact": "negative",
+        "impact_score": 65,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "ORCL"
+        ],
+        "category": "market",
+        "market": "MACRO",
+        "action_note": "Küresel yarı iletken hisselerindeki satış baskısının ve yapay zeka harcama beklentilerinin takip edilmesi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Makro düzeydeki yapay zeka değerleme endişeleri sektör genelinde baskı oluşturmaktadır. Kısa vadeli piyasa oynaklığı nedeniyle temkinli olunmalıdır.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "ORCL",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Dow Jones Futures: S&P 500, Nasdaq, Nvidia Sell Off But Anthropic, SpaceX, Tesla Rally; Oracle Climbs On Earnings",
+      "description": "Dow Jones Futures: The S&P 500, Nasdaq and Nvidia stock sold off Monday, while Anthropic, SpaceX and Tesla rallied.",
+      "url": "https://finance.yahoo.com/m/168e3edf-639c-3715-b2fe-d64f7a61200e/dow-jones-futures%3A-s%26p-500%2C.html",
+      "published_at": "2026-12-15T03:26:11+00:00",
+      "id": "20917ed444a3510e55f6b4c7f7b5cbc122cfab9d65f6a9dcf3808e3441736cda",
+      "analysis": {
+        "title": "ABD Vadeli Piyasalarında Karışık Seyir: Nvidia Düşerken Tesla Yükseldi",
+        "summary": "Wall Street vadeli işlemlerinde S&P 500, Nasdaq ve Nvidia değer kaybederken; Tesla ve güçlü bilanço açıklayan Oracle yükseliş kaydetti.",
+        "why_it_matters": "Piyasa genelindeki ayrışma, teknoloji devleri arasında hisse bazlı haber akışı ve bilanço odaklı fiyatlamaların ön plana çıktığını göstermektedir.",
+        "impact": "mixed",
+        "impact_score": 60,
+        "confidence": 90,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "NVDA",
+          "TSLA",
+          "ORCL"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "ABD piyasa açılışı sonrası teknoloji hisselerindeki ayrışmanın takip edilmesi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Endekslerdeki ve hisse bazlı karışık seyir kısa vadeli yön belirsizliğine işaret etmektedir. Şirket bazlı bilanço gelişmelerinin izlenmesi önerilir.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Cathie Wood’s ARK Invest Trims NVDA Stock For Second Week, Doubles Down On This Gene-Editing Company",
+      "description": "ARK Investment Management sold 42,518 Nvidia shares worth $5.3 million, while buying 333,808 shares in Crispr Therapeutics AG worth $13.2 million on Monday.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-s-ark-invest-trims-nvda-stock-for-second-week-doubles-down-on-this-gene-editing-company/cN5UF8lRaG4",
+      "published_at": "2026-12-15T03:25:04+00:00",
+      "id": "67641a4962ef06691bd79023fffc29905d4525d3ed2715b4f100c8b02d4878bd",
+      "analysis": {
+        "title": "ARK Invest Nvidia Satışını Sürdürürken Crispr Therapeutics Hisselerini Artırdı",
+        "summary": "Cathie Wood yönetimindeki ARK Invest, 5,3 milyon dolar değerinde 42.518 Nvidia hissesi satarken, 13,2 milyon dolar tutarında 333.808 Crispr Therapeutics hissesi satın aldı.",
+        "why_it_matters": "Kurumsal bir fonun haftalık portföy değişimi, gen düzenleme sektörüne yönelik fon girişini artırırken Nvidia tarafında pozisyon azaltımının devam ettiğini göstermektedir.",
+        "impact": "mixed",
+        "impact_score": 55,
+        "confidence": 95,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "NVDA",
+          "CRSP"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "ARK Invest'in portföy pozisyonlamalarının ve fon akışlarının takibi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Kurumsal fon hareketleri portföy rotasyonuna işaret etmekle birlikte tek başına yön belirleyici değildir. Şirketlerin temel finansalları takip edilmelidir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "‘Bank of Nvidia’ is closed and top analysts are finally noticing",
+      "description": "Wall Street is also having trouble digesting another major headwind for Nvidia stock.",
+      "url": "https://www.thestreet.com/investing/stocks/bank-of-nvidia-is-closed-and-top-analysts-are-finally-noticing",
+      "published_at": "2026-12-15T03:17:00+00:00",
+      "id": "0b507f3bf950ba8bbe6590c94a444a119fa8ce0a8abfa5418e36fc76af0b0478",
+      "analysis": {
+        "title": "Nvidia Hissesi İçin Yeni Ters Rüzgarlar ve Analist Görüşleri",
+        "summary": "Wall Street analistlerinin Nvidia hissesi üzerindeki yeni olumsuz faktörleri ve şirket dinamiklerindeki değişimleri değerlendirdiği belirtiliyor. Haberde hisse üzerinde yeni bir baskı unsuru oluştuğu öne sürülüyor.",
+        "why_it_matters": "Yapay zeka çip pazarında lider konumda olan Nvidia için analistlerin artan riskleri ve olası yavaşlama sinyallerini öne çıkarması, şirketin çarpan değerlemeleri ve hisse performansı üzerinde baskı yaratabilir. Ancak kaynakta spesifik bir kurum veya hedef fiyat bilgisi verilmemiştir.",
+        "impact": "negative",
+        "impact_score": 45,
+        "confidence": 40,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "NVDA"
+        ],
+        "category": "analyst_report",
+        "market": "US",
+        "action_note": "Spesifik analist revizyonları ve şirketin yakın dönem operasyonel/finansal açıklamaları takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Analistlerin dikkat çektiği rüzgarlar hisse üzerinde kısa vadeli dalgalanma yaratabilir. Kaynak metinde ayrıntı ve spesifik finansal veri bulunmadığı için nötr/beklemede kalmak makuldür.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "3 Stocks Retail Investors Are Watching for AI Data Center Power Demand",
+      "description": "AI data centers are turning into the new power grid for the digital world, and the Nvidia scandal is throwing a spotlight on who supplies the brains and plumbing behind that build out. When leadership at a giant like Nvidia is under pressure and power hungry chips hit real world limits, the door opens for other businesses tied to servers, cooling and energy efficient infrastructure. This article walks through 3 stocks from our screener that appear especially exposed to these shifts, and why...",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-stocks-retail-investors-watching-031410817.html",
+      "published_at": "2026-12-15T03:14:10+00:00",
+      "id": "5a6e1925122bd93f42ecd2d85fa57604d4d16c26d6192867f9a0f0b83c446dcc",
+      "analysis": {
+        "title": "Yapay Zeka Veri Merkezlerinin Enerji İhtiyacı ve Altyapı Hisseleri",
+        "summary": "Yapay zeka veri merkezlerinin artan enerji talebi, sunucu, soğutma ve enerji verimliliği sağlayan altyapı sağlayıcılarını öne çıkarıyor. Metin, bireysel yatırımcıların izlediği üç hisseye odaklanan bir tarama yazısıdır.",
+        "why_it_matters": "Yapay zeka çiplerinin güç sınırlarına ulaşması enerji ve soğutma altyapı sağlayıcıları için talep yaratmaktadır. Ancak metinde bahsedilen 3 hissenin kodları açıkça listelenmemiştir; genel bir sektör temasıdır.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 40,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Veri merkezi altyapı ve soğutma sistemleri sektöründeki sipariş ve gelir büyüme trendleri izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Metin genel bir sektör derlemesi olup spesifik şirket bilgisi içermemektedir. Yatırım kararı için somut şirket bazlı gelişmeler beklenmelidir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 40,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "What Is Eli Lilly (LLY) Really Gaining From Its New Myelofibrosis Trial Data?",
+      "description": "Eli Lilly (NYSE:LLY) reported positive Phase 1 data for LY5830966, a type II JAK2 inhibitor in myelofibrosis patients. The early trial in previously treated, type I JAK2 inhibitor resistant myelofibrosis patients showed reductions in spleen volume and symptom burden. Investigators also reported reductions in mutant disease burden and a favorable safety profile, and Lilly plans to advance LY5830966 into Phase 3 testing. The LY5830966 Phase 1 readout for resistant myelofibrosis patients sits...",
+      "url": "https://finance.yahoo.com/healthcare/articles/eli-lilly-lly-really-gaining-031339261.html",
+      "published_at": "2026-12-15T03:13:39+00:00",
+      "id": "a06615cac737536e1d1526d1f72d66dba0d1ebff33fbfd24ac7a65f1b5dddd2a",
+      "analysis": {
+        "title": "Eli Lilly'nin Miyelofibrozis İlacı Faz 1 Testlerinde Olumlu Sonuç Verdi",
+        "summary": "Eli Lilly, daha önce tedavi görmüş ve dirençli miyelofibrozis hastalarında LY5830966 adlı tip II JAK2 inhibitörünün Faz 1 denemesinde olumlu sonuçlar aldığını bildirdi. Şirket, dalak hacmi ve semptom yükünde azalma ile elverişli güvenlik profili bildirmesi üzerine ilacı Faz 3 aşamasına geçirmeyi planlıyor.",
+        "why_it_matters": "Onkoloji ve hematoloji portföyünde dirençli miyelofibrozis hastalarına yönelik yeni bir Faz 3 adayı elde edilmesi, Eli Lilly'nin uzun vadeli ilaç geliştirme hattını ve potansiyel gelir tabanını güçlendiren somut bir klinik başarıdır.",
+        "impact": "positive",
+        "impact_score": 65,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "LLY"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "LY5830966'nın Faz 3 klinik çalışma başlangıcı ve düzenleyici onay takvimi izlenmeli.",
+        "recommendation": "AL",
+        "recommendation_reason": "Faz 1 denemelerindeki olumlu veriler ve Faz 3 aşamasına geçiş kararı boru hattı değerlemesine doğrudan katkı sağlamaktadır. Güçlü Ar-Ge ilerlemesi uzun vadeli büyüme potansiyelini desteklemektedir.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "LLY",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "JPMorgan Chase (JPM) Faces New Defamation Claim Over Trump Account Closures",
+      "description": "JPMorgan Chase (NYSE:JPM) now faces a new defamation claim from Donald Trump linked to prior account closures at the bank. The new allegation adds to existing legal friction between Trump and the lender over how his personal and business banking ties were handled. Trump’s filing questions JPMorgan Chase’s communications around the account closures and argues those statements harmed his public reputation. The added defamation claim over JPMorgan Chase’s handling of Trump account closures is...",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-chase-jpm-faces-defamation-031302373.html",
+      "published_at": "2026-12-15T03:13:02+00:00",
+      "id": "98c0ee78b62b6c2d69649967404c4553295b9e4e34668cf09259e566febc9be8",
+      "analysis": {
+        "title": "Donald Trump'tan JPMorgan Chase'e Hesap Kapatma İftira Davası",
+        "summary": "JPMorgan Chase, eski hesap kapatmalarına ilişkin Donald Trump tarafından açılan yeni bir iftira davasıyla karşı karşıya kaldı. Başvuruda bankanın iletişim dilinin Trump'ın kamuoyu itibarını zedelediği öne sürülüyor.",
+        "why_it_matters": "Yüksek profilli bir siyasi figürle yaşanan hukuki anlaşmazlık itibar ve dava maliyetleri açısından JPMorgan Chase üzerinde olumsuz bir başlık yaratsa da doğrudan operasyonel ve finansal etkisi sınırlı kalabilir.",
+        "impact": "negative",
+        "impact_score": 35,
+        "confidence": 80,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "JPM"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Dava sürecine ilişkin mahkeme kararları ve bankanın yapacağı resmi savunma açıklamaları takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Açılan davanın bankanın temel gelir dinamikleri ve kârlılığı üzerinde doğrudan ciddi bir risk oluşturması beklenmemektedir. Hukuki belirsizlik nedeniyle kısa vadede nötr duruş korunmalıdır.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "‘Someone’s Gonna Get Hurt,’ Jamie Dimon Just Warned About AI Data Center Debt. Here’s What His 2006 Subprime Call Did to a 62-Year-Old With $100,000 in Bank Stocks",
+      "description": "Jamie Dimon told CNBC that JPMorgan has \"walked away from a lot of data center deals\" and that \"someone's gonna get hurt.\" The last lending boom he walked away from was subprime in 2006. Here is what $100,000 in each of four big bank stocks became.",
+      "url": "https://247wallst.com/investing/2026/12/14/someones-gonna-get-hurt-jamie-dimon-just-warned-about-ai-data-center-debt-heres-what-his-2006-subprime-call-did-to-a-62-year-old-with-100000-in-bank-stocks",
+      "published_at": "2026-12-15T03:13:00+00:00",
+      "id": "70275888a84d1eddd83464ec0db79cac042cf4e6d6d016e4402253e80fea26a1",
+      "analysis": {
+        "title": "Jamie Dimon'dan Yapay Zeka Veri Merkezi Kredileri Uyarısı",
+        "summary": "JPMorgan CEO'su Jamie Dimon, bankanın birçok veri merkezi finansmanı anlaşmasından çekildiğini belirterek yapay zeka veri merkezi borçlanmalarında risklerin büyüdüğü ve birilerinin zarar görebileceği uyarısında bulundu.",
+        "why_it_matters": "En büyük ABD bankasının CEO'sunun yapay zeka veri merkezi yatırımlarındaki borçlanmaya yönelik temkinli yaklaşımı, sektördeki finansman maliyetlerini ve kredi standartlarını sıkılaştırabilir; bankacılık kredi kalitesini koruma stratejisini gösterir.",
+        "impact": "neutral",
+        "impact_score": 50,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "JPM"
+        ],
+        "category": "macro",
+        "market": "US",
+        "action_note": "Büyük bankaların veri merkezi ve ticari gayrimenkul/altyapı kredi portföylerindeki risk primi ve kredi büyüme verileri takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "JPMorgan'ın riskli anlaşmalardan çekilmesi muhafazakar risk yönetimini gösterirken, sektör genelinde kredi büyümesinde seçicilik yaratabilir. Net finansal etki belirsiz olduğundan temkinli duruş uygundur.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Palantir Technologies (PLTR) Wins Pentagon Drone Fleet AI Prize Challenge",
+      "description": "Palantir Technologies (NasdaqGS:PLTR) was selected by the U.S. Department of Defense as a winner in the Autonomous Vehicle Orchestrator prize challenge for drone fleet AI software. The Pentagon award highlights Palantir's role in software for coordinating low cost, multi domain autonomous systems across military operations. The AVO prize challenge win underscores Palantir's push into sovereign AI tools tailored for defense decision making and mission planning. Palantir's AVO prize challenge...",
+      "url": "https://finance.yahoo.com/technology/ai/articles/palantir-technologies-pltr-wins-pentagon-031258815.html",
+      "published_at": "2026-12-15T03:12:58+00:00",
+      "id": "e2e1c4c5a1ca75d2165538f82133fda1c8becda88b0fc7812726d930bcca614e",
+      "analysis": {
+        "title": "Palantir (PLTR) Pentagon İnsansız Hava Aracı AI Yarışmasını Kazandı",
+        "summary": "Palantir Technologies, ABD Savunma Bakanlığı tarafından drone filosu yapay zeka yazılımı yarışmasında kazanan olarak seçildi. Anlaşma, Palantir'in savunma odaklı otonom sistemler ve karar destek araçlarındaki varlığını pekiştiriyor.",
+        "why_it_matters": "Pentagon ile iş birliğini ve askeri yapay zeka yazılımlarındaki konumunu güçlendirerek şirketin kamu sektörü sözleşme görünümünü olumlu etkiler.",
+        "impact": "positive",
+        "impact_score": 75,
+        "confidence": 95,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "PLTR"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Pentagon ile imzalanabilecek nihai sözleşme tutarları ve ticari yayılım takip edilmeli.",
+        "recommendation": "AL",
+        "recommendation_reason": "Palantir'in savunma sanayi ve kamu sektöründeki yapay zeka yazılım liderliği gelir büyümesini desteklemektedir. Savunma Bakanlığı harcamalarındaki artan payı orta-uzun vadeli büyüme hikayesini güçlendirir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 85,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "PLTR",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Visa (V) Plans €500 Million France Data Centre For EU Payments",
+      "description": "Visa (NYSE:V) plans a €500m investment to build a new data centre in France for processing EU transactions. The French facility is set to complement Visa's existing UK data centre, creating dual hubs for European payment processing. Visa says the new site will focus on data sovereignty and payment security for European clients in a changing regulatory context. This new €500m French data centre plan is worth weighing against the rest of our Visa findings. Ask Charlie whether the 3 other big...",
+      "url": "https://finance.yahoo.com/news/visa-v-plans-500-million-031222056.html",
+      "published_at": "2026-12-15T03:12:22+00:00",
+      "id": "6bfb1759b35428f0abfc077e94913592e2906a0bd9e1dd595d5d45e7fde86e3d",
+      "analysis": {
+        "title": "Visa (V) Fransa'da 500 Milyon Avroluk Veri Merkezi Kuruyor",
+        "summary": "Visa, AB işlemlerini işlemek ve Birleşik Krallık'taki tesisini desteklemek amacıyla Fransa'da 500 milyon avroluk yeni bir veri merkezi kurmayı planlıyor. Yatırım, Avrupa'daki veri egemenliği ve ödeme güvenliği gereksinimlerine odaklanacak.",
+        "why_it_matters": "Avrupa Birliği'nin sıkılaşan veri egemenliği düzenlemelerine uyumu artırarak Visa'nın bölgedeki işlem hacmini ve altyapı güvenliğini korumasını sağlar.",
+        "impact": "positive",
+        "impact_score": 65,
+        "confidence": 95,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "V"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Veri merkezi inşaat takvimi ve AB ödeme regülasyonlarındaki gelişmeler izlenmeli.",
+        "recommendation": "AL",
+        "recommendation_reason": "Visa'nın Avrupa ödeme altyapısına yaptığı 500 milyon avroluk yatırım operasyonel sürdürülebilirliğini ve bölgesel pazar payını desteklemektedir. Regülatör gereksinimlerine proaktif uyum şirket için uzun vadeli riskleri azaltır.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 80,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "V",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Oracle's next move could rattle more than its own stock",
+      "description": "Oracle’s results after the close of Dec. 14 could move chip stocks, bond funds and the 401(k)s that hold them.",
+      "url": "https://www.thestreet.com/investing/stocks/oracles-next-move-could-rattle-more-than-its-own-stock",
+      "published_at": "2026-12-15T03:03:00+00:00",
+      "id": "eed9e977d030c5e255a74973383f7896ca2c1b5ca79178290c4184522bb5b858",
+      "analysis": {
+        "title": "Oracle Finansal Sonuçları Öncesi Piyasa Beklentileri",
+        "summary": "Oracle'ın 14 Aralık seans kapanışı sonrası açıklayacağı bilançonun teknoloji hisseleri ve fonlar üzerinde geniş çaplı etki yaratması bekleniyor.",
+        "why_it_matters": "Oracle'ın bulut altyapı ve yapay zeka harcamaları, çip üreticileri ve teknoloji sektörü geneli için önemli bir gösterge niteliğindedir.",
+        "impact": "unclear",
+        "impact_score": 50,
+        "confidence": 80,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "ORCL"
+        ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Bilanço açıklandıktan sonra resmi gelir, kâr ve bulut büyüme rakamları incelenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Bilanço öncesi beklenti yazısı olduğundan somut finansal sonuçlar açıklanmadan karar vermek risklidir. Şirketin yapay zeka altyapı harcamalarının büyüklüğü sonuçlar görüldükten sonra değerlendirilmelidir.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "ORCL",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "ORCL Stock Rises Overnight: Oracle Reassures On OpenAI Exposure, Analysts Cheer AI Cloud Growth",
+      "description": "Oracle reported surging growth in its cloud division, boosting investor confidence.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/orcl-stock-rises-overnight-oracle-reassures-on-open-ai-exposure-analysts-cheer-ai-cloud-growth/cN5UVwiRaGE",
+      "published_at": "2026-12-15T02:56:15+00:00",
+      "id": "512470abcb7ee75ec1ce3f81899b2420a0dc542de45a8dc323c1f016b44a6c0f",
+      "analysis": {
+        "title": "Oracle (ORCL) Bulut Büyümesi ile Beklentileri Aştı",
+        "summary": "Oracle, ikinci çeyrekte bulut biriminde güçlü büyüme kaydederek beklentileri aştı ve OpenAI maruziyetine ilişkin yatırımcı endişelerini giderdi. Analistler şirketin yapay zeka bulut gelirlerindeki artışı olumlu karşıladı.",
+        "why_it_matters": "Bulut altyapı gelirlerindeki ivmelenme ve OpenAI iş birliği risklerine dair netleşme, Oracle'ın temel faaliyet kârlılığını ve değerlemesini doğrudan yükseltir.",
+        "impact": "positive",
+        "impact_score": 80,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "ORCL"
+        ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Bulut segmenti gelir büyüme oranlarının gelecek çeyreklere ilişkin rehberlik ile uyumu takip edilmeli.",
+        "recommendation": "AL",
+        "recommendation_reason": "Şirketin ikinci çeyrek bilançosunda gelir ve kâr beklentilerini aşması yapay zeka bulut talebinin gücünü teyit etmektedir. OpenAI maruziyeti endişelerinin giderilmesi hisse üzerindeki baskıyı hafifletmektedir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 85,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "ORCL",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Dow, S&P 500, Nasdaq Futures Climb Overnight As Oracle Results Lift Sentiment Ahead Of PPI Data — ORCL, NFLX, NVAX, USAR Stocks In Focus",
+      "description": "On Monday, Oracle reported its second-quarter results, beating revenue and adjusted earnings expectations.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-climb-overnight-as-oracle-results-lift-sentiment-ahead-of-ppi-data-orcl-nflx-nvax-usar-stocks-in-focus/cN5UVsdRaG3",
+      "published_at": "2026-12-15T02:52:24+00:00",
+      "id": "31672dbf5fded57713084803c0a00fae7fe15cd005daaf5feedff709cf289366",
+      "analysis": {
+        "title": "ABD Vadeli Endeksleri Oracle Bilançosu Sonrası Yükselişte",
+        "summary": "Oracle'ın ikinci çeyrek sonuçlarında beklentileri aşmasıyla ABD vadeli piyasaları yükseldi. Haberde ORCL, NFLX, NVAX ve USAR hisselerinin öne çıktığı belirtildi.",
+        "why_it_matters": "Teknoloji sektöründeki güçlü bilanço sonuçları genel piyasa duyarlılığını artırırken haberde çok sayıda hisse detaylandırılmadan listelenmektedir.",
+        "impact": "positive",
+        "impact_score": 60,
+        "confidence": 85,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "ORCL",
+          "NFLX",
+          "NVAX",
+          "USAR"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Açıklanacak PPI verisi ve piyasa açılışındaki sektör bazlı ayrışmalar izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber birden fazla hisseyi yüzeysel olarak ele alan bir piyasa özetidir. Tekil hisseler bazında somut olay ayrıştırması yapılmadığından genel piyasa takibi önerilir.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-14T19:56:06.804720+00:00",
+  "updated_at": "2026-12-15T03:59:10.825902+00:00",
   "last_run": {
-    "fetched": 70,
-    "new": 52,
+    "fetched": 80,
+    "new": 68,
     "analyzed": 15,
-    "alerts_sent": 1,
+    "alerts_sent": 5,
     "analyst_reports_sent": 0,
     "feed_errors": [],
     "analysis_errors": [],
@@ -2187,7 +2780,7 @@
         {
           "source": "Google News BIST Analyst Reports",
           "category": "analyst_bist",
-          "fetched": 59,
+          "fetched": 61,
           "status": "ok"
         },
         {
@@ -2199,7 +2792,7 @@
         {
           "source": "BIST Public Target Price Updates",
           "category": "analyst_bist",
-          "fetched": 72,
+          "fetched": 71,
           "status": "ok"
         },
         {
@@ -2217,7 +2810,7 @@
         {
           "source": "Google News US Analyst Actions",
           "category": "analyst_us",
-          "fetched": 96,
+          "fetched": 100,
           "status": "ok"
         },
         {
@@ -2229,7 +2822,7 @@
         {
           "source": "US Analyst Estimate Revisions",
           "category": "analyst_us",
-          "fetched": 90,
+          "fetched": 89,
           "status": "ok"
         },
         {
@@ -2247,7 +2840,7 @@
         {
           "source": "Yahoo Finance US Watchlist",
           "category": "us",
-          "fetched": 19,
+          "fetched": 20,
           "status": "ok"
         },
         {
@@ -2271,20 +2864,20 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 10,
-          "selected": 10
+          "fresh": 11,
+          "selected": 11
         },
         "us": {
-          "fresh": 31,
-          "selected": 31
+          "fresh": 35,
+          "selected": 35
         },
         "analyst_bist": {
-          "fresh": 10,
-          "selected": 10
+          "fresh": 9,
+          "selected": 9
         },
         "analyst_us": {
-          "fresh": 18,
-          "selected": 18
+          "fresh": 27,
+          "selected": 27
         },
         "macro": {
           "fresh": 0,
@@ -2295,10 +2888,10 @@
           "selected": 1
         }
       },
-      "duplicate_headlines_removed": 17
+      "duplicate_headlines_removed": 12
     },
     "analyst_profile_stats": {
-      "symbols_checked": 1,
+      "symbols_checked": 5,
       "profiles_found": 0,
       "provider_records": 0,
       "midas_reports": 0
@@ -2389,9 +2982,24 @@
     "“Fire, Ready, Aim”: Bitmine Just Dropped 34% in a Month. Is It Time to Sell, or Load Up?",
     "Buy Anthropic Stock (ANT), Say Goldman Sachs and Morgan Stanley. Here’s Why They Are Bullish",
     "Okta Is Up 128% in 2026. Its CEO Says Cyber “Shouldn’t Get Paid on Hype and Fear.” Time to Take Profits?",
-    "Cisco Systems Sees $100 Billion Refresh Opportunity as AI and Security Drive Network Upgrades"
+    "Cisco Systems Sees $100 Billion Refresh Opportunity as AI and Security Drive Network Upgrades",
+    "Coca-Cola Has Raised Its Dividend 64 Years in a Row. Here's Where I Think the Payout Will Be in 5 Years.",
+    "Boeing lands $19.5 billion aircraft deal, but there's a catch",
+    "Asia stocks fall as chipmakers slide, AI concerns outweigh Oracle beat",
+    "Dow Jones Futures: S&P 500, Nasdaq, Nvidia Sell Off But Anthropic, SpaceX, Tesla Rally; Oracle Climbs On Earnings",
+    "Cathie Wood’s ARK Invest Trims NVDA Stock For Second Week, Doubles Down On This Gene-Editing Company",
+    "‘Bank of Nvidia’ is closed and top analysts are finally noticing",
+    "3 Stocks Retail Investors Are Watching for AI Data Center Power Demand",
+    "What Is Eli Lilly (LLY) Really Gaining From Its New Myelofibrosis Trial Data?",
+    "JPMorgan Chase (JPM) Faces New Defamation Claim Over Trump Account Closures",
+    "‘Someone’s Gonna Get Hurt,’ Jamie Dimon Just Warned About AI Data Center Debt. Here’s What His 2006 Subprime Call Did to a 62-Year-Old With $100,000 in Bank Stocks",
+    "Palantir Technologies (PLTR) Wins Pentagon Drone Fleet AI Prize Challenge",
+    "Visa (V) Plans €500 Million France Data Centre For EU Payments",
+    "Oracle's next move could rattle more than its own stock",
+    "ORCL Stock Rises Overnight: Oracle Reassures On OpenAI Exposure, Analysts Cheer AI Cloud Growth",
+    "Dow, S&P 500, Nasdaq Futures Climb Overnight As Oracle Results Lift Sentiment Ahead Of PPI Data — ORCL, NFLX, NVAX, USAR Stocks In Focus"
   ],
-  "run_count": 11,
+  "run_count": 12,
   "analyst_profiles": {
     "ANT": {
       "symbol": "ANT",
@@ -2400,6 +3008,46 @@
       "reports": [],
       "status": "unavailable",
       "fetched_at": "2026-12-14T19:56:05.950321+00:00"
+    },
+    "BA": {
+      "symbol": "BA",
+      "market": "US",
+      "providers": [],
+      "reports": [],
+      "status": "unavailable",
+      "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+    },
+    "LLY": {
+      "symbol": "LLY",
+      "market": "US",
+      "providers": [],
+      "reports": [],
+      "status": "unavailable",
+      "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+    },
+    "PLTR": {
+      "symbol": "PLTR",
+      "market": "US",
+      "providers": [],
+      "reports": [],
+      "status": "unavailable",
+      "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+    },
+    "V": {
+      "symbol": "V",
+      "market": "US",
+      "providers": [],
+      "reports": [],
+      "status": "unavailable",
+      "fetched_at": "2026-12-15T03:59:08.499317+00:00"
+    },
+    "ORCL": {
+      "symbol": "ORCL",
+      "market": "US",
+      "providers": [],
+      "reports": [],
+      "status": "unavailable",
+      "fetched_at": "2026-12-15T03:59:08.499317+00:00"
     }
   }
 }
