@@ -264,7 +264,22 @@
     "b4a4778ff7874f38e9ec57fb38b0cbab99e6cb30850fe1fd34e27bd00e51871e",
     "5a55e3f6734c42b12f07528027a7ea5827baa4cb371a9ddc11d44e197f6f3716",
     "9bee58190b1db94f7bda22ca28aee4bfd183dbeff56298143c1447063b19750a",
-    "cb7436a63cc70fdbab05a84e9c8b2c405b822fdb4fd93ad496613868d8098d1a"
+    "cb7436a63cc70fdbab05a84e9c8b2c405b822fdb4fd93ad496613868d8098d1a",
+    "b6b5b0abce4e535d1b7a96d31c4cbd552b01a368edb72ad4cf6c968fe62603b6",
+    "a5c678df83aa88fab3a7e9b11ecf035b331ba85f530b45089766f97ad46546ef",
+    "2fa70418b36fb71f8e6126fe931f1b52303b76ef08986701249e14248b74b338",
+    "43b876e90be199eaf072938b42e11c71a1a104e09993db293194f9f00a80e20e",
+    "a4e26e2c90b47e2ed9e305139ff9cc33c7a163b06af9f2942d40be74e904de63",
+    "987bf6d6f67c35bfe797a8cd898c594b6a58012aba9007153b0cc34dc31c8d54",
+    "3c0ebcf2655b954390400c7e4cf36ff7c85f568c1e1477a5c45f36f248f6107a",
+    "132d2adfb9fc450ac36ee36fdcc37719755ddea39f00884aa9ef8f2ebca0c960",
+    "4da75d453f44ba2257cbf7100988476acd3e7f77c0ccba6c075c225c5a2782e6",
+    "63f48881ca9dc34660e46c955b65539d202947cc2748346b60239ce893418353",
+    "edf11e56ee615253aebd1d9f83cd86d26da96633c3e1ae0598cc941ed9d2b05e",
+    "dc8a0984cc90324d98c8cc6bd302a00547f0a2099131d0bb41ae1153f7ec5f59",
+    "081ba835ed77866ca7a64011102607f6983b380380267c76463734b0ffcbf6d5",
+    "0eac368e5fe668a5003b83f46fcf43ee778c66f986a69b79093b1d2284ab2c52",
+    "d4b9cb4d14cbdc0bcd61cebf86d527bc9a710d5313824aec02ebd4c581deb796"
   ],
   "recent_analysis": [
     {
@@ -2697,15 +2712,679 @@
           "fetched_at": "2026-12-17T15:23:55.223689+00:00"
         }
       }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Why Microsoft could be the 'best cybersecurity company in the world'",
+      "description": "Host Kenny Polcari, SlateStone Wealth Chief Market Strategist, and his panel of experts weigh in on Microsoft (MSFT) after its stock got hammered, arguing the stock looks undervalued and that its cybersecurity strength could be a tailwind as enterprise AI agents spread. Today's panel includes Shay Boloor, Futurum Chief Market Strategist; Sarah Kunst, Cleo Capital Managing Director; and Chris Versace, Tematica Research chief investment officer.",
+      "url": "https://finance.yahoo.com/video/why-microsoft-could-be-the-best-cybersecurity-company-in-the-world-194827189.html",
+      "published_at": "2026-12-17T19:48:27+00:00",
+      "id": "edf11e56ee615253aebd1d9f83cd86d26da96633c3e1ae0598cc941ed9d2b05e",
+      "analysis": {
+        "title": "Uzmanlar Microsoft'un Siber Güvenlik Gücünü ve Değerlemesini Değerlendirdi",
+        "summary": "SlateStone Wealth ve diğer piyasa stratejistleri, son düşüşün ardından Microsoft hissesinin değerinin altında olduğunu ve kurumsal yapay zeka ajanlarının yayılmasıyla siber güvenlik yetkinliklerinin ek büyüme sağlayacağını belirtti.",
+        "why_it_matters": "Kurumsal yazılım pazarındaki hakimiyetine ek olarak siber güvenlik çözümlerinin yapay zeka entegrasyonuyla büyümesi, şirketin bulut ve yazılım gelir marjlarını destekleyebilecek yapısal bir unsurdur.",
+        "impact": "positive",
+        "impact_score": 55,
+        "confidence": 75,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "MSFT"
+        ],
+        "category": "analyst_report",
+        "market": "US",
+        "action_note": "Şirketin çeyreklik gelirlerinde akıllı bulut ve güvenlik segmenti büyüme oranları izlenmeli.",
+        "recommendation": "AL",
+        "recommendation_reason": "Geniş kurumsal müşteri tabanı ve yapay zeka destekli siber güvenlik ekosistemi uzun vadeli gelir görünümünü korumaktadır. Son dönemdeki değerleme düzeltmesi uzun vadeli yatırımcılar için giriş fırsatı sunabilir.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 70,
+        "analyst_summary": "SlateStone Wealth ve panel katılımcıları hissenin değerinin altında kaldığını ve güvenlik tarafının önemli bir itici güç olduğunu vurgulamaktadır; net hedef fiyat belirtilmemiştir.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "SlateStone Wealth",
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Washington Is Restricting China's Access To Nvidia Chips. Alibaba And Tencent Are Eyeing US Data Centers Instead.",
+      "description": "Alibaba and Tencent are reportedly exploring access to advanced AI computing power through US data centers as Washington tightens semiconductor export restrictions.",
+      "url": "https://www.ibtimes.com/alibaba-tencent-us-data-centers-ai-computing-3811023",
+      "published_at": "2026-12-17T19:42:47+00:00",
+      "id": "2fa70418b36fb71f8e6126fe931f1b52303b76ef08986701249e14248b74b338",
+      "analysis": {
+        "title": "Çinli Teknoloji Devleri ABD Veri Merkezleri Üzerinden Çip Kısıtlamalarını Aşmayı Hedefliyor",
+        "summary": "Alibaba ve Tencent'in, Washington'ın çip ihracat kısıtlamalarını aşarak gelişmiş Nvidia yapay zeka çiplerine erişim sağlamak için ABD merkezli veri merkezlerini kullanmayı araştırdığı bildirildi.",
+        "why_it_matters": "ABD regülasyonlarının bu tür dolaylı erişimleri hedef alacak şekilde genişlemesi riski bulunmakta olup, bu durum Nvidia'nın veri merkezi gelirlerini ve Çinli şirketlerin küresel yapay zeka altyapı maliyetlerini doğrudan etkileyebilir.",
+        "impact": "mixed",
+        "impact_score": 70,
+        "confidence": 70,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "NVDA",
+          "BABA"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "ABD Ticaret Bakanlığı'nın sınır ötesi veri merkezi ve bulut tabanlı çip erişimine yönelik olası yeni düzenlemeleri takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Jeopolitik ve regülasyon riskleri tedarik ve operasyon süreçlerinde belirsizlik yaratmaktadır. Kısıtlamaların kapsamı netleşene kadar temkinli kalınmalıdır.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu haber özelinde paylaşılan resmi bir analist tavsiyesi veya hedef fiyat bulunmamaktadır.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Cadence Rises 5% as Wells Fargo Names It a Top Chip Stock for 2027",
+      "description": "Key TakeawaysCadence shares jumped 5% today after Wells Fargo named Cadence and Synopsys among its eight top chip stocks for 2027, in a broad chip rally led by Wolfspeed. Wells Fargo forecasts about 42% chip industry growth next year, which means more design work for Cadence.",
+      "url": "https://www.tikr.com/blog/cadence-rises-5-as-wells-fargo-names-it-a-top-chip-stock-for-2027",
+      "published_at": "2026-12-17T19:41:18+00:00",
+      "id": "a4e26e2c90b47e2ed9e305139ff9cc33c7a163b06af9f2942d40be74e904de63",
+      "analysis": {
+        "title": "Wells Fargo, Cadence'ı 2027 İçin En İyi Çip Hisseleri Arasında Gösterdi",
+        "summary": "Cadence hisseleri, Wells Fargo'nun şirketi ve Synopsys'i 2027 için öne çıkan sekiz çip hissesinden biri olarak seçmesi ve sektör için yaklaşık %42 büyüme öngörmesiyle %5 yükseldi.",
+        "why_it_matters": "Yarı iletken tasarım yazılımı (EDA) pazarının sektördeki genel büyümeyle paralel olarak yüksek talep görmesi, Cadence'ın lisans ve yazılım gelirlerindeki büyümeyi hızlandırabilir.",
+        "impact": "positive",
+        "impact_score": 68,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "CDNS",
+          "SNPS",
+          "WOLF"
+        ],
+        "category": "analyst_report",
+        "market": "US",
+        "action_note": "Çip tasarım talebine ilişkin gelecek çeyrek sipariş büyüklükleri ve tasarım yazılımı sözleşme yenilemeleri takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Sektörel tasarım karmaşıklığının artması EDA sağlayıcılarının pazar gücünü pekiştirmektedir. Wells Fargo'nun güçlü sektör büyümesi projeksiyonu operasyonel görünümü desteklemektedir.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Wells Fargo, 2027 için Cadence ve Synopsys'i en iyi çip hisseleri arasında konumlandırmış ve sektörde yaklaşık %42 büyüme öngörmüştür; net bir hedef fiyat metinde paylaşılmamıştır.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Wells Fargo",
+          "action": "listeye ekleme",
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": "2027",
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Costco Just Reported Earnings. Is Now a Good Time to Buy the Stock?",
+      "description": "The warehouse club retailer is still firing on all cylinders.",
+      "url": "https://www.fool.com/investing/2026/12/17/costco-just-reported-earnings-is-now-a-good-time-to-buy-the-stock",
+      "published_at": "2026-12-17T19:40:02+00:00",
+      "id": "a5c678df83aa88fab3a7e9b11ecf035b331ba85f530b45089766f97ad46546ef",
+      "analysis": {
+        "title": "Costco Bilanço Sonrası Genel Operasyonel Gücünü Koruyor",
+        "summary": "Costco'nun son açıkladığı finansal sonuçların ardından perakende modelinin güçlü performansını sürdürdüğü ve operasyonel ivmesini koruduğu değerlendiriliyor.",
+        "why_it_matters": "Toptan perakende sektöründe üyelik yenileme oranları ve mağaza trafiği, şirketin nakit akışını ve enflasyonist baskılara karşı savunma gücünü doğrudan belirler.",
+        "impact": "positive",
+        "impact_score": 45,
+        "confidence": 65,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "COST"
+        ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Son çeyrek karşılaştırılabilir mağaza satışları ve üyelik ücreti gelirlerindeki artış oranı izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirket operasyonel açıdan güçlü seyrini korusa da mevcut piyasa çarpanları primli seviyelerde bulunabilir. Bilanço sonrası net değerleme metrikleri görülmeden yeni pozisyon açmak yerine mevcut seviyeler izlenmelidir.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için haber metninde doğrulanabilir güncel analist raporu ve hedef fiyat verisi bulunmamaktadır.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Should You Buy Nvidia Stock Before Jan. 5?",
+      "description": "Nvidia could make big announcements next month that could boost investor confidence in the stock.",
+      "url": "https://www.fool.com/investing/2026/12/17/should-you-buy-nvidia-stock-before-jan-5",
+      "published_at": "2026-12-17T19:39:02+00:00",
+      "id": "b6b5b0abce4e535d1b7a96d31c4cbd552b01a368edb72ad4cf6c968fe62603b6",
+      "analysis": {
+        "title": "Nvidia'nın 5 Ocak Öncesi Beklenen Duyuruları Yatırımcı Gündeminde",
+        "summary": "Nvidia'nın 5 Ocak tarihinde yapması muhtemel yeni duyuruların yatırımcı güvenini destekleyebileceği öngörülüyor.",
+        "why_it_matters": "Ocak ayındaki sektörel etkinliklerde gelebilecek yeni çip mimarisi veya ürün duyuruları, şirketin veri merkezi pazarındaki rekabet gücünü ve sipariş görünümünü şekillendirebilir.",
+        "impact": "neutral",
+        "impact_score": 40,
+        "confidence": 60,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "NVDA"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "5 Ocak tarihindeki ürün tanıtımları, teknik özellikler ve müşteri teslimat takvimleri takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Resmi duyuruların içeriği ve ticarileşme takvimi henüz netleşmemiştir. Beklentilerin fiyatlara ne ölçüde yansıdığını görmek adına etkinlik sonuçlarını izlemek daha sağlıklıdır.",
+        "recommendation_horizon": "kısa vade",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "NVDA",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-17T15:23:55.223689+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "From AI Ambition to Earnings Acceleration: Is Wall Street Underpricing Jabil?",
+      "description": "Jabil's fiscal Q1 2027 results beat estimates with 51% revenue growth, driven by AI infrastructure demand, prompting raised guidance, strong buybacks, and a mixed analyst response.",
+      "url": "https://www.marketbeat.com/articles/from-ai-ambition-to-earnings-acceleration-is-wall-street-underpricing-jabil",
+      "published_at": "2026-12-17T19:35:00+00:00",
+      "id": "dc8a0984cc90324d98c8cc6bd302a00547f0a2099131d0bb41ae1153f7ec5f59",
+      "analysis": {
+        "title": "Jabil Güçlü Finansal Sonuçlar ve Yükseltilen Beklentilerle Öne Çıktı",
+        "summary": "Jabil, yapay zeka altyapı talebinin etkisiyle 1. çeyrek finansallarında %51 gelir büyümesi kaydederek beklentileri aştı. Şirket ileriye dönük beklentilerini yükseltirken hisse geri alımlarını artırdı.",
+        "why_it_matters": "Yapay zeka donanımı ve veri merkezi altyapısına yönelik güçlü talep Jabil'in gelirlerini doğrudan artırarak şirketin operasyonel kârlılığını ve nakit akışını desteklemektedir.",
+        "impact": "positive",
+        "impact_score": 75,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "JBL"
+        ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Sonraki çeyrek marj performansı ve hisse geri alım programının uygulanma hızı izlenmeli.",
+        "recommendation": "AL",
+        "recommendation_reason": "Şirketin %51'lik güçlü gelir büyümesi ve yapay zeka altyapı talebiyle yükseltilen rehberliği operasyonel ivmeyi teyit etmektedir. Artan hisse geri alımları da hissedar değerini desteklemektedir.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı; ancak haberde sonuçlara yönelik analist tepkilerinin karışık olduğu belirtilmektedir.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "JBL",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-17T19:58:31.155986+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Is The AI Boom Over?",
+      "description": "Cracks are continuing to emerge in the AI trade; most recently thanks. to the growing opposition to data centers. 24/7 Wall St. Analysts Lee Jackson and Doug McIntyre examine some of the questions that are being raised, as well as whether market momentum resembles the late 1990s dot-com era. During the discussion, the duo point to funding hurdles and circular-financing questions around Nvidia-backed Nscale as a key warning sign that capital for massive AI infrastructure projects is facing tighter scrutiny. The conversation also touches on memory and storage stocks - including Micron, SanDisk, and Western Digital - alongside strong numbers from Oracle while weighing whether the pace of the AI rally is starting to slow.",
+      "url": "https://247wallst.com/videos/is-the-ai-boom-over",
+      "published_at": "2026-12-17T19:34:53+00:00",
+      "id": "d4b9cb4d14cbdc0bcd61cebf86d527bc9a710d5313824aec02ebd4c581deb796",
+      "analysis": {
+        "title": "Yapay Zeka Yatırımlarında Fonlama ve Altyapı İtirazları Tartışılıyor",
+        "summary": "Piyasa analistleri, veri merkezlerine yönelik artan muhalefet ve döngüsel finansman modelleri nedeniyle yapay zeka yatırımlarındaki sermaye akışının mercek altına alındığını vurguluyor. Görüşmelerde bellek ve depolama sağlayıcıları ile veri merkezi fonlama modellerinin sürdürülebilirliği masaya yatırıldı.",
+        "why_it_matters": "Birden fazla yarı iletken ve teknoloji hissesini ilgilendiren bu genel tartışma, AI altyapı harcamalarının yavaşlaması durumunda tedarik zinciri boyunca yer alan donanım şirketlerinin kârlılık beklentilerini olumsuz etkileyebilir.",
+        "impact": "negative",
+        "impact_score": 55,
+        "confidence": 75,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "NVDA",
+          "MU",
+          "WDC",
+          "ORCL"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Büyük teknoloji şirketlerinin veri merkezi sermaye harcamalarındaki (capex) revizyonlar izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Yapay zeka değer zincirindeki fonlama ve regülasyon riskleri artış gösterirken sektör genelinde netleşmeyen faktörler temkinli olmayı gerektirmektedir. Mevcut finansal tablolar güçlü olsa da harcama eğilimlerindeki olası yavaşlama yakından izlenmelidir.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
+      "description": "U.S. chip designers are getting a second domestic home for leading-edge manufacturing.",
+      "url": "https://www.fool.com/investing/2026/12/17/taiwan-semi-locks-in-on-texas-county-for-226-billion-project",
+      "published_at": "2026-12-17T19:34:19+00:00",
+      "id": "43b876e90be199eaf072938b42e11c71a1a104e09993db293194f9f00a80e20e",
+      "analysis": {
+        "title": "TSMC Teksas'ta 22,6 Milyar Dolarlık Üretim Projesine Odaklandı",
+        "summary": "Taiwan Semiconductor Manufacturing Co. (TSMC), ABD'li çip tasarımcıları için yerel çip üretim kapasitesini genişletmek amacıyla Teksas'ta 22,6 milyar dolarlık yatırıma yöneliyor. Proje, şirketin ABD'deki gelişmiş yarı iletken imalat ayak izini büyütmeyi amaçlıyor.",
+        "why_it_matters": "ABD'deki yerel tedarik zincirini güçlendiren bu dev yatırım, TSMC'nin küresel jeopolitik risklerini dağıtmasına ve ABD merkezli büyük müşterilerine daha yakın üretim yapmasına imkan tanır.",
+        "impact": "positive",
+        "impact_score": 70,
+        "confidence": 85,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "TSM"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Teksas tesisinin inşaat başlangıç tarihi, teşvik onayları ve planlanan devreye alma takvimi takip edilmeli.",
+        "recommendation": "AL",
+        "recommendation_reason": "Şirketin ABD'deki üretim ağını 22,6 milyar dolarlık projeyle genişletmesi pazar liderliğini ve ana müşterileriyle olan bağını güçlendirecektir. Uzun vadeli jeopolitik riskleri azaltıcı bu hamle gelir tabanını çeşitlendirebilir.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "TSM",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-17T19:58:31.155986+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Pathway Software Makes the Core Math Behind AI Over 20% Faster on Chips Already in Data Centers",
+      "description": "PALO ALTO, Calif., December 17, 2026--Pathway today announced a software method that speeds up matrix multiplication, the most important calculation in training and running large AI models, by 20% to 37% on flagship AI chips already deployed in data centers, including NVIDIA and AMD GPUs, and 50% to 60%+ if chipmakers adjust firmware and compilers. The speedup needs no hardware changes and gives equal or higher mathematical accuracy. For AI labs and cloud providers, which are limited by how many",
+      "url": "https://finance.yahoo.com/technology/ai/articles/pathway-software-makes-core-math-140000634.html",
+      "published_at": "2026-12-17T19:33:00+00:00",
+      "id": "081ba835ed77866ca7a64011102607f6983b380380267c76463734b0ffcbf6d5",
+      "analysis": {
+        "title": "Pathway, Mevcut AI Çiplerinde Matris Çarpımını %20'den Fazla Hızlandırıyor",
+        "summary": "Pathway, veri merkezlerinde kurulu Nvidia ve AMD GPU'larında donanım değişikliği gerektirmeden matris çarpım hesaplamalarını %20 ila %37 arasında hızlandıran bir yazılım çözümü duyurdu. Şirket, firmware ve derleyici optimizasyonlarıyla bu kazanımın %50-%60 seviyelerine çıkabileceğini belirtti.",
+        "why_it_matters": "Mevcut GPU altyapısında verimliliğin yazılımla artırılması, bulut sağlayıcılarının ve AI laboratuvarlarının hesaplama maliyetlerini düşürebilir ve donanım tedarik kısıtlarını hafifletebilir.",
+        "impact": "mixed",
+        "impact_score": 50,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "NVDA",
+          "AMD"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Yazılımın ticari olarak yaygınlaşması ve büyük bulut sağlayıcıları tarafından benimsenme oranları izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Yazılım kaynaklı optimizasyon GPU'ların etkinliğini artırarak sektöre verimlilik katsa da donanım satın alma döngüleri üzerindeki net etkisi henüz belirsizdir. Mevcut yonga üreticilerinin bu yazılımı kendi sistemlerine entegre edip etmeyeceği görülmelidir.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "S&P 500 Nears A Slide Not Seen Since 1941",
+      "description": "Today's big story: Is Google’s $1.2 Trillion Off-Balance-Sheet Bill Alarming.",
+      "url": "https://www.trefis.com/stock/spy/articles/635644/sell-stocks-before-january-a-slide-not-seen-since-1941/2026-12-17",
+      "published_at": "2026-12-17T19:29:37+00:00",
+      "id": "987bf6d6f67c35bfe797a8cd898c594b6a58012aba9007153b0cc34dc31c8d54",
+      "analysis": {
+        "title": "S&P 500 ve Google Bilanço Dışı Kalemleri Üzerine Değerlendirme",
+        "summary": "Piyasada S&P 500 endeksindeki tarihi geri çekilme riskleri ve Alphabet'in (Google) 1,2 trilyon dolarlık bilanço dışı yükümlülük iddiaları gündeme getirildi.",
+        "why_it_matters": "Google gibi mega sermayeli bir teknoloji devinin bilanço dışı taahhütlerine ve genel endeks zayıflığına yönelik endişeler, piyasa duyarlılığı üzerinde baskı oluşturabilir.",
+        "impact": "negative",
+        "impact_score": 60,
+        "confidence": 65,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "GOOGL",
+          "GOOG"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Alphabet'in bilanço dipnotları ve olası şirket açıklamaları teyit edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber kaynağında yer alan iddialar henüz bağımsız resmi denetimlerle doğrulanmamış olup piyasa dalgalanmasına neden olabilecek spekülatif unsurlar içermektedir. Şirketten somut bir açıklama gelene kadar pozisyonların korunması uygundur.",
+        "recommendation_horizon": "kısa vade",
+        "recommendation_confidence": 55,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "SPY Looks Cheaper, But Profits Did The Work",
+      "description": "Today's big story: Is Google’s $1.2 Trillion Off-Balance-Sheet Bill Alarming.",
+      "url": "https://www.trefis.com/stock/spy/articles/635402/spy-looks-cheaper-but-profits-did-the-work/2026-12-17",
+      "published_at": "2026-12-17T19:27:30+00:00",
+      "id": "0eac368e5fe668a5003b83f46fcf43ee778c66f986a69b79093b1d2284ab2c52",
+      "analysis": {
+        "title": "SPY ve Kâr Büyümesi",
+        "summary": "SPY hisse senedi fonunun daha ucuz göründüğü ancak karların işin çoğunu yaptığı belirtilirken, Google'ın 1.2 trilyon dolarlık bilanço dışı faturasının endişe yaratıp yaratmadığı sorgulanıyor.",
+        "why_it_matters": "Genel piyasa göstergesi ve büyük teknoloji şirketlerinin bilançoları, yatırımcıların genel piyasa risk iştahını doğrudan etkiler.",
+        "impact": "neutral",
+        "impact_score": 40,
+        "confidence": 50,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "SPY"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Piyasa geneli kârlılık verilerini takip edin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Verilen başlıkta net bir şirket aksiyonu veya tekil finansal rapor detayı bulunmamaktadır; genel piyasa değerlendirmesi niteliğindedir.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Nvidia Stock Is Still Down 43% From Its High, but Analysts See 60% Upside. Should a $17 Billion Financing Deal Worry Investors?",
+      "description": "Nvidia is helping set up the financing its customers use to buy its chips. Here's what that means for one of the market's most-watched stocks.",
+      "url": "https://www.fool.com/investing/2026/12/17/nvidia-stock-is-still-down-43-from-its-high-but-analysts-see-60-upside-should-a-usd17-billion-financing-deal-worry-investors",
+      "published_at": "2026-12-17T19:23:08+00:00",
+      "id": "4da75d453f44ba2257cbf7100988476acd3e7f77c0ccba6c075c225c5a2782e6",
+      "analysis": {
+        "title": "Nvidia'nın 17 Milyar Dolarlık Finansman Anlaşması",
+        "summary": "Nvidia hisseleri zirvesinden %43 aşağıda olmasına rağmen analistler %60 yükseliş potansiyeli görüyor ve şirketin müşterilerinin çip alımı için finansman sağlamasına yardımcı olması tartışılıyor.",
+        "why_it_matters": "Müşterilere sağlanan finansman desteği, Nvidia'nın satış hacmini destekleyebilir ancak bilanço üzerinde ek riskler oluşturup oluşturmadığı yakından izlenmektedir.",
+        "impact": "mixed",
+        "impact_score": 65,
+        "confidence": 70,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "NVDA"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "17 milyar dolarlık finansman anlaşmasının şirket maliyetlerine ve nakit akışına etkilerini izleyin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Hisse yüksek yükseliş potansiyeli barındırırken, finansman modelinin getirdiği riskler belirsizlik yaratmaktadır.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Kaynakta analistlerin %60 yükseliş potansiyeli gördüğü belirtilmiştir ancak aracı kurum raporu detayları yer almamaktadır.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": "reiterate",
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "NVDA",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-17T15:23:55.223689+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "US Senators Warren And Scott Summon Nvidia Board For A Public Hearing",
+      "description": "Senate Banking Committee leaders called on Nvidia board members and its top lawyer to testify publicly within six weeks, or face subpoenas",
+      "url": "https://stocktwits.com/news-articles/markets/equity/us-senators-warren-and-scott-summon-nvidia-board-for-a-public-hearing/cNdcpjCRa2u",
+      "published_at": "2026-12-17T19:23:00+00:00",
+      "id": "132d2adfb9fc450ac36ee36fdcc37719755ddea39f00884aa9ef8f2ebca0c960",
+      "analysis": {
+        "title": "ABD Senatörlerinden Nvidia Yönetim Kuruluna Çağrı",
+        "summary": "ABD Senatosu Bankacılık Komitesi liderleri, Nvidia yönetim kurulu üyelerini ve baş avukatını altı hafta içinde halka açık bir duruşmada ifade vermeye çağırdı.",
+        "why_it_matters": "Siyasi baskılar ve olası düzenleyici soruşturmalar, şirketin operasyonel süreçleri ve hisse fiyatı üzerinde yasal riskler yaratabilir.",
+        "impact": "negative",
+        "impact_score": 70,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "NVDA"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Senato duruşması sürecini ve yönetim kurulunun vereceği yanıtı takip edin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Yasal ve siyasi baskılar kısa vadede hisse üzerinde baskı oluşturabilir ancak şirketin temel iş modeline doğrudan etkisini görmek gereklidir.",
+        "recommendation_horizon": "kısa vade",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "NVDA",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-17T15:23:55.223689+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "How Power Plant Approval At Chevron (CVX) Has Changed Its Investment Story",
+      "description": "Chevron and partner Joulent have secured Texas environmental approvals for the 2.7 gigawatt Project Kilby gas plant in the Permian Basin, backed by a 20 year power contract to supply electricity to a Microsoft data center campus starting from expected first power in 2028. The move expands Chevron beyond traditional oil and gas into contracted power generation for data infrastructure. This adds a new revenue stream that is less tied to crude price swings and more closely linked to long term...",
+      "url": "https://finance.yahoo.com/energy/articles/power-plant-approval-chevron-cvx-192257858.html",
+      "published_at": "2026-12-17T19:22:57+00:00",
+      "id": "63f48881ca9dc34660e46c955b65539d202947cc2748346b60239ce893418353",
+      "analysis": {
+        "title": "Chevron ve Joulent'e Teksas'tan Elektrik Santrali Onayı",
+        "summary": "Chevron ve ortağı Joulent, Permian Havzası'ndaki 2.7 gigawatt'lık Project Kilby doğalgaz santrali için Teksas çevre onaylarını aldı ve proje Microsoft veri merkezine elektrik sağlayacak.",
+        "why_it_matters": "Bu hamle, Chevron'un geleneksel petrol ve gazın ötesine geçerek veri altyapısı için uzun vadeli elektrik üretimine yönelmesini ve ham petrol fiyat dalgalanmalarına bağımlılığını azaltan yeni bir gelir akışı eklemesini sağlıyor.",
+        "impact": "positive",
+        "impact_score": 75,
+        "confidence": 90,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "CVX"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "2028 yılındaki ilk elektrik üretim hedefine yönelik inşaat ve operasyonel gelişmeleri izleyin.",
+        "recommendation": "AL",
+        "recommendation_reason": "Şirketin gelir çeşitliliğini artıran ve petrol fiyatlarına bağımlılığı azaltan uzun vadeli sözleşmeli enerji projesi temelleri güçlendirmektedir.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "CVX",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-17T19:58:31.155986+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Nvidia mulls rev-sharing for non-US data centers to avoid chip diversions",
+      "description": "Investing.com -- Nvidia has begun presenting pricing terms for a new business model in which it would retain ownership of data center servers outside the United States and share revenue with cloud computing companies, according to a Bloomberg report Thursday.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-mulls-rev-sharing-non-192112006.html",
+      "published_at": "2026-12-17T19:21:12+00:00",
+      "id": "3c0ebcf2655b954390400c7e4cf36ff7c85f568c1e1477a5c45f36f248f6107a",
+      "analysis": {
+        "title": "Nvidia'dan ABD Dışı Veri Merkezleri İçin Gelir Paylaşımı Modeli",
+        "summary": "Nvidia, ABD dışındaki veri merkezi sunucularının mülkiyetini elinde tutacağı ve bulut bilişim şirketleriyle gelir paylaşımı yapacağı yeni bir iş modelinin fiyatlandırma şartlarını sunmaya başladı.",
+        "why_it_matters": "Bu yeni iş modeli, çip saptırmalarını önlemeyi ve şirketin uluslararası pazarlardaki gelir akışını güvence altına alarak finansal yapısını korumasını amaçlamaktadır.",
+        "impact": "positive",
+        "impact_score": 60,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "NVDA"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Yeni iş modelinin bulut sağlayıcıları tarafından kabul görme oranını ve gelirler üzerindeki etkisini takip edin.",
+        "recommendation": "AL",
+        "recommendation_reason": "Uluslararası pazarlarda olası çip saptırmalarının önüne geçerek gelir güvenliği sağlaması şirketin operasyonel risklerini azaltır.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "NVDA",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-17T15:23:55.223689+00:00"
+        }
+      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-17T15:23:56.885080+00:00",
+  "updated_at": "2026-12-17T19:58:32.535710+00:00",
   "last_run": {
-    "fetched": 79,
-    "new": 75,
+    "fetched": 80,
+    "new": 76,
     "analyzed": 15,
-    "alerts_sent": 1,
+    "alerts_sent": 5,
     "analyst_reports_sent": 0,
     "feed_errors": [],
     "analysis_errors": [],
@@ -2744,7 +3423,7 @@
         {
           "source": "BIST Public Target Price Updates",
           "category": "analyst_bist",
-          "fetched": 70,
+          "fetched": 68,
           "status": "ok"
         },
         {
@@ -2774,7 +3453,7 @@
         {
           "source": "US Analyst Estimate Revisions",
           "category": "analyst_us",
-          "fetched": 88,
+          "fetched": 86,
           "status": "ok"
         },
         {
@@ -2786,7 +3465,7 @@
         {
           "source": "Google News US Companies",
           "category": "us",
-          "fetched": 99,
+          "fetched": 100,
           "status": "ok"
         },
         {
@@ -2816,34 +3495,34 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 14,
-          "selected": 14
+          "fresh": 15,
+          "selected": 15
         },
         "us": {
-          "fresh": 27,
-          "selected": 27
+          "fresh": 31,
+          "selected": 31
         },
         "analyst_bist": {
-          "fresh": 12,
-          "selected": 12
+          "fresh": 14,
+          "selected": 14
         },
         "analyst_us": {
           "fresh": 23,
           "selected": 23
         },
         "macro": {
-          "fresh": 1,
-          "selected": 1
+          "fresh": 3,
+          "selected": 3
         },
         "us_regulation": {
-          "fresh": 2,
-          "selected": 2
+          "fresh": 1,
+          "selected": 1
         }
       },
-      "duplicate_headlines_removed": 1
+      "duplicate_headlines_removed": 2
     },
     "analyst_profile_stats": {
-      "symbols_checked": 1,
+      "symbols_checked": 4,
       "profiles_found": 0,
       "provider_records": 0,
       "midas_reports": 0
@@ -3039,9 +3718,24 @@
     "Voice Speech Recognition Software - Secure Share of the $66.9 Billion Global Market by 2032 | Amazon, Google, Microsoft, OpenAI, and Baidu Dominate",
     "Global Medical Speech Recognition Software Market to Reach $3.6 Billion by 2032 | Microsoft, AWS, Google, Suki AI, and DeepScribe Dominate",
     "Mobile Speech Recognition Software - Global Strategic Business Report 2026: Capitalize on 4X Growth to $23.6M by 2032 as Amazon, Apple, Google, Microsoft and Baidu Battle for AI Voice Dominance",
-    "Sen. Warren alleges Nvidia helped shape US chip export rules"
+    "Sen. Warren alleges Nvidia helped shape US chip export rules",
+    "Why Microsoft could be the 'best cybersecurity company in the world'",
+    "Washington Is Restricting China's Access To Nvidia Chips. Alibaba And Tencent Are Eyeing US Data Centers Instead.",
+    "Cadence Rises 5% as Wells Fargo Names It a Top Chip Stock for 2027",
+    "Costco Just Reported Earnings. Is Now a Good Time to Buy the Stock?",
+    "Should You Buy Nvidia Stock Before Jan. 5?",
+    "From AI Ambition to Earnings Acceleration: Is Wall Street Underpricing Jabil?",
+    "Is The AI Boom Over?",
+    "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
+    "Pathway Software Makes the Core Math Behind AI Over 20% Faster on Chips Already in Data Centers",
+    "S&P 500 Nears A Slide Not Seen Since 1941",
+    "SPY Looks Cheaper, But Profits Did The Work",
+    "Nvidia Stock Is Still Down 43% From Its High, but Analysts See 60% Upside. Should a $17 Billion Financing Deal Worry Investors?",
+    "US Senators Warren And Scott Summon Nvidia Board For A Public Hearing",
+    "How Power Plant Approval At Chevron (CVX) Has Changed Its Investment Story",
+    "Nvidia mulls rev-sharing for non-US data centers to avoid chip diversions"
   ],
-  "run_count": 18,
+  "run_count": 19,
   "analyst_profiles": {
     "ANT": {
       "symbol": "ANT",
@@ -3146,6 +3840,30 @@
       "reports": [],
       "status": "unavailable",
       "fetched_at": "2026-12-17T15:23:55.223689+00:00"
+    },
+    "JBL": {
+      "symbol": "JBL",
+      "market": "US",
+      "providers": [],
+      "reports": [],
+      "status": "unavailable",
+      "fetched_at": "2026-12-17T19:58:31.155986+00:00"
+    },
+    "TSM": {
+      "symbol": "TSM",
+      "market": "US",
+      "providers": [],
+      "reports": [],
+      "status": "unavailable",
+      "fetched_at": "2026-12-17T19:58:31.155986+00:00"
+    },
+    "CVX": {
+      "symbol": "CVX",
+      "market": "US",
+      "providers": [],
+      "reports": [],
+      "status": "unavailable",
+      "fetched_at": "2026-12-17T19:58:31.155986+00:00"
     }
   }
 }
