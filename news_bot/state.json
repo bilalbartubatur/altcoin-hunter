@@ -324,628 +324,24 @@
     "5ef66de9a4e581c3fc964c26e47fb5002d7a6acf1b8ea1090dafd829a0f6126d",
     "9c46c5c2b1e332897597683ca3d85eb82fd59c36b4c8382b0a80fb6bb4bc8841",
     "f6ba179ab4a1f5129d5ac02e3ddf49bf17ee4cfd90ee3d1e59d84d1d7f83078e",
-    "93cf2986174b9df4db3700c63ab12b00540ba5c269dcde6348ac62f9b46ccb74"
+    "93cf2986174b9df4db3700c63ab12b00540ba5c269dcde6348ac62f9b46ccb74",
+    "18daca6e23d37911d1f0002227e9ec59e54cdb54e680535cdde6b9d5039d6824",
+    "281c9dbc91ee2f8ba18a0b66eb0f74a91c5928c657a1026ac22190ab88ce1224",
+    "77a5f822b2f995b310bf628120b1a8cee5777395debc758bd3f17fe4e4437722",
+    "d69018dfe5aeec4dda0e79487eca2e9e782130d738472d20355bc825d41712be",
+    "a0face860629ed581e349a6eac26d122cbdc244401e0f2d2536469a30e667b01",
+    "57e994563fe88049aafb28d46e0829b227c1d5da41710e59fa4574f4e0679d9c",
+    "51519dde5c62fa4a925228dcd1db8c9ed31190d4a37ebfd0d0f67da963432b83",
+    "24dce3431ac4256ae9a63c66eb317df9362944c906043f7182fea99511434018",
+    "56300c1d1d6eb62beaa9d9008b08f4fca9b82aed9c8adea80fb72ad9d87ffdb6",
+    "517960b54597054ba148da293400ba4c9a503712ebc13b349a31f6b3e18c5b6b",
+    "db9c9fa5dba89ba0c9601bd22f39f410366eeda737e07223918a70406dfab9c4",
+    "189c5d09f84fa9e6c2eebe534ca6e7d635024fb140d356b0cb83013cde0950e6",
+    "f0feef9612feaae7da7765db8a5922d0927ba31138798248f553e7ab9259351a",
+    "875497b48e7b67c96c4bbbbfa52a2fe1653f70522c98de582578d3f84378aebe",
+    "b9c17863d394bea5d4e7555aa4e40a7c8770b589b82123cc47254408d8862d7a"
   ],
   "recent_analysis": [
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Tesla faces Robotaxi setback with crash in Round Rock, Texas",
-      "description": "Tesla's burgeoning robotaxi network hit a setback in Texas this week.",
-      "url": "https://finance.yahoo.com/markets/stocks/article/tesla-faces-robotaxi-setback-with-crash-in-round-rock-texas-151419262.html",
-      "published_at": "2026-12-17T15:14:19+00:00",
-      "id": "b5ff43f0b74a6f45fbbf86ceebdb1cf31c6aa576f664ab6da50924834f1f3a5e",
-      "analysis": {
-        "title": "Tesla'nın Robotaksi Projesinde Kaza Engeli",
-        "summary": "Tesla'nın otonom sürüş teknolojisi ve robotaksi ağı, Teksas'ın Round Rock bölgesinde gerçekleşen bir kaza ile gündeme geldi.",
-        "why_it_matters": "Otonom sürüş teknolojisinin güvenilirliği, Tesla'nın gelecekteki büyüme stratejisi ve robotaksi hizmetlerinin yaygınlaşması açısından kritik bir risk faktörüdür.",
-        "impact": "negative",
-        "impact_score": 45,
-        "confidence": 90,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "TSLA"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Kaza sonrası düzenleyici kurumların soruşturma başlatıp başlatmayacağı ve Tesla'nın otonom sürüş verilerine etkisi izlenmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Teknolojik aksaklıklar kısa vadeli volatilite yaratabilir ancak şirketin uzun vadeli otonom sürüş vizyonu korunuyor. Mevcut fiyatlama, bu tür operasyonel riskleri kısmen içermektedir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Google News BIST",
-      "feed_category": "bist",
-      "title": "Borsa İstanbul günü yükselişle tamamladı - EKOTÜRK",
-      "description": "Borsa İstanbul günü yükselişle tamamladı &nbsp;&nbsp; EKOTÜRK",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5WWER1ektBZEZpcHo5VExldlh6UTB3Y1ZjZC1ZMi1EQklOU2ozZldLcFMzTTVlSXd4a2RoTGZNaDVna09IREtabTFIOG9wMFB3dEZBa0dmeDAyN1NhY3VOckpDajlUQm55dklJTzMyWHJZa2JZNi1hbUZyY25LZw",
-      "published_at": "2026-12-17T15:13:16+00:00",
-      "id": "b4a4778ff7874f38e9ec57fb38b0cbab99e6cb30850fe1fd34e27bd00e51871e",
-      "analysis": {
-        "title": "Borsa İstanbul Günü Yükselişle Tamamladı",
-        "summary": "Borsa İstanbul, gün içerisinde sergilediği performansla seansı pozitif bölgede kapattı.",
-        "why_it_matters": "Genel piyasa hareketini özetleyen bir haber olup, spesifik bir şirket veya hisse senedi için somut bir gelişme içermemektedir.",
-        "impact": "neutral",
-        "impact_score": 10,
-        "confidence": 100,
-        "timeframe": "immediate",
-        "affected_assets": [],
-        "category": "market",
-        "market": "BIST",
-        "action_note": "BIST 100 endeksinin teknik seviyeleri ve işlem hacmi takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Piyasa genelindeki yükseliş, endeks ağırlıklı hisseler için olumlu olsa da spesifik bir hisse bazlı katalizör bulunmamaktadır. Genel piyasa trendi izlenmelidir.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 80,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "AI Model Risk Management Market Outlook Report, 2032 | IBM, Microsoft, Accenture, C3.ai, and DataRobot Dominate",
-      "description": "Dublin, Dec. 17, 2026 (GLOBE NEWSWIRE) -- \"AI Model Risk Management - Global Strategic Business Report 2026\" has been added to ResearchAndMarkets.com's offering. The global AI Model Risk Management market, valued at US$6.8 billion in 2025, is projected to reach US$15.6 billion by 2032. The market is expected to expand at a compound annual growth rate of 12.7% during the 2025-2032 analysis period, supported by increasing artificial intelligence adoption, stricter regulatory oversight and growing",
-      "url": "https://finance.yahoo.com/technology/ai/articles/ai-model-risk-management-market-151200815.html",
-      "published_at": "2026-12-17T15:12:00+00:00",
-      "id": "267c60b33d04f6e9d46348f528694084575f3272eba3ad228e4fc50ba8da6fc6",
-      "analysis": {
-        "title": "Yapay Zeka Risk Yönetimi Pazarı Büyüyor",
-        "summary": "Yapay zeka model risk yönetimi pazarının 2032 yılına kadar 15,6 milyar dolara ulaşması bekleniyor.",
-        "why_it_matters": "Birden fazla şirketi (IBM, Microsoft, Accenture, C3.ai, DataRobot) kapsayan genel bir sektör raporu olup, şirket bazlı somut bir olay içermemektedir.",
-        "impact": "neutral",
-        "impact_score": 20,
-        "confidence": 95,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Sektörel büyüme trendleri ve ilgili şirketlerin pazar payı verileri takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Sektörel raporlar uzun vadeli büyüme potansiyeline işaret etse de, tek bir şirkete özgü somut bir gelişme içermediği için nötr duruş korunmaktadır.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 75,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Strategist buying Nvidia stock warns of a 5-year bear market",
-      "description": "A strategist is buying Nvidia despite warning of a five-year bear market. Here’s what its valuation, earnings, and AI financing risks reveal.",
-      "url": "https://www.thestreet.com/investing/strategist-buying-nvidia-stock-warns-of-a-5-year-bear-market",
-      "published_at": "2026-12-17T15:10:31+00:00",
-      "id": "cb7436a63cc70fdbab05a84e9c8b2c405b822fdb4fd93ad496613868d8098d1a",
-      "analysis": {
-        "title": "Stratejistten Nvidia İçin Ayı Piyasası Uyarısı",
-        "summary": "Bir piyasa stratejisti, Nvidia hissesi alımına devam etmesine rağmen 5 yıllık bir ayı piyasası riski konusunda uyarıda bulundu.",
-        "why_it_matters": "Değerleme ve finansman riskleri, Nvidia'nın yüksek büyüme beklentileriyle fiyatlanan hisse performansı üzerinde baskı yaratabilir.",
-        "impact": "mixed",
-        "impact_score": 50,
-        "confidence": 85,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "NVDA"
-        ],
-        "category": "market",
-        "market": "US",
-        "action_note": "Şirketin gelecek çeyrek kazanç raporları ve AI harcamalarındaki sürdürülebilirlik izlenmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Güçlü büyüme beklentileri ile makro riskler arasında bir denge söz konusudur. Stratejistin görüşü, hissenin yüksek değerleme çarpanlarına yönelik temkinli olunması gerektiğini hatırlatmaktadır.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 65,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "NVDA",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-17T15:23:55.223689+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Global Agentic AI in Financial Services Market to Reach $49 Billion by 2032 | Microsoft, IBM, NVIDIA, Amazon Web Services, and Alphabet Dominate",
-      "description": "Dublin, Dec. 17, 2026 (GLOBE NEWSWIRE) -- \"Agentic AI in Financial Services - Global Strategic Business Report 2026\" has been added to ResearchAndMarkets.com's offering. The global agentic AI in financial services market was valued at US$5.3 billion in 2025 and is projected to reach US$49 billion by 2032, expanding at a compound annual growth rate (CAGR) of 37.4%. Market growth is being supported by rising demand for autonomous financial decision systems, real-time risk management, adaptive comp",
-      "url": "https://finance.yahoo.com/technology/ai/articles/global-agentic-ai-financial-services-151000538.html",
-      "published_at": "2026-12-17T15:10:00+00:00",
-      "id": "051e10481595cda18a5ecf8f114a3b71948ba613fef30c371265dd0f5c736294",
-      "analysis": {
-        "title": "Finansal Hizmetlerde Agentic AI Pazarı Büyüme Beklentisi",
-        "summary": "Finansal hizmetlerde kullanılan Agentic AI pazarının 2032 yılına kadar 49 milyar dolara ulaşması öngörülüyor.",
-        "why_it_matters": "Birden fazla şirketi (Microsoft, IBM, NVIDIA, Amazon, Alphabet) kapsayan genel bir sektör raporu olup, şirket bazlı somut bir olay içermemektedir.",
-        "impact": "neutral",
-        "impact_score": 20,
-        "confidence": 95,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Sektörel büyüme trendleri ve ilgili şirketlerin pazar payı verileri takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Sektörel raporlar uzun vadeli büyüme potansiyeline işaret etse de, tek bir şirkete özgü somut bir gelişme içermediği için nötr duruş korunmaktadır.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 75,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Agentic AI in Education and Learning Technologies - Capitalize on 34.7% CAGR and $13.1B Market Opportunity by 2032 Against Track Microsoft, Google, Duolingo, and Carnegie Learning",
-      "description": "Dublin, Dec. 17, 2026 (GLOBE NEWSWIRE) -- \"Agentic AI in Education and Learning Technologies - Global Strategic Business Report 2026\" has been added to ResearchAndMarkets.com's offering. The global Agentic AI in Education and Learning Technologies market was valued at US$1.6 billion in 2025 and is projected to reach US$13.1 billion by 2032, expanding at a compound annual growth rate (CAGR) of 34.7%. Market growth is being supported by rising demand for personalized instruction, skills-based educ",
-      "url": "https://finance.yahoo.com/technology/ai/articles/agentic-ai-education-learning-technologies-150900837.html",
-      "published_at": "2026-12-17T15:09:00+00:00",
-      "id": "a4fc14d9130975ae44aac28423e029a8282a461c2016aecbc3152e1d7932ce3c",
-      "analysis": {
-        "title": "Eğitimde Agentic Yapay Zeka Piyasası Büyüyor",
-        "summary": "ResearchAndMarkets.com raporuna göre, küresel Agentic Yapay Zeka ve Eğitim Teknolojileri pazarının 2025'teki 1.6 milyar dolardan 2032'ye kadar 13.1 milyar dolara ulaşması bekleniyor.",
-        "why_it_matters": "Haber birden fazla şirketi genel pazar büyüme verileri kapsamında andığı için tekil şirketler üzerinde doğrudan doğrulanabilir somut bir finansal etki kurulamamaktadır.",
-        "impact": "neutral",
-        "impact_score": 20,
-        "confidence": 80,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Sektör raporundaki büyüme tahminlerinin şirket gelirlerine yansıması uzun vadede takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber genel sektör büyüme verilerini içermekte olup, tek bir hisse için somut ve acil bir katalizör barındırmamaktadır. Bu nedenle mevcut pozisyonların korunması uygundur.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "AI in K-12 Education - Capitalize on 35.8% CAGR and Secure Share of the $4.4B Market by 2032 Against Google, Microsoft, Pearson, and Khan Academy",
-      "description": "Dublin, Dec. 17, 2026 (GLOBE NEWSWIRE) -- \"AI in K-12 Education - Global Strategic Business Report 2026\" has been added to ResearchAndMarkets.com's offering. The global artificial intelligence (AI) in K-12 education market was valued at US$513.8 million in 2025 and is projected to reach US$4.4 billion by 2032, expanding at a compound annual growth rate (CAGR) of 35.8%. The market's rapid development reflects rising demand for personalized learning, intelligent tutoring systems, automated school",
-      "url": "https://finance.yahoo.com/technology/ai/articles/ai-k-12-education-capitalize-150800232.html",
-      "published_at": "2026-12-17T15:08:00+00:00",
-      "id": "b147c1735239a2071139bb2df045c7dc21700398ee4c98af65d1c1057c892d73",
-      "analysis": {
-        "title": "K-12 Eğitiminde Yapay Zeka Pazarı Büyüme Beklentisi",
-        "summary": "Yayınlanan yeni bir sektörel rapora göre, K-12 eğitiminde yapay zeka pazarının 2032 yılına kadar 4.4 milyar dolara ulaşması öngörülmektedir.",
-        "why_it_matters": "Birden fazla şirketi kapsayan genel bir sektör raporu olduğundan, listedeki herhangi bir şirketin finansallarına doğrudan ve somut bir bağ kurulamamaktadır.",
-        "impact": "neutral",
-        "impact_score": 20,
-        "confidence": 80,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "sector",
-        "market": "US",
-        "action_note": "K-12 eğitim teknolojileri alanındaki harcama trendleri takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Veriler genel pazar araştırmasına dayanmakta olup, tekil hisseler için kısa vadede alım satım kararı üretmemektedir.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Global AI Platform Lending Market to Reach $361.7 Billion by 2032 as Automated Credit Decisioning Accelerates | Google, IBM, Microsoft, LendingClub and Zest AI Dominate",
-      "description": "Dublin, Dec. 17, 2026 (GLOBE NEWSWIRE) -- \"AI Platform Lending - Global Strategic Business Report\" has been added to ResearchAndMarkets.com's offering. The global artificial intelligence (AI) platform lending market was valued at US$106.4 billion in 2025 and is projected to reach US$361.7 billion by 2032, expanding at a compound annual growth rate (CAGR) of 19.1%. Market growth is being supported by rising demand for rapid credit decisions, personalized lending products, expanded financial inclu",
-      "url": "https://finance.yahoo.com/technology/ai/articles/global-ai-platform-lending-market-150700885.html",
-      "published_at": "2026-12-17T15:07:00+00:00",
-      "id": "8b2d925d3c5a6a102c7893c2399c72e43023bc67548d93dc89600578f6e90e7e",
-      "analysis": {
-        "title": "Yapay Zeka Destekli Kredi Piyasasında Büyüme",
-        "summary": "Küresel yapay zeka platformu kredi pazarının 2032'ye kadar 361.7 milyar dolara ulaşmasının beklendiği bildirildi.",
-        "why_it_matters": "Birden fazla şirketi topluca andığı ve genel pazar büyüklüğünü ele aldığı için tekil şirketlerin finansalları ile doğrudan somut bağ kurulamamaktadır.",
-        "impact": "neutral",
-        "impact_score": 20,
-        "confidence": 80,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Otomatik kredi karar mekanizmalarındaki pazar payı değişimleri izlenmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber makro/sektörel büyüme projeksiyonu niteliğindedir ve tek hisse özelinde somut bir işlem sinyali barındırmamaktadır.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Nvidia may have another Jensen Huang problem",
-      "description": "Dan Ives put a $1 trillion price on the CEO’s return.",
-      "url": "https://www.thestreet.com/investing/stocks/nvidia-may-have-another-jensen-huang-problem",
-      "published_at": "2026-12-17T15:07:00+00:00",
-      "id": "5a55e3f6734c42b12f07528027a7ea5827baa4cb371a9ddc11d44e197f6f3716",
-      "analysis": {
-        "title": "Nvidia ve CEO Jensen Huang Üzerine Piyasa Değerlendirmesi",
-        "summary": "Analist Dan Ives, CEO Jensen Huang'ın şirketteki rolü ve dönüşü üzerine değerlendirmelerde bulunarak piyasa etkilerine değindi.",
-        "why_it_matters": "Kaynak metinde resmi bir aracı kurum rating veya hedef fiyat aksiyonu bulunmamakta; içerik genel bir yorum niteliğindedir.",
-        "impact": "unclear",
-        "impact_score": 40,
-        "confidence": 60,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "NVDA"
-        ],
-        "category": "analyst_report",
-        "market": "US",
-        "action_note": "Şirket yönetiminin stratejik hamleleri ve liderlik açıklamaları takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Yorum niteliğindeki görüşler tek başına yeni bir finansal aksiyon gerektirmediğinden mevcut duruş korunmalıdır.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "NVDA",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-17T15:23:55.223689+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "The Global Market for AI Trust, Risk and Security Management 2026-2032: Track IBM, Google, Accenture, Darktrace and Other Key Players",
-      "description": "Dublin, Dec. 17, 2026 (GLOBE NEWSWIRE) -- \"AI Trust, Risk and Security Management - Global Strategic Business Report 2026\" has been added to ResearchAndMarkets.com's offering. The global Artificial Intelligence Trust, Risk and Security Management (AI TRiSM) market was valued at US$2.7 billion in 2025 and is projected to reach US$10.2 billion by 2032, expanding at a compound annual growth rate (CAGR) of 20.7% during the forecast period. The market outlook reflects growing enterprise demand for re",
-      "url": "https://finance.yahoo.com/technology/ai/articles/global-market-ai-trust-risk-150600282.html",
-      "published_at": "2026-12-17T15:06:00+00:00",
-      "id": "5bfaa6ae86e7b546d3f0e4dc59c0a20accc1a4054572e2b3991e3ad920f54242",
-      "analysis": {
-        "title": "Yapay Zeka Güvenlik ve Risk Yönetimi Piyasası Genişliyor",
-        "summary": "AI TRiSM pazarının 2025'teki 2.7 milyar dolardan 2032'ye kadar 10.2 milyar dolara çıkmasının öngörüldüğü açıklandı.",
-        "why_it_matters": "Metin genel bir sektör araştırması özeti olup, listedeki şirketlerin finansal tablolarına doğrudan somut bir etki mekanizması kurulamamaktadır.",
-        "impact": "neutral",
-        "impact_score": 20,
-        "confidence": 80,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Kurumsal yapay zeka güvenliği harcamalarındaki büyüme verileri izlenmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Genel endüstri raporu olması nedeniyle kısa vadeli portföy değişikliği gerektirmez.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Bill Ackman Calls Stocks “Stupid Cheap.” He’s Also Backing Uber at 42% Below Its High",
-      "description": "Key TakeawaysPershing Square CEO Bill Ackman posted on Dec. 16 that the stocks he knows are “stupid cheap,” and he has made similar calls near past market bottoms.",
-      "url": "https://www.tikr.com/blog/bill-ackman-calls-stocks-stupid-cheap-hes-also-backing-uber-at-42-below-its-high",
-      "published_at": "2026-12-17T15:05:10+00:00",
-      "id": "ccf8f087a270e729a0c31820430cc0b6f84ebebacc63c209053d54b99d2e47a5",
-      "analysis": {
-        "title": "Bill Ackman Piyasaların Ucuz Olduğunu Belirterek Uber'i Destekledi",
-        "summary": "Pershing Square CEO'su Bill Ackman, bildiği hisselerin son derece ucuz olduğunu ifade ederek zirvesinin %42 altında bulunan Uber hisselerini desteklediğini belirtti. Ackman, geçmişte de piyasa diplerine yakın dönemlerde benzer açıklamalar yapmıştı.",
-        "why_it_matters": "Tanınmış bir fon yöneticisinin doğrudan Uber'i işaret ederek değerleme fırsatına dikkat çekmesi hisse üzerindeki yatırımcı algısını ve alım iştahını olumlu etkileyebilir.",
-        "impact": "positive",
-        "impact_score": 60,
-        "confidence": 85,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "UBER"
-        ],
-        "category": "analyst_report",
-        "market": "US",
-        "action_note": "Uber hisselerinin fiyat hareketleri ve Pershing Square'in resmi portföy/SEC bildirimleri takip edilmeli.",
-        "recommendation": "AL",
-        "recommendation_reason": "Büyük bir kurumsal fon yöneticisinin desteği hisseye olan güveni tazelemektedir. Zirve seviyesinden yaşanan %42'lik geri çekilme risk-getiri dengesini cazip kılmaktadır.",
-        "recommendation_horizon": "orta",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Pershing Square CEO'su Bill Ackman hisseyi cazip bulduğunu belirtmiştir; haberde üçüncü taraf kurum hedef fiyat veya tavsiyesi bulunmamaktadır.",
-        "alert": false,
-        "analyst_data": {
-          "firm": "Pershing Square",
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Voice Speech Recognition Software - Secure Share of the $66.9 Billion Global Market by 2032 | Amazon, Google, Microsoft, OpenAI, and Baidu Dominate",
-      "description": "Dublin, Dec. 17, 2026 (GLOBE NEWSWIRE) -- \"Voice Speech Recognition Software - Global Strategic Business Report\" has been added to ResearchAndMarkets.com's offering. The global Voice Speech Recognition Software Market was valued at US$23.5 billion in 2025 and is projected to reach US$66.9 billion by 2032, expanding at a compound annual growth rate (CAGR) of 16.1%. Growth is being supported by rapid advances in artificial intelligence, natural language processing, cloud computing, edge processing",
-      "url": "https://finance.yahoo.com/technology/ai/articles/voice-speech-recognition-software-secure-150500753.html",
-      "published_at": "2026-12-17T15:05:00+00:00",
-      "id": "71d309c62c8e43d5eec1123677bac5244c3330a8decd0342ea5de55ce749504b",
-      "analysis": {
-        "title": "Küresel Ses Tanıma Yazılımı Pazarının 2032'de 66,9 Milyar Dolara Ulaşması Bekleniyor",
-        "summary": "ResearchAndMarkets raporuna göre küresel ses tanıma yazılımı pazarının 2025'teki 23,5 milyar dolardan 2032'ye kadar %16,1 YBBO ile 66,9 milyar dolara ulaşması öngörülüyor. Pazar liderleri arasında Amazon, Google, Microsoft, OpenAI ve Baidu gösteriliyor.",
-        "why_it_matters": "Birden fazla teknoloji devini kapsayan genel bir sektör araştırma raporudur; şirketlere özgü yeni bir finansal veri veya teyit edilmiş olay sunmamaktadır.",
-        "impact": "neutral",
-        "impact_score": 30,
-        "confidence": 90,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "AMZN",
-          "GOOGL",
-          "MSFT",
-          "BIDU"
-        ],
-        "category": "sector",
-        "market": "US",
-        "action_note": "İlgili teknoloji şirketlerinin yapay zeka ve ses tanıma gelirlerindeki çeyreklik büyüme oranları izlenmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Sektörel büyüme potansiyeli uzun vadede olumlu olmakla birlikte genel bir pazar raporudur. Kısa vadede hisseler üzerinde doğrudan bir katalizör oluşturmamaktadır.",
-        "recommendation_horizon": "uzun",
-        "recommendation_confidence": 75,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Global Medical Speech Recognition Software Market to Reach $3.6 Billion by 2032 | Microsoft, AWS, Google, Suki AI, and DeepScribe Dominate",
-      "description": "Dublin, Dec. 17, 2026 (GLOBE NEWSWIRE) -- \"Medical Speech Recognition Software - Global Strategic Business Report 2026\" has been added to ResearchAndMarkets.com's offering. The global medical speech recognition software market, valued at US$1.6 billion in 2025, is projected to reach US$3.6 billion by 2032, expanding at a compound annual growth rate (CAGR) of 11.7%. Market growth is being supported by rising clinical documentation requirements, increased adoption of electronic health records (EHR",
-      "url": "https://finance.yahoo.com/healthcare/articles/global-medical-speech-recognition-software-150400353.html",
-      "published_at": "2026-12-17T15:04:00+00:00",
-      "id": "a90930af04eed897041b3c92b0824cf21e785da04a3a5378d83c5d6b7c2d2d14",
-      "analysis": {
-        "title": "Medikal Ses Tanıma Pazarının 2032'de 3,6 Milyar Dolara Çıkması Öngörülüyor",
-        "summary": "Yayımlanan sektörel rapora göre medikal ses tanıma yazılımı pazarının 2025'teki 1,6 milyar dolardan 2032'de %11,7 YBBO ile 3,6 milyar dolara büyümesi bekleniyor. Pazarda Microsoft, AWS ve Google gibi oyuncuların adı geçiyor.",
-        "why_it_matters": "Genel bir sektör tahmin raporudur; bahsi geçen büyük ölçekli şirketlerin toplam gelirlerine kıyasla pazar büyüklüğü sınırlı kaldığından hisseye özel somut bir etki oluşturmaz.",
-        "impact": "neutral",
-        "impact_score": 25,
-        "confidence": 90,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "MSFT",
-          "AMZN",
-          "GOOGL"
-        ],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Büyük bulut sağlayıcılarının sağlık teknolojileri dikeyindeki gelir payı ve işbirlikleri takip edilebilir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Pazar büyümesi olumlu olsa da dev teknoloji şirketlerinin genel gelir tablosunda bu segmentin etkisi kısıtlıdır. Hisseye özgü doğrudan fiyatlama etkisi beklenmemektedir.",
-        "recommendation_horizon": "uzun",
-        "recommendation_confidence": 75,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Mobile Speech Recognition Software - Global Strategic Business Report 2026: Capitalize on 4X Growth to $23.6M by 2032 as Amazon, Apple, Google, Microsoft and Baidu Battle for AI Voice Dominance",
-      "description": "Dublin, Dec. 17, 2026 (GLOBE NEWSWIRE) -- \"Mobile Speech Recognition Software - Global Strategic Business Report 2026\" has been added to ResearchAndMarkets.com's offering. The global mobile speech recognition software market was valued at US$5.9 million in 2025 and is projected to reach US$23.6 million by 2032, expanding at a compound annual growth rate (CAGR) of 21.9%. The latest market analysis examines emerging technology trends, competitive developments, end-use opportunities and regional gr",
-      "url": "https://finance.yahoo.com/technology/ai/articles/mobile-speech-recognition-software-global-150300652.html",
-      "published_at": "2026-12-17T15:03:00+00:00",
-      "id": "7921b0f731bd716eade1f20251a261c47594170c84bd0a626917f36907e28cfa",
-      "analysis": {
-        "title": "Mobil Ses Tanıma Yazılımı Pazarı 2032'de 23,6 Milyon Dolara Ulaşacak",
-        "summary": "ResearchAndMarkets raporuna göre mobil ses tanıma pazarının 2025'teki 5,9 milyon dolardan 2032'de %21,9 YBBO ile 23,6 milyon dolara büyümesi bekleniyor. Raporda Amazon, Apple, Google, Microsoft ve Baidu'nun rekabetine değiniliyor.",
-        "why_it_matters": "Pazar hacmi şirketlerin ölçeğine göre son derece ufak olup birden fazla şirketi kapsayan genel bir araştırma özetidir; hisseler için somut bir finansal etkisi yoktur.",
-        "impact": "neutral",
-        "impact_score": 15,
-        "confidence": 90,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "AMZN",
-          "AAPL",
-          "GOOGL",
-          "MSFT",
-          "BIDU"
-        ],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Şirketlerin mobil sesli asistan ve uç yapay zeka entegrasyonlarına dair ürün lansmanları izlenebilir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "İlgili pazar büyüklüğü adı geçen şirketlerin toplam cirosu yanında ihmal edilebilir düzeydedir. Şirket bazlı tetikleyici bir unsur içermemektedir.",
-        "recommendation_horizon": "uzun",
-        "recommendation_confidence": 80,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Sen. Warren alleges Nvidia helped shape US chip export rules",
-      "description": "Sen. Elizabeth Warren (D-Mass.) takes aim at Commerce Secretary Howard Lutnick during her opening remarks before the Senate Banking Committee on Capitol Hill. Warren alleges that the Commerce Department loosened export restrictions on Nvidia's (NVDA) chips and allowed the company's general counsel to edit draft regulations that were later shared with companies linked to the Chinese military.",
-      "url": "https://finance.yahoo.com/video/sen-warren-alleges-nvidia-helped-shape-us-chip-export-rules-150217352.html",
-      "published_at": "2026-12-17T15:02:17+00:00",
-      "id": "9bee58190b1db94f7bda22ca28aee4bfd183dbeff56298143c1447063b19750a",
-      "analysis": {
-        "title": "Senatör Warren'dan Nvidia'ya Çip İhracat Kuralları Hakkında Suçlama",
-        "summary": "Senatör Elizabeth Warren, Ticaret Bakanlığı'nın Nvidia çiplerine yönelik ihracat kısıtlamalarını gevşettiğini ve şirketin baş hukuk müşavirinin taslak düzenlemeleri düzenlemesine izin verildiğini iddia etti. İddiada bu düzenlemelerin daha sonra Çin ordusuyla bağlantılı şirketlerle paylaşıldığı öne sürüldü.",
-        "why_it_matters": "Nvidia'nın en kritik pazarlarından biri olan Çin'e ihracat süreçlerine yönelik regülasyon ve soruşturma riskini artırarak hisse üzerinde düzenleyici baskı oluşturabilir.",
-        "impact": "negative",
-        "impact_score": 70,
-        "confidence": 85,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "NVDA"
-        ],
-        "category": "regulation",
-        "market": "US",
-        "action_note": "Senato Bankacılık Komitesi oturumunun sonuçları ve Ticaret Bakanlığı ile Nvidia'dan gelecek resmi açıklamalar takip edilmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Siyasi ve yasal denetim riskleri hisse üzerinde kısa vadeli baskı yaratabilir. Ancak iddiaların resmi bir yaptırıma veya gelir kaybına dönüşüp dönüşmeyeceği henüz kesinleşmemiştir.",
-        "recommendation_horizon": "kısa",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "NVDA",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-17T15:23:55.223689+00:00"
-        }
-      }
-    },
     {
       "source": "Yahoo Finance US Watchlist",
       "feed_category": "us",
@@ -3516,15 +2912,614 @@
           "analyst_count": null
         }
       }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Amazon Threatens to Serve New York City “From Surrounding Areas Instead.” UPS Could Be the Real Winner",
+      "description": "Key TakeawaysAmazon (AMZN) warned it could move delivery operations outside New York City, where the City Council passed the Delivery Protection Act on Dec. 17.",
+      "url": "https://www.tikr.com/blog/amazon-threatens-to-serve-new-york-city-from-surrounding-areas-instead-ups-could-be-the-real-winner",
+      "published_at": "2026-12-18T15:41:30+00:00",
+      "id": "18daca6e23d37911d1f0002227e9ec59e54cdb54e680535cdde6b9d5039d6824",
+      "analysis": {
+        "title": "Amazon, New York City'deki Teslimat Operasyonlarını Taşıyabilir",
+        "summary": "Amazon, New York Belediye Meclisi'nin 17 Aralık'ta kabul ettiği 'Teslimat Koruma Yasası'na tepki olarak teslimat operasyonlarını şehir dışına taşıyabileceğini belirtti.",
+        "why_it_matters": "Operasyonların şehir dışına taşınması lojistik maliyetlerini ve teslimat sürelerini etkileyebilir; UPS gibi rakipler için pazar payı fırsatı yaratabilir.",
+        "impact": "mixed",
+        "impact_score": 40,
+        "confidence": 90,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "AMZN",
+          "UPS"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Amazon'un lojistik stratejisindeki değişikliklere dair resmi duyuruları takip edin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Yasal düzenlemelerin operasyonel maliyetler üzerindeki etkisi henüz netleşmedi. Şirketin lojistik ağındaki stratejik değişiklikler izlenmelidir.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Another Threat to Its Future, Tesla Robotaxi Crash",
+      "description": "For some reason, driverless cab crashes trigger big, front-page headlines. Maybe it is just those of Alphabet’’s (NASDAQ: GOOG) Waymo, or Tesla’s (NASDAQ: TSLA) robotaxi because they are such large companies and the duel between them may hold the future of the business. The latest headline is that a robotaxi crashed in suburban Austin because […]",
+      "url": "https://247wallst.com/investing/2026/12/18/another-threat-to-its-future-tesla-robotaxi-crash",
+      "published_at": "2026-12-18T15:38:37+00:00",
+      "id": "a0face860629ed581e349a6eac26d122cbdc244401e0f2d2536469a30e667b01",
+      "analysis": {
+        "title": "Tesla Robotaksi Kazası İnceleme Altında",
+        "summary": "Tesla'nın otonom sürüş teknolojisine sahip robotaksisinin Austin banliyösünde kaza yapması, otonom araç güvenliği tartışmalarını yeniden gündeme getirdi.",
+        "why_it_matters": "Otonom sürüş teknolojisi Tesla'nın gelecekteki büyüme stratejisinin merkezinde yer alıyor; kazalar düzenleyici baskıları ve marka algısını olumsuz etkileyebilir.",
+        "impact": "negative",
+        "impact_score": 50,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "TSLA"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Otonom sürüş teknolojisine yönelik düzenleyici kurumların (NHTSA vb.) soruşturma başlatıp başlatmayacağını izleyin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Teknoloji geliştirme süreci devam ederken bu tür kazalar kısa vadeli volatilite yaratabilir. Şirketin otonom sürüş verileri ve yasal süreçler takip edilmelidir.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Okta Just Gained 15% in a Month. Its CEO Says Cyber “Shouldn’t Get Paid on Hype and Fear.” Take Profits?",
+      "description": "Key TakeawaysOkta stock is up 15% in the past month as Palo Alto Networks, CrowdStrike and other cybersecurity stocks rallied on fear headlines, from a Homeland Security warning to CrowdStrike’s acquisition deal. Okta’s own Dec.",
+      "url": "https://www.tikr.com/blog/okta-just-gained-15-in-a-month-its-ceo-says-cyber-shouldnt-get-paid-on-hype-and-fear-take-profits",
+      "published_at": "2026-12-18T15:37:48+00:00",
+      "id": "77a5f822b2f995b310bf628120b1a8cee5777395debc758bd3f17fe4e4437722",
+      "analysis": {
+        "title": "Okta CEO'sundan Siber Güvenlik Hype'ı Hakkında Uyarı",
+        "summary": "Okta CEO'su, siber güvenlik sektörünün korku ve abartılı beklentilerle fiyatlanmaması gerektiğini belirterek yatırımcıları temkinli olmaya çağırdı.",
+        "why_it_matters": "Sektördeki yükselişin temelden ziyade korku odaklı olması, değerlemelerin sürdürülebilirliği konusunda soru işaretleri yaratıyor.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 80,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "OKTA"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Şirketin önümüzdeki çeyrek finansal sonuçlarında büyüme beklentilerini takip edin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Hisse son bir ayda %15 yükseldi; CEO'nun temkinli açıklamaları kar realizasyonu riskini artırıyor. Temel verilerle fiyatlama arasındaki uyum izlenmelidir.",
+        "recommendation_horizon": "kısa vade",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "ServiceNow Hit 52-Week Low This Week After a 15% Crash In a Month. Is the Re-Rating “Overdone”?",
+      "description": "Key TakeawaysServiceNow (NOW:NYSE) stock fell 15% in the past month and hit a new 52-week low in this week, as weak forecasts from Adobe (ADBE:NASDAQ) and Workday (WDAY:NASDAQ) added to fears that AI agents will shrink software sold by the seat. ServiceNow had no bad news of its own.",
+      "url": "https://www.tikr.com/blog/servicenow-stock-52-week-low-ai-software-selloff",
+      "published_at": "2026-12-18T15:37:42+00:00",
+      "id": "24dce3431ac4256ae9a63c66eb317df9362944c906043f7182fea99511434018",
+      "analysis": {
+        "title": "ServiceNow 52 Haftanın En Düşüğünde",
+        "summary": "ServiceNow, Adobe ve Workday'in zayıf tahminlerinin ardından sektör genelindeki AI odaklı satış baskısıyla 52 haftanın en düşük seviyesine geriledi.",
+        "why_it_matters": "Şirketin kendi operasyonel bir sorunu olmamasına rağmen sektördeki genel AI yazılımı talebi endişeleri hisseyi aşağı çekiyor.",
+        "impact": "negative",
+        "impact_score": 60,
+        "confidence": 95,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "NOW"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Sektördeki diğer yazılım şirketlerinin gelecek dönem rehberliklerini ve AI harcamalarına dair verileri izleyin.",
+        "recommendation": "AL",
+        "recommendation_reason": "Şirketin temel operasyonlarında bir bozulma yok; sektör genelindeki satış baskısı nedeniyle oluşan fiyat düşüşü uzun vadeli yatırımcılar için bir fırsat olabilir.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Wall Street needs you to think Anthropic stock is the next Amazon",
+      "description": "IPO underwriters are repeating the same playbook followed by SpaceX.",
+      "url": "https://www.thestreet.com/investing/stocks/wall-street-needs-you-to-think-anthropic-stock-is-the-next-amazon",
+      "published_at": "2026-12-18T15:37:00+00:00",
+      "id": "281c9dbc91ee2f8ba18a0b66eb0f74a91c5928c657a1026ac22190ab88ce1224",
+      "analysis": {
+        "title": "Anthropic Halka Arzı Hakkında Piyasa Spekülasyonları",
+        "summary": "Analistler, Anthropic'in halka arz sürecinin Wall Street tarafından 'yeni Amazon' olarak pazarlandığını ve benzer bir halka arz stratejisi izlendiğini belirtiyor.",
+        "why_it_matters": "Halka arz öncesi yaratılan beklentiler, hissenin piyasaya girişinde aşırı değerlenmesine veya yüksek volatiliteye yol açabilir.",
+        "impact": "unclear",
+        "impact_score": 20,
+        "confidence": 70,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "other",
+        "market": "US",
+        "action_note": "Anthropic'in resmi halka arz dosyalarını ve değerleme verilerini takip edin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirket henüz halka açık değil ve piyasa beklentileri spekülatif düzeyde. Somut finansal veriler açıklanana kadar temkinli olunmalıdır.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "RTX, GM Shares Edge Higher As Raytheon Taps GM Defense To Manufacture Tomahawk Missile Components",
+      "description": "GM Defense CEO Steve duMont said the company's advanced manufacturing capabilities would complement Raytheon's existing systems, helping strengthen the U.S. industrial base and support faster production.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/rtx-gm-shares-edge-higher-as-raytheon-taps-gm-defense-to-manufacture-tomahawk-missile-components/cNddANwRa5W",
+      "published_at": "2026-12-18T15:36:04+00:00",
+      "id": "db9c9fa5dba89ba0c9601bd22f39f410366eeda737e07223918a70406dfab9c4",
+      "analysis": {
+        "title": "RTX ve GM Hisseleri Tomahawk Füzesi İş Birliğiyle Yükseldi",
+        "summary": "Raytheon, Tomahawk füzesi bileşenlerinin üretimi için GM Defense ile anlaşma sağladı ve bu gelişme her iki şirketin hisselerinde hafif bir artışa yol açtı.",
+        "why_it_matters": "GM Defense'in gelişmiş üretim kabiliyetleri, Raytheon'un üretim süreçlerini hızlandırarak tedarik zincirini güçlendirecek ve ABD sanayi tabanına katkı sağlayacaktır.",
+        "impact": "positive",
+        "impact_score": 45,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "RTX",
+          "GM"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Üretim hacmindeki olası artışlar ve yeni savunma sözleşmeleri takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Savunma ve otomotiv sektörlerindeki bu ortaklık operasyonel sinerji yaratma potansiyeli taşırken, mevcut veri bazında şirketlerin genel finansallarına etkisini tam ölçmek için erken.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Nike's core problem: 'Big is the enemy of cool'",
+      "description": "Guggenheim Securities Senior Managing Director Simeon Siegel joins Sozzi Unleashed with Brian Sozzi to discuss Nike's struggles to reset its business and end its half-decade-long skid.",
+      "url": "https://finance.yahoo.com/video/nikes-core-problem-big-is-the-enemy-of-cool-153305093.html",
+      "published_at": "2026-12-18T15:33:05+00:00",
+      "id": "d69018dfe5aeec4dda0e79487eca2e9e782130d738472d20355bc825d41712be",
+      "analysis": {
+        "title": "Nike'ın Temel Problemi Üzerine Analiz",
+        "summary": "Guggenheim Securities'ten Simeon Siegel, Nike'ın iş modelini yenileme ve uzun süren düşüş trendini sonlandırma konusundaki zorluklarını değerlendirdi.",
+        "why_it_matters": "Nike'ın marka büyüklüğü ve popülaritesi arasındaki dengesizlik, şirketin satış stratejilerini ve uzun vadeli pazar payını doğrudan etkilemektedir.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "NKE"
+        ],
+        "category": "analyst_report",
+        "market": "US",
+        "action_note": "Şirketin marka yeniden yapılandırma hamleleri ve gelecek çeyrek satış verileri izlenmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Markanın dönüşüm sürecinde yaşadığı yapısal zorluklar belirsizlik yarattığından mevcut durumda bekle-gör yaklaşımı uygundur.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 55,
+        "analyst_summary": "Guggenheim Securities analisti Simeon Siegel, Nike'ın büyüklüğünün cazibesini olumsuz etkilediğini ve iş modelini düzeltmekte zorlandığını belirtti.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Guggenheim Securities",
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Clorox Is Down 15% From Its High. Is Its Dividend Yield a Bargain Now?",
+      "description": "Key TakeawaysClorox is down 15% from its February high but up 38% from its October low, after naming a new CEO and beating expectations in its fiscal first quarter. At a 5% yield, the dividend is covered by free cash flow once a one-time payment is set aside, but it would take 88% of the low end of this year’s adjusted EPS guidance.",
+      "url": "https://www.tikr.com/blog/clorox-is-down-15-from-its-high-is-its-dividend-yield-a-bargain-now",
+      "published_at": "2026-12-18T15:30:54+00:00",
+      "id": "57e994563fe88049aafb28d46e0829b227c1d5da41710e59fa4574f4e0679d9c",
+      "analysis": {
+        "title": "Clorox Hisselerinde Temettü Verimi ve Değerlemesi",
+        "summary": "Clorox hisseleri zirvesinden %15 gerilerken, yeni CEO ataması ve güçlü ilk çeyrek bilançosu sonrasında %5'lik temettü veriminin sürdürülebilirliği tartışılıyor.",
+        "why_it_matters": "Şirketin serbest nakit akışı temettüyü karşılarken, düzeltilmiş hisse başına kazanç (EPS) beklentilerinin düşük sınırının büyük bir kısmını temettü ödemesine ayırması nakit disiplini açısından kritik önem taşır.",
+        "impact": "mixed",
+        "impact_score": 40,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "CLX"
+        ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Gelecek çeyrek serbest nakit akışı ve EPS rehberliği takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Temettü verimi cazip görünse de, ödemelerin düşük EPS beklentilerine oranla yüksek pay alması finansal esnekliği sınırlayabilir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "What Moved AMD Stock?",
+      "description": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+      "url": "https://www.trefis.com/stock/amd/articles/636738/what-moved-amd-stock/2026-12-18",
+      "published_at": "2026-12-18T15:30:48+00:00",
+      "id": "189c5d09f84fa9e6c2eebe534ca6e7d635024fb140d356b0cb83013cde0950e6",
+      "analysis": {
+        "title": "AMD Hisselerini Etkileyen Makro Gelişmeler",
+        "summary": "Kongre'nin Çin araçlarını yasaklayan tasarısı ve Tesla'nın Çin pazarındaki konumu, piyasa gündemini belirlerken AMD hisse hareketlerinin arka planını oluşturdu.",
+        "why_it_matters": "Kaynak metin birden fazla farklı şirketi ve genel bir yasa tasarısını toplu olarak ele aldığı için, bu durumun AMD'nin operasyonları veya finansalları üzerindeki somut etkisi raporda net olarak doğrulanmamıştır.",
+        "impact": "neutral",
+        "impact_score": 20,
+        "confidence": 50,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "AMD",
+          "TSLA"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Somut bağlantı kurulamadığı için genel makro haber akışı izlenmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber birden fazla şirketi kapsayan genel bir piyasa derlemesi olduğundan ve AMD için özel somut olay sunmadığından veri yetersizdir.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Why Did Coinbase Stock Jump?",
+      "description": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+      "url": "https://www.trefis.com/stock/coin/articles/636741/why-did-coinbase-stock-jump-2/2026-12-18",
+      "published_at": "2026-12-18T15:30:48+00:00",
+      "id": "517960b54597054ba148da293400ba4c9a503712ebc13b349a31f6b3e18c5b6b",
+      "analysis": {
+        "title": "Coinbase Hisselerindeki Hareketliliğin Arka Planı",
+        "summary": "Kongre'nin Çin araçlarına yönelik oylaması ve Tesla'nın Çin'deki durumu, Coinbase hisse hareketlerinin ele alındığı piyasa bülteninde ana gündem maddesi oldu.",
+        "why_it_matters": "Kripto varlık analiz kapsamımız dışındadır ve kaynakta Coinbase ile Çin araç yasası arasında somut, şirkete özgü finansal bir bağlantı kurulmamıştır.",
+        "impact": "unclear",
+        "impact_score": 10,
+        "confidence": 40,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "COIN",
+          "TSLA"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Somut veri bulunmadığından şirkete özgü takip yapılamamaktadır.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber kripto varlıkları ve birden fazla dış şirketi genel bir başlık altında topladığı için şirkete özel sağlam bir değerlendirme yapılamamaktadır.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Qualcomm Stock Slips as Company Reveals Fresh Layoffs Across Global Workforce",
+      "description": "Qualcomm Confirms Job Cuts After Alphawave Acquisition, Reversing Earlier Workforce Outlook",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-stock-slips-company-reveals-153044266.html",
+      "published_at": "2026-12-18T15:30:44+00:00",
+      "id": "875497b48e7b67c96c4bbbbfa52a2fe1653f70522c98de582578d3f84378aebe",
+      "analysis": {
+        "title": "Qualcomm Küresel İş Gücünde İşten Çıkarmalara Gidiyor",
+        "summary": "Qualcomm, Alphawave satın alımının ardından küresel iş gücünde işten çıkarma kararı aldığını doğruladı.",
+        "why_it_matters": "Şirketin daha önceki iş gücü görünümünü tersine çeviren bu karar, operasyonel verimlilik arayışına veya maliyet yönetimi stratejisine işaret ederek yatırımcı güvenini etkileyebilir.",
+        "impact": "negative",
+        "impact_score": 45,
+        "confidence": 100,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "QCOM"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Şirketin gelecek çeyrek bilançolarında personel giderlerindeki düşüşün marjlara etkisi izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "İşten çıkarmalar kısa vadede maliyet tasarrufu sağlasa da büyüme beklentilerindeki belirsizliği artırabilir. Şirketin stratejik dönüşümü netleşene kadar temkinli duruş korunmalıdır.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "BC-Most Active Stocks",
+      "description": "NEW YORK (AP) — prices for the Nasdaq composite, NYSE and NYSE American listed most active stocks. Nasdaq most active stocks:Stock Name Volume High Low Last Change NewGenIvf Group Ltd.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018815.html",
+      "published_at": "2026-12-18T15:30:18+00:00",
+      "id": "f0feef9612feaae7da7765db8a5922d0927ba31138798248f553e7ab9259351a",
+      "analysis": {
+        "title": "Piyasa Hareketliliği Özeti",
+        "summary": "Nasdaq ve NYSE borsalarında en çok işlem gören hisselere dair genel bir piyasa verisi paylaşılmıştır.",
+        "why_it_matters": "Haber, belirli bir şirkete özgü somut bir gelişme içermeyip genel piyasa aktivitesini yansıtmaktadır.",
+        "impact": "neutral",
+        "impact_score": 0,
+        "confidence": 100,
+        "timeframe": "immediate",
+        "affected_assets": [],
+        "category": "market",
+        "market": "US",
+        "action_note": "Ek bir takip gerektirmez.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber genel piyasa verisi niteliğinde olup tek bir hisse için yatırım kararı oluşturacak özgün bir bilgi içermemektedir.",
+        "recommendation_horizon": "kısa vade",
+        "recommendation_confidence": 100,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Micron Stock Falls Despite Record Earnings—Is Wall Street Missing the Bigger Picture?",
+      "description": "Micron's Q1 FY2027 results show surging cash flow and record guidance despite margin concerns, with sold-out HBM capacity through 2027 and an expanded $52 billion buyback authorization.",
+      "url": "https://www.marketbeat.com/articles/micron-stock-falls-despite-record-earningsis-wall-street-missing-the-bigger-picture",
+      "published_at": "2026-12-18T15:30:00+00:00",
+      "id": "56300c1d1d6eb62beaa9d9008b08f4fca9b82aed9c8adea80fb72ad9d87ffdb6",
+      "analysis": {
+        "title": "Micron Rekor Gelirlere Rağmen Düşüşte",
+        "summary": "Micron, 2027 mali yılı ilk çeyreğinde rekor gelir ve güçlü rehberlik açıklamasına rağmen hisse fiyatında düşüş yaşadı.",
+        "why_it_matters": "HBM kapasitesinin 2027'ye kadar dolu olması ve 52 milyar dolarlık geri alım programı olumlu olsa da, piyasanın marj endişeleri hisse üzerinde baskı kurmaktadır.",
+        "impact": "mixed",
+        "impact_score": 60,
+        "confidence": 100,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "MU"
+        ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Marj baskısının gelecek çeyreklerde devam edip etmeyeceği takip edilmelidir.",
+        "recommendation": "AL",
+        "recommendation_reason": "Güçlü nakit akışı ve HBM talebindeki süreklilik, marj endişelerine rağmen şirketin uzun vadeli rekabetçiliğini desteklemektedir. Rekor rehberlik, operasyonel başarının devam ettiğini göstermektedir.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Citi sees copper hitting $13,000 in 2027 but urges caution in December",
+      "description": "Copper prices could climb to $13,000 a tonne in 2027 as easing inflation and lower interest rates revive confidence in global economic growth, investment bank Citi has forecast. However, analysts Tom Mulqueen, Shreyas Madabushi, Maximilian Layton and Wenyu Yao advised investors to stay on the...",
+      "url": "https://www.proactiveinvestors.com/companies/news/1103822/citi-sees-copper-hitting-13-000-in-2027-but-urges-caution-in-december-1103822.html",
+      "published_at": "2026-12-18T15:30:00+00:00",
+      "id": "b9c17863d394bea5d4e7555aa4e40a7c8770b589b82123cc47254408d8862d7a",
+      "analysis": {
+        "title": "Citi'den Bakır Fiyatları İçin 2027 Tahmini",
+        "summary": "Citi analistleri, enflasyonun düşmesi ve faiz indirimleriyle bakır fiyatlarının 2027'de 13.000 dolara ulaşabileceğini öngördü.",
+        "why_it_matters": "Bakır fiyatlarındaki bu beklenti, madencilik ve endüstriyel metal şirketlerinin kârlılık projeksiyonları üzerinde doğrudan etkilidir.",
+        "impact": "positive",
+        "impact_score": 50,
+        "confidence": 80,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "macro",
+        "market": "MACRO",
+        "action_note": "Bakır fiyatlarındaki seyir ve küresel ekonomik büyüme verileri izlenmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Makroekonomik tahminler uzun vadeli bir beklentiye dayanmaktadır; doğrudan bir hisse senedi aksiyonu içermemektedir.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Citi analistleri Tom Mulqueen, Shreyas Madabushi, Maximilian Layton ve Wenyu Yao, 2027 için 13.000 dolar hedefi koyarken Aralık ayı için yatırımcıları temkinli olmaya çağırdı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Citi",
+          "action": "Tahmin",
+          "rating": null,
+          "target_price": 13000.0,
+          "previous_target_price": null,
+          "currency": "USD",
+          "horizon": "2027",
+          "analyst_count": 4
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Can Super Micro Computer Stock Hit $38?",
+      "description": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+      "url": "https://www.trefis.com/stock/smci/articles/636726/can-super-micro-computer-stock-hit-38/2026-12-18",
+      "published_at": "2026-12-18T15:28:27+00:00",
+      "id": "51519dde5c62fa4a925228dcd1db8c9ed31190d4a37ebfd0d0f67da963432b83",
+      "analysis": {
+        "title": "Super Micro Computer ve Tesla Üzerine Piyasa Değerlendirmesi",
+        "summary": "Haber, Super Micro Computer hisse performansı ve Tesla'nın Çin pazarındaki risklerini içeren genel bir piyasa analizi sunmaktadır.",
+        "why_it_matters": "Haber, somut bir şirket gelişmesinden ziyade genel bir piyasa yorumu niteliğindedir.",
+        "impact": "unclear",
+        "impact_score": 0,
+        "confidence": 100,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "SMCI",
+          "TSLA"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Somut bir şirket gelişmesi bulunmamaktadır.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber, spekülatif piyasa soruları içermekte olup yatırım kararı için yeterli somut veri sunmamaktadır.",
+        "recommendation_horizon": "kısa vade",
+        "recommendation_confidence": 100,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-18T09:14:48.184088+00:00",
+  "updated_at": "2026-12-18T16:02:10.737913+00:00",
   "last_run": {
     "fetched": 80,
-    "new": 75,
+    "new": 73,
     "analyzed": 15,
-    "alerts_sent": 1,
+    "alerts_sent": 0,
     "analyst_reports_sent": 0,
     "feed_errors": [],
     "analysis_errors": [],
@@ -3563,13 +3558,13 @@
         {
           "source": "BIST Public Target Price Updates",
           "category": "analyst_bist",
-          "fetched": 70,
+          "fetched": 69,
           "status": "ok"
         },
         {
           "source": "Midas Analist Notları",
           "category": "analyst_bist",
-          "fetched": 10,
+          "fetched": 9,
           "status": "ok"
         },
         {
@@ -3593,7 +3588,7 @@
         {
           "source": "US Analyst Estimate Revisions",
           "category": "analyst_us",
-          "fetched": 86,
+          "fetched": 87,
           "status": "ok"
         },
         {
@@ -3611,7 +3606,7 @@
         {
           "source": "Yahoo Finance US Watchlist",
           "category": "us",
-          "fetched": 19,
+          "fetched": 20,
           "status": "ok"
         },
         {
@@ -3635,20 +3630,20 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 5,
-          "selected": 5
+          "fresh": 7,
+          "selected": 7
         },
         "us": {
           "fresh": 35,
           "selected": 35
         },
         "analyst_bist": {
-          "fresh": 13,
-          "selected": 13
+          "fresh": 12,
+          "selected": 12
         },
         "analyst_us": {
-          "fresh": 28,
-          "selected": 28
+          "fresh": 27,
+          "selected": 27
         },
         "macro": {
           "fresh": 4,
@@ -3659,10 +3654,10 @@
           "selected": 1
         }
       },
-      "duplicate_headlines_removed": 2
+      "duplicate_headlines_removed": 5
     },
     "analyst_profile_stats": {
-      "symbols_checked": 1,
+      "symbols_checked": 0,
       "profiles_found": 0,
       "provider_records": 0,
       "midas_reports": 0
@@ -3918,9 +3913,24 @@
     "‘As Serious as Four Heart Attacks’: John Kennedy Warns US Has Lost Control of Nvidia Chips Reaching China as Crypto Bettors Wager on NVDA’s Next Move",
     "Lam Research (LRCX) Expands University Partnerships With New Semiconductor Training Push",
     "Prediction: The Next Phase of the AI Boom Will Produce a New Set of Winners. Here's What I'd Buy Now.",
-    "Tesla and SpaceX Aren't Merging. What Does That Mean for Investors?"
+    "Tesla and SpaceX Aren't Merging. What Does That Mean for Investors?",
+    "Amazon Threatens to Serve New York City “From Surrounding Areas Instead.” UPS Could Be the Real Winner",
+    "Another Threat to Its Future, Tesla Robotaxi Crash",
+    "Okta Just Gained 15% in a Month. Its CEO Says Cyber “Shouldn’t Get Paid on Hype and Fear.” Take Profits?",
+    "ServiceNow Hit 52-Week Low This Week After a 15% Crash In a Month. Is the Re-Rating “Overdone”?",
+    "Wall Street needs you to think Anthropic stock is the next Amazon",
+    "RTX, GM Shares Edge Higher As Raytheon Taps GM Defense To Manufacture Tomahawk Missile Components",
+    "Nike's core problem: 'Big is the enemy of cool'",
+    "Clorox Is Down 15% From Its High. Is Its Dividend Yield a Bargain Now?",
+    "What Moved AMD Stock?",
+    "Why Did Coinbase Stock Jump?",
+    "Qualcomm Stock Slips as Company Reveals Fresh Layoffs Across Global Workforce",
+    "BC-Most Active Stocks",
+    "Micron Stock Falls Despite Record Earnings—Is Wall Street Missing the Bigger Picture?",
+    "Citi sees copper hitting $13,000 in 2027 but urges caution in December",
+    "Can Super Micro Computer Stock Hit $38?"
   ],
-  "run_count": 22,
+  "run_count": 23,
   "analyst_profiles": {
     "ANT": {
       "symbol": "ANT",
