@@ -423,439 +423,24 @@
     "7b4c3492addcd9bceb2bb17aa015cdeeb42880bb805f7ae3302ed32488496fce",
     "f8000df93b6af9a6ed9aa306890cf28edd9acbcbdafda0b96c6d1234cc949c2b",
     "72c8a0c4525b9bb208ceef12f75d783dcd70f80fae8f2ba3c7c3ff8892b6d27f",
-    "6d74b8fef2aa6ad148a141d826fb46c4e735bf7d77d32cbc652e98ec562bff9b"
+    "6d74b8fef2aa6ad148a141d826fb46c4e735bf7d77d32cbc652e98ec562bff9b",
+    "58f318c3a423157830f22212743d6e6aa0810650fdc20cd26e59a2fdc3f81b5a",
+    "1ff8ffcd61937897d914008358725a85464c76a6d05489ba4428d98695486e77",
+    "79be50b4bff285005a9e46c0150252c28df8b8158aef3c59760ddf2900e5f035",
+    "3eff46c222a122911a8097cb49e12ff3ab893df950a862385485359ce3c94e91",
+    "c6006e74fa075f60752fa8ad058bcc7a981d5abf9db5669217e6ed41ac3cc201",
+    "cba8a745481ee0311075ebfff001e450009f6dcd7fc876ae1b14d73ec7579ff5",
+    "ff7045522e62473be55663e2e1ee347603096eadeed988eda63fb407b572888b",
+    "0c14f20c6233029dab77e54ab2f0ebd4271438bae675d7d055c05d3c94fded68",
+    "df4d57e78095784dfde8e8f83205dcc700c01b4903dc3d694e6aa36d2c030cc4",
+    "7c4612438288c2f810877e9802859c0a7aee9f8e787d2e156d172f905f199f95",
+    "378d1aa2460417516d6d5a77f771a6320ffdf8d77026036c01bcabf9ecdcfb73",
+    "c0c9e29e6acfec6650a0171994739e21e01f3b369ea52443a003c8cac4636a67",
+    "e8c756496c37fb5a556b014842079ef3a8d1c9af001cd7dc676cefb416e48114",
+    "b75a2d18be08e4878ca6681cfc01030bfe44590a49dc311ac4d95395becea276",
+    "cffb849f92e394f0d13fd995c01820386e887d44d1a1c6e3f6bedd2bc4e6d6d0"
   ],
   "recent_analysis": [
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "“22% of Communist Chinese Compute Is Our Chips,” Says Sen. Ricketts. Nvidia’s Export Fight Just Got Harder",
-      "description": "Key TakeawaysSen. Pete Ricketts said reports put US chips at 22% of China’s computing power.",
-      "url": "https://www.tikr.com/blog/22-of-communist-chinese-compute-is-our-chips-says-sen-ricketts-nvidias-export-fight-just-got-harder",
-      "published_at": "2026-12-18T20:05:17+00:00",
-      "id": "b0f021226555aeb1a00c3fa985b61806b49a2ee08db253c755caef05d81e210c",
-      "analysis": {
-        "title": "Nvidia için İhracat Mücadelesi Zorlaşıyor",
-        "summary": "Senatör Pete Ricketts, ABD yapımı çiplerin Çin'in toplam bilgi işlem gücünün yüzde 22'sini oluşturduğunu belirterek Nvidia'nın ihracat kısıtlamaları konusundaki mücadelesinin zorlaştığına dikkat çekti.",
-        "why_it_matters": "Nvidia'nın Çin pazarına yönelik çip satışları ve ihracat politikaları, şirketin gelir büyümesi ve küresel pazar payı açısından kritik bir risk faktörüdür.",
-        "impact": "negative",
-        "impact_score": 65,
-        "confidence": 90,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "NVDA"
-        ],
-        "category": "regulation",
-        "market": "US",
-        "action_note": "ABD ve Çin arasındaki çip ihracatı düzenlemelerini ve politik açıklamaları takip edin.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Düzenleyici riskler ve ihracat kısıtlamaları şirketin Çin'deki operasyonları üzerinde belirsizlik yaratmaktadır. Mevcut veriler ışığında temkinli bir duruş sergilenmektedir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "NVDA",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-18T20:27:15.034389+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Robinhood Markets vs. Interactive Brokers Group: Which Stock Is a Better Buy for 2027?",
-      "description": "Robinhood is buying its way into crypto while Interactive Brokers has a global footprint across 200 countries. Which one is a better pick for your portfolio?",
-      "url": "https://www.fool.com/coverage/better-buy/2026/12/18/robinhood-markets-vs-interactive-brokers-group-which-stock-is-a-better-buy-for-2027",
-      "published_at": "2026-12-18T20:05:02+00:00",
-      "id": "ff3b3f10691da591442b20dd16fd3cdf025cb9c677df8536bf99b16fd60a94fc",
-      "analysis": {
-        "title": "Robinhood ve Interactive Brokers Karşılaştırması",
-        "summary": "Makale, Robinhood'un kripto alanındaki hamleleri ile Interactive Brokers'ın 200 ülkedeki küresel ayak izini 2027 yılı portföyleri açısından kıyaslamaktadır.",
-        "why_it_matters": "Birden fazla şirketi genel bir yatırım kıyaslaması çerçevesinde ele alan bu tür roundup içerikleri, tek bir şirkete özgü doğrulanabilir somut bir olay içermez.",
-        "impact": "neutral",
-        "impact_score": 10,
-        "confidence": 50,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "HOOD",
-          "IBKR"
-        ],
-        "category": "market",
-        "market": "US",
-        "action_note": "Şirketlerin çeyreklik finansal sonuçlarını ve stratejik hamlelerini bireysel olarak takip edin.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Genel piyasa kıyaslama yazısı niteliğinde olup, şirketlerin hisse değerini doğrudan değiştirecek yeni bir finansal olay barındırmamaktadır. Veri yetersizliği nedeniyle tavsiye TUT seviyesindedir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Broadcom vs. SK hynix: Two AI Powerhouses, but One Looks Like a Bargain for 2027",
-      "description": "Both chipmakers stand to benefit from the next wave of AI investment, but differences in their business models, profitability, and growth expectations could lead to very different returns in 2027.",
-      "url": "https://www.fool.com/coverage/better-buy/2026/12/18/broadcom-vs-sk-hynix-two-ai-powerhouses-but-one-looks-like-a-bargain-for-2027",
-      "published_at": "2026-12-18T20:05:02+00:00",
-      "id": "850224d6926240a7ec8f944f19a498c975fcbc5aeed7760d8c6572b834f36649",
-      "analysis": {
-        "title": "Broadcom ve SK Hynix Yapay Zeka Çip Piyasasında Karşılaştırılıyor",
-        "summary": "Broadcom ve SK Hynix, yapay zeka yatırımlarından faydalanacak iki çip üreticisi olarak iş modelleri ve karlılık beklentileri açısından 2027 yılı için kıyaslanmaktadır.",
-        "why_it_matters": "Birden fazla şirketi ve hisseyi toplu olarak ele alan genel bir sektör karşılaştırma haberi olduğu için tekil bir şirkete özel doğrulanabilir somut bir gelişme sunmamaktadır.",
-        "impact": "neutral",
-        "impact_score": 10,
-        "confidence": 50,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "AVGO"
-        ],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Şirketlerin yapay zeka çip segmentindeki gelir büyümesini bireysel bilançolar üzerinden takip edin.",
-        "recommendation": "TUT",
-        "recommendation_reason": "İçerik birden fazla şirketi kapsayan genel bir kıyaslama yazısıdır ve tekil hisseler için somut bir olay içermez. Veri yetersizliği nedeniyle model görüşü TUT yönündedir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Musk Praises Google’s “Very Impressive Model Production Line.” Alphabet Is Shipping Cheaper Models Fast",
-      "description": "Key TakeawaysAlphabet released Gemini Helium on Dec. 18.",
-      "url": "https://www.tikr.com/blog/musk-praises-googles-very-impressive-model-production-line-alphabet-is-shipping-cheaper-models-fast",
-      "published_at": "2026-12-18T20:02:34+00:00",
-      "id": "653392cf2fbc46bd8c7ecebb5a6fb771cd1c5db6c527bbdd112068343dff6a70",
-      "analysis": {
-        "title": "Alphabet Gemini Helium Modelini Piyasaya Sürdü",
-        "summary": "Elon Musk Google'ın model üretim hattını överken, Alphabet 18 Aralık'ta Gemini Helium modelini hızlı ve ucuz bir şekilde piyasaya sürdü.",
-        "why_it_matters": "Alphabet'in yapay zeka alanında maliyet avantajı sağlayan yeni modelleri piyasaya sürmesi, şirketin bulut ve yapay zeka hizmet gelirlerinin rekabet gücünü doğrudan etkiler.",
-        "impact": "positive",
-        "impact_score": 70,
-        "confidence": 85,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "GOOGL"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Yeni yapay zeka modellerinin kurumsal benimsenme oranlarını ve gelir etkilerini takip edin.",
-        "recommendation": "AL",
-        "recommendation_reason": "Alphabet'in yapay zeka modellerini hızlı ve maliyet etkin bir şekilde piyasaya sürmesi, şirketin yapay zeka pazarındaki rekabet avantajını desteklemektedir. Bu durum şirketin finansal büyümesini olumlu etkileyebilir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 75,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "GOOGL",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-18T20:27:15.034389+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "The EU Fined TikTok a Record $2 Billion Over Infinite Scroll. That’s a Warning for Meta",
-      "description": "Key TakeawaysThe European Commission fined TikTok a record €1. 91 billion ($2 billion) under the Digital Services Act for addictive design features like infinite scroll and autoplay.",
-      "url": "https://www.tikr.com/blog/the-eu-fined-tiktok-a-record-2-billion-over-infinite-scroll-thats-a-warning-for-meta",
-      "published_at": "2026-12-18T20:02:04+00:00",
-      "id": "ec177fe42f427a2ab7b146520762788594b799874159b310504351165ff6b236",
-      "analysis": {
-        "title": "AB'den TikTok'a Rekor Para Cezası Meta İçin Uyarı Niteliğinde",
-        "summary": "Avrupa Komisyonu, sonsuz kaydırma ve otomatik oynatma gibi bağımlılık yapıcı tasarım özellikleri nedeniyle TikTok'a Dijital Hizmetler Yasası kapsamında rekor 1.91 milyar euro (2 milyar dolar) para cezası verdi.",
-        "why_it_matters": "Avrupa Birliği'nin benzer sosyal medya ve platform özelliklerine yönelik yasal yaptırımları, benzer arayüz tasarımları kullanan Meta platformları için de regülasyon risklerini artırmaktadır.",
-        "impact": "negative",
-        "impact_score": 60,
-        "confidence": 90,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "META"
-        ],
-        "category": "regulation",
-        "market": "US",
-        "action_note": "Avrupa Birliği'nin Dijital Hizmetler Yasası kapsamında Meta'ya yönelik olası soruşturma ve düzenleme adımlarını izleyin.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Sektör genelindeki regülasyon baskıları ve rekor cezalar platform şirketleri için yasal riskleri artırmaktadır. Mevcut durumda temkinli yaklaşım sürdürülmektedir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 65,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Rocket Lab Is Down 61% From Its May High. Is Morgan Stanley’s $103 Target Totally Wrong?",
-      "description": "Key TakeawaysMorgan Stanley kept its Overweight rating and $103 target on Rocket Lab on Dec. 18.",
-      "url": "https://www.tikr.com/blog/rocket-lab-is-down-61-from-its-may-high-is-morgan-stanleys-103-target-totally-wrong",
-      "published_at": "2026-12-18T20:01:29+00:00",
-      "id": "cef9a0ce39239790f4de771a1dd18345117385a810230a1e97132829c87d063f",
-      "analysis": {
-        "title": "Morgan Stanley, Rocket Lab İçin Hedef Fiyatını ve Notunu Korudu",
-        "summary": "Morgan Stanley, 18 Aralık tarihinde Rocket Lab için Overweight (Ağırlığını Artır) tavsiyesini ve 103 dolar hedef fiyatını koruduğunu açıkladı.",
-        "why_it_matters": "Morgan Stanley gibi büyük bir kurumun yüksek hedef fiyatı ve olumlu notunu sürdürmesi, şirketin uzun vadeli büyüme potansiyeline ve piyasa beklentilerine yönelik kurumsal desteği gösterir.",
-        "impact": "positive",
-        "impact_score": 65,
-        "confidence": 95,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "RKLB"
-        ],
-        "category": "target_price",
-        "market": "US",
-        "action_note": "Kurumun hedef fiyat revizyonları ve şirketin operasyonel maliyet gelişmeleri takip edilmeli.",
-        "recommendation": "AL",
-        "recommendation_reason": "Morgan Stanley'nin koruduğu yüksek hedef fiyat ve olumlu tavsiye, hisse için güçlü bir kurumsal destek oluşturuyor. Şirketin mevcut piyasa fiyatı ile hedef fiyatı arasındaki marj yatırımcı ilgisini artırabilir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Morgan Stanley, Overweight tavsiyesini ve 103 dolar hedef fiyatını korumuştur.",
-        "alert": true,
-        "analyst_data": {
-          "firm": "Morgan Stanley",
-          "action": "Korumak",
-          "rating": "Overweight",
-          "target_price": 103.0,
-          "previous_target_price": null,
-          "currency": "USD",
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "RKLB",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-18T20:27:15.034389+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Musk Calls China “the Biggest and Toughest Market in the World.” Is Tesla’s Model Y Really No. 1?",
-      "description": "Key TakeawaysElon Musk called China “the biggest and toughest market in the world” after a post claimed that Tesla’s Model Y is China’s top-selling car by revenue and gross margin. By units, the Model Y ranked second in China from January through October, and its sales were down 8.",
-      "url": "https://www.tikr.com/blog/musk-calls-china-the-biggest-and-toughest-market-in-the-world-is-teslas-model-y-really-no-1",
-      "published_at": "2026-12-18T19:56:17+00:00",
-      "id": "81dcaf1d64cd27203453e15ff178c3e73f4b8c77919f6bbdc43ad9c3383af6f0",
-      "analysis": {
-        "title": "Elon Musk Çin Piyasasını Değerlendirdi ve Tesla Satışları Gündeme Geldi",
-        "summary": "Elon Musk Çin'i dünyanın en büyük ve en zorlu pazarı olarak tanımlarken, Tesla Model Y'nin gelir ve brüt marj bazında Çin'in en çok satan aracı olduğu belirtildi.",
-        "why_it_matters": "Çin pazarı, Tesla'nın küresel gelirleri ve kârlılığı açısından kritik öneme sahiptir; Model Y'nin pazar konumu şirketin finansal performansını doğrudan etkiler.",
-        "impact": "neutral",
-        "impact_score": 50,
-        "confidence": 85,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "TSLA"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Tesla'nın Çin pazarındaki aylık satış adetleri ve pazar payı verileri izlenmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Model Y'nin gelir bazında güçlü konumu olumlu olsa da, adet bazındaki satış düşüşleri ve zorlu rekabet koşulları net bir yön belirlemeyi engelliyor. Veriler şimdilik nötr bir duruş gerektiriyor.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 60,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Cathie Wood’s ARK Trimmed Its Joby Stake in the Third Quarter. Now the Stock Is Rising 7% Alongside Archer, Though It’s Still Down 73% in 2026",
-      "description": "Cathie Wood sold some Joby while quietly buying more of its rival Archer, and now both stocks are bouncing. Behind the rally sits a cash clock and one last FAA hurdle that could decide who wins the air taxi race.",
-      "url": "https://247wallst.com/investing/2026/12/18/cathie-woods-ark-trimmed-its-joby-stake-in-the-third-quarter-now-the-stock-is-rising-7-alongside-archer-though-its-still-down-73-in-2026",
-      "published_at": "2026-12-18T19:54:14+00:00",
-      "id": "f504f5c2ed904276142424405429cee69940f005fc6e294331e3686cac02787e",
-      "analysis": {
-        "title": "ARK Invest Joby Paylarını Azaltırken Archer Hisselerinde Hareketlilik Yaşandı",
-        "summary": "Cathie Wood'un ARK fonu üçüncü çeyrekte Joby hisselerindeki payını azaltırken Archer hisselerine yöneldi; her iki hava taksi şirketi de hisse değerlerinde hareketlilik yaşadı.",
-        "why_it_matters": "Fon hareketleri ve FAA düzenlemeleri, yeni gelişen hava taksi sektöründeki rekabet dinamiklerini ve şirketlerin nakit akışı süreçlerini doğrudan etkilemektedir.",
-        "impact": "mixed",
-        "impact_score": 60,
-        "confidence": 80,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "JOBY",
-          "ACHR"
-        ],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Hava taksi projelerine yönelik FAA onay süreçleri ve şirketlerin nakit durumları takip edilmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Sektördeki FAA düzenleme süreçleri ve fon hareketleri dalgalanma yaratırken, şirketlerin henüz erken aşamada olması net bir alım veya satım sinyali vermiyor.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 55,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "BIST Public Target Price Updates",
-      "feed_category": "analyst_bist",
-      "title": "Özel Emirle İşlem Gören 6 Hisse: ASELS, THYAO, KCHOL Raporu - Finans Hattı",
-      "description": "Özel Emirle İşlem Gören 6 Hisse: ASELS, THYAO, KCHOL Raporu &nbsp;&nbsp; Finans Hattı",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMy1yX054UWs0dncwRElzWVdSWE1aM1V4VXhXdGJtbVlZSUVYd29UV3d6NzVyZFBmNVdYQmRyQjJkcUtWYzVQNVBOdmNxdzZmVDF3cmk3c3Y2RTJja0dmWkR6TXpvQXhselZ4TFZIRFRCUzctZVNxdU5ob2k1SXR2al9OM1cyTXJxWWwyaA",
-      "published_at": "2026-12-18T19:53:18+00:00",
-      "id": "e9802e0dff542f21548cb452559afce6aa2a3d2ad7e415b271d013c811581938",
-      "full_text_fetched": false,
-      "analysis": {
-        "title": "Özel Emirle İşlem Gören BIST Hisseleri İçin Rapor Yayınlandı",
-        "summary": "ASELS, THYAO ve KCHOL dahil olmak üzere özel emirle işlem gören 6 hisse hakkında bir rapor yayımlandı.",
-        "why_it_matters": "Birden fazla şirketi topluca ele alan bir bülten niteliğinde olduğundan, tek bir şirkete özel doğrulanabilir somut bir olay veya hedef fiyat içermemektedir.",
-        "impact": "neutral",
-        "impact_score": 30,
-        "confidence": 70,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "ASELS",
-          "THYAO",
-          "KCHOL"
-        ],
-        "category": "analyst_report",
-        "market": "BIST",
-        "action_note": "İlgili hisselerin seans içi özel emir işlem hacimleri takip edilebilir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber birden fazla şirketi toplu olarak içeren genel bir özet niteliğinde olup, tekil hisseler için yeni bir temel analiz veya hedef fiyat sunmamaktadır.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisseler için raporda spesifik bir kurum hedef fiyatı veya tavsiyesi paylaşılmamıştır.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "What Explains The Move In Broadcom Stock?",
-      "description": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
-      "url": "https://www.trefis.com/stock/avgo/articles/636742/what-explains-the-move-in-broadcom-stock/2026-12-18",
-      "published_at": "2026-12-18T19:50:51+00:00",
-      "id": "14f3ff42d961d066da5a305b6f4d685b1753d09a63cd6cb6576611dbf96e2b86",
-      "analysis": {
-        "title": "ABD Kongresi'nin Çin Araç Yasağı ve Tesla Gelişmeleri Broadcom Hisselerini Etkiledi",
-        "summary": "ABD Kongresi'nin Çin otomobillerini yasaklayan oylaması ve Tesla'nın Çin pazarındaki konumu Broadcom hisselerindeki fiyat hareketleriyle ilişkilendirildi.",
-        "why_it_matters": "Makro düzeydeki ticaret ve politika kararları, teknoloji ve yarı iletken sektöründe faaliyet gösteren Broadcom gibi tedarikçi ve teknoloji şirketlerinin genel piyasa algısını etkiler.",
-        "impact": "mixed",
-        "impact_score": 55,
-        "confidence": 75,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "AVGO",
-          "TSLA"
-        ],
-        "category": "macro",
-        "market": "US",
-        "action_note": "ABD-Çin ticaret politikaları ve yasak tasarılarının yasalaşma süreçleri izlenmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber makro gelişmeler ve düzenleme riskleri odaklı olup Broadcom hissesi için doğrudan şirkete özel yeni bir finansal veri veya hedef fiyat barındırmamaktadır.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 55,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
     {
       "source": "Yahoo Finance US Watchlist",
       "feed_category": "us",
@@ -3874,15 +3459,629 @@
           "fetched_at": "2026-12-19T19:18:38.437382+00:00"
         }
       }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Warren Buffett Said in 1999 That the Stock Market Was Unlikely to Repeat Its Previous 17 Years. History Says He Was Right.",
+      "description": "Even the modest return he predicted for the next 17 years turned out to be too high.",
+      "url": "https://www.fool.com/investing/2026/12/19/warren-buffett-said-in-1999-that-the-stock-market-was-unlikely-to-repeat-its-previous-17-years-history-says-he-was-right",
+      "published_at": "2026-12-19T21:58:01+00:00",
+      "id": "c6006e74fa075f60752fa8ad058bcc7a981d5abf9db5669217e6ed41ac3cc201",
+      "analysis": {
+        "title": "Warren Buffett'in 1999 Yılındaki Piyasa Tahmini Tarihsel Olarak Doğrulandı",
+        "summary": "Warren Buffett'in 1999 yılında hisse senedi piyasasının önceki 17 yılındaki performansını tekrarlamasının bekिखित olmadığını söylediği ve tarihsel verilerin haklı olduğunu gösterdiği belirtildi.",
+        "why_it_matters": "Genel piyasa tarihine ve uzun vadeli getiri beklentilerine dair makro bir bakış açısı sunmakta olup, belirli bir şirketin finansallarıyla somut bir bağlantısı kurulmadığı için genel piyasa eğilimlerini yansıtır.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 80,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "macro",
+        "market": "US",
+        "action_note": "Geniş piyasa endekslerindeki uzun vadeli getiri trendlerini izleyin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber genel makro değerlendirme niteliğinde olup, belirli bir hisse senedi için alım veya satım sinyali içermemektedir.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Elon Musk Predicts SpaceX Could Have up to $1 Trillion in Annual Recurring Revenue in 2027. Here’s What That Would Mean for Investors.",
+      "description": "Elon Musk's calls rarely pan out on time.",
+      "url": "https://www.fool.com/investing/2026/12/19/elon-musk-predicts-spacex-could-have-up-to-usd1-trillion-in-annual-recurring-revenue-in-2027-here-s-what-that-would-mean-for-investors",
+      "published_at": "2026-12-19T21:35:02+00:00",
+      "id": "7c4612438288c2f810877e9802859c0a7aee9f8e787d2e156d172f905f199f95",
+      "analysis": {
+        "title": "Elon Musk'tan SpaceX İçin 2027 Yılında 1 Trilyon Dolar Yıllık Yinelenen Gelir Öngörüsü",
+        "summary": "Elon Musk, SpaceX'in 2027 yılında 1 trilyon dolara kadar yıllık yinelenen gelire ulaşabileceğini öngördü.",
+        "why_it_matters": "SpaceX özel bir şirket olduğu ve halka açık olmadığı için, hisse senedi piyasaları üzerinde doğrudan somut bir finansal etki veya işlem bağlantısı kurulamamaktadır.",
+        "impact": "unclear",
+        "impact_score": 20,
+        "confidence": 60,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "company",
+        "market": "US",
+        "action_note": "SpaceX'in finansal ve operasyonel gelişmelerini takip edin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirket halka açık olmadığı için doğrudan yatırım tavsiyesi oluşturulamaz.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 40,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "“The big drawdown is coming” — Gareth Soloway on what to do now",
+      "description": "How should retail investors position their portfolios before a projected 5-year bear market takes hold in 2027? Gareth Soloway of Verified Investing breaks down why Wall Street could still deliver a “rip your face off” Santa Claus rally first—and the exact S&P 500 levels every investor needs to ...",
+      "url": "https://www.thestreet.com/video/the-big-drawdown-may-be-coming-gareth-soloway-on-what-to-do-now",
+      "published_at": "2026-12-19T21:33:21+00:00",
+      "id": "0c14f20c6233029dab77e54ab2f0ebd4271438bae675d7d055c05d3c94fded68",
+      "analysis": {
+        "title": "Gareth Soloway'den 2027 Bear Market ve S&P 500 Seviyeleri Üzerine Uyarılar",
+        "summary": "Verified Investing'den Gareth Soloway, 2027'de başlaması beklenen 5 yıllık ayı piyasası öncesinde olası bir Noel rallisinin yaşanabileceğini ve S&P 500 seviyelerinin izlenmesi gerektiğini belirtti.",
+        "why_it_matters": "Genel piyasa beklentilerine yönelik bir uzman görüşü olup, tek bir şirketin iş modeli veya finansallarıyla somut bir bağı bulunmamaktadır.",
+        "impact": "mixed",
+        "impact_score": 45,
+        "confidence": 70,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "US",
+        "action_note": "S&P 500 teknik seviyelerini ve piyasa volatilite göstergelerini izleyin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber genel makro tahminler içermekte olup, tekil hisse bazlı bir aksiyon önermemektedir.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Here's What Nvidia's Stock Price Could Be by the End of 2027",
+      "description": "The iconic chipmaker is going through a difficult stretch.",
+      "url": "https://www.fool.com/investing/2026/12/19/here-s-what-nvidia-s-stock-price-could-be-by-the-end-of-2027",
+      "published_at": "2026-12-19T21:12:01+00:00",
+      "id": "cba8a745481ee0311075ebfff001e450009f6dcd7fc876ae1b14d73ec7579ff5",
+      "analysis": {
+        "title": "Nvidia'nın 2027 Sonu Hisse Senedi Fiyatı Üzerine Değerlendirmeler",
+        "summary": "Çip üreticisi Nvidia'nın zorlu bir süreçten geçmekte olduğu ve 2027 sonundaki olası hisse fiyatı seviyelerinin değerlendirildiği aktarıldı.",
+        "why_it_matters": "Nvidia'nın çip pazarındaki konumu ve hisse senedi performansı teknoloji sektörü ve yapay zeka altyapı yatırımları açısından doğrudan önem taşımaktadır.",
+        "impact": "mixed",
+        "impact_score": 50,
+        "confidence": 70,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "NVDA"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Nvidia'nın çip sevkiyatları ve çeyreklik finansal sonuçlarını takip edin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirket zorlu bir süreçten geçmekle birlikte, uzun vadeli çip talebi potansiyeli nedeniyle temkinli duruş korunmaktadır.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 55,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Qualcomm Stock Leads The Search For US Chip Winners In AI Infrastructure",
+      "description": "Markets are suddenly wrestling with the idea of the U.S. government quietly sitting on the shareholder register of giants like Nvidia, using the Treasury’s Exchange Stabilization Fund as a backstop for select equities. That possibility can fuel fear of missing out as some investors chase anything seen as protected on the downside, while others worry about policy risk. This article unpacks that story and explores three U.S. semiconductor stocks that are directly exposed to this debate. The...",
+      "url": "https://finance.yahoo.com/technology/ai/articles/qualcomm-stock-leads-search-us-210812004.html",
+      "published_at": "2026-12-19T21:08:12+00:00",
+      "id": "1ff8ffcd61937897d914008358725a85464c76a6d05489ba4428d98695486e77",
+      "analysis": {
+        "title": "Qualcomm Yapay Zeka Altyapısında ABD Çip Kazananları Arayışında Öne Çıkıyor",
+        "summary": "Piyasalar, ABD hükümetinin Hazine'nin Döviz İstikrar Fonu'nu seçilmiş hisse senetleri için bir güvence olarak kullanarak Nvidia gibi devlerin hissedar sicilinde sessizce yer alabileceği ihtimalini tartışırken, Qualcomm yapay zeka altyapısındaki ABD çip kazananları arayışına liderlik ediyor.",
+        "why_it_matters": "Qualcomm'un yapay zeka altyapı pazarındaki konumu, şirketin çip segmentindeki büyüme potansiyeli ve olası devlet politikası etkileşimleri açısından doğrudan önem arz etmektedir.",
+        "impact": "positive",
+        "impact_score": 60,
+        "confidence": 75,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "QCOM",
+          "NVDA"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Qualcomm'un yapay zeka çip segmentindeki gelişmeleri ve politika haberlerini izleyin.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Sektörel hareketlilik ve yapay zeka altyapı arayışı olumlu yansımakla birlikte, politika riskleri nedeniyle temkinli duruş gereklidir.",
+        "recommendation_horizon": "kısa vade",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Coca-Cola (KO) Could Be 6% Undervalued On Nordic Bottling Realignment",
+      "description": "Coca-Cola (KO) is back in focus after agreeing a non binding letter of intent to hand bottling rights in Denmark, Finland, Greenland and the Faroe Islands to Coca-Cola Europacific Partners. The proposed Nordic bottling realignment lands at a time when Coca-Cola’s short term share price momentum has cooled, with a 30 day share price return down 4.8% and a 7 day share price return slightly negative, even as the year to date share price return of 35.1% and a 1 year total shareholder return of...",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-ko-could-6-210706592.html",
+      "published_at": "2026-12-19T21:07:06+00:00",
+      "id": "ff7045522e62473be55663e2e1ee347603096eadeed988eda63fb407b572888b",
+      "analysis": {
+        "title": "Coca-Cola Nordic Bölgesi Şişeleme Hakları İçin Niyet Mektubu İmzaladı",
+        "summary": "Coca-Cola, Danimarka, Finlandiya, Grönland ve Faroe Adaları'ndaki şişeleme haklarını Coca-Cola Europacific Partners'a devretmek üzere bağlayıcı olmayan bir niyet mektubu imzaladı.",
+        "why_it_matters": "Bu operasyonel yeniden yapılanma, şirketin bölgesel dağıtım ve operasyonel verimliliğini doğrudan etkilemesi açısından önemlidir.",
+        "impact": "neutral",
+        "impact_score": 40,
+        "confidence": 90,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "KO"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Niyet mektubunun resmi ve bağlayıcı bir anlaşmaya dönüşüp dönüşmeyeceği takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Hisse senedi kısa vadeli bir ivme kaybetse de, operasyonel gelişmeler ve yıl başından bu yana elde edilen getiri dengeli bir görünüm sunmaktadır. Verilen bilgiler doğrultusunda mevcut pozisyonun korunması uygundur.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Tech Billionaire Marc Andreessen’s Firm Has 92% of Its $19.89 Billion Stock Portfolio in Just One Stock",
+      "description": "A venture giant's latest filing looks like the boldest bet in finance, but the story behind it is far more ordinary. Before you copy that kind of concentration, see what it really says about risk, and where smaller investors can find space exposure.",
+      "url": "https://247wallst.com/investing/2026/12/19/tech-billionaire-marc-andreessens-firm-has-92-of-its-19-89-billion-stock-portfolio-in-just-one-stock",
+      "published_at": "2026-12-19T21:03:50+00:00",
+      "id": "c0c9e29e6acfec6650a0171994739e21e01f3b369ea52443a003c8cac4636a67",
+      "analysis": {
+        "title": "Marc Andreessen'in Firmasının Portföy Dağılımı Dikkat Çekti",
+        "summary": "Bir girişim sermayesi devinin son dosyalaması, portföyünün büyük bir kısmının tek bir hisse senedinde yoğunlaştığını ortaya koydu.",
+        "why_it_matters": "Büyük bir yatırım firmasının portföy konsantrasyonu, risk yönetimi ve piyasa algısı açısından genel bir piyasa verisidir ancak doğrudan şirket operasyonlarına etki etmez.",
+        "impact": "neutral",
+        "impact_score": 20,
+        "confidence": 80,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "US",
+        "action_note": "Kurumsal portföy dağılımlarındaki sonraki dönemsel değişimler izlenebilir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber genel bir portföy konsantrasyonunu ele almakta olup, tek bir hisse için operasyonel veya finansal bir katalizatör içermemektedir.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Archrock: 3 Key Takeaways for Long-Term Investors",
+      "description": "Rising fleet utilization above 94% may indicate that demand is spreading beyond the Permian, a shift that matters for how durable Archrock's growth may be.",
+      "url": "https://www.fool.com/earnings/takeaways/2026/12/19/archrock-3-key-takeaways-for-long-term-investors",
+      "published_at": "2026-12-19T21:00:02+00:00",
+      "id": "58f318c3a423157830f22212743d6e6aa0810650fdc20cd26e59a2fdc3f81b5a",
+      "analysis": {
+        "title": "Archrock Filo Kullanım Oranı %94'ün Üzerine Çıktı",
+        "summary": "Archrock'ta artan filo kullanım oranları, talebin Permian havzasının dışına yayıldığına işaret ediyor.",
+        "why_it_matters": "Yüksek filo kullanım oranı, şirketin büyüme sürdürülebilirliği ve talep dinamikleri açısından somut bir göstergedir.",
+        "impact": "positive",
+        "impact_score": 60,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "AROC"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Gelecek çeyrek finansallarında filo kullanım oranlarının seyri takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Artan talep ve filo kullanım oranları olumlu sinyaller verse de, kapsamlı bir analist raporu ve hedef fiyat verisi bulunmadığı için mevcut görünüm korunmaktadır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Cathie Wood’s Ark Invest Predicts Tesla Stock Will Soar 1,031% by 2031. Time to Buy?",
+      "description": "Even most avid Tesla bulls probably aren’t this optimistic.",
+      "url": "https://www.fool.com/investing/2026/12/19/cathie-wood-s-ark-invest-predicts-tesla-stock-will-soar-1-031-by-2031-time-to-buy",
+      "published_at": "2026-12-19T20:50:02+00:00",
+      "id": "3eff46c222a122911a8097cb49e12ff3ab893df950a862385485359ce3c94e91",
+      "analysis": {
+        "title": "Ark Invest Tesla Hisse Fiyatı İçin Uzun Vadeli Tahminde Bulundu",
+        "summary": "Cathie Wood'un yönetimindeki Ark Invest, Tesla hisselerinin 2031 yılına kadar büyük bir artış yaşayabileceğine dair uzun vadeli bir öngörüde bulundu.",
+        "why_it_matters": "Uzun vadeli tahminler piyasa psikolojisini etkileyebilir ancak şirketin anlık finansal performansına doğrudan bir etkisi bulunmamaktadır.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 70,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "TSLA"
+        ],
+        "category": "analyst_report",
+        "market": "US",
+        "action_note": "Şirketin temel operasyonel ve teslimat verileri takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Uzun vadeli spekülatif tahminler yatırım kararı almak tek başına yeterli olmadığından, hisse için nötr duruş sürdürülmektedir.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Kaynak metinde resmi bir aracı kurum hedef fiyatı veya derecelendirmesi yer almamaktadır; sadece Ark Invest'in uzun vadeli öngörüsü paylaşılmıştır.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Ark Invest",
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": "2031",
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Is Taiwan Semiconductor Stock a Buy After It Picked Texas for a New Chip Plant?",
+      "description": "The $22.6 billion price tag isn't the cost investors should be watching.",
+      "url": "https://www.fool.com/investing/2026/12/19/is-taiwan-semiconductor-stock-a-buy-after-it-picked-texas-for-a-new-chip-plant",
+      "published_at": "2026-12-19T20:33:02+00:00",
+      "id": "e8c756496c37fb5a556b014842079ef3a8d1c9af001cd7dc676cefb416e48114",
+      "analysis": {
+        "title": "Taiwan Semiconductor Teksas'ta Yeni Çip Fabrikası Kuruyor",
+        "summary": "Taiwan Semiconductor, Teksas'ta yeni bir çip fabrikası kurulacağını duyururken yatırımcıların maliyet odaklı değerlendirmeleri gündeme geldi.",
+        "why_it_matters": "Devam eden yatırımlar ve coğrafi genişleme adımları şirketin uzun vadeli üretim kapasitesi ve sermaye harcamaları açısından önem taşır.",
+        "impact": "neutral",
+        "impact_score": 50,
+        "confidence": 90,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "TSM"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Yeni fabrikanın maliyet yönetimine ve operasyonel bütçeye etkileri mali raporlarda izlenmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Yatırım hamlesi uzun vadeli büyüme potansiyelini desteklese de maliyet boyutu belirsizliğini koruduğu için temkinli tutum sürdürülmektedir.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Toys \"R\" Us Is Back From The Dead... or is it?",
+      "description": "Toys \"R\" Us announced it's opening 120 new stores. But is the old Toys \"R\" Us actually back?",
+      "url": "https://thehustle.videonest.co/videos/2693916/toys-r-us-is-back-from-the-dead-or-is-it-C_XcUAny79",
+      "published_at": "2026-12-19T20:33:00+00:00",
+      "id": "79be50b4bff285005a9e46c0150252c28df8b8158aef3c59760ddf2900e5f035",
+      "analysis": {
+        "title": "Toys \"R\" Us 120 Yeni Mağaza Açacağını Duyurdu",
+        "summary": "Toys \"R\" Us markası 120 yeni mağaza açarak perakende ağını genişleteceğini duyurdu. Haber, şirketin eski pazar gücüne ulaşıp ulaşamayacağını sorgulayan bir video/analiz içeriğinden oluşuyor.",
+        "why_it_matters": "Toys \"R\" Us halka açık bir şirket olmadığından doğrudan hisse senedi piyasasını etkilememektedir; yalnızca geleneksel oyuncak ve perakende sektöründeki rekabet açısından takip edilebilir.",
+        "impact": "neutral",
+        "impact_score": 20,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "company",
+        "market": "US",
+        "action_note": "120 mağazanın açılış takvimi ve perakende ortaklık modelleri izlenebilir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirket halka açık değildir ve doğrudan işlem gören bir hisse senedi bulunmamaktadır. Dolayısıyla yatırımcılar açısından doğrudan bir hisse pozisyonu oluşturmaz.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 90,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance BIST Watchlist",
+      "feed_category": "bist",
+      "title": "Turkcell announces CNY 1.6bn 10-year benchmark China Development Bank loan at 3.20%",
+      "description": "Turkcell (Istanbul/TCELL) has signed a Chinese yuan (CNY) 1. 62bn ($242mn) loan agreement with China Development Bank (CDB), the telecoms company said on December 18.",
+      "url": "http://www.intellinews.com/turkcell-announces-cny-1-6bn-10-year-benchmark-china-development-bank-loan-at-3-20",
+      "published_at": "2026-12-19T20:21:14+00:00",
+      "id": "df4d57e78095784dfde8e8f83205dcc700c01b4903dc3d694e6aa36d2c030cc4",
+      "analysis": {
+        "title": "Turkcell, Çin Kalkınma Bankası'ndan 1,62 Milyar Yuan Kredi Sağladı",
+        "summary": "Turkcell, Çin Kalkınma Bankası (CDB) ile 10 yıl vadeli ve %3,20 faiz oranına sahip 1,62 milyar Çin yuanı (yaklaşık 242 milyon dolar) tutarında kredi anlaşması imzaladı.",
+        "why_it_matters": "10 yıl vadeli ve %3,20 gibi görece düşük maliyetli bu finansman, şirketin borçlanma vadesini uzatırken finansman maliyetlerini ve döviz cinsi borç sepetini çeşitlendirmesine katkı sağlar.",
+        "impact": "positive",
+        "impact_score": 65,
+        "confidence": 95,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "TCELL"
+        ],
+        "category": "company",
+        "market": "BIST",
+        "action_note": "Kredinin nakit akışlarına yansıması ve telekom altyapı yatırımlarında kullanım detayları takip edilmeli.",
+        "recommendation": "AL",
+        "recommendation_reason": "Uzun vadeli ve düşük maliyetli borçlanma Turkcell'in finansman yapısını desteklemektedir. Şirketin güçlü nakit üretimi ve çeşitlendirilmiş fonlama yapısı operasyonel kârlılığı koruyacaktır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 80,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "TCELL",
+          "market": "BIST",
+          "fetched_at": "2026-12-19T22:34:11.720713+00:00",
+          "providers": [
+            {
+              "provider": "Borsa Hedef",
+              "consensus_rating": "AL ağırlıklı",
+              "target_price": 157.47,
+              "currency": "TRY",
+              "analyst_count": 42,
+              "buy_count": 38,
+              "hold_count": 1,
+              "sell_count": 0,
+              "high_target": 183.7,
+              "low_target": 95.0,
+              "summary": "2026 Güncel fiyat ₺82,55 Konsensüs hedef ₺157,47 Potansiyel +%90,8 Kurum sayısı 42 En yüksek hedef ₺183,70 En düşük hedef ₺95,00 Turkcell hissesi için 42 aracı kurum hedef fiyat yayınlamış durumda.",
+              "url": "https://borsahedef.app/hisse/TCELL",
+              "as_of": "18.12.2026"
+            }
+          ],
+          "reports": []
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Apple Is in the Magnificent Seven and Michael Hartnett's \"Cloud 9.\" Which One Is It Really?",
+      "description": "Apple doesn't need to spend on AI data centers -- as its peers do -- to win with the technology.",
+      "url": "https://www.fool.com/investing/2026/12/19/apple-is-in-the-magnificent-seven-and-michael-hartnetts-cloud-9-which-one-is-it-really",
+      "published_at": "2026-12-19T20:20:02+00:00",
+      "id": "b75a2d18be08e4878ca6681cfc01030bfe44590a49dc311ac4d95395becea276",
+      "analysis": {
+        "title": "Apple'ın Yapay Zekâ Yatırım Stratejisi ve Piyasa Konumu Tartışılıyor",
+        "summary": "Bir Motley Fool analizinde, Apple'ın rakipleri gibi devasa yapay zekâ veri merkezleri inşa etmek zorunda kalmadan yapay zekâ teknolojisinden kazanç sağlayabileceği savunuluyor. Yazıda Michael Hartnett'in sınıflandırmaları ve 'Muhteşem Yedili' dinamikleri ele alınıyor.",
+        "why_it_matters": "Apple'ın yüksek sermaye harcamaları (CapEx) yapmadan uç birim (edge AI) stratejisiyle kâr marjlarını koruma potansiyeli, şirketin serbest nakit akışı görünümünü doğrudan etkileyebilir.",
+        "impact": "neutral",
+        "impact_score": 35,
+        "confidence": 75,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "AAPL"
+        ],
+        "category": "analyst_report",
+        "market": "US",
+        "action_note": "Apple'ın sermaye harcamaları (CapEx) trendi ve Apple Intelligence kullanıcı benimseme oranları izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber genel bir tematik köşe yazısı niteliğinde olup yeni bir operasyonel veri veya resmi analist tavsiyesi içermemektedir. Şirketin mevcut değerlemesi dengeli bir duruşu desteklemektedir.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Satya Nadella Sold Half His Microsoft Stock for $285 Million in 2021, Weeks Before Washington’s 7% Capital Gains Tax. A 66-Year-Old With 2,500 Shares Can Sell Half and Owe the State $0",
+      "description": "Satya Nadella sold 838,584 Microsoft shares for $285 million in November 2021, less than six weeks before Washington's 7% capital gains tax began. Five years later, a 66-year-old retiree with 2,500 shares can sell half across two tax years and owe the state $0.",
+      "url": "https://247wallst.com/investing/2026/12/19/satya-nadella-sold-half-his-microsoft-stock-for-285-million-in-2021-weeks-before-washingtons-7-capital-gains-tax-a-66-year-old-with-2500-shares-can-sell-half-and-owe-the-state-0",
+      "published_at": "2026-12-19T20:17:00+00:00",
+      "id": "cffb849f92e394f0d13fd995c01820386e887d44d1a1c6e3f6bedd2bc4e6d6d0",
+      "analysis": {
+        "title": "Satya Nadella'nın 2021 Yılındaki Hisse Satışı ve Vergi Planlaması Karşılaştırması",
+        "summary": "Haberde, Microsoft CEO'su Satya Nadella'nın Kasım 2021'de Washington eyaletinin sermaye kazancı vergisi öncesinde yaptığı 285 milyon dolarlık hisse satışı ile bireysel emeklilerin vergi planlaması karşılaştırılmaktadır.",
+        "why_it_matters": "Olay 2021 yılına ait geçmiş bir yönetici hisse satışı olup Microsoft'un güncel finansalları veya operasyonel faaliyetleri üzerinde yeni bir etkiye sahip değildir.",
+        "impact": "neutral",
+        "impact_score": 10,
+        "confidence": 90,
+        "timeframe": "immediate",
+        "affected_assets": [
+          "MSFT"
+        ],
+        "category": "other",
+        "market": "US",
+        "action_note": "Microsoft için güncel çeyreklik finansal sonuçlar ve kurumsal gelişmeler takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haber geçmişe dayalı vergi planlaması örneği olup şirketin temel dinamiklerini değiştiren yeni bir bilgi sunmamaktadır. Mevcut güçlü büyüme görünümü korunmaktadır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 85,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Bill Ackman Owns 30 Million Uber Shares. Jim Cramer Says Avoid the Stock as Waymo and Tesla Robotaxis Close In",
+      "description": "Uber is printing billions in free cash flow, yet Jim Cramer won't call a bottom. One analyst forecast shows where the ride-hailing giant could lose customers by 2028, and it puts a famous billionaire bull on the spot.",
+      "url": "https://247wallst.com/investing/2026/12/19/bill-ackman-owns-30-million-uber-shares-jim-cramer-says-avoid-the-stock-as-waymo-and-tesla-robotaxis-close-in",
+      "published_at": "2026-12-19T20:07:25+00:00",
+      "id": "378d1aa2460417516d6d5a77f771a6320ffdf8d77026036c01bcabf9ecdcfb73",
+      "analysis": {
+        "title": "Uber Hisselerinde Robotaksi Rekabeti ve Yatırımcı Görüş Ayrılığı",
+        "summary": "Bill Ackman'ın 30 milyon Uber hissesi taşımasına karşın Jim Cramer, Waymo ve Tesla robotaksi rekabetini öne sürerek hisseden uzak durulması gerektiğini savundu. Analist tahminleri Uber'in 2028'e kadar pazar payı kaybedebileceğine işaret ediyor.",
+        "why_it_matters": "Otonom araçların ve robotaksilerin yaygınlaşması, Uber'in araç paylaşımındaki pazar hakimiyeti ve uzun vadeli kârlılık marjları üzerinde yapısal risk oluşturmaktadır.",
+        "impact": "mixed",
+        "impact_score": 55,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "UBER"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Waymo ve Tesla'nın robotaksi ticarileşme adımları ile Uber'in otonom filo entegrasyonu anlaşmaları izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Güçlü serbest nakit akışına karşın robotaksi alanındaki orta-uzun vadeli rekabet belirsizlik yaratmaktadır. Farklı görüşlerin varlığı neticesinde temkinli kalmak uygundur.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-19T19:18:40.203068+00:00",
+  "updated_at": "2026-12-19T22:34:25.506985+00:00",
   "last_run": {
-    "fetched": 80,
-    "new": 71,
+    "fetched": 77,
+    "new": 68,
     "analyzed": 15,
-    "alerts_sent": 5,
+    "alerts_sent": 1,
     "analyst_reports_sent": 0,
     "feed_errors": [],
     "analysis_errors": [],
@@ -3903,7 +4102,7 @@
         {
           "source": "Yahoo Finance BIST Watchlist",
           "category": "bist",
-          "fetched": 17,
+          "fetched": 18,
           "status": "ok"
         },
         {
@@ -3951,7 +4150,7 @@
         {
           "source": "US Analyst Estimate Revisions",
           "category": "analyst_us",
-          "fetched": 90,
+          "fetched": 91,
           "status": "ok"
         },
         {
@@ -3969,7 +4168,7 @@
         {
           "source": "Yahoo Finance US Watchlist",
           "category": "us",
-          "fetched": 19,
+          "fetched": 20,
           "status": "ok"
         },
         {
@@ -3993,24 +4192,24 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 21,
-          "selected": 21
+          "fresh": 22,
+          "selected": 22
         },
         "us": {
-          "fresh": 32,
-          "selected": 32
+          "fresh": 33,
+          "selected": 33
         },
         "analyst_bist": {
           "fresh": 1,
           "selected": 1
         },
         "analyst_us": {
-          "fresh": 23,
-          "selected": 23
+          "fresh": 18,
+          "selected": 18
         },
         "macro": {
-          "fresh": 2,
-          "selected": 2
+          "fresh": 1,
+          "selected": 1
         },
         "us_regulation": {
           "fresh": 2,
@@ -4020,9 +4219,9 @@
       "duplicate_headlines_removed": 7
     },
     "analyst_profile_stats": {
-      "symbols_checked": 4,
-      "profiles_found": 0,
-      "provider_records": 0,
+      "symbols_checked": 1,
+      "profiles_found": 1,
+      "provider_records": 1,
       "midas_reports": 0
     }
   },
@@ -4375,9 +4574,24 @@
     "The Market Says Memory Profits Won’t “Look Anything Like” Today’s, per Goldman’s Ben Snider. Micron’s 2028 Contracts Disagree",
     "Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says.",
     "lululemon Is Down 60% From Its High. Its New CEO Wants to “Reclaim Our Authority in Sweat.” Time to Buy?",
-    "Chevron Is Up 28.7% in 2026. Texas Just Cleared Its 2.67-Gigawatt Microsoft Power Plant"
+    "Chevron Is Up 28.7% in 2026. Texas Just Cleared Its 2.67-Gigawatt Microsoft Power Plant",
+    "Warren Buffett Said in 1999 That the Stock Market Was Unlikely to Repeat Its Previous 17 Years. History Says He Was Right.",
+    "Elon Musk Predicts SpaceX Could Have up to $1 Trillion in Annual Recurring Revenue in 2027. Here’s What That Would Mean for Investors.",
+    "“The big drawdown is coming” — Gareth Soloway on what to do now",
+    "Here's What Nvidia's Stock Price Could Be by the End of 2027",
+    "Qualcomm Stock Leads The Search For US Chip Winners In AI Infrastructure",
+    "Coca-Cola (KO) Could Be 6% Undervalued On Nordic Bottling Realignment",
+    "Tech Billionaire Marc Andreessen’s Firm Has 92% of Its $19.89 Billion Stock Portfolio in Just One Stock",
+    "Archrock: 3 Key Takeaways for Long-Term Investors",
+    "Cathie Wood’s Ark Invest Predicts Tesla Stock Will Soar 1,031% by 2031. Time to Buy?",
+    "Is Taiwan Semiconductor Stock a Buy After It Picked Texas for a New Chip Plant?",
+    "Toys \"R\" Us Is Back From The Dead... or is it?",
+    "Turkcell announces CNY 1.6bn 10-year benchmark China Development Bank loan at 3.20%",
+    "Apple Is in the Magnificent Seven and Michael Hartnett's \"Cloud 9.\" Which One Is It Really?",
+    "Satya Nadella Sold Half His Microsoft Stock for $285 Million in 2021, Weeks Before Washington’s 7% Capital Gains Tax. A 66-Year-Old With 2,500 Shares Can Sell Half and Owe the State $0",
+    "Bill Ackman Owns 30 Million Uber Shares. Jim Cramer Says Avoid the Stock as Waymo and Tesla Robotaxis Close In"
   ],
-  "run_count": 29,
+  "run_count": 30,
   "analyst_profiles": {
     "ANT": {
       "symbol": "ANT",
@@ -4610,6 +4824,29 @@
       "reports": [],
       "status": "unavailable",
       "fetched_at": "2026-12-19T19:18:38.437382+00:00"
+    },
+    "TCELL": {
+      "symbol": "TCELL",
+      "market": "BIST",
+      "fetched_at": "2026-12-19T22:34:11.720713+00:00",
+      "providers": [
+        {
+          "provider": "Borsa Hedef",
+          "consensus_rating": "AL ağırlıklı",
+          "target_price": 157.47,
+          "currency": "TRY",
+          "analyst_count": 42,
+          "buy_count": 38,
+          "hold_count": 1,
+          "sell_count": 0,
+          "high_target": 183.7,
+          "low_target": 95.0,
+          "summary": "2026 Güncel fiyat ₺82,55 Konsensüs hedef ₺157,47 Potansiyel +%90,8 Kurum sayısı 42 En yüksek hedef ₺183,70 En düşük hedef ₺95,00 Turkcell hissesi için 42 aracı kurum hedef fiyat yayınlamış durumda.",
+          "url": "https://borsahedef.app/hisse/TCELL",
+          "as_of": "18.12.2026"
+        }
+      ],
+      "reports": []
     }
   }
 }
