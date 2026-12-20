@@ -438,602 +438,24 @@
     "c0c9e29e6acfec6650a0171994739e21e01f3b369ea52443a003c8cac4636a67",
     "e8c756496c37fb5a556b014842079ef3a8d1c9af001cd7dc676cefb416e48114",
     "b75a2d18be08e4878ca6681cfc01030bfe44590a49dc311ac4d95395becea276",
-    "cffb849f92e394f0d13fd995c01820386e887d44d1a1c6e3f6bedd2bc4e6d6d0"
+    "cffb849f92e394f0d13fd995c01820386e887d44d1a1c6e3f6bedd2bc4e6d6d0",
+    "28fbfd83068aa007b97043644b0d5177fdcb7c616f228ed57be2b1712f7e41a9",
+    "3bc56ba5459b3e030116b4d045651559438febb1f18dfc14e5d1f0618996873f",
+    "70d0cf3aff3714f0347ada79d46ae2092c35ac51ae9901d3012c9557702ed942",
+    "7d6e95302b79bc729e9f811fa47546d590b4aeab4d0551ad5cab5bb750d5e8ea",
+    "c41900b7358dd86cb686443eeade069773c57074fb4a9cda5795962d77d75f0a",
+    "43d5b71e7405ed98d0beb629b904af67965373cd336ed2de3f827c59182b45cb",
+    "6bfa49b8428349a11dbeee77e99e3990cc7eca8ae5e8c7b19bfade8ce19612bb",
+    "aef321f002022452c13dcb73e8cfd84604a3a5dcf6347f74b2a650c9de3b00ec",
+    "82bdaf817205086fa0ba70efe8e8bc8593cac1f894e833ef2ab290b7f73c0cfa",
+    "a5162d33420280fb20722d0ba98dc373338adfe4264285bd62704f6a50c23d59",
+    "22401055012dd69a85496b01c20492748d16a02e55de626e90e7392d11449921",
+    "b7b48237333e638bdf93ecd498b1c4786fb0dff9890ee07a981ce0103245bb5e",
+    "002f11196d3d8a15f3db010c7743e0451f01eff13ddddba5ba8dddebc45b87c3",
+    "198f9669721165f7af2ea4277d83ebffec571025ec9925b224c50ec15563ea5f",
+    "ab9f1ad6c14bf6f3567f1e9b24b5a5a1e264f059081a0f7f90e328c1d9849dd2"
   ],
   "recent_analysis": [
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Apple's Newest iPhone Could Kick Off a Big Upgrade Cycle. Is the Stock a Buy Before 2027?",
-      "description": "Apple's first foldable iPhone is finally easy to find in stores, and I think the real test is how many people holding older iPhones decide 2027 is the year to trade up.",
-      "url": "https://www.fool.com/investing/2026/12/18/apples-newest-iphone-could-kick-off-a-big-upgrade-cycle-is-the-stock-a-buy-before-2027",
-      "published_at": "2026-12-18T23:30:01+00:00",
-      "id": "02e6c60effd21fb064b4c1d9d13d1c562478310d2a285bf58d6405f1f12ecf21",
-      "analysis": {
-        "title": "Apple'ın Katlanabilir iPhone ve Yükseltme Döngüsü Beklentisi",
-        "summary": "Apple'ın ilk katlanabilir iPhone modelinin piyasaya çıkmasıyla birlikte, eski model kullanıcılarının 2027 yılına kadar yeni cihazlara geçip geçmeyeceği tartışılıyor. Analizler, bu yeniliğin büyük bir cihaz yenileme döngüsü başlatabileceğine işaret ediyor.",
-        "why_it_matters": "Yeni katlanabilir form faktörü ve 2027 yenileme döngüsü beklentisi, Apple'ın donanım satış gelirlerini ve uzun vadeli pazar payını doğrudan etkileyebilecek bir potansiyele sahiptir.",
-        "impact": "positive",
-        "impact_score": 45,
-        "confidence": 65,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "AAPL"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Katlanabilir cihazın satış rakamları ve eski iPhone kullanıcılarının cihaz değiştirme oranları takip edilmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "2027 döngüsüne ilişkin beklentiler henüz erken aşamadadır ve kısa vadeli finansal sonuçlara somut etkisi kısıtlıdır. Donanım satış trendleri netleşene kadar mevcut pozisyon korunabilir.",
-        "recommendation_horizon": "orta",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Micron vs. Marvell: One AI Stock Is for Buying the Dip, One Is for Holding Fire, Says Top Analyst",
-      "description": "Micron (NASDAQ:MU) and Marvell (NASDAQ:MRVL) are using their money in opposite ways. A two-year CHIPS Act limit on Micron’s buybacks has ended, and the company is buying back its own shares at a rapid pace. Marvell is going the other way, issuing new stock to pay for laser maker Lumentum. Micron is in focus on Friday following its fiscal first-quarter earnings report, released after Thursday’s close. The results beat forecasts, but comments about softer NAND demand and a flat margin outlook are",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/micron-vs-marvell-one-ai-232408760.html",
-      "published_at": "2026-12-18T23:24:08+00:00",
-      "id": "e57c3180784331e5fb880ad19d12fb2c8a957d44872a25df586109eee492fe23",
-      "analysis": {
-        "title": "Micron ve Marvell'ın Ayrışan Sermaye Stratejileri",
-        "summary": "Micron, beklentileri aşan çeyrek sonuçlarının ardından CHIPS Yasası kısıtlamasının bitmesiyle hisse geri alımlarını hızlandırdı. Marvell ise Lumentum satın alımını finanse etmek üzere yeni hisse ihracına gidiyor.",
-        "why_it_matters": "Micron'un agresif hisse geri alımı hisse başına kârı desteklerken, Marvell'ın hisse ihracı sulanma riski yaratmaktadır; ayrıca Micron'un NAND talebindeki zayıflama ve yatay marj öngörüsü kârlılık üzerinde baskı oluşturabilir.",
-        "impact": "mixed",
-        "impact_score": 65,
-        "confidence": 85,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "MU",
-          "MRVL"
-        ],
-        "category": "earnings",
-        "market": "US",
-        "action_note": "Micron'un NAND bellek marjları ile Marvell'ın Lumentum satın alma sürecinin hisse sulanma etkileri izlenmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Micron kâr beklentilerini aşsa da zayıf marj öngörüsü kısa vadeli yükselişi sınırlandırabilir. Marvell ise hisse ihracı nedeniyle fiyat baskısıyla karşılaşabilir.",
-        "recommendation_horizon": "kısa",
-        "recommendation_confidence": 75,
-        "analyst_summary": "Haber genel bir piyasa ve strateji karşılaştırması sunmakta olup belirli bir aracı kurumun resmi hedef fiyat veya derecelendirme değişikliğini içermemektedir.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Nike (NKE) Stock Price Slides As Q2 Results Expose Margin Strain",
-      "description": "NIKE just dropped its Q2 2027 scorecard and the market did not like it. The stock fell 6.6% today to US$31.78, extending a tough month that already saw a double digit slide. Yet the headline story is not a collapse in demand. The real strain is on profitability, with quarterly net income at US$543 million on US$11.0b of sales as the business continues its marketplace cleanup. Traders are treating this as a straightforward miss. The results instead read like a deliberate margin squeeze as NIKE...",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-stock-price-slides-231744937.html",
-      "published_at": "2026-12-18T23:17:44+00:00",
-      "id": "e9584bd2641f0494db22f6e1a5e653ad7eafb584d860b22181140148aa74f262",
-      "analysis": {
-        "title": "Nike (NKE) 2. Çeyrek Sonuçları Sonrası Marj Baskısıyla Geriledi",
-        "summary": "Nike hisseleri, 11,0 milyar dolar satışa karşılık 543 milyon dolar net kâr açıklanan 2. çeyrek bilançosunun ardından marj kısıtlamaları sebebiyle %6,6 düştü. Şirket pazaryeri yapılandırmasını sürdürürken yatırımcılar sonuçları beklenti altı olarak değerlendirdi.",
-        "why_it_matters": "11 milyar dolarlık yüksek ciroya rağmen net kârın 543 milyon dolarda kalması, Nike'ın operasyonel kâr marjlarında belirgin bir daralma yaşandığını ve dönüşüm sürecinin maliyet yarattığını göstermektedir.",
-        "impact": "negative",
-        "impact_score": 75,
-        "confidence": 90,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "NKE"
-        ],
-        "category": "earnings",
-        "market": "US",
-        "action_note": "Şirketin pazaryeri temizlik adımları ve önümüzdeki çeyreklere ilişkin kâr marjı iyileşme sinyalleri takip edilmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Marjlar üzerindeki baskı ve hissedeki sert düşüş kısa vadede risk oluşturmaktadır. Pazaryeri dönüşümünün tamamlanması ve kârlılık rasyolarının toparlanması beklenmelidir.",
-        "recommendation_horizon": "orta",
-        "recommendation_confidence": 80,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "NKE",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-18T23:53:56.008630+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Wells Fargo's blunt Micron call didn't take long to land",
-      "description": "Wells Fargo told Micron investors the upside was gone. By the closing bell, the stock was sitting almost exactly on the bank’s new target.",
-      "url": "https://www.thestreet.com/investing/micron-wells-fargo-blunt-call-lands-downgrade",
-      "published_at": "2026-12-18T23:17:00+00:00",
-      "id": "bfa57b6af4999f343c5f4e9fdc1049497c797593d3e0beffa61298c7125ba1e1",
-      "analysis": {
-        "title": "Wells Fargo, Micron (MU) Tavsiyesini ve Hedefini Düşürdü",
-        "summary": "Wells Fargo, Micron için yukarı yönlü potansiyelin tükendiğini belirterek hisse notunu düşürdü. Hisse fiyatı gün sonunda bankanın yeni hedef fiyat seviyesine geriledi.",
-        "why_it_matters": "Önemli bir yatırım bankasının gerçekleştirdiği not indirimi ve hedef fiyat revizyonu, hisse üzerinde doğrudan satış baskısı yaratmış ve piyasa fiyatlamasını etkilemiştir.",
-        "impact": "negative",
-        "impact_score": 75,
-        "confidence": 90,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "MU"
-        ],
-        "category": "rating_change",
-        "market": "US",
-        "action_note": "Wells Fargo'nun not indirimi sonrası diğer aracı kurumların Micron hedef fiyat güncellemeleri izlenmeli.",
-        "recommendation": "SAT",
-        "recommendation_reason": "Wells Fargo'nun not indirimi ve hisse fiyatının derhal bu seviyeye gerilemesi kısa vadeli negatif momentumu teyit etmektedir. Zayıf marj beklentisi hisse üzerindeki baskıyı artırabilir.",
-        "recommendation_horizon": "kısa",
-        "recommendation_confidence": 80,
-        "analyst_summary": "Wells Fargo, Micron hisselerinde yukarı yönlü potansiyelin sona erdiğini açıklayarak not indirimi (downgrade) gerçekleştirmiştir.",
-        "alert": true,
-        "analyst_data": {
-          "firm": "Wells Fargo",
-          "action": "downgrade",
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": "USD",
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "MU",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-18T23:53:56.008630+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Cisco Systems (CSCO) Warns Of Active Exploitation Of A CVSS 10 Firewall Flaw",
-      "description": "Cisco Systems (NasdaqGS: CSCO) disclosed a maximum severity CVSS 10.0 flaw in Secure Firewall ASA and FTD software now under active attack. The vulnerability enables remote code execution without authentication on devices running IKEv2 remote access VPN client or SSL VPN features. Cisco reported no workaround for affected appliances and instructed customers to apply immediate software upgrades to limit exposure. This active exploitation of Cisco Secure Firewall software runs alongside...",
-      "url": "https://finance.yahoo.com/technology/articles/cisco-systems-csco-warns-active-231530692.html",
-      "published_at": "2026-12-18T23:15:30+00:00",
-      "id": "dbe530330f13add78c0da15eb921cd8f7713506af668d175d537e9549d690b51",
-      "analysis": {
-        "title": "Cisco (CSCO) Güvenlik Duvarında Kritik Açık Uyarısı Yaptı",
-        "summary": "Cisco Systems, Secure Firewall ASA ve FTD yazılımlarında aktif olarak kullanılan CVSS 10.0 seviyesinde kritik bir güvenlik açığı bildirdi. Şirket, geçici bir çözüm bulunmadığını ve acil güncelleme yapılması gerektiğini duyurdu.",
-        "why_it_matters": "Kimlik doğrulaması olmaksızın uzaktan kod çalıştırmaya imkan tanıyan en yüksek seviyeli bu güvenlik açığı, Cisco'nun kurumsal güvenlik donanımlarındaki itibarını ve müşteri operasyonlarını riske atmaktadır.",
-        "impact": "negative",
-        "impact_score": 80,
-        "confidence": 95,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "CSCO"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Yazılım güncellemelerinin uygulanma süreci ve olası güvenlik ihlali haberleri takip edilmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "En yüksek seviyedeki güvenlik zafiyeti kısa vadeli itibar ve operasyonel risk oluştursa da Cisco'nun hızlı yama uyarısı ve güçlü kurumsal tabanı etkiyi sınırlandırabilir.",
-        "recommendation_horizon": "kısa",
-        "recommendation_confidence": 85,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "CSCO",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-18T23:53:56.008630+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "ServiceNow (NOW) Deepens Its UK Cloud And AI Partner Ecosystem",
-      "description": "ServiceNow (NYSE:NOW) partner Naitiv acquired MavenNext and secured new funding to build an AI focused ServiceNow consultancy. Naitiv plans to use MavenNext to pursue ServiceNow Elite partner status and expand AI workflow services for global clients. BT launched what it describes as the UK's first sovereign ServiceNow cloud offering, aimed at customers needing local data control. The Naitiv MavenNext push toward Elite status and BT's sovereign ServiceNow cloud only capture part of today's...",
-      "url": "https://finance.yahoo.com/technology/ai/articles/servicenow-now-deepens-uk-cloud-231512761.html",
-      "published_at": "2026-12-18T23:15:12+00:00",
-      "id": "4714f7efb5702e59d2b0c6c667854f5d996203bd4692a76236d0fcc13bf7dec1",
-      "analysis": {
-        "title": "ServiceNow İngiltere Bulut ve Yapay Zeka Ekosistemini Genişletiyor",
-        "summary": "ServiceNow iş ortağı Naitiv, MavenNext'i satın alarak yeni finansman sağladı ve BT, İngiltere'nin ilk egemen ServiceNow bulut teklifini başlattı.",
-        "why_it_matters": "Şirketin bulut ve yapay zeka iş akışı hizmetlerinin coğrafi kapsamını genişletmesi, kurumsal müşteri tabanını ve ortaklık ekosistemini güçlendirmektedir.",
-        "impact": "positive",
-        "impact_score": 60,
-        "confidence": 90,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "NOW"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Naitiv'in Elite ortaklık statüsü hedefindeki ilerlemeler ve BT bulut teklifinin benimseme oranları takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Ortaklık genişlemeleri ve bulut lansmanları operasyonel büyüme açısından olumlu olsa da, hisse fiyatına doğrudan kısa vadeli finansal etkisini doğrulamak için erken aşamadadır. Bu nedenle mevcut konumun korunması uygundur.",
-        "recommendation_horizon": "orta",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Micron (MU) Stock Sinks As Q1 Earnings Meet Cycle Peak Fears",
-      "description": "Micron Technology just delivered a record Q1 2027, yet the stock dropped 6.2% today to about US$806. That clash between booming results and a sharp one day selloff is the story. Revenue hit US$63.6b and basic earnings per share reached US$41.63, in a quarter powered by very strong memory pricing and cash generation. Investors came into this print after a strong 30 day run, then hit the brakes on the headline. The move reflects nerves around just how much of Micron’s current strength depends...",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/micron-mu-stock-sinks-q1-231422973.html",
-      "published_at": "2026-12-18T23:14:22+00:00",
-      "id": "d2332873fad6c11fa17ced5c8705066834f0a03f8ad77f4c811be2e9fe762b4d",
-      "analysis": {
-        "title": "Micron Rekor Q1 Finansallarına Rağmen Döngü Zirvesi Korkularıyla Geriledi",
-        "summary": "Micron Technology, 63.6 milyar dolar gelir ve hisse başına 41.63 dolar kazançla rekor bir Q1 2027 açıklamasına rağmen güçlü ralli sonrasında kar satışı ile %6.2 düştü.",
-        "why_it_matters": "Güçlü bellek fiyatlandırması ve nakit yaratımına rağmen yatırımcıların döngünün zirvesine ulaşıldığı yönündeki endişeleri hisse üzerinde satış baskısı yaratmıştır.",
-        "impact": "mixed",
-        "impact_score": 85,
-        "confidence": 95,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "MU"
-        ],
-        "category": "earnings",
-        "market": "US",
-        "action_note": "Gelecek çeyreklerde bellek fiyatlandırma trendleri ve döngüsel talep göstergeleri izlenmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Şirketin finansal sonuçları son derece güçlü ve rekor seviyede gerçekleşmiştir. Ancak piyasada oluşan döngü zirvesi endişeleri ve kar realizasyonları kısa vadede temkinli olmayı gerektirmektedir.",
-        "recommendation_horizon": "orta",
-        "recommendation_confidence": 75,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "MU",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-18T23:53:56.008630+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Sam Altman Says AI Could Make “Lots of Cheap RAM.” Micron Owners Should Hope He’s Not Early",
-      "description": "Key TakeawaysOpenAI CEO Sam Altman believes AI could make RAM cheaper, posing a long-term risk to Micron Technology (MU), which just reported record quarterly revenue of $63. 61 billion.",
-      "url": "https://www.tikr.com/blog/sam-altman-says-ai-could-make-lots-of-cheap-ram-micron-owners-should-hope-hes-not-early",
-      "published_at": "2026-12-18T23:06:21+00:00",
-      "id": "7c192f207541828096225e384a2f11ed62f6e2c68819879e6b9716138fecd80e",
-      "analysis": {
-        "title": "Sam Altman'ın Ucuz RAM Açıklaması Micron İçin Uzun Vadeli Risk Oluşturuyor",
-        "summary": "OpenAI CEO'su Sam Altman, yapay zekanın gelecekte ucuz RAM üretebileceğini belirtirken, bu durum Micron Technology için uzun vadeli bir risk unsuru olarak değerlendirildi.",
-        "why_it_matters": "Yapay zeka teknolojilerinin bellek maliyetlerini düşürme potansiyeli, Micron'un mevcut yüksek fiyatlama gücünün sürdürülebilirliğine yönelik spekülasyonlara yol açmaktadır.",
-        "impact": "negative",
-        "impact_score": 65,
-        "confidence": 75,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "MU"
-        ],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Yapay zeka donanım maliyetleri ve sektördeki teknolojik gelişmelerin bellek talebine etkileri izlenmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Bahsi geçen risk uzun vadeli bir projeksiyon olup, şirketin mevcut güçlü finansal yapısını aniden etkilememektedir. Verilerin ve pazar dinamiklerinin netleşmesi beklenmelidir.",
-        "recommendation_horizon": "uzun",
-        "recommendation_confidence": 60,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "MU",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-18T23:53:56.008630+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Where Will Constellation Energy Stock Be in 5 Years? These 3 Nuclear Deals Hold the Answer.",
-      "description": "Constellation Energy has gotten caught up in the AI trade, but these AI deals haven't actually kicked in just yet.",
-      "url": "https://www.fool.com/investing/2026/12/18/where-will-constellation-energy-stock-be-in-5-years-these-3-nuclear-deals-hold-the-answer",
-      "published_at": "2026-12-18T23:05:01+00:00",
-      "id": "efffe7ebae9d9815045cb6b97a8461116cc908653325824d92209b1ca0fbfeca",
-      "analysis": {
-        "title": "Constellation Energy Hissesi ve Nükleer Anlaşmaların Beş Yıllık Görünümü",
-        "summary": "Constellation Energy, yapay zeka ticaretinin etkisi altında kalırken, şirketin nükleer anlaşmalarının henüz finansal katkı sağlamadığı ifade edildi.",
-        "why_it_matters": "Yapay zeka veri merkezlerinin enerji ihtiyacı nedeniyle gündeme gelen nükleer anlaşmaların, şirketin uzun vadeli büyüme potansiyelinde kritik rol oynaması beklenmektedir.",
-        "impact": "neutral",
-        "impact_score": 50,
-        "confidence": 70,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "company",
-        "market": "US",
-        "action_note": "Nükleer enerji anlaşmalarının operasyonel olarak devreye giriş takvimi takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Şirketin nükleer enerji potansiyeli ve yapay zeka teması uzun vadede cazip olsa da, anlaşmaların henüz finansal sonuçlara yansımamış olması sebebiyle nötr duruş korunmalıdır.",
-        "recommendation_horizon": "uzun",
-        "recommendation_confidence": 65,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Is Solana Ahead in the Quantum Race? Its Co-Founder Just Shared a Timeline.",
-      "description": "The cryptocurrency’s developers want to quantum-proof their network by next February.",
-      "url": "https://www.fool.com/investing/2026/12/18/is-solana-ahead-in-the-quantum-race-its-co-founder-just-shared-a-timeline",
-      "published_at": "2026-12-18T22:55:02+00:00",
-      "id": "bb233e482b2805297dd9e23301f2c082758d70e3728ee6a3ce480d110c503257",
-      "analysis": {
-        "title": "Solana Ağının Kuantum Direnci Planı",
-        "summary": "Solana geliştiricileri ve kurucu ortakları, ağı önümüzdeki yılın şubat ayına kadar kuantum güvenli hale getirmeyi hedeflediklerini açıkladı.",
-        "why_it_matters": "Kripto varlıkları analiz etmeme kuralı gereğince bu haber piyasa kapsamı dışında bırakılmıştır.",
-        "impact": "neutral",
-        "impact_score": 0,
-        "confidence": 100,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "other",
-        "market": "MACRO",
-        "action_note": "Kripto varlık olduğu için takip edilmeyecektir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Kripto varlık haberidir ve model kapsamı dışındadır.",
-        "recommendation_horizon": "kısa",
-        "recommendation_confidence": 0,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Forget Nvidia: SpaceX Has More to Lose From Anthropic’s Possible $17 Billion Chip Borrowing",
-      "description": "Key TakeawaysAnthropic (ANT) is reportedly in talks to borrow $17 billion to purchase chips from Nvidia (NVDA). SpaceX (SPCX) has more to lose because Anthropic rents computing capacity from the company for $1.",
-      "url": "https://www.tikr.com/blog/forget-nvidia-spacex-has-more-to-lose-from-anthropics-possible-17-billion-chip-borrowing",
-      "published_at": "2026-12-18T22:48:36+00:00",
-      "id": "b34b34fcf73bc7edfb67d6285dc4959f9cc8ebbd24c5b3f81b8096ffd8a50a72",
-      "analysis": {
-        "title": "Anthropic Çip Borçlanması ve SpaceX İlişkisi",
-        "summary": "Anthropic şirketinin çip alımı için 17 milyar dolar borçlanma görüşmeleri yaptığı bildirilirken, SpaceX'in Anthropic'ten bilişim kapasitesi kiralaması nedeniyle bu durumdan etkilenebileceği ifade ediliyor.",
-        "why_it_matters": "Anthropic'in olası finansman hamlesi ve çip alımları, tedarik zinciri ve iş ilişkisi bulunan taraflar açısından maliyet ve kapasite dinamiklerini etkileyebilir.",
-        "impact": "mixed",
-        "impact_score": 45,
-        "confidence": 70,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "NVDA"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Anthropic borçlanma sürecinin sonuçlanması ve çip tedarik anlaşmalarının detayları izlenmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber birden fazla şirketi ve sektörel ilişkiyi ele almakta olup, tek bir hisse için net bir alım-satım katalizörü barındırmamaktadır.",
-        "recommendation_horizon": "orta",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "This Iconic Dow Stock Just Slid Again After an 11% Sales Drop -- Pushing Its Yield Past 5%. Is Its Dividend Safe for 2027?",
-      "description": "Another rough quarter sent this legendary footwear brand sliding -- lifting its dividend yield above 5%. Here is what the latest numbers mean for its 2027 payout.",
-      "url": "https://www.fool.com/investing/2026/12/18/this-iconic-dow-stock-just-slid-again-after-an-11-sales-drop-pushing-its-yield-past-5-is-its-dividend-safe-for-2027",
-      "published_at": "2026-12-18T22:38:01+00:00",
-      "id": "f1a0eb7a91674fd0dfd36c409ad99c107b4c2057818c73594d3c381e63c93f3c",
-      "analysis": {
-        "title": "Dow Hissesinde %11 Satış Düşüşü ve Temettü Verimi",
-        "summary": "Tanınmış bir ayak giyim markasının satışlarında yaşanan %11'lik düşüş hisse fiyatını geriletirken, temettü veriminin %5'in üzerine çıkmasına neden oldu.",
-        "why_it_matters": "Satışlardaki gerileme şirketin nakit akışı ve 2027 temettü ödemelerinin sürdürülebilirliği açısından risk unsuru oluşturabilir.",
-        "impact": "negative",
-        "impact_score": 60,
-        "confidence": 80,
-        "timeframe": "medium_term",
-        "affected_assets": [],
-        "category": "earnings",
-        "market": "US",
-        "action_note": "Şirketin sonraki çeyrek satış verileri ve temettü dağıtım açıklamaları takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Satışlardaki düşüş temettü verimini cazip kalsa da operasyonel zayıflama belirsizlik yaratmaktadır.",
-        "recommendation_horizon": "orta",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Hedge Funds’ 5 Favorite Stocks Right Now",
-      "description": "Chris Hohn’s TCI Fund Management generated $18.9 billion in profits for investors in 2025, according to Institutional Investor, and The Wall Street Journal reported that made it the most profitable hedge-fund firm of the year. Hohn’s main fund rose 27.8%, and Hohn himself earned $4.9 billion, a new record for an individual on Institutional Investor‘s […]",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/hedge-funds-5-favorite-stocks-223739156.html",
-      "published_at": "2026-12-18T22:37:39+00:00",
-      "id": "374fbbf9ccfbcf812dee34691e235a9916a4d6cd2851393b03ccf9846ce0650b",
-      "analysis": {
-        "title": "Hedge Fonların Favori Hisseleri Raporu",
-        "summary": "TCI Fund Management'ın 2025 yılında elde ettiği yüksek karlar ve fon yöneticisi Chris Hohn'un rekor kazancı sektörel bazda haberleştirildi.",
-        "why_it_matters": "Birden fazla şirketi toplu olarak ele alan bir genel piyasa/hedge fon performans özeti olduğundan tekil bir şirkete somut bir operasyonel etki sağlamamaktadır.",
-        "impact": "neutral",
-        "impact_score": 20,
-        "confidence": 90,
-        "timeframe": "long_term",
-        "affected_assets": [],
-        "category": "market",
-        "market": "US",
-        "action_note": "Büyük fonların portföy değişikliklerine ilişkin resmi 13F dosyalamaları izlenebilir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber genel bir fon performans özeti niteliğindedir ve belirli bir hisse senedi için doğrudan alım veya satım sinyali içermez.",
-        "recommendation_horizon": "orta",
-        "recommendation_confidence": 60,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "What Visa (V) Got for Roughly $2.4 Billion",
-      "description": "We just published a list of the Hedge Funds’ 10 Favorite Stocks Right Now and Visa Inc. (NYSE:V) ranked 8th on this list. Chris Hohn’s TCI Fund Management generated $18.9 billion in profits for investors in 2025, according to Institutional Investor, and The Wall Street Journal reported that made it the most profitable hedge-fund firm […]",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/visa-v-got-roughly-2-223737107.html",
-      "published_at": "2026-12-18T22:37:37+00:00",
-      "id": "777b2b62de87248ba59b38aea03ce0d85281509504e6ba1c833a9fabb1f497b4",
-      "analysis": {
-        "title": "Visa Inc. Hedge Fonların Favori Listesinde Sekizinci Sırada",
-        "summary": "Visa Inc., hedge fonların favori hisselerini içeren listede 8. sırada yer alırken, TCI Fund Management'ın genel piyasa başarıları da haberde paylaşıldı.",
-        "why_it_matters": "Hedge fonların portföylerinde üst sıralarda yer alması, kurumsal yatırımcı ilgisinin ve hisse talebinin sürdürülebilirliği açısından önemlidir.",
-        "impact": "positive",
-        "impact_score": 40,
-        "confidence": 85,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "V"
-        ],
-        "category": "market",
-        "market": "US",
-        "action_note": "Kurumsal yatırımcıların çeyreklik pozisyon değişim raporları takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Şirketin fon portföylerindeki konumu olumlu olmakla birlikte, bu durum mevcut fiyatlara kısmen yansımış olabilecek genel bir sıralama bilgisidir.",
-        "recommendation_horizon": "orta",
-        "recommendation_confidence": 60,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
     {
       "source": "Yahoo Finance US Watchlist",
       "feed_category": "us",
@@ -4073,15 +3495,635 @@
           "analyst_count": null
         }
       }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Bank of America rethinks Anthropic stock ahead of 2027",
+      "description": "Bank of America sizes up Anthropic stock, and one prediction carries most of the weight",
+      "url": "https://www.thestreet.com/investing/stocks/bank-of-america-rethinks-anthropic-stock-ahead-of-2027",
+      "published_at": "2026-12-20T01:03:00+00:00",
+      "id": "43d5b71e7405ed98d0beb629b904af67965373cd336ed2de3f827c59182b45cb",
+      "analysis": {
+        "title": "Bank of America'nın 2027 Öncesi Anthropic Hisse Değerlendirmesi",
+        "summary": "Bank of America, 2027 yılına girilirken Anthropic hissesini yeniden ele alıyor ve rapordaki bir öngörü ağırlık kazanıyor.",
+        "why_it_matters": "Kaynak metinde Anthropic hissesi için somut bir finansal veri veya işlem kodu belirtilmediğinden, şirketin iş modeli veya finansalları ile doğrudan bağlantı kurulamamaktadır.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 50,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "analyst_report",
+        "market": "US",
+        "action_note": "Bank of America'nın yayınlayacağı olası detaylı raporlar takip edilebilir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Verilen bilgiler yatırım kararı almak için yetersizdir. Doğrulanabilir somut finansal veri bulunmamaktadır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 30,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Bank of America",
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Micron Trimmed Its First-Half Capex to $24 Billion From $25 Billion. Holding Back Supply Protects Its Pricing",
+      "description": "Key TakeawaysMicron now expects about $24 billion of capital spending in the first half of fiscal 2027, down from the roughly $25 billion it projected in September. Micron is holding back new supply while customer demand runs above it.",
+      "url": "https://www.tikr.com/blog/micron-trimmed-its-first-half-capex-to-24-billion-from-25-billion-holding-back-supply-protects-its-pricing",
+      "published_at": "2026-12-20T00:50:19+00:00",
+      "id": "b7b48237333e638bdf93ecd498b1c4786fb0dff9890ee07a981ce0103245bb5e",
+      "analysis": {
+        "title": "Micron İlk Yarı Sermaye Harcamasını Revize Etti",
+        "summary": "Micron, 2027 mali yılının ilk yarısındaki sermaye harcaması (capex) beklentisini 25 milyar dolardan yaklaşık 24 milyar dolara düşürdü.",
+        "why_it_matters": "Şirketin arzı kısıtlayarak müşteri talebinin üzerinde tutması ve arz dengesini koruması, ürün fiyatlama gücünü ve karlılığını doğrudan destekleyebilir.",
+        "impact": "positive",
+        "impact_score": 75,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "MU"
+        ],
+        "category": "guidance",
+        "market": "US",
+        "action_note": "Şirketin gelecek mali dönemdeki sermaye harcamaları ve fiyatlama eğilimleri izlenmelidir.",
+        "recommendation": "AL",
+        "recommendation_reason": "Sermaye harcamalarının aşağı çekilmesi ve arz disiplininin sağlanması, karlılık marjları açısından olumlu bir sinyal vermektedir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "MU",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-20T01:23:46.342645+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Down 81%, Is Archer Aviation Stock a Buy for 2027?",
+      "description": "The eVTOL specialist has seen a massive valuation drawdown and has a lot to prove in 2027.",
+      "url": "https://www.fool.com/investing/2026/12/19/down-81-is-archer-aviation-stock-a-buy-for-2027",
+      "published_at": "2026-12-20T00:39:02+00:00",
+      "id": "82bdaf817205086fa0ba70efe8e8bc8593cac1f894e833ef2ab290b7f73c0cfa",
+      "analysis": {
+        "title": "Archer Aviation Hisselerindeki Düşüş ve 2027 Beklentileri",
+        "summary": "eVTOL odaklı Archer Aviation, büyük bir değer kaybı yaşayarak 2027 yılı için yatırımcılar nezdinde kanıtlaması gereken çok şey olduğunu gösteriyor.",
+        "why_it_matters": "Şirket değerlemesindeki yüksek oranlı düşüş, büyüme odaklı teknoloji hisselerindeki risk algısını doğrudan yansıtmakta olup ticari operasyonların başarısına bağlıdır.",
+        "impact": "mixed",
+        "impact_score": 60,
+        "confidence": 70,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "ACHR"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Şirketin ticari uçuş testleri ve sermaye yeterliliği takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Hissedeki yüksek volatilite ve belirsizlikler nedeniyle mevcut durumda temkinli kalmak gerekmektedir.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Amazon loses NYC delivery fight, warns of potential $5 fee",
+      "description": "A landmark 41-8 vote could reshape Amazon’s delivery network, with potential consequences for shoppers beyond New York.",
+      "url": "https://www.thestreet.com/employment/amazon-loses-nyc-delivery-fight-warns-of-potential-5-fee",
+      "published_at": "2026-12-20T00:37:00+00:00",
+      "id": "28fbfd83068aa007b97043644b0d5177fdcb7c616f228ed57be2b1712f7e41a9",
+      "analysis": {
+        "title": "Amazon NYC Teslimat Oylamasını Kaybetti",
+        "summary": "New York City'de yapılan 41-8'lik oylama sonucunda Amazon teslimat ağı düzenlemesinde kaybetti ve olası 5 dolarlık bir ücret uyarısında bulundu.",
+        "why_it_matters": "Bu karar, şirketin lojistik maliyetlerini ve operasyonel modelini New York özelinde değiştirebileceği gibi diğer bölgeler için de emsal teşkil edebilir.",
+        "impact": "negative",
+        "impact_score": 65,
+        "confidence": 90,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "AMZN"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Düzenlemenin operasyonel maliyetlere yansıması ve olası hukuki süreçler izlenmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Yerel düzenlemelerin getirdiği maliyet baskısı kısa vadede karları törpüleyebilir ancak genel iş modelini tehdit etmek için erkendir.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "AMZN",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-20T01:23:46.342645+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "QQQ Is the Growth Fund Everyone Knows. Fidelity’s Blue Chip Growth ETF Has Averaged About 17.4% a Year Since 2020",
+      "description": "QQQ follows a rigid rulebook, and that rulebook leaves some of today's biggest growth names on the sidelines. One lesser-known Fidelity fund goes shopping where QQQ can't, but it charges more and carries risks worth knowing first.",
+      "url": "https://247wallst.com/investing/etf/2026/12/19/qqq-is-the-growth-fund-everyone-knows-fidelitys-blue-chip-growth-etf-has-averaged-about-17-4-a-year-since-2020",
+      "published_at": "2026-12-20T00:33:49+00:00",
+      "id": "c41900b7358dd86cb686443eeade069773c57074fb4a9cda5795962d77d75f0a",
+      "analysis": {
+        "title": "Fidelity Blue Chip Growth ETF ve QQQ Karşılaştırması",
+        "summary": "Fidelity'nin Blue Chip Growth ETF'si 2020'den bu yana yıllık ortalama %17.4 getiri sağlarken, QQQ'nun dışarıda bıraktığı bazı büyük büyüme hisselerine yatırım yapıyor.",
+        "why_it_matters": "Yazı genel bir ETF karşılaştırması içerdiğinden ve tek bir şirketin finansal yapısına doğrudan somut bir etki etmediğinden, şirket bazlı bir bağlantı kurulmamıştır.",
+        "impact": "neutral",
+        "impact_score": 20,
+        "confidence": 80,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "US",
+        "action_note": "İlgili ETF'lerin performans verileri dönemsel olarak incelenebilir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Genel piyasa ve fon karşılaştırması niteliğinde olup doğrudan tek bir hisse senedi önerisi barındırmamaktadır.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu fon için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Tech’s perfect storm isn’t over: Why Yorkville is still betting on AI",
+      "description": "Investing.com -- Yorkville Ives & Co. remains bullish on technology stocks heading into 2027, arguing that markets are pricing in an overly pessimistic outlook for artificial intelligence demand.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/tech-perfect-storm-isn-t-002500736.html",
+      "published_at": "2026-12-20T00:25:00+00:00",
+      "id": "6bfa49b8428349a11dbeee77e99e3990cc7eca8ae5e8c7b19bfade8ce19612bb",
+      "analysis": {
+        "title": "Yorkville: Yapay Zeka Talebinde Piyasa Beklentileri Fazla Pesimist",
+        "summary": "Yorkville Ives & Co., pazarların yapay zeka talebi konusunda aşırı kötümser bir görünümü fiyatladığını savunarak 2027'ye girerken teknoloji hisselerinde yükseliş beklentisini koruyor.",
+        "why_it_matters": "Genel teknoloji sektörü ve yapay zeka yatırımlarının geleceği açısından piyasa algısını yansıtmakta; ancak belirli bir şirkete özel somut bir finansal olay içermemektedir.",
+        "impact": "positive",
+        "impact_score": 45,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Yapay zeka odaklı teknoloji hisselerinin piyasa genelindeki fiyatlama eğilimlerini izlemek.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Yapay zeka talebine yönelik genel piyasa görüşü olumlu olmakla birlikte, tek bir şirkete bağlı somut ve doğrulanabilir bir bilanço veya ürün gelişimi bulunmamaktadır.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 60,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": "Yorkville Ives & Co.",
+          "action": null,
+          "rating": "bullish",
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": "2027",
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Gold More Than Tripled Since January 2016. $10,000 in Franco-Nevada, a Gold Company That Never Digs a Mine, Grew to About $60,000",
+      "description": "Charlie Munger said a $1,000 oil royalty paid him $100,000 a year. Gold has royalty companies too: $10,000 in Franco-Nevada in January 2016 grew to about $60,322 through Dec. 15, 2026, as gold more than tripled.",
+      "url": "https://247wallst.com/personal-finance/2026/12/19/gold-more-than-tripled-since-january-2016-10000-in-franco-nevada-a-gold-company-that-never-digs-a-mine-grew-to-about-60000",
+      "published_at": "2026-12-20T00:13:00+00:00",
+      "id": "198f9669721165f7af2ea4277d83ebffec571025ec9925b224c50ec15563ea5f",
+      "analysis": {
+        "title": "Franco-Nevada'nın Altın Ralli Sürecindeki Performansı",
+        "summary": "Altın fiyatlarının Ocak 2016'dan bu yana üç katından fazla artmasıyla birlikte, maden işletmeyen telif şirketi Franco-Nevada'ya yapılan 10.000 dolarlık yatırım yaklaşık 60.322 dolara ulaştı.",
+        "why_it_matters": "Şirketin madencilik riski taşımayan telif iş modeli sayesinde altın fiyatlarındaki artıştan doğrudan faydalandığını göstermektedir.",
+        "impact": "positive",
+        "impact_score": 55,
+        "confidence": 90,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "FNV"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Altın fiyatlarının seyri ve şirketin telif gelirlerinin 10-K raporlarındaki gelişimi takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Tarihsel getiri verileri güçlü bir iş modeline işaret etse de, mevcut piyasa fiyatlaması üzerinden anlık yeni bir katalizör sunmamaktadır.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Why Is Micron Technology (MU) Spending $25 Billion On U.S. HBM Packaging?",
+      "description": "Micron Technology (NasdaqGS:MU) announced plans for a US$25b advanced packaging facility for high bandwidth memory in Marcy, New York. The project is described as Micron's first U.S. advanced packaging site and one of the largest such U.S. efforts in two decades. Micron also outlined a US$600m partnership with Wolfspeed focused on materials and capabilities tied to New York semiconductor operations. This Micron advanced packaging and Wolfspeed partnership move links into wider trends and...",
+      "url": "https://finance.yahoo.com/technology/articles/why-micron-technology-mu-spending-001112451.html",
+      "published_at": "2026-12-20T00:11:12+00:00",
+      "id": "22401055012dd69a85496b01c20492748d16a02e55de626e90e7392d11449921",
+      "analysis": {
+        "title": "Micron'dan New York'ta 25 Milyar Dolarlık İleri Paketleme Tesisi Yatırımı",
+        "summary": "Micron Technology, Marcy, New York'ta yüksek bant genişlikli bellek (HBM) için 25 milyar dolarlık gelişmiş paketleme tesisi kuracağını ve Wolfspeed ile 600 milyon dolarlık ortaklık yapacağını duyurdu.",
+        "why_it_matters": "Yüksek bant genişlikli bellek (HBM) üretim kapasitesini artırarak şirketin yapay zeka donanım pazarındaki tedarik zinciri rolünü doğrudan güçlendirmektedir.",
+        "impact": "positive",
+        "impact_score": 85,
+        "confidence": 95,
+        "timeframe": "long_term",
+        "affected_assets": [
+          "MU",
+          "WOLF"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Tesis yatırımlarının inşaat süreçleri ve finansal tablolara sermaye harcaması (CapEx) etkisi takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Devlet destekli ve yapay zeka çip talebine doğrudan yanıt veren milyarlarca dolarlık bu yatırım, uzun vadeli gelir büyümesini destekleyecektir.",
+        "recommendation_horizon": "uzun vade",
+        "recommendation_confidence": 85,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": "USD",
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Fluence Energy (FLNC) Rockets 31% Higher In Just 5 Days. Here’s What Happened",
+      "description": "Fluence Energy Inc. (NASDAQ:FLNC) is one of the 10 Stocks With Monster Gains of 29-70% in Just Five Days. Fluence Energy climbed by 31 percent week-on-week, mimicking the rally in the broader market, as renewed optimism for the artificial intelligence sector spilled over to its stock. The rally can be primarily attributed to the warming […]",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/fluence-energy-flnc-rockets-31-000938190.html",
+      "published_at": "2026-12-20T00:09:38+00:00",
+      "id": "aef321f002022452c13dcb73e8cfd84604a3a5dcf6347f74b2a650c9de3b00ec",
+      "analysis": {
+        "title": "Fluence Energy Hisseleri Yapay Zeka İyimserliğiyle 5 Günde Yükseldi",
+        "summary": "Fluence Energy hisseleri, yapay zeka sektörüne yönelik artan iyimserliğin piyasa geneline yayılmasıyla birlikte 5 gün içinde %31 oranında artış kaydetti.",
+        "why_it_matters": "Şirketin piyasa değeri ve hisse fiyatı, genel teknoloji ve yapay zeka rallisinden doğrudan etkilenmektedir.",
+        "impact": "positive",
+        "impact_score": 70,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "FLNC"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Hissedeki kısa vadeli teknik aşırı alım seviyeleri ve hacim değişimleri izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Hissedeki yükseliş şirkete özgü yeni bir finansal rapordan ziyade genel sektör havasından kaynaklandığı için temkinli duruş korunmalıdır.",
+        "recommendation_horizon": "kısa vade",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Micron Says One Humanoid Could Need Over 100GB of DRAM. Robot Fleets Would Compete With AI Servers for Its Wafers",
+      "description": "Key TakeawaysMicron CEO Sanjay Mehrotra said on the company’s Dec. 17 earnings call that high-end humanoid robots need more than 100GB of DRAM and multiple terabytes of storage.",
+      "url": "https://www.tikr.com/blog/micron-says-one-humanoid-could-need-over-100gb-of-dram-robot-fleets-would-compete-with-ai-servers-for-its-wafers",
+      "published_at": "2026-12-20T00:06:22+00:00",
+      "id": "002f11196d3d8a15f3db010c7743e0451f01eff13ddddba5ba8dddebc45b87c3",
+      "analysis": {
+        "title": "Micron CEO'su: İnsansı Robotlar Yüksek DRAM Talebi Yaratacak",
+        "summary": "Micron CEO'su Sanjay Mehrotra, kazanç çağrısında üst segment insansı robotların 100GB'ın üzerinde DRAM ve terabaytlarca depolamaya ihtiyaç duyacağını belirtti.",
+        "why_it_matters": "Robotik sektörünün gelecekte yapay zeka sunucularıyla birlikte bellek yongası (DRAM) arzı için önemli bir talep kalemi olacağını göstermektedir.",
+        "impact": "positive",
+        "impact_score": 75,
+        "confidence": 90,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "MU"
+        ],
+        "category": "guidance",
+        "market": "US",
+        "action_note": "Robotik pazarındaki büyüme oranlarının bellek siparişlerine yansıması takip edilmeli.",
+        "recommendation": "AL",
+        "recommendation_reason": "Yapay zeka sunucularına ek olarak robotik pazarının da yeni bir DRAM talep yaratıcısı olması şirketin pazar payı ve gelir potansiyelini artıracaktır.",
+        "recommendation_horizon": "orta vade",
+        "recommendation_confidence": 80,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        },
+        "analyst_profile": {
+          "symbol": "MU",
+          "market": "US",
+          "providers": [],
+          "reports": [],
+          "status": "unavailable",
+          "fetched_at": "2026-12-20T01:23:46.342645+00:00"
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Cerebras (CBRS) Gets a Massive Double-Digit Gain. This Development Bolstered Sentiment",
+      "description": "Cerebras Systems Inc. (NASDAQ:CBRS) is one of the 10 Stocks With Monster Gains of 29-70% in Just Five Days. Cerebras Systems saw its share price climb 35.3 percent week-on-week, after a strong earnings performance from Oracle Corp., which spilled over to its stock. In an updated report, Oracle Corp.—one of Cerebras Systems Inc.’s (NASDAQ:CBRS) largest […]",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/cerebras-cbrs-gets-massive-double-000524596.html",
+      "published_at": "2026-12-20T00:05:24+00:00",
+      "id": "ab9f1ad6c14bf6f3567f1e9b24b5a5a1e264f059081a0f7f90e328c1d9849dd2",
+      "analysis": {
+        "title": "Cerebras Systems Hisseleri Oracle Bilanço Etkisiyle Yükseldi",
+        "summary": "Cerebras Systems (CBRS) hisseleri, en büyük müşterilerinden biri olan Oracle'ın açıkladığı güçlü finansal sonuçların ardından haftalık bazda %35,3 değer kazandı.",
+        "why_it_matters": "Oracle'ın yapay zeka ve bulut altyapısı yatırımlarının gücü, donanım tedarikçisi konumundaki Cerebras'ın gelir beklentilerini doğrudan desteklemektedir.",
+        "impact": "positive",
+        "impact_score": 70,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "CBRS",
+          "ORCL"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Oracle ile yürütülen iş birliklerinin hacmi ve Cerebras'ın çip sevkiyat ivmesi takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Büyük müşterisi Oracle kaynaklı pozitif hava hisseyi kısa vadede desteklese de sert yükseliş sonrası kar satışları görülebilir. Şirketin bağımsız operasyonel kârlılığı ve teslimat performansı netleşene kadar temkinli kalınmalıdır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Intel Stock Has Rallied About 15% in 3 Days. Here's Where I Stand on It Now.",
+      "description": "The chipmaker's last 15% jump was gone in less than two weeks.",
+      "url": "https://www.fool.com/investing/2026/12/19/intel-stock-has-rallied-about-15-in-3-days-here-s-where-i-stand-on-it-now",
+      "published_at": "2026-12-20T00:01:01+00:00",
+      "id": "a5162d33420280fb20722d0ba98dc373338adfe4264285bd62704f6a50c23d59",
+      "analysis": {
+        "title": "Intel 3 Günde %15 Yükseldi, Volatilite Dikkat Çekiyor",
+        "summary": "Intel hisseleri son üç işlem gününde yaklaşık %15 ralli yaptı. Ancak analizler, benzer sert yükselişlerin geçmişte iki haftadan kısa sürede geri verildiğini vurgulayarak temkinli yaklaşıyor.",
+        "why_it_matters": "Intel'in yeniden yapılanma ve dökümhane (foundry) stratejisindeki belirsizlikler sürerken, temel gelişmelere dayanmayan teknik ralliler kırılgan kalabilmektedir.",
+        "impact": "neutral",
+        "impact_score": 50,
+        "confidence": 80,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "INTC"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Hissedeki yükselişin kalıcı olup olmayacağı ve dökümhane yatırımlarına dair yeni haber akışı izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Kısa vadeli teknik sıçrama olumlu olsa da şirketin tarihsel fiyat oynaklığı ve önceki rallileri hızla geri vermesi risk oluşturmaktadır. Temel göstergelerde kalıcı toparlanma görülmeden agresif pozisyon açılmamalıdır.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Semiconductor Stocks Are Historically Cheap. Here Are the Top 5 to Buy for 2027, According to Select Wall Street Analysts.",
+      "description": "The sell-off has created some great opportunities for investors.",
+      "url": "https://www.fool.com/investing/2026/12/19/semiconductor-stocks-are-historically-cheap-here-are-the-top-5-to-buy-for-2027-according-to-select-wall-street-analysts",
+      "published_at": "2026-12-19T23:50:01+00:00",
+      "id": "7d6e95302b79bc729e9f811fa47546d590b4aeab4d0551ad5cab5bb750d5e8ea",
+      "analysis": {
+        "title": "Yarı İletken Hisselerinde Değerleme Fırsatları",
+        "summary": "Sektörel satış baskısının ardından yarı iletken hisselerinin tarihsel olarak ucuz seviyelere gerilediği ve Wall Street analistlerine göre 2027 için alım fırsatları oluştuğu belirtiliyor.",
+        "why_it_matters": "Çip sektöründeki genel çarpan daralması, uzun vadeli döngüsel toparlanma öncesi cazip giriş seviyeleri sunabilir; ancak metinde şirket bazlı somut detay verilmemiştir.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 60,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Sektör genelindeki talep göstergeleri ve çip üreticilerinin değerleme çarpanları takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Genel piyasa değerlendirmesi içerdiğinden ve belirli bir hisseye dair somut veri sunulmadığından sektörel pozisyonlar korunmalıdır. Somut şirket bilançoları ve spesifik analist notları görülene kadar genel eğilim izlenmelidir.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Wolfspeed (WOLF) Just Delivered a Jaw-Dropping 70% Gain",
+      "description": "Wolfspeed Inc. (NYSE:WOLF) is one of the 10 Stocks With Monster Gains of 29-70% in Just Five Days. Wolfspeed soared by 70.5 percent in just the past five trading days of the week, primarily driven by news that it was tapped by Micron Technology Inc. for its $25 billion expansion plan in New York. In […]",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wolfspeed-wolf-just-delivered-jaw-234545957.html",
+      "published_at": "2026-12-19T23:45:45+00:00",
+      "id": "3bc56ba5459b3e030116b4d045651559438febb1f18dfc14e5d1f0618996873f",
+      "analysis": {
+        "title": "Wolfspeed, Micron'un 25 Milyar Dolarlık Yatırımı Kapsamında %70 Yükseldi",
+        "summary": "Wolfspeed (WOLF), Micron Technology'nin New York'taki 25 milyar dolarlık genişleme planında yer alacağına dair haberlerin etkisiyle son beş işlem gününde %70,5 değer kazandı.",
+        "why_it_matters": "Micron gibi bir yarı iletken devinin büyük ölçekli yatırımına dahil olmak, likidite ve operasyonel baskı yaşayan Wolfspeed için önemli bir gelir ve büyüme çıpası sağlamaktadır.",
+        "impact": "positive",
+        "impact_score": 85,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "WOLF",
+          "MU"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Micron ile yapılacak nihai sözleşme detayları, tedarik hacmi ve yatırım takvimi resmi duyurular üzerinden takip edilmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Micron ortaklığı şirket için çok kritik bir ticari kazanım olsa da 5 günde gerçekleşen %70'lik ralli aşırı alım bölgesine işaret etmektedir. Hissede realizasyon riskine karşı pozisyon artırmadan önce konsolidasyon beklenmelidir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "IREN Is Down 80% From Its June High. What Will It Take to Get Back to $70?",
+      "description": "Key TakeawaysIREN is down 80% from its June high, a steeper fall than CoreWeave’s and Applied Digital’s as fears about funding AI data centers hit the whole group. IREN also had problems of its own: its $4 billion-plus run-rate target slipped to January, it could owe the debt on three Microsoft phases if Microsoft walks away before accepting them, and $6 billion of its fiscal 2027 spending had no funding lined up at Sept.",
+      "url": "https://www.tikr.com/blog/iren-is-down-80-from-its-june-high-what-will-it-take-to-get-back-to-70",
+      "published_at": "2026-12-19T23:36:18+00:00",
+      "id": "70d0cf3aff3714f0347ada79d46ae2092c35ac51ae9901d3012c9557702ed942",
+      "analysis": {
+        "title": "IREN Zirveden %80 Düştü: Finansman ve Microsoft Sözleşme Riskleri",
+        "summary": "IREN hisseleri, yapay zeka veri merkezi finansman endişeleriyle Haziran zirvesinden %80 geriledi. Şirketin 4 milyar dolarlık gelir hedefini Ocak ayına ertelemesi, 2027 mali yılındaki 6 milyar dolarlık harcama için fon bulunamaması ve Microsoft fazlarına ilişkin borç yükümlülüğü riskleri baskıyı artırıyor.",
+        "why_it_matters": "Büyük ölçekli sermaye harcamalarının (capex) fonlanamaması ve Microsoft ile olan taahhütlerde olası fesih durumunda borcun şirkete kalabilecek olması, IREN'in bilanço sağlığı ve nakit akışı üzerinde ciddi risk oluşturmaktadır.",
+        "impact": "negative",
+        "impact_score": 85,
+        "confidence": 90,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "IREN",
+          "MSFT"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Ocak ayına ertelenen gelir hedefinin tutturulup tutturulmadığı ve 2027 harcamaları için açıklanacak olası finansman/borçlanma anlaşmaları izlenmeli.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirketin 6 milyar dolarlık yatırımı için henüz finansman bulamamış olması ve Microsoft projelerindeki potansiyel borç yükümlülükleri ciddi bir likidite riski barındırmaktadır. Zirveden %80 düşüşe rağmen temel finansal belirsizlikler çözülene kadar toparlanma sınırlı kalabilir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": true,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-19T22:34:25.506985+00:00",
+  "updated_at": "2026-12-20T01:23:47.658151+00:00",
   "last_run": {
-    "fetched": 77,
-    "new": 68,
+    "fetched": 76,
+    "new": 65,
     "analyzed": 15,
-    "alerts_sent": 1,
+    "alerts_sent": 5,
     "analyst_reports_sent": 0,
     "feed_errors": [],
     "analysis_errors": [],
@@ -4150,7 +4192,7 @@
         {
           "source": "US Analyst Estimate Revisions",
           "category": "analyst_us",
-          "fetched": 91,
+          "fetched": 93,
           "status": "ok"
         },
         {
@@ -4192,12 +4234,12 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 22,
-          "selected": 22
+          "fresh": 23,
+          "selected": 23
         },
         "us": {
-          "fresh": 33,
-          "selected": 33
+          "fresh": 31,
+          "selected": 31
         },
         "analyst_bist": {
           "fresh": 1,
@@ -4216,12 +4258,12 @@
           "selected": 2
         }
       },
-      "duplicate_headlines_removed": 7
+      "duplicate_headlines_removed": 9
     },
     "analyst_profile_stats": {
-      "symbols_checked": 1,
-      "profiles_found": 1,
-      "provider_records": 1,
+      "symbols_checked": 2,
+      "profiles_found": 0,
+      "provider_records": 0,
       "midas_reports": 0
     }
   },
@@ -4589,9 +4631,24 @@
     "Turkcell announces CNY 1.6bn 10-year benchmark China Development Bank loan at 3.20%",
     "Apple Is in the Magnificent Seven and Michael Hartnett's \"Cloud 9.\" Which One Is It Really?",
     "Satya Nadella Sold Half His Microsoft Stock for $285 Million in 2021, Weeks Before Washington’s 7% Capital Gains Tax. A 66-Year-Old With 2,500 Shares Can Sell Half and Owe the State $0",
-    "Bill Ackman Owns 30 Million Uber Shares. Jim Cramer Says Avoid the Stock as Waymo and Tesla Robotaxis Close In"
+    "Bill Ackman Owns 30 Million Uber Shares. Jim Cramer Says Avoid the Stock as Waymo and Tesla Robotaxis Close In",
+    "Bank of America rethinks Anthropic stock ahead of 2027",
+    "Micron Trimmed Its First-Half Capex to $24 Billion From $25 Billion. Holding Back Supply Protects Its Pricing",
+    "Down 81%, Is Archer Aviation Stock a Buy for 2027?",
+    "Amazon loses NYC delivery fight, warns of potential $5 fee",
+    "QQQ Is the Growth Fund Everyone Knows. Fidelity’s Blue Chip Growth ETF Has Averaged About 17.4% a Year Since 2020",
+    "Tech’s perfect storm isn’t over: Why Yorkville is still betting on AI",
+    "Gold More Than Tripled Since January 2016. $10,000 in Franco-Nevada, a Gold Company That Never Digs a Mine, Grew to About $60,000",
+    "Why Is Micron Technology (MU) Spending $25 Billion On U.S. HBM Packaging?",
+    "Fluence Energy (FLNC) Rockets 31% Higher In Just 5 Days. Here’s What Happened",
+    "Micron Says One Humanoid Could Need Over 100GB of DRAM. Robot Fleets Would Compete With AI Servers for Its Wafers",
+    "Cerebras (CBRS) Gets a Massive Double-Digit Gain. This Development Bolstered Sentiment",
+    "Intel Stock Has Rallied About 15% in 3 Days. Here's Where I Stand on It Now.",
+    "Semiconductor Stocks Are Historically Cheap. Here Are the Top 5 to Buy for 2027, According to Select Wall Street Analysts.",
+    "Wolfspeed (WOLF) Just Delivered a Jaw-Dropping 70% Gain",
+    "IREN Is Down 80% From Its June High. What Will It Take to Get Back to $70?"
   ],
-  "run_count": 30,
+  "run_count": 31,
   "analyst_profiles": {
     "ANT": {
       "symbol": "ANT",
@@ -4671,7 +4728,7 @@
       "providers": [],
       "reports": [],
       "status": "unavailable",
-      "fetched_at": "2026-12-19T19:18:38.437382+00:00"
+      "fetched_at": "2026-12-20T01:23:46.342645+00:00"
     },
     "NOW": {
       "symbol": "NOW",
@@ -4727,7 +4784,7 @@
       "providers": [],
       "reports": [],
       "status": "unavailable",
-      "fetched_at": "2026-12-17T23:28:16.547567+00:00"
+      "fetched_at": "2026-12-20T01:23:46.342645+00:00"
     },
     "NFLX": {
       "symbol": "NFLX",
