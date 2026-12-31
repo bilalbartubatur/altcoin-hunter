@@ -1118,635 +1118,24 @@
     "03ca560acc04c8da9f2b9caa1913c9218d3f9002f7d9d3bdc8c2eb68a172c890",
     "01a8ea5561948458db15701e7594b95b33afd7dc85ee1529bc193217d9b956d8",
     "1b253a18575fd8e4f7072282a21e2a9d8632f912df8ef16d21f875ef2c8ff0d8",
-    "6cfcd369e404fdfb951b7910e1edc23678403e2e965050eb1b6dc434b6ece10d"
+    "6cfcd369e404fdfb951b7910e1edc23678403e2e965050eb1b6dc434b6ece10d",
+    "2934a8c1d2b8e7b4b5895ee1ed2189802f226aec3fbae3e500672605a7b56532",
+    "eca351cc92c900980ee9b661568c7bf919eda092ed4aa0b84f16488397ecf35d",
+    "4973b21f8bb963602ccfb5edc86de7e403d73264d4321c09cb627b11cfc62fbf",
+    "55b0349e4c3556011facb035f4f9e9e036b438eaeff752d37143a76667fae876",
+    "55158b78c561a30f346e88e3815f2ef66c7ca1e31b8c86af38f969124ae6bac1",
+    "c13f5db6b3ecb38fbba694881ac00f41602002e2e13d87d41274bd1e5ec75126",
+    "6937275bd2e93ee7202a3e68067c9fb1c1814a69e7997eaa76d81ecc3489b121",
+    "072b9d25266e4bf996ba0661ad29b2537850cfc40af401154d252ba0a8ca158d",
+    "7ae77daf96532dbfb5388e4f77ef1eccb5eeddcd70314f51b1d23b7f43a9ee40",
+    "202681e3e180b4a888f4de29453573aae0162ed83f51e5d9861274ec60e2bc42",
+    "4414637651c85f826c05958bd848d2ff73b406f131afab7b4d529b6e56265c21",
+    "26af4835f2ad24354d4fb10d914f74e1123c9869cbfefddfd8d2df7a8ae2e565",
+    "61ac894fc73c6193b2073cbce4e7f1e840488d7910edec4edbc1ded6e8ff9a50",
+    "877f25f1f028b912eff7a85047273c5e9a175d542e6a42aa0e6288d0d53086d5",
+    "d500947b10c940e4dad77f5b07ed0d147986458586b32a8da3b3b1cd2e9165e6"
   ],
   "recent_analysis": [
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Company-Specific Catalysts Drive Chevron Corp. (CVX) Outperformance",
-      "description": "Dean Capital Management, an investment management company, released its Q3 2026 investor letter for “Equity Income Strategy”. The letter can be downloaded here. The DCM Equity Income composite returned -0.90% in Q3 2026, underperforming the Russell 1000 Value Index, which gained 2.61%. The underperformance was driven by sector allocation rather than stock selection, primarily influenced […]",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/company-specific-catalysts-drive-chevron-161847616.html",
-      "published_at": "2026-12-30T16:18:47+00:00",
-      "id": "2c0b7b6bf5caa83c520046728780d9dec30227e257a656320b89b7a68537ee9d",
-      "analysis": {
-        "title": "Dean Capital Management Chevron (CVX) Değerlendirmesi",
-        "summary": "Dean Capital Management, 2026 3. çeyrek yatırımcı mektubunda Chevron'un şirket özelindeki katalizörlerin hisse performansına etkisine değindi.",
-        "why_it_matters": "Yatırım yönetimi şirketinin portföy stratejisi kapsamında Chevron'un operasyonel veya sektörel bazlı performans faktörlerini analiz etmesi, kurumsal yatırımcı bakış açısını yansıtması açısından önemlidir.",
-        "impact": "neutral",
-        "impact_score": 20,
-        "confidence": 90,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "CVX"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Kurumsal yatırımcıların Chevron'a yönelik uzun vadeli stratejik beklentilerini takip et.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber, bir yatırım şirketinin geçmiş dönem performans değerlendirmesini içermektedir ve doğrudan bir alım/satım sinyali taşımamaktadır. Şirketin temel iş modelinde somut bir değişim rapor edilmemiştir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "New Research by Coinbase Exec Adds $1B to Estimated Satoshi Bitcoin Stash",
-      "description": "Bitcoin’s (CRYPTO: $BTC) pseudonymous creator, Satoshi Nakamoto, may hold more Bitcoin than previously estima...",
-      "url": "https://www.cryptoprowl.com/releases/new-research-by-coinbase-exec-adds-1b-to-estimated-satoshi-bitcoin-stash-8573",
-      "published_at": "2026-12-30T16:18:00+00:00",
-      "id": "efcebee24f93adeb4146565aee1334a021e5295f483e40dfb53f3d8b7b4b130c",
-      "analysis": {
-        "title": "Kripto Varlık Haberleri",
-        "summary": "Haber, Bitcoin ve Satoshi Nakamoto'nun varlıklarına ilişkin spekülatif bir araştırma içeriği barındırmaktadır.",
-        "why_it_matters": "Kripto varlıklar analiz kapsamımız dışındadır.",
-        "impact": "unclear",
-        "impact_score": 0,
-        "confidence": 100,
-        "timeframe": "immediate",
-        "affected_assets": [],
-        "category": "other",
-        "market": "MACRO",
-        "action_note": "None",
-        "recommendation": "TUT",
-        "recommendation_reason": "Kripto varlıklar analiz edilmemektedir.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 100,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Snap Is “the Biggest Asymmetric Upside in Media and Tech,” per Scott Galloway. Spinning Off Its Hardware Is the Catalyst",
-      "description": "Key TakeawaysOn Pivot, Scott Galloway called Snap the biggest asymmetric upside in media and tech, saying separating its hardware could take the stock from about $5 to $30. Meta Platforms (META:NASDAQ) can pay for its glasses losses out of a huge ad business.",
-      "url": "https://www.tikr.com/blog/snap-stock-hardware-spinoff-scott-galloway",
-      "published_at": "2026-12-30T16:12:21+00:00",
-      "id": "5dfa1eb912f2c054640a4d13484e29b8fe5bffc627aaca32fd58d2dde0ea10ae",
-      "analysis": {
-        "title": "Snap (SNAP) Donanım Birimi Ayrıştırma Spekülasyonu",
-        "summary": "Analist Scott Galloway, Snap'in donanım birimini ayırmasının hisse değeri üzerinde önemli bir yukarı yönlü potansiyel yaratabileceğini öne sürdü.",
-        "why_it_matters": "Donanım biriminin ayrılması, şirketin ana gelir kalemi olan reklam işine odaklanmasını sağlayarak karlılık marjlarını ve piyasa değerlemesini doğrudan etkileyebilir.",
-        "impact": "positive",
-        "impact_score": 60,
-        "confidence": 50,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "SNAP"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Şirket yönetiminden donanım birimi stratejisine dair resmi bir açıklama gelip gelmediğini izle.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber, bir analistin stratejik önerisi niteliğindedir ve resmi bir şirket kararı değildir. Uygulanabilirliği belirsizdir.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "FRN Variable Rate Fix",
-      "description": "LONDON, December 30, 2026-- Re:Bank of America Corporation - BAC EMTN",
-      "url": "https://finance.yahoo.com/markets/options/articles/frn-variable-rate-fix-161200679.html",
-      "published_at": "2026-12-30T16:12:00+00:00",
-      "id": "1c25420002b334e4be196ee4b9f87e6087da2610721ccf655158be73abc86712",
-      "analysis": {
-        "title": "Bank of America (BAC) EMTN Değişken Faizli Tahvil Düzenlemesi",
-        "summary": "Bank of America'nın değişken faizli tahvil (FRN) ihracına ilişkin teknik bir faiz sabitleme işlemi gerçekleştirildi.",
-        "why_it_matters": "Bu işlem, bankanın borçlanma maliyetleri ve bilanço yönetimiyle ilgili rutin bir finansal operasyondur, hisse fiyatı üzerinde doğrudan bir katalizör etkisi beklenmez.",
-        "impact": "neutral",
-        "impact_score": 5,
-        "confidence": 100,
-        "timeframe": "immediate",
-        "affected_assets": [
-          "BAC"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Ek bir finansal operasyon duyurusu olup olmadığını takip et.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber, rutin bir finansal operasyon olup hisse üzerinde somut bir değerleme etkisi yaratmamaktadır.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 90,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Can Growing Demand for AI Computing Capacity Drive Oracle’s (ORCL) Long-Term Growth?",
-      "description": "Nightview Capital, an investment management company, released its Q3 2026 investor letter for the Nightview Fund. The letter can be downloaded here. The firm compared the current artificial intelligence boom to Britain’s railway speculation in the 1840s, highlighting how correctly identifying transformative technologies does not necessarily translate into successful investments, particularly when valuations become excessive. […]",
-      "url": "https://finance.yahoo.com/technology/ai/articles/growing-demand-ai-computing-capacity-161039221.html",
-      "published_at": "2026-12-30T16:10:39+00:00",
-      "id": "506f3392be1955c19fdd58307b1fe755833c917eaecab74951b8ae188ddab3fd",
-      "analysis": {
-        "title": "Oracle (ORCL) Yapay Zeka Büyüme Beklentileri",
-        "summary": "Nightview Capital, Oracle'ın yapay zeka bilişim kapasitesine olan talebin uzun vadeli büyüme üzerindeki etkisini, tarihsel teknoloji balonları ile kıyaslayarak değerlendirdi.",
-        "why_it_matters": "Yapay zeka altyapısına yönelik talebin Oracle'ın bulut bilişim gelirlerine etkisi, şirketin uzun vadeli değerlemesi için kritik bir büyüme faktörüdür.",
-        "impact": "neutral",
-        "impact_score": 30,
-        "confidence": 70,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "ORCL"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Oracle'ın gelecek çeyrek finansal sonuçlarında bulut ve yapay zeka gelir büyümesini takip et.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Haber, bir yatırım fonunun sektörel değerlendirmesini içermektedir. Şirket özelinde somut bir finansal gelişme veya yeni bir sözleşme bilgisi yoktur.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "ORCL",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-30T16:30:51.701653+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Chip stocks face further 10% to 15% downside as BofA warns of slowing AI spending",
-      "description": "The Philadelphia Semiconductor Index (SOX) is expected to fall a further 10% to 15%, to between 8,000 and 8,500, with a potential trough in the first quarter of 2027, according to the Bank of America (BofA). The index tracks the performance of major US-listed companies involved in the...",
-      "url": "https://www.proactiveinvestors.com/companies/news/1104149/chip-stocks-face-further-10-to-15-downside-as-bofa-warns-of-slowing-ai-spending-1104149.html",
-      "published_at": "2026-12-30T16:10:00+00:00",
-      "id": "a7076086cac279c813fa32a2d9fe8e45a9d66f29ababdf578260491266fc7fe2",
-      "analysis": {
-        "title": "BofA'dan Çip Sektörü İçin Düşüş Uyarısı",
-        "summary": "Bank of America (BofA), yapay zeka harcamalarındaki yavaşlama nedeniyle Philadelphia Yarı İletken Endeksi'nin (SOX) %10 ila %15 oranında daha değer kaybedebileceğini öngörüyor.",
-        "why_it_matters": "Yarı iletken sektörü, yapay zeka altyapı yatırımlarının ana taşıyıcısıdır; bu harcamalardaki bir yavaşlama, sektördeki şirketlerin gelir büyüme beklentilerini doğrudan baskılayabilir.",
-        "impact": "negative",
-        "impact_score": 75,
-        "confidence": 85,
-        "timeframe": "medium_term",
-        "affected_assets": [],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Yarı iletken şirketlerinin gelecek çeyrek bilançolarındaki yapay zeka odaklı sermaye harcaması (CAPEX) verileri izlenmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Sektörel bazda makro bir yavaşlama sinyali verilmiş olup, bireysel şirketlerin nakit akışları üzerindeki etki henüz netleşmemiştir. Veri yetersizliği nedeniyle temkinli duruş korunmalıdır.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse grubu için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Why the Global X Cybersecurity ETF Jumped Nearly 6% Today",
-      "description": "Every stock in this cybersecurity ETF is rising today. A grim wave of data breaches explains why.",
-      "url": "https://www.fool.com/investing/2026/12/30/why-the-global-x-cybersecurity-etf-jumped-nearly-6-today",
-      "published_at": "2026-12-30T16:09:17+00:00",
-      "id": "b0597833a6e95312c1b95824ec77b391f9d4591c70f5555ecab650fc4d52261a",
-      "analysis": {
-        "title": "Siber Güvenlik ETF'inde Artış",
-        "summary": "Global X Cybersecurity ETF, artan veri ihlalleri haberlerinin sektöre olan talebi tetiklemesiyle %6'ya yakın değer kazandı.",
-        "why_it_matters": "Siber saldırıların artması, şirketlerin ve kurumların güvenlik yazılımlarına ayırdığı bütçeleri artırmasını zorunlu kılarak sektör gelirlerini desteklemektedir.",
-        "impact": "positive",
-        "impact_score": 60,
-        "confidence": 90,
-        "timeframe": "short_term",
-        "affected_assets": [],
-        "category": "sector",
-        "market": "US",
-        "action_note": "Sektördeki büyük ölçekli siber güvenlik şirketlerinin yeni sözleşme haberleri takip edilmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Sektörel bir yükseliş trendi gözlemlenmekle birlikte, tek bir ETF hareketi üzerinden tüm şirketler için alım kararı verilemez. Sektör genelindeki değerlemeler gözden geçirilmelidir.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 60,
-        "analyst_summary": "Bu hisse grubu için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Grab Holdings (GRAB): Significant Insider Buys and $900M Capital Return Plan Support Bullish Thesis",
-      "description": "Alpha Wealth Funds, LLC, an investment management company, released its Q3 2026 investor letter for the “Insiders Fund”. A copy of the letter can be downloaded here. The Fund lost 3.99% in September, declining 1.39% for the third quarter and 0.65% YTD, compared to the S&P 500’s returns of -0.40%, 2.03%, and 12.75%, respectively. Performance […]",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/grab-holdings-grab-significant-insider-160700710.html",
-      "published_at": "2026-12-30T16:07:00+00:00",
-      "id": "92d7c565c2152268aa261518ce26138b5d34c682a5dc3d44025781eb4a6404aa",
-      "analysis": {
-        "title": "Grab Holdings İçin İçeriden Alımlar ve Sermaye İadesi",
-        "summary": "Grab Holdings (GRAB), içeriden öğrenenlerin hisse alımları ve 900 milyon dolarlık sermaye iadesi planı ile yatırımcı ilgisini çekiyor.",
-        "why_it_matters": "İçeriden alımlar yönetimin şirketin geleceğine olan güvenini, sermaye iadesi ise şirketin nakit yaratma kapasitesini ve hissedar dostu politikasını gösterir.",
-        "impact": "positive",
-        "impact_score": 70,
-        "confidence": 95,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "GRAB"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Sermaye iadesi planının uygulama takvimi ve şirketin nakit akış tablosu izlenmeli.",
-        "recommendation": "AL",
-        "recommendation_reason": "Yönetimin hisse alımı yapması ve sermaye iadesi taahhüdü, şirketin finansal sağlığına dair güçlü bir sinyaldir. Bu durum hisse üzerinde olumlu bir beklenti yaratmaktadır.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 75,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "GRAB",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-30T16:30:51.701653+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Why Is SoFi Technologies (SOFI) Bringing Tokenized Dollars To Institutions?",
-      "description": "SoFi Technologies (NasdaqGS: SOFI) has partnered with crypto exchange EDX Markets to broaden access to its digital dollar products. The arrangement brings SoFi's U.S. dollar stablecoin, SOFID, onto EDX Markets for use by institutional trading and settlement clients. EDX Markets will also list SoFi's interest-bearing tokenized deposit product, SOFIE, for collateral and treasury management use cases. The SoFi and EDX Markets rollout of SOFID and SOFIE is a key development to weigh against the...",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/why-sofi-technologies-sofi-bringing-160622734.html",
-      "published_at": "2026-12-30T16:06:22+00:00",
-      "id": "e0a0619257b805c1c7e4e85af732ec2e94234d9d38d2f70495339fe5ab3fabf7",
-      "analysis": {
-        "title": "SoFi Technologies'den Kurumsal Tokenizasyon Hamlesi",
-        "summary": "SoFi Technologies, stablecoin ürünü SOFID ve tokenize mevduat ürünü SOFIE'yi kurumsal ticaret ve yerleşim işlemleri için EDX Markets platformuna entegre ediyor.",
-        "why_it_matters": "Bu ortaklık, SoFi'nin finansal ürünlerini kurumsal düzeyde ölçeklendirmesine ve dijital varlık ekosistemindeki gelir çeşitliliğini artırmasına olanak tanır.",
-        "impact": "positive",
-        "impact_score": 65,
-        "confidence": 90,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "SOFI"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Yeni ürünlerin kurumsal benimsenme oranları ve işlem hacimlerine etkisi izlenmeli.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Stratejik bir ortaklık olsa da, bu ürünlerin şirketin toplam gelirlerine olan katkısı henüz başlangıç aşamasındadır. Finansal sonuçlara yansıması beklenmelidir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "SOFI",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-30T16:30:51.701653+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "What Oracle Doubters Saw Before The Drop",
-      "description": "If you had backed Oracle for its AI cloud story a year ago, the experience has been rough. For Oracle shareholders, the loss over the past year was 40.8%, including dividends. That drop sits in stark contrast to the late 2025 bullish thesis that leaned on a 3 year horizon, 29.9% revenue growth assumptions, rising margins and a 41.7x future P/E. Which of those specific expectations did reality fail to match, and which still look intact? On Simply Wall St, a Narrative is an investor's thesis...",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-doubters-saw-drop-160544264.html",
-      "published_at": "2026-12-30T16:05:44+00:00",
-      "id": "e5fa675ca6939e15bed800884211a31d1312a21f99f9d35c7e535e9a9d3b87e8",
-      "analysis": {
-        "title": "Oracle'da Beklentilerin Altında Kalan Performans",
-        "summary": "Oracle, yapay zeka bulut hikayesiyle desteklenen yüksek büyüme beklentilerini karşılayamayarak son bir yılda %40,8 değer kaybetti.",
-        "why_it_matters": "Şirketin yüksek F/K çarpanı ile fiyatlanan büyüme beklentilerinin gerçekleşmemesi, piyasanın değerleme modelini aşağı yönlü revize etmesine neden olmuştur.",
-        "impact": "negative",
-        "impact_score": 80,
-        "confidence": 95,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "ORCL"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Şirketin gelecek çeyreklerdeki bulut geliri büyüme oranları ve marj gelişimi takip edilmeli.",
-        "recommendation": "SAT",
-        "recommendation_reason": "Büyüme beklentilerinin gerçekleşmemesi ve yüksek değerleme çarpanları, hisse üzerinde baskı oluşturmaya devam etmektedir. Temel göstergeler düzelene kadar temkinli olunmalıdır.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 80,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": true,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        },
-        "analyst_profile": {
-          "symbol": "ORCL",
-          "market": "US",
-          "providers": [],
-          "reports": [],
-          "status": "unavailable",
-          "fetched_at": "2026-12-30T16:30:51.701653+00:00"
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "ExxonMobil Holdings (XOM) Approves Final Investment Decision For Papua LNG",
-      "description": "ExxonMobil Holdings (NYSE:XOM) has approved a final investment decision for the Papua LNG project in Papua New Guinea. The multibillion dollar liquefied natural gas development is one of the largest planned energy projects in the country. The project is expected to support jobs, contracts for local suppliers, and future revenue streams for Papua New Guinea. The Papua LNG final investment decision sits against a wider set of themes our research has uncovered. Our analysis turns up 1 major...",
-      "url": "https://finance.yahoo.com/energy/articles/exxonmobil-holdings-xom-approves-final-160537386.html",
-      "published_at": "2026-12-30T16:05:37+00:00",
-      "id": "5e2a39f5f61d19e6ecbe9e1a60d8363118fb60cd9d4fa9748aa4f84b12461f20",
-      "analysis": {
-        "title": "ExxonMobil, Papua LNG Projesi İçin Nihai Yatırım Kararını Onayladı",
-        "summary": "ExxonMobil, Papua Yeni Gine'deki büyük ölçekli Papua LNG projesi için nihai yatırım kararını (FID) resmen onayladı.",
-        "why_it_matters": "Bu proje, şirketin uzun vadeli enerji üretim kapasitesini ve gelir akışlarını destekleyecek stratejik bir yatırım niteliğindedir.",
-        "impact": "positive",
-        "impact_score": 65,
-        "confidence": 100,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "XOM"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Projenin inşaat aşamasındaki ilerleme raporları ve operasyonel takvim izlenmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Proje onayı uzun vadeli büyüme için olumlu olsa da, yatırımın geri dönüş süresi ve enerji fiyatlarındaki dalgalanmalar hisse üzerinde dengeli bir etki yaratmaktadır.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 75,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "What Is Constellation Energy (CEG) Doing With AI In Its Nuclear Fleet?",
-      "description": "Constellation Energy (NasdaqGS:CEG) has launched Project Atlas to integrate artificial intelligence across its nuclear operations. The Project Atlas rollout is aimed at streamlining maintenance planning and automating complex workflows within Constellation Energy's nuclear fleet. Constellation is also using tools such as the Nuclear Industry Virtual Assistant and Microsoft partnerships to apply AI to broader power generation decisions. Project Atlas and related AI programs at Constellation...",
-      "url": "https://finance.yahoo.com/technology/ai/articles/constellation-energy-ceg-doing-ai-160536462.html",
-      "published_at": "2026-12-30T16:05:36+00:00",
-      "id": "97efceac6448e8753b8b563a91ccf2e221225d7830e5cc785814106905469288",
-      "analysis": {
-        "title": "Constellation Energy, Nükleer Operasyonlarında Yapay Zeka Kullanımını Artırıyor",
-        "summary": "Constellation Energy, nükleer tesislerindeki bakım süreçlerini ve iş akışlarını otomatize etmek amacıyla 'Project Atlas' adlı yapay zeka girişimini başlattı.",
-        "why_it_matters": "Operasyonel verimliliğin artırılması ve bakım maliyetlerinin optimize edilmesi, şirketin nükleer enerji filosunun karlılığı üzerinde doğrudan etkilidir.",
-        "impact": "positive",
-        "impact_score": 55,
-        "confidence": 100,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "CEG"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Yapay zeka entegrasyonunun operasyonel maliyetlere yansıması takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Teknolojik yatırımlar verimliliği artırsa da, şirketin genel finansal performansı enerji piyasası dinamiklerine bağlı kalmaya devam etmektedir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 70,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Texas Instruments (TXN) Stock Looks Overvalued On Future Cash Flow",
-      "description": "Texas Instruments has delivered a powerful run over the past few years, and the stock now trades near the upper end of its recent range, which puts the focus squarely on what investors are paying for its cash flows. With the share price at this level, the key issue is how that market value lines up with what the business can reasonably generate in cash over time. Over the past 3 years, Texas Instruments has returned 87.2%, which puts a lot of weight on whether the underlying cash generation...",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/texas-instruments-txn-stock-looks-160531972.html",
-      "published_at": "2026-12-30T16:05:31+00:00",
-      "id": "61c89d3649e7ba4a01be61744af54ebb83cc37a840e32ad980bb6cfecd58d839",
-      "analysis": {
-        "title": "Texas Instruments Hisseleri Nakit Akışı Değerlemesi Nedeniyle Baskı Altında",
-        "summary": "Texas Instruments hisselerinin mevcut piyasa değerinin, şirketin gelecekteki nakit akışı üretme kapasitesine kıyasla yüksek olduğu değerlendiriliyor.",
-        "why_it_matters": "Hisse fiyatının nakit akışlarıyla uyumsuzluğu, yatırımcıların değerleme çarpanlarını yeniden gözden geçirmesine ve hisse üzerinde satış baskısına yol açabilir.",
-        "impact": "negative",
-        "impact_score": 40,
-        "confidence": 80,
-        "timeframe": "short_term",
-        "affected_assets": [
-          "TXN"
-        ],
-        "category": "market",
-        "market": "US",
-        "action_note": "Şirketin gelecek çeyrek nakit akışı verileri ve değerleme çarpanları izlenmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Güçlü bir geçmiş performansa sahip olmasına rağmen, mevcut değerleme seviyeleri sınırlı bir yukarı yönlü potansiyel sunmaktadır.",
-        "recommendation_horizon": "kısa vade",
-        "recommendation_confidence": 65,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Arm Is Up 56% in 2026 but Slipped This Week. Our Model Sees 42% More Upside",
-      "description": "Arm has surged this year, yet a rough week has shaken some holders. A quantitative model now weighs in with a fresh price target and a confidence rating that might change how you view the chip designer's next move.",
-      "url": "https://247wallst.com/investing/2026/12/30/arm-is-up-56-in-2026-but-slipped-this-week-our-model-sees-42-more-upside",
-      "published_at": "2026-12-30T16:03:04+00:00",
-      "id": "0b18ce5e627d6271af788eb027ab3ba6177786db8e5c98c3f50493b8f6d64309",
-      "analysis": {
-        "title": "Arm Holdings İçin Model Bazlı Tahminler",
-        "summary": "Arm Holdings hisselerindeki son dönem düşüşüne rağmen, kantitatif bir model hisse için %42'lik bir yükseliş potansiyeli öngörüyor.",
-        "why_it_matters": "Model bazlı tahminler, piyasa oynaklığına rağmen hissenin temel büyüme hikayesine olan güveni yansıtmaktadır.",
-        "impact": "positive",
-        "impact_score": 50,
-        "confidence": 60,
-        "timeframe": "medium_term",
-        "affected_assets": [
-          "ARM"
-        ],
-        "category": "other",
-        "market": "US",
-        "action_note": "Hisse fiyatının teknik destek seviyeleri ve modelin dayandığı varsayımlar takip edilmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Model tahminleri iyimser olsa da, piyasa oynaklığı ve çip sektöründeki genel belirsizlikler temkinli olmayı gerektirir.",
-        "recommendation_horizon": "orta vade",
-        "recommendation_confidence": 50,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
-    {
-      "source": "Yahoo Finance US Watchlist",
-      "feed_category": "us",
-      "title": "Prediction: Here's Where Nvidia Stock Will Be at the End of 2028 If Its Best AI Chips Stay Off-Limits to China",
-      "description": "The chipmaker's pricing power could have a much bigger impact on the stock than the new export restrictions.",
-      "url": "https://www.fool.com/investing/2026/12/30/prediction-here-s-where-nvidia-stock-will-be-at-the-end-of-2028-if-its-best-ai-chips-stay-off-limits-to-china",
-      "published_at": "2026-12-30T16:03:02+00:00",
-      "id": "0c26751fe88f5d3e0644f27678996d216ae98ae94adbca5af2c30b489dda250f",
-      "analysis": {
-        "title": "Nvidia'nın Çin Kısıtlamaları Altındaki Gelecek Projeksiyonu",
-        "summary": "Nvidia'nın en gelişmiş yapay zeka çiplerinin Çin pazarında kısıtlanmasının, şirketin fiyatlandırma gücü üzerindeki etkisi analiz ediliyor.",
-        "why_it_matters": "Şirketin fiyatlandırma gücü, ihracat kısıtlamalarının yarattığı potansiyel gelir kaybını dengeleme kapasitesine sahip olup olmadığı açısından kritiktir.",
-        "impact": "unclear",
-        "impact_score": 30,
-        "confidence": 70,
-        "timeframe": "long_term",
-        "affected_assets": [
-          "NVDA"
-        ],
-        "category": "company",
-        "market": "US",
-        "action_note": "Çin pazarındaki satış hacmi ve şirketin alternatif pazarlardaki büyüme verileri izlenmelidir.",
-        "recommendation": "TUT",
-        "recommendation_reason": "Yapay zeka çiplerine olan yüksek talep şirketi desteklese de, jeopolitik kısıtlamalar uzun vadeli belirsizlik yaratmaktadır.",
-        "recommendation_horizon": "uzun vade",
-        "recommendation_confidence": 60,
-        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
-        "alert": false,
-        "analyst_data": {
-          "firm": null,
-          "action": null,
-          "rating": null,
-          "target_price": null,
-          "previous_target_price": null,
-          "currency": null,
-          "horizon": null,
-          "analyst_count": null
-        }
-      }
-    },
     {
       "source": "Yahoo Finance US Watchlist",
       "feed_category": "us",
@@ -3574,15 +2963,610 @@
           "analyst_count": null
         }
       }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Watch Telsa’s Optimus Gen 3 robots face off in a soccer match",
+      "description": "Tesla (TSLA) released a new video showing Optimus Gen 3 humanoid robots matched up against each other in a soccer match that the company said was fully autonomous.",
+      "url": "https://finance.yahoo.com/video/watch-telsas-optimus-gen-3-robots-face-off-in-a-soccer-match-175813517.html",
+      "published_at": "2026-12-31T17:58:13+00:00",
+      "id": "202681e3e180b4a888f4de29453573aae0162ed83f51e5d9861274ec60e2bc42",
+      "analysis": {
+        "title": "Tesla Optimus Gen 3 Otonom Futbol Maçı Videosunu Yayınladı",
+        "summary": "Tesla, Optimus Gen 3 insansı robotlarının tamamen otonom şekilde futbol maçı yaptığı yeni bir tanıtım videosu paylaştı. Şirket maçın herhangi bir insan müdahalesi olmadan gerçekleştiğini ifade etti.",
+        "why_it_matters": "Tesla'nın otonom robot teknolojisinde kaydettiği donanım ve yazılım ilerlemesini göstererek şirketin uzun vadeli yapay zeka ve robotik vizyonunu desteklemektedir.",
+        "impact": "positive",
+        "impact_score": 45,
+        "confidence": 90,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "TSLA"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Optimus robotlarının ticari üretim takvimi ve otonom yazılım güncellemelerine ilişkin şirket açıklamaları takip edilebilir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Robotik teknolojilerdeki ilerleme uzun vadeli potansiyeli desteklese de kısa vadeli finansal sonuçlara doğrudan katkısı henüz sınırlıdır. Mevcut değerleme seviyeleri göz önüne alındığında otonom ticari ürünleşme süreçlerinin takibi önem arz etmektedir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Hedge Funds Bought AMD’s Dip While Retail Fled—Why 2027 Forces a Re-Rating",
+      "description": "Big funds held tight while everyday investors headed for the exits, and AMD's data center boom is reshaping the entire business. One steep valuation question, and a handful of catalysts, will decide whether 2027 rewards the patient.",
+      "url": "https://247wallst.com/investing/2026/12/31/hedge-funds-bought-amds-dip-while-retail-fled-why-2027-forces-a-re-rating",
+      "published_at": "2026-12-31T17:45:46+00:00",
+      "id": "61ac894fc73c6193b2073cbce4e7f1e840488d7910edec4edbc1ded6e8ff9a50",
+      "analysis": {
+        "title": "Hedge Fonlar AMD Hisselerindeki Düşüşü Fırsat Bildi",
+        "summary": "Bireysel yatırımcılar çıkış yaparken serbest fonlar AMD hisselerindeki gerilemede alım pozisyonlarını korudu. Şirketin veri merkezi segmentindeki büyümenin iş modelini yeniden şekillendirdiği belirtiliyor.",
+        "why_it_matters": "Kurumsal fonların AMD'nin veri merkezi çiplerindeki büyüme potansiyeline olan güveni, hisse üzerinde orta-uzun vadeli yeniden değerleme (re-rating) beklentilerini güçlendirmektedir.",
+        "impact": "positive",
+        "impact_score": 55,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "AMD"
+        ],
+        "category": "market",
+        "market": "US",
+        "action_note": "Gelecek çeyrek veri merkezi gelir artış oranları ve kurumsal fon pozisyon değişimleri takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Kurumsal alımların varlığı düşüş riskini sınırlasa da değerleme oranlarının yüksekliği dikkat çekmektedir. Veri merkezi segmentindeki büyümenin sürdürülebilirliği netleşene kadar temkinli duruş korunmalıdır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Datadog vs. Synopsys: Which Tech Stock Is a Better Buy for 2027?",
+      "description": "Datadog grew revenue about 33% in the 12 months ended Sept. 30, while Synopsys generated about $3 billion in free cash flow in its latest fiscal year.",
+      "url": "https://www.fool.com/coverage/better-buy/2026/12/31/datadog-vs-synopsys-which-tech-stock-is-a-better-buy-for-2027",
+      "published_at": "2026-12-31T17:45:00+00:00",
+      "id": "4973b21f8bb963602ccfb5edc86de7e403d73264d4321c09cb627b11cfc62fbf",
+      "analysis": {
+        "title": "Datadog ve Synopsys Finansallarıyla Karşılaştırıldı",
+        "summary": "Yayınlanan analizde Datadog'un 30 Eylül'de sona eren 12 aylık dönemde gelirlerini %33 büyüttüğü, Synopsys'in ise son mali yılında yaklaşık 3 milyar dolar serbest nakit akışı ürettiği vurgulandı.",
+        "why_it_matters": "Hızlı gelir büyümesi sunan yazılım şirketi (Datadog) ile güçlü serbest nakit akışı üreten çip tasarım yazılımı devi (Synopsys) arasındaki finansal performans farkını ortaya koymaktadır.",
+        "impact": "neutral",
+        "impact_score": 35,
+        "confidence": 85,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "DDOG",
+          "SNPS"
+        ],
+        "category": "sector",
+        "market": "US",
+        "action_note": "Her iki şirketin bir sonraki çeyreklik gelir büyümesi ve nakit akış tahminleri karşılaştırılabilir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "İki şirket farklı finansal profiller sunmakta olup genel bir sektör karşılaştırması niteliğindedir. Şirket bazlı yeni bir hisse tetikleyicisi bulunmadığından mevcut pozisyonların korunması uygundur.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Microsoft’s AI Chief Is “Deeply Shaken by What We’re Seeing.” That Adds Regulatory Risk to Microsoft’s AI Spending",
+      "description": "Key TakeawaysMicrosoft AI CEO Mustafa Suleyman said he is deeply shaken by what he’s seeing in AI and called it the greatest challenge humanity has ever faced. His warning comes weeks before top AI CEOs testify to Congress on Feb.",
+      "url": "https://www.tikr.com/blog/microsofts-ai-chief-is-deeply-shaken-by-what-were-seeing-that-adds-regulatory-risk-to-microsofts-ai-spending",
+      "published_at": "2026-12-31T17:42:43+00:00",
+      "id": "55158b78c561a30f346e88e3815f2ef66c7ca1e31b8c86af38f969124ae6bac1",
+      "analysis": {
+        "title": "Microsoft Yöneticisinden YZ Uyarısı ve Düzenleme Riski",
+        "summary": "Microsoft Yapay Zeka CEO'su Mustafa Suleyman, yapay zeka alanındaki gelişmelerden endişe duyduğunu açıklayarak bunun insanlığın en büyük sınavı olduğunu belirtti. Açıklama, teknoloji CEO'larının ABD Kongresi'nde vereceği ifade öncesine denk geldi.",
+        "why_it_matters": "Üst düzey bir şirket yöneticisinin yasal düzenleme risklerine dikkat çekmesi, Microsoft'un yapay zeka altyapı harcamaları ve gelecekteki ürün onay süreçleri üzerinde hukuki baskı yaratabilir.",
+        "impact": "negative",
+        "impact_score": 50,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "MSFT"
+        ],
+        "category": "regulation",
+        "market": "US",
+        "action_note": "Şubat ayında gerçekleşecek ABD Kongresi yapay zeka oturumu ve olası yasal düzenleme taslakları takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Yasal denetim risklerinin artması yapay zeka yatırımlarının ticari getiri takvimini geciktirebilir. Şirketin güçlü pazar konumuna rağmen düzenleyici belirsizlikler nedeniyle nötr kalmak faydalıdır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "The Fund Liquidated Microsoft Corporation (MSFT) Following Concerns Over Aggressive Data Center Capex Accounting",
+      "description": "Mayar Capital, an investment management firm, released its Q3 2026 investor letter for the “Mayar Responsible Global Equity Fund.” The letter can be downloaded here. The Fund’s Class A shares returned 2.46% in the quarter, outperforming the MSCI World Index, which gained 1.88%. Year-to-date, the Fund declined 4.04%, compared to the benchmark’s 11.75% gain. Since […]",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/fund-liquidated-following-concerns-over-174138961.html",
+      "published_at": "2026-12-31T17:41:38+00:00",
+      "id": "d500947b10c940e4dad77f5b07ed0d147986458586b32a8da3b3b1cd2e9165e6",
+      "analysis": {
+        "title": "Mayar Capital Muhasebe Endişeleriyle Microsoft Hisselerini Sattı",
+        "summary": "Mayar Capital, yayımladığı yatırımcı mektubunda agresif veri merkezi yatırım harcamaları (Capex) muhasebesine ilişkin endişeler nedeniyle portföyündeki tüm Microsoft (MSFT) hisselerini sattığını bildirdi.",
+        "why_it_matters": "Bağımsız bir fonun şirket muhasebe yöntemlerine ve yüksek sermaye harcamalarına dikkat çekerek pozisyon kapatması, kurumsal yatırımcılar nezdinde algıyı olumsuz etkileyebilir.",
+        "impact": "negative",
+        "impact_score": 60,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "MSFT"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Şirketin sonraki bilanço döneminde yatırım harcamaları muhasebeleştirmesi ve serbest nakit akışı kalemleri incelenmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Bir fonun muhasebe kaygılarıyla pozisyon kapatması hisse üzerinde kısa vadeli baskı yaratabilir. Şirketin genel bilanço sağlamlığı göz önüne alındığında satış kararı için daha fazla bağımsız veri beklenmelidir.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Hold Hims & Hers Near $12: 30% Sales Growth Sounds Cheap After a 69% Crash, Until You See the One Margin Trap Wrecking the Stock",
+      "description": "Revenue keeps surging and the shares sit near a 52-week low, yet analysts keep slashing their numbers. One shrinking figure explains the gap, and the next two earnings reports will show whether it has finally stopped falling.",
+      "url": "https://247wallst.com/investing/2026/12/31/hold-hims-hers-near-12-30-sales-growth-sounds-cheap-after-a-69-crash-until-you-see-the-one-margin-trap-wrecking-the-stock",
+      "published_at": "2026-12-31T17:39:46+00:00",
+      "id": "877f25f1f028b912eff7a85047273c5e9a175d542e6a42aa0e6288d0d53086d5",
+      "analysis": {
+        "title": "Hims & Hers Hisselerinde Marj Baskısı Satış Büyümesini Gölgeliyor",
+        "summary": "Hims & Hers %30 oranında güçlü satış büyümesi sunmasına ve hisse 52 haftanın en düşük seviyelerine yakın işlem görmesine rağmen kar marjlarındaki düşüş nedeniyle analistler tahminlerini aşağı yönlü revize ediyor. Şirketin marj kaybını durdurup durduramadığı önümüzdeki iki bilanço döneminde netleşecek.",
+        "why_it_matters": "Gelir artışına rağmen daralan kar marjı hisse üzerindeki satış baskısının temel nedeni durumundadır. Kar marjındaki toparlanma emareleri hissedeki değerleme ıskontosunun kapanması için belirleyici olacaktır.",
+        "impact": "negative",
+        "impact_score": 65,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "HIMS"
+        ],
+        "category": "earnings",
+        "market": "US",
+        "action_note": "Gelecek iki çeyreğe ait bilanço açıklamalarında brüt ve faaliyet kar marjı seyrinin takip edilmesi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Şirketin satış büyümesi güçlü kalsa da marj erimesi ve analistlerin kar beklentilerini düşürmesi hisse üzerinde risk oluşturmaktadır. Marjlarda net bir toparlanma görülene kadar temkinli duruş korunmalıdır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Kaynakta analistlerin genel olarak kar tahminlerini düşürdüğü belirtilmiş, ancak belirli bir aracı kurum ismi veya hedef fiyat verisi sunulmamıştır. Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Stock Market Midday, Dec. 31: Markets Slide as Headwinds Mount, Copper Stocks Gain",
+      "description": "Stocks are sliding midday, weighed down by rate-hike bets and rising crude amid concerns that tensions in Iran may re-escalate, today, Dec. 31, 2026.",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-midday-dec-31-markets-slide-as-headwinds-mount-copper-stocks-gain",
+      "published_at": "2026-12-31T17:39:25+00:00",
+      "id": "c13f5db6b3ecb38fbba694881ac00f41602002e2e13d87d41274bd1e5ec75126",
+      "analysis": {
+        "title": "ABD Piyasaları Yılın Son Gününde Faiz ve Jeopolitik Risklerle Geriledi",
+        "summary": "ABD hisse senedi piyasaları, faiz artışı beklentileri ve Ortadoğu'daki gerilimin petrol fiyatlarını tırmandırmasıyla günü düşüşle sürdürürken bakır hisseleri pozitif ayrıştı.",
+        "why_it_matters": "Yükselen petrol fiyatları ve faiz artırımı kaygıları genel piyasa çarpanları üzerinde baskı oluştururken, bakır üreticileri emtia fiyatlarındaki hareketlilikle öne çıkmaktadır.",
+        "impact": "negative",
+        "impact_score": 60,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [],
+        "category": "market",
+        "market": "US",
+        "action_note": "Fed faiz beklentileri ve jeopolitik gelişmelerin emtia ile genel endeksler üzerindeki etkisinin izlenmesi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Makroekonomik belirsizlikler ve petrol fiyatlarındaki artış kısa vadeli borsa performansını kısıtlamaktadır. Genel piyasa iştahı netleşene kadar mevcut pozisyonların korunması uygundur.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Ford Cut Its Recalls In 2026 And Still Had More Than Any Other Automaker",
+      "description": "Data from NHTSA show Ford filed 101 recalls in 2026, compared to 53 by Stellantis and 29 by General Motors.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/ford-cut-its-recalls-in-2026-and-still-had-more-than-any-other-automaker/cN3bg8QRagj",
+      "published_at": "2026-12-31T17:34:47+00:00",
+      "id": "2934a8c1d2b8e7b4b5895ee1ed2189802f226aec3fbae3e500672605a7b56532",
+      "analysis": {
+        "title": "Ford 2026'da Geri Çağırma Sayısını Düşürse de Liderliğini Korumakta",
+        "summary": "NHTSA verilerine göre Ford, 2026 yılında araç geri çağırma sayısını düşürmesine rağmen 101 geri çağırma ile Stellantis (53) ve General Motors'un (29) önünde yer alarak en çok geri çağırılan araç markası oldu.",
+        "why_it_matters": "Araç geri çağırmalarının yüksek seviyede seyretmesi Ford için doğrudan garanti maliyeti yaratmakta ve operasyonel kar marjlarını olumsuz etkilemektedir.",
+        "impact": "negative",
+        "impact_score": 50,
+        "confidence": 90,
+        "timeframe": "short_term",
+        "affected_assets": [
+          "F",
+          "STLA",
+          "GM"
+        ],
+        "category": "company",
+        "market": "US",
+        "action_note": "Ford'un önümüzdeki dönem garanti ve kalite kontrol maliyetlerinin bilançodaki etkisinin takip edilmesi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Geri çağırma sayısındaki yıllık düşüş olumlu bir adım olsa da rakiplere kıyasla yüksek kalmaya devam etmesi ek maliyet riski oluşturmaktadır. Şirketin kalite odaklı aksiyonlarının mali tablolara yansıması beklenmelidir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Google News US Analyst Actions",
+      "feed_category": "analyst_us",
+      "title": "Pinnacle West Capital To Rally Around 16%? Here Are Top Analyst Forecasts For Thursday - Benzinga",
+      "description": "Pinnacle West Capital To Rally Around 16%? Here Are Top Analyst Forecasts For Thursday &nbsp;&nbsp; Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOT3M2cFRUZDlTMTkxZG1qYy1HWEdLX05iQXpwcnRXa1VKRXBmX25WLW45aUFySDZEemhXQllRUGRQV3FmNkFJc2hZR3pBWlNHb1I5TC1jTUZENVVPNFl0U3VOa01fRDFiZWQ1cFBhQ3FrVGxNSk83UWJ3bzdWdF9UTWtVdVduOEtBYmlCamdOMXFCMDNfakpGa01mWTZGR2Q3dktzYTNSdk9lZ0JJRS1pNlpfS0RCZTBZOGRvdWtGdFhSb3c1SGhUdFQxZGRqbWFtbkNyQ1hvSFdHbXB1Wkt3TXVQcFhxTHVULURUSFVfR3o",
+      "published_at": "2026-12-31T17:34:14+00:00",
+      "id": "072b9d25266e4bf996ba0661ad29b2537850cfc40af401154d252ba0a8ca158d",
+      "full_text_fetched": false,
+      "analysis": {
+        "title": "Analistler Pinnacle West Capital için %16 Yükseliş Potansiyeline İşaret Ediyor",
+        "summary": "Benzinga haberine göre analist tahminleri Pinnacle West Capital hisselerinde yaklaşık %16 oranında bir yukarı yönlü potansiyel öngörüyor.",
+        "why_it_matters": "Analist konsensüsünün olumlu bir prim potansiyeline işaret etmesi hisse senedine yönelik yatırımcı ilgisini artırabilir.",
+        "impact": "positive",
+        "impact_score": 55,
+        "confidence": 70,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "PNW"
+        ],
+        "category": "analyst_report",
+        "market": "US",
+        "action_note": "Pinnacle West Capital için yayınlanacak resmi aracı kurum hedef fiyat revizyonlarının takip edilmesi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Beklenen %16 yükseliş potansiyeli olumlu bir sinyal olsa da metinde spesifik bir aracı kurum veya detaylı rapor detayı bulunmamaktadır. Somut hedef fiyat değişiklikleri teyit edilene kadar beklemede kalınmalıdır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Haberde genel analist tahminlerinin %16 yükseliş öngördüğü ifade edilmiş ancak spesifik bir aracı kurum adı veya hedef fiyat rakamı paylaşılmamıştır. Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "The Fed Now Lists an AI Spending Pullback as a Risk to the Economy, and Nvidia Stock Is Down 27%",
+      "description": "The Fed's latest minutes quietly put a new worry on the downside list, and it points straight at the biggest customers in the AI trade. Nvidia's results still look strong, so what exactly is the market pricing in?",
+      "url": "https://247wallst.com/investing/2026/12/31/the-fed-now-lists-an-ai-spending-pullback-as-a-risk-to-the-economy-and-nvidia-stock-is-down-27",
+      "published_at": "2026-12-31T17:32:07+00:00",
+      "id": "4414637651c85f826c05958bd848d2ff73b406f131afab7b4d529b6e56265c21",
+      "analysis": {
+        "title": "Fed Tutanağındaki Yapay Zeka Riski Uyarısı Nvidia'yı Fiyatlıyor",
+        "summary": "Fed'in son tutanaklarında yapay zeka harcamalarındaki olası yavaşlama ekonomik risk faktörü olarak listelendi; güçlü finansal sonuçlara rağmen Nvidia hisseleri zirvesinden %27 gerilemiş durumda.",
+        "why_it_matters": "Büyük teknoloji şirketlerinin yapay zeka harcamalarını kısma riski, Nvidia'nın çip satışları ve yüksek büyüme oranları üzerinde doğrudan tehdit oluşturmaktadır.",
+        "impact": "negative",
+        "impact_score": 75,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "NVDA"
+        ],
+        "category": "macro",
+        "market": "US",
+        "action_note": "Büyük bulut sağlayıcılarının (hyperscalers) çeyreklik yapay zeka sermaye harcamaları (CapEx) açıklamalarının takip edilmesi.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Nvidia'nın mevcut finansalları son derece güçlü olsa da Fed'in yapay zeka harcamalarına dikkat çekmesi piyasadaki değerleme baskısını artırmıştır. Müşteri harcama bütçeleri netleşene kadar pozisyonu korumak mantıklıdır.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 75,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Not Nvidia. Not Alphabet. This Stock Is My Top Holding for the AI Era",
+      "description": "This stock hasn’t disappointed long-term shareholders, and it isn’t about to start.",
+      "url": "https://www.fool.com/investing/2026/12/31/not-nvidia-not-alphabet-this-stock-is-my-top-holding-for-the-ai-era",
+      "published_at": "2026-12-31T17:30:02+00:00",
+      "id": "26af4835f2ad24354d4fb10d914f74e1123c9869cbfefddfd8d2df7a8ae2e565",
+      "analysis": {
+        "title": "Yapay Zeka Çağında Öne Çıkarılan Hisse Değerlendirmesi",
+        "summary": "Yapay zeka odaklı yatırım stratejisinde Nvidia ve Alphabet dışındaki bir hisse senedinin uzun vadeli performansı ele alınmaktadır. Makalede söz konusu hissenin ismi ve detaylı finansal verileri açıklanmamıştır.",
+        "why_it_matters": "Metinde odaklanılan hisse senedinin adı veya simgesi açıkça belirtilmediği için somut bir finansal değerlendirme yapmak mümkün değildir.",
+        "impact": "unclear",
+        "impact_score": 20,
+        "confidence": 50,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "opinion",
+        "market": "US",
+        "action_note": "Yazıda bahsedilen hissenin kimliği açıklanmadığı için somut bir takip adımı bulunmamaktadır.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Haberde adı geçmeyen belirsiz bir şirket için yatırım kararı verilmesi mümkün değildir. Somut şirket verileri ve resmi açıklamalar beklenmelidir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 30,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "BIST Public Target Price Updates",
+      "feed_category": "analyst_bist",
+      "title": "Borsa Günü Tavan Yapan Hisselerle Kapattı: BIST 100 Yükseldi - Finans Hattı",
+      "description": "Borsa Günü Tavan Yapan Hisselerle Kapattı: BIST 100 Yükseldi &nbsp;&nbsp; Finans Hattı",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE80eGozTTZ6VnplQW4tdTVDLUFpc0VtU3dYdTBuZDRiY1plRmxJaHpHdVl3UVh5bkhhRjNQNWFXbG5BSWg4NGZtb19yRk5OZU5RTjBERFh1RlcxNTNOMkI1QWdpcGh2ejVTMXhtOV9iTmlndw",
+      "published_at": "2026-12-31T17:25:14+00:00",
+      "id": "55b0349e4c3556011facb035f4f9e9e036b438eaeff752d37143a76667fae876",
+      "full_text_fetched": false,
+      "analysis": {
+        "title": "BIST 100 Günü Yükselişle ve Tavan Yapan Hisselerle Tamamladı",
+        "summary": "Borsa İstanbul'da BIST 100 endeksi günü değer kazancıyla kapatırken bazı hisse senetleri tavan seviyeden işlem gördü. Günlük piyasa özeti genel borsa hareketini yansıtmaktadır.",
+        "why_it_matters": "Genel piyasa özetidir; metinde tek bir şirkete veya hisseye özel doğrulanmış gelişme yer almamaktadır.",
+        "impact": "positive",
+        "impact_score": 40,
+        "confidence": 80,
+        "timeframe": "immediate",
+        "affected_assets": [],
+        "category": "market",
+        "market": "BIST",
+        "action_note": "BIST 100 genel işlem hacmi ve sektör dağılımları takip edilebilir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Genel endeks yükseliş haberleri tek başına hisse bazlı alım kararı oluşturmaz. Şirket özelinde bilanço ve temel analiz verileri incelenmelidir.",
+        "recommendation_horizon": "kısa",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Musk: “SpaceX Will Build a Civilization on the Moon.” Critics Say SpaceX Is Why the US Is Losing. Who’s Right?",
+      "description": "Key TakeawaysElon Musk answered critics who blame SpaceX for America’s slow return to the Moon by saying SpaceX “will build a civilization on the Moon. ”The critics’ story ran in September 2025, and Starship has slipped since, so they still have the calendar on their side.",
+      "url": "https://www.tikr.com/blog/musk-spacex-will-build-a-civilization-on-the-moon-critics-say-spacex-is-why-the-us-is-losing-whos-right",
+      "published_at": "2026-12-31T17:12:45+00:00",
+      "id": "7ae77daf96532dbfb5388e4f77ef1eccb5eeddcd70314f51b1d23b7f43a9ee40",
+      "analysis": {
+        "title": "SpaceX Ay Programı ve Starship Takvimi Eleştirilerin Odak Noktasında",
+        "summary": "Elon Musk, SpaceX'in Ay'da medeniyet kuracağını savunurken eleştirmenler Starship projesindeki gecikmelerin ABD'nin uzay yarışında geri kalmasına yol açtığını iddia etmektedir.",
+        "why_it_matters": "SpaceX halka açık bir şirket olmadığından borsa üzerinde doğrudan bir hisse etkisi bulunmamaktadır.",
+        "impact": "neutral",
+        "impact_score": 30,
+        "confidence": 75,
+        "timeframe": "long_term",
+        "affected_assets": [],
+        "category": "company",
+        "market": "US",
+        "action_note": "Starship test uçuşları ve NASA takvimindeki gelişmeler takip edilebilir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "SpaceX doğrudan borsada işlem görmeyen özel bir şirkettir. Bu nedenle doğrudan borsa yatırım kararına konu edilemez.",
+        "recommendation_horizon": "uzun",
+        "recommendation_confidence": 50,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "Salesforce (CRM) Stock Gets Fair Value Trim As Analysts Question FY28 Growth Story",
+      "description": "Salesforce is back in focus after its Fair Value estimate was trimmed from about US$249.08 to about US$240.59, signaling a modest reset in how analysts frame the stock’s upside. That change lines up with recent Street commentary, where solid Q3 results sit alongside fresh questions about the quality of growth, the role of AI and acquisitions, and how convincingly the story can build toward FY28. Read on to see what is driving this shift and how you can track the evolving Salesforce narrative...",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-crm-stock-gets-fair-171043551.html",
+      "published_at": "2026-12-31T17:10:43+00:00",
+      "id": "6937275bd2e93ee7202a3e68067c9fb1c1814a69e7997eaa76d81ecc3489b121",
+      "analysis": {
+        "title": "Salesforce (CRM) İçin Adil Değer Tahmini Düşürüldü",
+        "summary": "Analistler Salesforce'un adil değer tahminini 249,08 dolardan 240,59 dolara indirdi. Düzeltmeye gerekçe olarak FY28 büyüme beklentileri, yapay zeka entegrasyonu ve satın almaların katkısına yönelik soru işaretleri gösterildi.",
+        "why_it_matters": "Salesforce'un orta-uzun vadeli büyüme ve yapay zeka gelirlerine yönelik analist şüpheleri hisse üzerindeki değerleme baskısını artırabilir.",
+        "impact": "negative",
+        "impact_score": 65,
+        "confidence": 85,
+        "timeframe": "medium_term",
+        "affected_assets": [
+          "CRM"
+        ],
+        "category": "target_price",
+        "market": "US",
+        "action_note": "Şirketin gelecek çeyrek dönemlerdeki yapay zeka yazılım satışları ve marj gelişimi takip edilmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Analistlerin hedef fiyatı revize etmesi kısa vadeli baskı yaratsa da şirketin güçlü 3. çeyrek sonuçları mevcudiyetini korumaktadır. FY28 büyüme patikasının netleşmesi beklenmelidir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 70,
+        "analyst_summary": "Analistler Salesforce (CRM) için adil değer tahminini 249,08 ABD dolarından 240,59 ABD dolarına düşürmüş ve FY28 büyüme kalitesini sorgulamıştır.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": "trim",
+          "rating": null,
+          "target_price": 240.59,
+          "previous_target_price": 249.08,
+          "currency": "USD",
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
+    },
+    {
+      "source": "Yahoo Finance US Watchlist",
+      "feed_category": "us",
+      "title": "The U.S. Dollar Is Heading for Its Biggest Annual Gain in Over a Decade. That’s a Big Problem for Corporate Profits.",
+      "description": "A company can sell the same products at the same prices and still watch millions in profit vanish. The dollar's surge is quietly rewriting earnings math for corporate America, and Wall Street's rosy 2027 forecasts may not account for it.",
+      "url": "https://247wallst.com/investing/2026/12/31/the-u-s-dollar-is-heading-for-its-biggest-annual-gain-in-over-a-decade-thats-a-big-problem-for-corporate-profits",
+      "published_at": "2026-12-31T17:08:51+00:00",
+      "id": "eca351cc92c900980ee9b661568c7bf919eda092ed4aa0b84f16488397ecf35d",
+      "analysis": {
+        "title": "ABD Dolarındaki Yükseliş Şirket Karlılıkları İçin Risk Oluşturuyor",
+        "summary": "ABD doları son on yılın en yüksek yıllık kazancına ilerlerken, uluslararası satış yapan ABD şirketlerinin kar marjları kur dönüşümü nedeniyle olumsuz etkilenme riski taşıyor.",
+        "why_it_matters": "Güçlü dolar, küresel pazarlarda iş yapan ABD multi-nasyonel şirketlerinin 2027 kar tahminlerinin aşağı yönlü revize edilmesine yol açabilir.",
+        "impact": "negative",
+        "impact_score": 70,
+        "confidence": 80,
+        "timeframe": "medium_term",
+        "affected_assets": [],
+        "category": "macro",
+        "market": "MACRO",
+        "action_note": "Dolar endeksi (DXY) ve ABD çok uluslu şirketlerinin kur riski açıklamaları izlenmelidir.",
+        "recommendation": "TUT",
+        "recommendation_reason": "Makro ekonomik kur baskısı genel şirket karlarını etkileyebilir ancak şirket bazlı ayrışmalar olacaktır. Yüksek döviz gelirine sahip şirketlerin bilanço etkileri incelenmelidir.",
+        "recommendation_horizon": "orta",
+        "recommendation_confidence": 65,
+        "analyst_summary": "Bu hisse için doğrulanabilir güncel analist raporu bulunamadı.",
+        "alert": false,
+        "analyst_data": {
+          "firm": null,
+          "action": null,
+          "rating": null,
+          "target_price": null,
+          "previous_target_price": null,
+          "currency": null,
+          "horizon": null,
+          "analyst_count": null
+        }
+      }
     }
   ],
   "last_digest_date": "",
-  "updated_at": "2026-12-31T10:13:23.188475+00:00",
+  "updated_at": "2026-12-31T18:08:10.617003+00:00",
   "last_run": {
-    "fetched": 50,
-    "new": 45,
+    "fetched": 76,
+    "new": 68,
     "analyzed": 15,
-    "alerts_sent": 1,
+    "alerts_sent": 0,
     "analyst_reports_sent": 0,
     "feed_errors": [],
     "analysis_errors": [],
@@ -3627,7 +3611,7 @@
         {
           "source": "Midas Analist Notları",
           "category": "analyst_bist",
-          "fetched": 5,
+          "fetched": 6,
           "status": "ok"
         },
         {
@@ -3651,7 +3635,7 @@
         {
           "source": "US Analyst Estimate Revisions",
           "category": "analyst_us",
-          "fetched": 89,
+          "fetched": 87,
           "status": "ok"
         },
         {
@@ -3693,20 +3677,20 @@
       ],
       "category_counts": {
         "bist": {
-          "fresh": 11,
-          "selected": 11
+          "fresh": 19,
+          "selected": 19
         },
         "us": {
-          "fresh": 23,
-          "selected": 23
+          "fresh": 27,
+          "selected": 27
         },
         "analyst_bist": {
-          "fresh": 12,
-          "selected": 12
+          "fresh": 18,
+          "selected": 18
         },
         "analyst_us": {
-          "fresh": 1,
-          "selected": 1
+          "fresh": 9,
+          "selected": 9
         },
         "macro": {
           "fresh": 3,
@@ -3717,10 +3701,10 @@
           "selected": 0
         }
       },
-      "duplicate_headlines_removed": 4
+      "duplicate_headlines_removed": 7
     },
     "analyst_profile_stats": {
-      "symbols_checked": 1,
+      "symbols_checked": 0,
       "profiles_found": 0,
       "provider_records": 0,
       "midas_reports": 0
@@ -4770,9 +4754,24 @@
     "Buy These Goldman Sachs Mutual Funds for Solid Returns in 2027",
     "Nvidia's Business Strength, Trump Support And Mounting Probes — Wall Street's 2027 Price Targets Show A 167% Chasm",
     "Borsa İstanbul'dan Halka Arz Endeksi Kararı: 2 Hisse Çıkarıldı - Finans Hattı",
-    "2 hisse XHARZ'dan çıkarılacak: Tarih belli oldu - Hisse.net"
+    "2 hisse XHARZ'dan çıkarılacak: Tarih belli oldu - Hisse.net",
+    "Watch Telsa’s Optimus Gen 3 robots face off in a soccer match",
+    "Hedge Funds Bought AMD’s Dip While Retail Fled—Why 2027 Forces a Re-Rating",
+    "Datadog vs. Synopsys: Which Tech Stock Is a Better Buy for 2027?",
+    "Microsoft’s AI Chief Is “Deeply Shaken by What We’re Seeing.” That Adds Regulatory Risk to Microsoft’s AI Spending",
+    "The Fund Liquidated Microsoft Corporation (MSFT) Following Concerns Over Aggressive Data Center Capex Accounting",
+    "Hold Hims & Hers Near $12: 30% Sales Growth Sounds Cheap After a 69% Crash, Until You See the One Margin Trap Wrecking the Stock",
+    "Stock Market Midday, Dec. 31: Markets Slide as Headwinds Mount, Copper Stocks Gain",
+    "Ford Cut Its Recalls In 2026 And Still Had More Than Any Other Automaker",
+    "Pinnacle West Capital To Rally Around 16%? Here Are Top Analyst Forecasts For Thursday - Benzinga",
+    "The Fed Now Lists an AI Spending Pullback as a Risk to the Economy, and Nvidia Stock Is Down 27%",
+    "Not Nvidia. Not Alphabet. This Stock Is My Top Holding for the AI Era",
+    "Borsa Günü Tavan Yapan Hisselerle Kapattı: BIST 100 Yükseldi - Finans Hattı",
+    "Musk: “SpaceX Will Build a Civilization on the Moon.” Critics Say SpaceX Is Why the US Is Losing. Who’s Right?",
+    "Salesforce (CRM) Stock Gets Fair Value Trim As Analysts Question FY28 Growth Story",
+    "The U.S. Dollar Is Heading for Its Biggest Annual Gain in Over a Decade. That’s a Big Problem for Corporate Profits."
   ],
-  "run_count": 76,
+  "run_count": 77,
   "analyst_profiles": {
     "ANT": {
       "symbol": "ANT",
